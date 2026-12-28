@@ -1,6 +1,6 @@
 # Rencana Fase 0: Mesin
 
-Status: **menunggu persetujuan**.
+Status: **disetujui dan dikerjakan**. Hasil dan penyimpangan ada di bagian akhir.
 
 ## Syarat selesai dan cara membuktikannya
 
@@ -80,3 +80,32 @@ karena solusi pelajaran 6.5 memakainya.
    supaya langsung cocok dengan editor.
 4. **Error query** (misalnya 42803) dikembalikan `client.ts` sebagai kode dan
    pesan, bukan sebagai Trace.
+
+## Hasil
+
+| Syarat di PRD | Status | Bukti |
+|---|---|---|
+| Worker berjalan pada build produksi Next.js | Terpenuhi (Chromium) | `tests/e2e/engine.spec.ts` |
+| Trace SELECT, WHERE, JOIN, GROUP BY, ORDER BY, LIMIT lulus tes | Terpenuhi | `tests/engine/` |
+| Langkah terakhir sama dengan hasil asli pada minimal 50 query | Terpenuhi, 64 query | `tests/engine/corpus.ts` |
+| Query tanpa akhir dihentikan dan database pulih | Terpenuhi | e2e: rekursi, perkalian baris, `pg_sleep` |
+
+### Berbeda dari rencana
+
+- SELECT tidak dibungkus transaksi. Query yang dianimasikan tidak punya efek
+  samping, dan `BEGIN ... ROLLBACK` milik mesin akan merusak transaksi yang dibuka
+  user sendiri (dibutuhkan di pelajaran 2.4).
+
+### Catatan untuk fase berikutnya
+
+- Konsol browser menampilkan error `wasm streaming compile failed`. libpg-query
+  mencoba memuat dirinya saat di-import (404), lalu digantikan oleh
+  `loadModule({ wasm })`.
+- `next start` tidak mengompresi `pglite.data` (6,3 MB; 1,9 MB kalau gzip).
+  Hosting perlu diatur supaya berkas `.data` ikut dikompresi.
+- Total unduhan mesin kalau semua dikompresi sekitar 5,7 MB.
+- Nilai di Trace berupa teks PostgreSQL (boolean tampil `t`/`f`). Tampilan perlu
+  memformatnya.
+- Kunci ORDER BY yang tidak ikut di SELECT tidak ada di `cells`. Panggung Fase 1
+  kemungkinan membutuhkannya.
+- Pelajaran 6.5 butuh animasi CTE, yang sekarang masih `result_only`.

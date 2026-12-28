@@ -1,0 +1,66 @@
+/**
+ * PGlite dan parser di Web Worker. Susunannya mengikuti bagian "Hasil uji yang
+ * harus diikuti" di PRD: susunan biasa gagal di build produksi Next.js.
+ */
+(self as unknown as { window: unknown }).window = self;
+
+// Impor statis di bawah tidak boleh memuat PGlite atau parser (hanya tipe).
+import type { PGlite } from "@electric-sql/pglite";
+import { createDatabase, type Database } from "./database";
+import type { SqlParser } from "./parser";
+import type { FromWorker, QueryError, ToWorker } from "./protocol";
+import { buildTrace } from "./trace/build";
+
+const scope = self as unknown as {
+  postMessage(message: FromWorker): void;
+  onmessage: ((event: { data: ToWorker }) => void) | null;
+};
+
+type Engine = { db: Database; parser: SqlParser };
+
+async function load(seed: string): Promise<Engine> {
+  const { PGlite: PGliteClass } = await import("@electric-sql/pglite");
+  const { parse, scan, loadModule } = await import("libpg-query");
+  const { deparse } = await import("pgsql-deparser");
+
+  const response = await fetch("/libpg-query.wasm");
+  if (!response.ok) throw new Error(`libpg-query.wasm: ${response.status}`);
+  await loadModule({ wasm: new Uint8Array(await response.arrayBuffer()) });
+
+  const pg: PGlite = new PGliteClass();
+  const db = createDatabase(pg);
+  await db.exec(seed);
+  return { db, parser: { parse, scan, deparse: (node) => deparse(node) } };
+}
+
+function toQueryError(error: unknown): QueryError {
+  const { code, message, position } = (error ?? {}) as { code?: unknown; message?: unknown; position?: unknown };
+  return {
+    code: typeof code === "string" ? code : "ENGINE",
+    message: typeof message === "string" ? message : String(error),
+    ...(position ? { position: Number(position) } : {}),
+  };
+}
+
+let engine: Engine | null = null;
+
+scope.onmessage = async ({ data }) => {
+  if (data.type === "init") {
+    try {
+      engine = await load(data.seed);
+      scope.postMessage({ type: "ready" });
+    } catch (error) {
+      console.error(error);
+      scope.postMessage({ type: "failed", message: String(error) });
+    }
+    return;
+  }
+  try {
+    const trace = await buildTrace(data.sql, engine!);
+    scope.postMessage({ type: "result", id: data.id, trace });
+  } catch (error) {
+    scope.postMessage({ type: "error", id: data.id, error: toQueryError(error) });
+  }
+};
+
+scope.postMessage({ type: "booted" });

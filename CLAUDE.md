@@ -3,11 +3,9 @@
 Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya bergerak
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
-Tahap sekarang: **Fase 0 (mesin)**. Rencananya di `docs/plans/fase-0.md`.
+Tahap sekarang: **Fase 0 (mesin)**. Rencana dan hasilnya di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
-
-Belum tersedia sampai kerangka Fase 0 dibuat.
 
 ```bash
 npm install          # pasang dependensi
@@ -16,8 +14,11 @@ npm run build        # build produksi
 npm run start        # jalankan hasil build
 npm run typecheck    # cek tipe
 npm test             # Vitest (mesin)
-npm run test:e2e     # Playwright, terhadap build produksi
+npm run test:e2e     # Playwright, membangun lalu menguji build produksi
 ```
+
+Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebelum
+`npm run test:e2e`.
 
 ## Struktur folder
 
@@ -26,6 +27,9 @@ app/              halaman Next.js: beranda, belajar/, coba/
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
+  protocol.ts     pesan antara client dan worker
+  database.ts     PGlite dengan nilai berupa teks
+  parser.ts       antarmuka parser
   trace/          satu berkas per perintah: join.ts, group.ts, ...
   diagnose/       satu berkas per kode kesalahan
   grade.ts        penilaian jawaban
@@ -52,6 +56,12 @@ docs/             PRD.md, plans/
 2. Baris pertama worker: `self.window = self`.
 3. PGlite dan parser dimuat dengan `await import(...)` setelah baris itu.
 4. `libpg-query.wasm` disalin ke `public/`, isinya dikirim ke `loadModule({ wasm })`.
+
+## Menambah jenis langkah
+
+Tulis tes di `tests/engine/` dulu. Tambahkan satu berkas di `engine/trace/`,
+sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
+`tests/engine/corpus.ts`.
 
 ## Fakta yang sudah diuji (Node, 28 Des 2026)
 

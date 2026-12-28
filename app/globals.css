@@ -1,0 +1,9 @@
+/* Gaya sementara untuk halaman uji. Gaya visual produk ditentukan di Fase 1. */
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+textarea { box-sizing: border-box; width: 100%; font-family: ui-monospace, monospace; font-size: 1rem; padding: 0.75rem; }
+button { margin-right: 0.5rem; padding: 0.4rem 0.9rem; }
+pre { overflow: auto; max-height: 30rem; padding: 0.75rem; border: 1px solid #8886; font-size: 0.8rem; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #8886; padding: 0.25rem 0.6rem; text-align: left; }
