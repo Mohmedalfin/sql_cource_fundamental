@@ -42,6 +42,10 @@ describe("tata letak JOIN total dobel", () => {
     expect(marked(join + 2)).toEqual(["60.000", "265.000"]);
   });
 
+  it("muat tanpa digeser di panggung desktop", () => {
+    expect(trace.steps.map((_, index) => scene(trace, index, 785).width)).toEqual(trace.steps.map(() => 785));
+  });
+
   it("menurunkan baris tanpa pasangan sebagai terbuang", () => {
     const first = scene(trace, 2);
     expect(first.segs.filter((seg) => seg.tone === "dropped").map((seg) => text(seg))).toEqual([

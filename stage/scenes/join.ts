@@ -24,7 +24,7 @@ export function joinScene(context: SceneContext): Scene {
   const result = tableBlock(context, aliases, [...rows, ...lostRight]);
   const copies = repeatedParts(rows);
   const copiedLeft = (key: string) => known.every((alias) => copies.get(key)!.has(alias) || !key.includes(`${alias}:`));
-  const chipSpace = rows.some((row) => copiedLeft(row.key)) || lostRight.length ? metrics.chip : 0;
+  const chipSpace = rows.some((row) => copiedLeft(row.key)) || lostRight.length ? metrics.chip + 8 : 0;
 
   const gap = gapFor(metrics, source.w + result.w + chipSpace);
   const resultX = metrics.edge + source.w + gap;
@@ -85,7 +85,7 @@ export function joinScene(context: SceneContext): Scene {
   return {
     segs, lines, chips, trays: [],
     headers: [...headersOf(source, metrics.edge, { prefix: "src:", dim: true }), ...headersOf(result, resultX)],
-    width: resultX + result.w + (chipSpace ? chipSpace + 8 : 0) + metrics.edge,
+    width: resultX + result.w + chipSpace + metrics.edge,
     height: heightFor(metrics, Math.max(left.length, rows.length + lostRight.length)),
   };
 }
