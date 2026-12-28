@@ -23,7 +23,7 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 ## Struktur folder
 
 ```
-app/              halaman Next.js: beranda, belajar/, coba/
+app/              halaman Next.js: beranda, belajar/, coba/, contoh/
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -33,9 +33,13 @@ engine/
   trace/          satu berkas per perintah: join.ts, group.ts, ...
   diagnose/       satu berkas per kode kesalahan
   grade.ts        penilaian jawaban
-stage/            Stage.tsx memutar Trace, scenes/ satu komponen per jenis langkah
-content/          schema.ts (Zod), seeds/, modules/
-tests/            engine/, e2e/
+stage/
+  layout.ts       posisi tiap benda untuk satu langkah, fungsi murni
+  scenes/         satu berkas per jenis langkah, dipakai layout.ts
+  read.ts         pembacaan Trace untuk tampilan
+  Stage.tsx       menggerakkan hasil layout.ts dengan Motion
+content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
+tests/            engine/, stage/, content/, e2e/
 docs/             PRD.md, plans/
 ```
 
@@ -62,6 +66,13 @@ docs/             PRD.md, plans/
 Tulis tes di `tests/engine/` dulu. Tambahkan satu berkas di `engine/trace/`,
 sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
 `tests/engine/corpus.ts`.
+
+## Trace tersimpan
+
+`content/demos/*.trace.json` dibuat oleh mesin, jangan disunting tangan. Kalau mesin
+atau query contoh berubah, perbarui dengan `npm test -- -u` dan periksa bedanya.
+Peringatan di `content/demos/total-dobel.ts` masih ditulis tangan sampai
+`engine/diagnose/` ada.
 
 ## Fakta yang sudah diuji (Node, 28 Des 2026)
 

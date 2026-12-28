@@ -3,7 +3,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["tests/engine/**/*.test.ts"],
+    include: ["tests/{engine,stage,content}/**/*.test.ts"],
     // Tiap berkas tes menyalakan PostgreSQL (WASM) sendiri.
     testTimeout: 20_000,
     hookTimeout: 60_000,

@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: "Uji mesin — BarisSQL" };
 
 export default function Page() {
   return (
-    <main>
+    <main className="engine-test">
       <h1>Uji mesin</h1>
       <p>
         Data Kedai Senja: <code>menu</code>, <code>pelanggan</code>, <code>pesanan</code>,{" "}
