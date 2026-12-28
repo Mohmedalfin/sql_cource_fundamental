@@ -8,7 +8,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
+    // Ekstensi browser sering menambah atribut ke <html> sebelum React siap. Hanya tag ini yang diabaikan.
+    <html lang="id" suppressHydrationWarning>
       <body>{children}</body>
     </html>
   );
