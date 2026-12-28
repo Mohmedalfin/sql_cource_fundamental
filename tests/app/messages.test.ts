@@ -1,0 +1,86 @@
+import { describe, expect, it } from "vitest";
+import { explainCheck, explainError } from "../../app/_ui/messages";
+import type { AnswerCheck, Difference, Verdict } from "../../engine/grade";
+
+const wanted = { columns: ["nama", "harga"], rows: [["Matcha", "30000"], ["Americano", "15000"], ["Kopi", "20000"]] };
+const check = (verdict: Verdict, rows: (string | null)[][] = wanted.rows): AnswerCheck => ({
+  verdict,
+  expected: wanted,
+  trace: { sql: "", steps: [], coverage: "full", result: { columns: ["nama", "harga"], rows } },
+});
+const wrong = (difference: Partial<Difference>): Verdict => ({
+  status: "wrong",
+  difference: { columns: "same", missing: [], extra: [], order: "same", ...difference },
+});
+const explain = (result: AnswerCheck, sql = "SELECT 1") => explainCheck(result, sql, "Tanda >= ikut menghitung 15.000.");
+
+describe("explainCheck", () => {
+  it("jawaban benar ditutup dengan catatan soal", () => {
+    expect(explain(check({ status: "correct" }))).toEqual({
+      tone: "pass", title: "Benar, semua baris cocok", detail: "Tanda >= ikut menghitung 15.000.",
+    });
+  });
+
+  it("menyebut baris yang hilang dan yang tidak diminta", () => {
+    expect(explain(check(wrong({ missing: [1] })))).toMatchObject({
+      tone: "problem", title: "Belum cocok", detail: "1 baris hilang: Americano.",
+    });
+    expect(explain(check(wrong({ missing: [0, 1], extra: [0] }), [["Teh", "1"]])).detail).toBe(
+      "2 baris hilang: Matcha, Americano. 1 baris tidak diminta: Teh.",
+    );
+  });
+
+  it("paling banyak menyebut tiga baris", () => {
+    const rows = ["A", "B", "C", "D", "E"].map((name) => [name, "1"]);
+    expect(explain(check(wrong({ extra: [0, 1, 2, 3, 4] }), rows)).detail).toBe(
+      "5 baris tidak diminta: A, B, C, dan 2 lainnya.",
+    );
+  });
+
+  it("menyebut kolom yang diminta kalau kolomnya lain atau terbalik", () => {
+    expect(explain(check(wrong({ columns: "different" }))).detail).toBe("Kolomnya harus nama, lalu harga.");
+    expect(explain(check(wrong({ columns: "reordered", missing: [1] }))).detail).toBe(
+      "Kolomnya harus nama, lalu harga. 1 baris hilang: Americano.",
+    );
+  });
+
+  it("menyebut urutan yang salah", () => {
+    expect(explain(check(wrong({ order: "different" }))).detail).toBe("Isinya sudah sama, urutan barisnya belum.");
+  });
+
+  it("mengingatkan angka yang ditulis dengan titik ribuan", () => {
+    const result = check(wrong({ extra: [0] }), [["Teh", "12000"]]);
+    expect(explain(result, "WHERE harga >= 15.000").detail).toContain("Di SQL, tulis 15000 tanpa titik.");
+    expect(explain(result, "WHERE harga >= 1.5").detail).not.toContain("tanpa titik");
+  });
+
+  it("jawaban yang kebetulan cocok dan yang tidak dinilai punya kalimatnya sendiri", () => {
+    expect(explain(check({ status: "wrong_on_other_data" }))).toMatchObject({ tone: "problem", title: "Kebetulan cocok" });
+    expect(explain(check({ status: "not_graded", message: "Tulis satu query saja." }))).toEqual({
+      tone: "note", title: "Belum dinilai", detail: "Tulis satu query saja.",
+    });
+  });
+});
+
+describe("explainError", () => {
+  it.each([
+    ["42703", 'column "nma" does not exist', "Kolom nma tidak ada. Periksa ejaannya di Data kedai."],
+    ["42P01", 'relation "mnu" does not exist', "Tabel mnu tidak ada. Lihat daftar tabelnya di Data kedai."],
+    ["42601", 'syntax error at or near "WHER"', "Susunan query-nya keliru di dekat WHER."],
+    ["42601", "syntax error at end of input", "Query-nya belum selesai ditulis."],
+  ])("%s: %s", (code, message, detail) => {
+    expect(explainError({ code, message })).toEqual({
+      tone: "note", title: "Query belum bisa dijalankan", detail, original: message,
+    });
+  });
+
+  it("kesalahan lain menampilkan pesan PostgreSQL", () => {
+    expect(explainError({ code: "22012", message: "division by zero" })).toMatchObject({ original: "division by zero" });
+  });
+
+  it("pesan dari mesin sendiri sudah berbahasa Indonesia", () => {
+    expect(explainError({ code: "TIMEOUT", message: "Query dihentikan." })).toEqual({
+      tone: "note", title: "Query dihentikan", detail: "Query dihentikan.",
+    });
+  });
+});

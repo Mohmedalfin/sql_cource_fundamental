@@ -16,6 +16,8 @@ const exercise = z.strictObject({
   ordered: z.boolean(),
   /** Dibuka satu per satu, dari arah berpikir sampai hampir jawaban. */
   hints: z.array(text).min(1),
+  /** Satu kalimat setelah jawaban benar: apa yang baru saja dibuktikan. */
+  takeaway: text,
 });
 
 const lesson = z.strictObject({

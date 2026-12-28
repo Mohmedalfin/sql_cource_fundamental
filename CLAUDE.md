@@ -25,6 +25,7 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 
 ```
 app/              halaman Next.js: beranda, belajar/, coba/, contoh/
+  _ui/            editor SQL, tabel data, dan kalimat hasil penilaian
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -40,7 +41,8 @@ stage/
   read.ts         pembacaan Trace untuk tampilan
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
-tests/            engine/, stage/, content/, e2e/
+  saved.ts        isi tabel dan hasil yang diminta, tampil sebelum database dimuat
+tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/
 ```
 
@@ -77,7 +79,8 @@ cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
 
 ## Trace tersimpan
 
-`content/demos/*.trace.json` dibuat oleh mesin, jangan disunting tangan. Kalau mesin
+`content/demos/*.trace.json` serta `content/seeds/*.tables.json` dan `*.results.json`
+dibuat oleh mesin, jangan disunting tangan. Kalau mesin
 atau query contoh berubah, perbarui dengan `npm test -- -u` dan periksa bedanya.
 Peringatan di `content/demos/total-dobel.ts` masih ditulis tangan sampai
 `engine/diagnose/` ada.

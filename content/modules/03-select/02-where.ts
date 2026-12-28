@@ -31,6 +31,7 @@ export default defineLesson({
         "Pakai WHERE untuk membuang baris yang tidak diminta.",
         "“15.000 ke atas” berarti harga 15.000 juga ikut.",
       ],
+      takeaway: "Harga yang tepat 15.000 juga ikut, dan itu bedanya >= dengan >.",
     },
   ],
 });

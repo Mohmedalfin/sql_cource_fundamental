@@ -24,7 +24,7 @@ function piecesOf(trace: Trace, index: number): Piece[] {
 
 export function SqlView({ trace, index, onSelect }: { trace: Trace; index: number; onSelect: (step: number) => void }) {
   return (
-    <pre className="overflow-x-auto rounded-lg border border-line bg-paper p-4 font-mono text-[13px] leading-7">
+    <pre className="overflow-x-auto border border-line bg-paper p-4 font-mono text-[13px] leading-7">
       <code>
         {piecesOf(trace, index).map((piece, i) =>
           piece.step === null ? (
@@ -34,7 +34,7 @@ export function SqlView({ trace, index, onSelect }: { trace: Trace; index: numbe
               key={i}
               type="button"
               onClick={() => onSelect(piece.step!)}
-              className={`cursor-pointer rounded-xs text-left whitespace-pre transition-colors duration-200 ${
+              className={`cursor-pointer text-left whitespace-pre transition-colors duration-200 ${
                 piece.lit ? "bg-look-soft font-semibold text-look" : "text-muted hover:text-ink"
               }`}
             >

@@ -1,36 +1,47 @@
 @import "tailwindcss";
-@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 @import "@fontsource-variable/red-hat-mono/wght.css";
 
+/* Gaya BarisSQL: warna rata, sudut siku, baris tabel sebagai potongan kertas. */
 @theme {
-  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
   /* Lebar huruf 0,6 em dipakai stage/metrics.ts. Jangan diganti tanpa menyesuaikannya. */
   --font-mono: "Red Hat Mono Variable", ui-monospace, monospace;
 
-  --color-page: #f3f1f7;
-  --color-paper: #fdfcfa;
-  --color-ink: #2a2140;
-  --color-muted: #635a7a;
-  --color-line: #d8d2e4;
-  --color-night: #241b34;
-  --color-tray: #35294c;
-  --color-haze: #b9aed0;
-  --color-senja: #f0a35e;
+  --color-page: #ffffff;
+  --color-paper: #fffaec;
+  --color-ink: #151a3a;
+  --color-muted: #57544c;
+  --color-line: #ddd5c0;
+  --color-night: #1e2a78;
+  --color-tray: #2a3790;
+  --color-haze: #d5dcf7;
+  /* Tab yang terbuka, dan ajakan bertindak. */
+  --color-open: #ffc94a;
+  --color-senja: #f26b3a;
 
   /* Arti warna tetap (PRD): biru dilihat, merah bermasalah, abu-abu terbuang, hijau lolos. */
-  --color-look: #2a5bd0;
-  --color-look-soft: #dfe8ff;
-  --color-look-night: #94b5ff;
-  --color-bad: #b52a22;
-  --color-bad-soft: #ffe1dc;
-  --color-bad-night: #ff9186;
-  --color-pass: #1c7f50;
-  --color-drop: #9a92ab;
+  --color-look: #1e2a78;
+  --color-look-soft: #cfe0ff;
+  --color-look-night: #a9c8ff;
+  --color-bad: #8f2a12;
+  --color-bad-soft: #ffbfd0;
+  --color-bad-night: #ffbfd0;
+  --color-pass: #bfe3cb;
+  --color-drop: #aeb6df;
 }
 
 @layer base {
-  body { background: var(--color-page); color: var(--color-ink); }
-  :focus-visible { outline: 3px solid var(--color-look); outline-offset: 2px; }
+  body { background: var(--color-page); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 3px solid var(--color-senja); outline-offset: 2px; }
+  button:not(:disabled), summary { cursor: pointer; }
+  ::selection { background: var(--color-senja); color: var(--color-ink); }
+}
+
+@layer components {
+  .title { font-family: var(--font-serif); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
 }
 
 /* Halaman uji mesin (/coba) sengaja polos. */

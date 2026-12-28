@@ -76,7 +76,7 @@ export function LessonDemo() {
     <main className="mx-auto max-w-[82rem] px-4 py-6 sm:px-6 lg:py-8">
       <header className="mb-6 max-w-3xl">
         <Link href="/" className="text-sm font-semibold text-muted underline-offset-4 hover:underline">BarisSQL</Link>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">{title}</h1>
+        <h1 className="mt-2 title text-3xl sm:text-4xl">{title}</h1>
         <p className="mt-3 border-l-4 border-senja pl-4 text-pretty">
           <span className="font-semibold">Pemilik kedai:</span> “{problem}”
         </p>
@@ -99,15 +99,15 @@ export function LessonDemo() {
 
         <section aria-label="Penjelasan" className="min-w-0 space-y-5">
           <div aria-live="polite">
-            <h2 className="text-xl font-bold text-balance">{note.title}</h2>
+            <h2 className="title text-2xl">{note.title}</h2>
             <p className="mt-2 leading-relaxed text-pretty">{note.body}</p>
             {issue && (
-              <p className="mt-4 rounded-lg bg-bad-soft p-4 leading-relaxed text-bad">
+              <p className="mt-4 bg-bad-soft p-4 leading-relaxed text-bad">
                 <strong>Perhatikan.</strong> {issue.message}
               </p>
             )}
             {note.idea && (
-              <p className="mt-4 rounded-lg border border-line bg-paper p-4 leading-relaxed">
+              <p className="mt-4 border border-line bg-paper p-4 leading-relaxed">
                 <strong>Ingat:</strong> {note.idea}
               </p>
             )}
@@ -153,7 +153,7 @@ function Figure({ name, value, note }: { name: string; value: string; note?: str
   return (
     <div>
       <dt className="text-xs text-muted sm:text-sm">{name}</dt>
-      <dd className={`text-xl font-bold tabular-nums sm:text-2xl ${note ? "text-bad" : ""}`}>
+      <dd className={`title text-2xl sm:text-3xl ${note ? "text-bad" : ""}`}>
         {value}
         {note && <span className="block text-xs font-semibold sm:ml-2 sm:inline sm:text-sm">{note}</span>}
       </dd>
@@ -162,7 +162,7 @@ function Figure({ name, value, note }: { name: string; value: string; note?: str
 }
 
 function Controls({ index, goTo, move, repeat }: { index: number; goTo: (step: number) => void; move: (delta: 1 | -1) => void; repeat: () => void }) {
-  const quiet = "rounded-lg border border-ink/25 bg-paper px-4 py-2.5 font-semibold hover:border-ink disabled:opacity-40 disabled:hover:border-ink/25";
+  const quiet = " border border-ink/25 bg-paper px-4 py-2.5 font-semibold hover:border-ink disabled:opacity-40 disabled:hover:border-ink/25";
   return (
     <div className="mt-3">
       <ol className="flex gap-1.5">
@@ -175,7 +175,7 @@ function Controls({ index, goTo, move, repeat }: { index: number; goTo: (step: n
               onClick={() => goTo(i)}
               className="group block w-full py-2 text-left"
             >
-              <span className={`block h-1.5 rounded-full transition-colors ${i === index ? "bg-look" : i < index ? "bg-ink/50" : "bg-line group-hover:bg-haze"}`} />
+              <span className={`block h-1.5 transition-colors ${i === index ? "bg-look" : i < index ? "bg-ink/50" : "bg-line group-hover:bg-haze"}`} />
               <span className={`mt-1.5 hidden truncate text-xs md:block ${i === index ? "font-bold text-look" : "text-muted"}`}>{name}</span>
             </button>
           </li>
@@ -188,7 +188,7 @@ function Controls({ index, goTo, move, repeat }: { index: number; goTo: (step: n
           type="button"
           disabled={index === last}
           onClick={() => move(1)}
-          className="order-first w-full rounded-lg bg-ink px-5 sm:order-none sm:w-auto py-2.5 font-semibold text-paper hover:bg-night disabled:opacity-40"
+          className="order-first w-full bg-ink px-5 sm:order-none sm:w-auto py-2.5 font-semibold text-paper hover:bg-night disabled:opacity-40"
         >
           {index === last ? "Selesai" : `Lanjut: ${stepNames[index + 1]}`}
         </button>

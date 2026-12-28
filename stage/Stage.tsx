@@ -51,7 +51,7 @@ export function Stage({ trace, index, origin, replay, keep, watch, label }: Prop
         role="group"
         aria-label={label}
         tabIndex={0}
-        className="overflow-x-auto overscroll-x-contain rounded-xl bg-night"
+        className="overflow-x-auto overscroll-x-contain bg-night"
       >
         <div key={replay} className="relative font-mono" style={{ width: scene.width, height }}>
           <svg aria-hidden className="absolute inset-0" width={scene.width} height={height}>
@@ -76,7 +76,7 @@ export function Stage({ trace, index, origin, replay, keep, watch, label }: Prop
             {scene.trays.map((tray) => (
               <motion.div
                 key={tray.id}
-                className="absolute left-0 top-0 rounded-lg border border-haze/40 bg-tray"
+                className="absolute left-0 top-0 border border-haze/40 bg-tray"
                 style={{ x: tray.x, y: tray.y, width: tray.w, height: tray.h }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -163,8 +163,7 @@ function SegView({ seg, start, size, transition, still }: { seg: Seg; start?: Po
       className={[
         "absolute left-0 top-0 flex items-center overflow-hidden whitespace-nowrap",
         segTone[seg.tone],
-        seg.first ? "rounded-l-md" : "border-l [border-left-style:dashed]",
-        seg.last ? "rounded-r-md" : "",
+        seg.first ? "" : "border-l [border-left-style:dashed]",
         outlined ? `border-y ${seg.first ? "border-l" : ""} ${seg.last ? "border-r" : ""}` : "",
         seg.tone === "problem" ? "border-bad/50 font-semibold" : outlined ? "border-drop/60" : "border-ink/30",
       ].join(" ")}

@@ -1,0 +1,32 @@
+{
+ "3.2": [
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ]
+   ]
+  }
+ ]
+}

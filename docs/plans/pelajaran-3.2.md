@@ -4,7 +4,7 @@ Soal 1 dikerjakan sampai tuntas dulu, karena layarnya dipakai semua soal.
 
 - [x] **1. Penilai dan isi Soal 1.** Format pelajaran (Zod), data tersembunyi,
   `engine/grade.ts`, dan pesan `check` di worker.
-- [ ] **2. Layar kerja.** Gaya baru, soal, tabel data, editor CodeMirror,
+- [x] **2. Layar kerja.** Gaya baru, soal, tabel data, editor CodeMirror,
   perbandingan hasil.
 - [ ] **3. Lihat penyebabnya.** Adegan WHERE, baris yang salah ditandai.
 - [ ] **4. Materi dan sisa soal.** Materi beranimasi, Soal 2 sampai 4, layar selesai.
