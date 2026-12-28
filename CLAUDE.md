@@ -1,0 +1,62 @@
+# BarisSQL (nama kerja)
+
+Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya bergerak
+langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
+
+Tahap sekarang: **Fase 0 (mesin)**. Rencananya di `docs/plans/fase-0.md`.
+
+## Perintah proyek
+
+Belum tersedia sampai kerangka Fase 0 dibuat.
+
+```bash
+npm install          # pasang dependensi
+npm run dev          # server pengembangan
+npm run build        # build produksi
+npm run start        # jalankan hasil build
+npm run typecheck    # cek tipe
+npm test             # Vitest (mesin)
+npm run test:e2e     # Playwright, terhadap build produksi
+```
+
+## Struktur folder
+
+```
+app/              halaman Next.js: beranda, belajar/, coba/
+engine/
+  worker.ts       PGlite dan parser
+  client.ts       kirim query, batas waktu, buat ulang worker
+  trace/          satu berkas per perintah: join.ts, group.ts, ...
+  diagnose/       satu berkas per kode kesalahan
+  grade.ts        penilaian jawaban
+stage/            Stage.tsx memutar Trace, scenes/ satu komponen per jenis langkah
+content/          schema.ts (Zod), seeds/, modules/
+tests/            engine/, e2e/
+docs/             PRD.md, plans/
+```
+
+## Aturan
+
+- `engine/` tidak boleh mengimpor React. `stage/` hanya membaca Trace.
+- Ikuti susunan worker di bagian Tech stack PRD, karena susunan biasa gagal.
+- Tulis tes sebelum menambah jenis langkah baru.
+- Langkah terakhir Trace harus sama dengan hasil query asli. Kalau berbeda,
+  kembalikan coverage `"result_only"`.
+- Jangan memasang akun, pembayaran, atau database server sebelum Fase 4.
+- Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.
+- Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web contoh.
+
+## Susunan worker (wajib)
+
+1. `@electric-sql/pglite` masuk `transpilePackages`.
+2. Baris pertama worker: `self.window = self`.
+3. PGlite dan parser dimuat dengan `await import(...)` setelah baris itu.
+4. `libpg-query.wasm` disalin ke `public/`, isinya dikirim ke `loadModule({ wasm })`.
+
+## Fakta yang sudah diuji (Node, 28 Des 2026)
+
+- PGlite 0.6.4 berisi PostgreSQL 19; libpg-query 18.3 mengikuti PostgreSQL 18.
+- `statement_timeout` tidak menghentikan query di PGlite. Batas waktu harus lewat
+  penutupan worker.
+- Posisi (`location`, token `scan`) dari parser dihitung dalam byte UTF-8, bukan
+  indeks string JavaScript.

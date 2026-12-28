@@ -1,0 +1,626 @@
+# PRD BarisSQL: belajar SQL lewat animasi
+
+28 Des 2026 · @Januar Agung Samapta
+
+BarisSQL (nama kerja) mengajarkan SQL dari membuat tabel sampai CTE dan
+window function. User menulis query sendiri, lalu melihat baris datanya
+bergerak langkah demi langkah sesuai query itu.
+
+## Tujuan
+
+User yang belum pernah menulis SQL harus bisa membuat tabel, menjawab
+pertanyaan bisnis, dan menjelaskan kenapa hasil query-nya benar atau
+salah.
+
+**Pengguna utama:** mahasiswa dan pemula yang mengejar peran data
+analyst. Calon data engineer dilayani di modul lanjutan. Dosen dan
+asisten praktikum adalah pengguna kedua.
+
+**Yang membedakan produk ini:**
+
+- Animasi mengikuti query yang ditulis user, termasuk query yang salah.
+
+- User membangun sendiri tabel di modul awal, lalu memakai tabel yang
+  sama sampai modul akhir.
+
+- Penjelasan dan kasusnya berbahasa Indonesia.
+
+**Ukuran berhasil untuk uji pertama ke 10 mahasiswa** (target awal,
+boleh diubah):
+
+- 7 dari 10 menyelesaikan pelajaran JOIN tanpa bantuan.
+
+- 7 dari 10 bisa menjelaskan dengan kata sendiri kenapa total bisa
+  dobel.
+
+- 3 dari 10 mau membayar atau meninggalkan kontak untuk versi penuh.
+
+**Tidak dibuat di versi pertama:** aplikasi mobile, tutor AI, forum,
+sertifikat, koneksi ke database milik user, dan dialek selain
+PostgreSQL.
+
+## Cara belajar
+
+Setiap pelajaran berjalan 8–12 menit dan selalu memakai lima tahap yang
+sama:
+
+1.  **Masalah.** Satu pertanyaan dari kedai, misalnya “Kota mana yang
+    paling banyak belanja?”
+
+2.  **Lihat.** Query contoh berjalan langkah demi langkah. User menekan
+    Lanjut, Kembali, atau Ulangi.
+
+3.  **Tulis.** User melengkapi query, lalu menulis dari kosong.
+    Bantuannya makin sedikit di tiap latihan.
+
+4.  **Lihat query-mu.** Query user sendiri dianimasikan. Kalau hasilnya
+    salah, animasi berhenti di langkah yang menyebabkannya.
+
+5.  **Tantangan.** Satu soal baru tanpa contoh, dinilai otomatis.
+
+Tahap 4 adalah inti produk. Kalau waktu terbatas, tahap lain boleh
+sederhana, tapi tahap ini tidak boleh dipotong.
+
+## Hubungan dengan web contoh
+
+[System Design karya Dilum
+Sanjaya](https://designed-to-scale.vercel.app) memakai satu panggung
+animasi, langkah pendek, dan angka yang berubah. Pola belajar itu
+dipakai di sini, dengan isi SQL.
+
+| Di web contoh                                       | Di BarisSQL                                                                                        |
+|-----------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| Titik request berjalan dari laptop ke server        | Baris data berjalan dari tabel ke hasil                                                            |
+| Server, DNS, dan database sebagai benda di panggung | Tabel, saringan, kelompok, dan tabel sementara                                                     |
+| Panel waktu: DNS 20 ms, Connect 60 ms, Total 135 ms | Panel angka: baris masuk, baris tersisa, jumlah kelompok, total                                    |
+| Kotak “What changed” di tiap langkah                | “Yang berubah”: +3 baris, 1 baris terbuang, 2 kelompok                                             |
+| 10 langkah mengikuti perjalanan request             | Langkah mengikuti urutan logis query: FROM, JOIN, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT |
+| Pembuka berupa masalah: toko terasa lambat          | Pembuka berupa pertanyaan pemilik kedai                                                            |
+| Alamat halaman berbeda untuk tiap langkah           | Sama, supaya satu langkah bisa dibagikan                                                           |
+
+**Perbedaan utama:** isi web contoh ditentukan pembuatnya. Di BarisSQL,
+user mengetik query dan panggungnya ikut berubah.
+
+Yang dipinjam hanya pola belajarnya. Ilustrasi, warna, teks, dan kode
+dibuat sendiri. Panggungnya memakai tabel datar dari depan, bukan
+isometrik, karena isi sel harus terbaca.
+
+## Peta modul
+
+Ada 13 modul dan 48 pelajaran dalam tiga level. Rilis pertama berisi
+modul 1–8, yaitu 31 pelajaran dari CREATE TABLE sampai CTE.
+
+### Level 1: Fondasi (modul 1–4)
+
+| Modul                         | Pelajaran                                                                                                                         | Hasil akhir user                        |
+|-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| 1\. Membuat tabel             | 1.1 Tabel, baris, kolom · 1.2 CREATE TABLE dan tipe data · 1.3 PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT · 1.4 ALTER dan DROP | Tabel menu dan pelanggan buatan sendiri |
+| 2\. Mengisi dan mengubah data | 2.1 INSERT · 2.2 INSERT yang ditolak aturan tabel · 2.3 UPDATE dan bahaya lupa WHERE · 2.4 DELETE dan ROLLBACK                    | Kedai punya data awal                   |
+| 3\. Mengambil data            | 3.1 SELECT dan alias · 3.2 WHERE · 3.3 AND, OR, IN, BETWEEN, LIKE · 3.4 ORDER BY dan LIMIT · 3.5 DISTINCT                         | Menjawab pertanyaan dari satu tabel     |
+| 4\. Membersihkan data         | 4.1 NULL · 4.2 CASE · 4.3 Fungsi teks dan tanggal                                                                                 | Data siap dianalisis                    |
+
+### Level 2: Data analyst (modul 5–10)
+
+| Modul                    | Pelajaran                                                                                           | Hasil akhir user                          |
+|--------------------------|-----------------------------------------------------------------------------------------------------|-------------------------------------------|
+| 5\. Meringkas data       | 5.1 COUNT, SUM, AVG · 5.2 GROUP BY · 5.3 GROUP BY beberapa kolom · 5.4 HAVING                       | Laporan penjualan per kategori            |
+| 6\. Menggabungkan tabel  | 6.1 FOREIGN KEY · 6.2 INNER JOIN · 6.3 LEFT JOIN · 6.4 JOIN tiga tabel · 6.5 Kenapa totalnya dobel? | Laporan per kota yang angkanya benar      |
+| 7\. Query di dalam query | 7.1 Subquery satu nilai · 7.2 IN dan EXISTS · 7.3 UNION, INTERSECT, EXCEPT                          | Mencari pelanggan yang belum pernah pesan |
+| 8\. CTE                  | 8.1 CTE pertama · 8.2 CTE berantai · 8.3 Memperbaiki total dobel dengan CTE                         | Query panjang yang mudah dibaca           |
+| 9\. Window function      | 9.1 ROW_NUMBER dan RANK · 9.2 PARTITION BY · 9.3 Total berjalan · 9.4 LAG untuk pertumbuhan         | Menu terlaris per kota dan tren harian    |
+| 10\. Studi kasus analis  | 10.1 Produk terlaris · 10.2 Pelanggan kembali · 10.3 Laporan bulanan lengkap                        | Tiga karya untuk portofolio               |
+
+### Level 3: Data engineer (modul 11–13)
+
+| Modul               | Pelajaran                                                                                             | Hasil akhir user                        |
+|---------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| 11\. Query cepat    | 11.1 Cara database mencari baris · 11.2 Index · 11.3 Membaca EXPLAIN                                  | Bisa menjelaskan kenapa query lambat    |
+| 12\. Merancang data | 12.1 Normalisasi · 12.2 Transaksi · 12.3 Tabel fakta dan dimensi                                      | Skema laporan untuk kedai               |
+| 13\. Alur data      | 13.1 Tabel staging · 13.2 Membuang duplikat · 13.3 Upsert dengan ON CONFLICT · 13.4 Cek kualitas data | Alur harian dari data mentah ke laporan |
+
+Modul berikutnya terbuka setelah tantangan modul sebelumnya selesai.
+User yang sudah bisa boleh melompat lewat tes singkat.
+
+## Data latihan: Kedai Senja
+
+Semua modul memakai satu kedai kopi fiktif, supaya user tidak perlu
+memahami tabel baru di tiap pelajaran.
+
+| Tabel        | Kolom                            | Mulai dipakai        |
+|--------------|----------------------------------|----------------------|
+| menu         | id, nama, kategori, harga        | Modul 1, dibuat user |
+| pelanggan    | id, nama, kota                   | Modul 1, dibuat user |
+| pesanan      | id, pelanggan_id, tanggal, total | Modul 5              |
+| item_pesanan | id, pesanan_id, menu_id, jumlah  | Modul 6              |
+
+- **Data kecil untuk animasi:** 3–12 baris per tabel, supaya semuanya
+  muat di layar.
+
+- **Data besar untuk tantangan:** ratusan baris dari generator dengan
+  seed tetap. Hasilnya ditampilkan sebagai tabel biasa.
+
+- **Data jebakan disengaja:** kota kosong, pelanggan tanpa pesanan,
+  pesanan dengan beberapa item, dan nama menu yang mirip.
+
+- **Titik simpan:** tiap modul punya data awal yang lengkap. User yang
+  melompat atau merusak tabel tetap bisa lanjut.
+
+## Animasi
+
+Satu baris data selalu menjadi satu benda yang sama dari awal sampai
+akhir. User bisa mengikuti ke mana baris itu pergi, menempel, atau
+terbuang.
+
+<img src="./media/image1.png" style="width:6.5in;height:3.04687in"
+alt="Pelajaran 6.5 · satu langkah animasi JOIN" />
+
+Contoh di atas adalah pelajaran 6.5. Pemilik kedai meminta total
+penjualan dan jumlah gelas per kota. Query berjalan tanpa error, tetapi
+Sleman tertulis 265.000 padahal seharusnya 115.000. Animasi berhenti
+saat pesanan \#1 berubah menjadi tiga baris.
+
+### Gerakan untuk tiap perintah
+
+| Perintah        | Yang terlihat                                                                           | Yang dipahami user                            |
+|-----------------|-----------------------------------------------------------------------------------------|-----------------------------------------------|
+| CREATE TABLE    | Kerangka tabel terbentuk kolom demi kolom. Tiap kolom diberi label tipe dan ikon aturan | Tabel adalah bentuk dan aturan, belum ada isi |
+| INSERT          | Baris masuk melewati gerbang aturan. Baris yang melanggar terpental dengan alasannya    | Database menolak data yang salah              |
+| UPDATE          | Baris yang cocok menyala, lalu nilai lama berganti di tempat                            | WHERE menentukan baris yang berubah           |
+| DELETE          | Baris yang cocok menyala, lalu keluar dari tabel                                        | Tanpa WHERE, semua baris hilang               |
+| SELECT          | Kolom yang dipilih maju, kolom lain memudar                                             | Tabel asli tidak berubah                      |
+| WHERE           | Tiap baris diperiksa: benar, salah, atau tidak diketahui                                | NULL tidak lolos saringan                     |
+| ORDER BY, LIMIT | Baris bertukar posisi, lalu garis potong muncul                                         | Potong dilakukan setelah urut                 |
+| GROUP BY        | Baris berkumpul ke wadah, lalu tiap wadah menjadi satu baris                            | Detail baris hilang setelah diringkas         |
+| HAVING          | Wadah yang tidak memenuhi syarat dibuang                                                | Bedanya dengan WHERE                          |
+| JOIN            | Garis menghubungkan kunci yang cocok, baris bisa tergandakan                            | Jumlah baris bisa bertambah                   |
+| LEFT JOIN       | Baris tanpa pasangan tetap ikut dengan sel NULL                                         | Tidak ada data kiri yang hilang               |
+| CTE             | Hasil tiap WITH menjadi meja sementara bernama, lalu dipakai langkah berikutnya         | Query panjang dipecah jadi bagian kecil       |
+| Window function | Bingkai bergeser di atas baris, nilai baru menempel di kolom tambahan                   | Baris tetap utuh, berbeda dari GROUP BY       |
+
+### Aturan gerak
+
+- Satu langkah menyampaikan satu perubahan dan selesai dalam 0,4–1,2
+  detik.
+
+- Warna punya arti tetap: hijau lolos, abu-abu terbuang, merah
+  bermasalah, biru sedang dilihat. Ikon atau teks selalu menemani warna.
+
+- User mengendalikan langkah. Tidak ada animasi yang berjalan otomatis
+  tanpa tombol jeda.
+
+- Kalau perangkat meminta gerak dikurangi, perpindahan diganti gambar
+  sebelum dan sesudah.
+
+## Mesin animasi
+
+Mesin mengubah query menjadi daftar langkah (Trace), lalu tampilan
+memutar daftar itu. Uji kecil pada 28 Desember 2026 berhasil memecah
+query JOIN tiga tabel dengan GROUP BY dan menemukan baris yang
+tergandakan. Logika pemecahannya diuji di Node. Database dan parser-nya
+sudah diuji berjalan di Chrome.
+
+### Cara kerja
+
+1.  **Baca query.** Parser PostgreSQL mengubah teks SQL menjadi pohon
+    perintah.
+
+2.  **Cek cakupan.** Kalau ada perintah yang belum didukung, tampilkan
+    hasilnya saja dan jelaskan alasannya.
+
+3.  **Pecah per langkah.** Buat query bantu untuk FROM/JOIN, WHERE,
+    GROUP BY, dan seterusnya.
+
+4.  **Beri identitas baris.** Sisipkan ctid dari tiap tabel di query
+    bantu, supaya asal setiap baris diketahui.
+
+5.  **Jalankan.** Semua query bantu dan query asli berjalan di database
+    dalam browser user.
+
+6.  **Bandingkan.** Hasil langkah terakhir harus sama dengan hasil query
+    asli. Kalau berbeda, animasi tidak ditampilkan.
+
+7.  **Kirim ke panggung.** Tampilan hanya membaca Trace dan tidak
+    menghitung SQL sendiri.
+
+Untuk CTE, tiap bagian WITH disimpan ke tabel sementara dan dipecah
+sendiri, lalu query utama membaca tabel itu.
+
+Perintah tulis seperti INSERT dan UPDATE memakai cara lain: bandingkan
+isi tabel sebelum dan sesudah berdasarkan PRIMARY KEY. Pesan error
+database dibaca dari kode error dan nama aturannya.
+
+### Bentuk data
+
+type RowRef = { table: string; rid: string };  
+type TraceRow = { key: string; sources: RowRef\[\]; cells:
+Record\<string, unknown\> };  
+  
+type Step = {  
+id: string;  
+kind:  
+\| "create" \| "insert" \| "update" \| "delete" \| "reject"  
+\| "scan" \| "join" \| "filter" \| "group" \| "having"  
+\| "window" \| "project" \| "distinct" \| "setop" \| "sort" \| "limit"
+\| "cte";  
+sqlRange: \[number, number\]; // bagian query yang disorot  
+rowsIn: TraceRow\[\];  
+rowsOut: TraceRow\[\];  
+dropped: { key: string; reason: "false" \| "unknown" \| "no_match" \|
+"cut" }\[\];  
+groups?: { key: string; label: string; members: string\[\] }\[\];  
+stats: { rowsIn: number; rowsOut: number; groups?: number };  
+issues: Issue\[\];  
+};  
+  
+type Issue = { code: string; severity: "error" \| "warning"; rows:
+string\[\]; message: string };  
+  
+type Trace = {  
+sql: string;  
+steps: Step\[\];  
+result: { columns: string\[\]; rows: unknown\[\]\[\] };  
+coverage: "full" \| "result_only";  
+unsupported?: string;  
+};
+
+### Batas cakupan
+
+| Cakupan                       | Isi                                                                              |
+|-------------------------------|----------------------------------------------------------------------------------|
+| Dianimasikan di rilis pertama | Semua perintah modul 1–8, sampai 4 tabel, dan paling banyak 50 baris per langkah |
+| Dianimasikan nanti            | Window function dan EXPLAIN                                                      |
+| Hasil saja                    | WITH RECURSIVE, LATERAL, GROUPING SETS, fungsi buatan sendiri                    |
+
+Database berjalan di Web Worker. Query yang lebih dari 3 detik
+dihentikan dengan menutup worker dan membuat database baru dari titik
+simpan.
+
+## Pemeriksa jawaban
+
+Jawaban dinilai dari hasilnya, bukan dari kemiripan teks query. Dua
+query yang berbeda sama-sama benar kalau hasilnya sama.
+
+- Query dijalankan pada dua kumpulan data: yang terlihat user dan yang
+  tersembunyi. Ini mencegah jawaban yang ditulis langsung.
+
+- Urutan baris hanya dinilai kalau soal meminta urutan.
+
+- Untuk CREATE TABLE, yang dinilai adalah kolom, tipe, dan aturannya.
+
+- Petunjuk terbuka bertahap: arah berpikir, bagian yang salah, lalu
+  contoh jawaban.
+
+### Kesalahan yang dikenali otomatis
+
+| Kode           | Gejala                            | Cara mengenali                                                      | Pelajaran |
+|----------------|-----------------------------------|---------------------------------------------------------------------|-----------|
+| FANOUT_SUM     | Total membesar setelah JOIN       | Satu baris asal muncul lebih dari sekali, lalu kolomnya dijumlahkan | 6.5, 8.3  |
+| LEFT_JOIN_LOST | LEFT JOIN kehilangan baris kiri   | Baris berisi NULL dari kanan terbuang di WHERE                      | 6.3       |
+| NULL_EQUALS    | = NULL tidak menghasilkan apa pun | Perbandingan dengan NULL di pohon query                             | 4.1       |
+| NO_WHERE_WRITE | Semua baris berubah atau terhapus | UPDATE atau DELETE tanpa WHERE                                      | 2.3, 2.4  |
+| CROSS_JOIN     | Jumlah baris meledak              | Dua tabel tanpa syarat penghubung                                   | 6.2       |
+| GROUP_MISSING  | Error kolom belum dikelompokkan   | Kode error PostgreSQL 42803                                         | 5.2       |
+| EMPTY_AT       | Hasil kosong                      | Langkah pertama yang menyisakan 0 baris                             | 3.2       |
+
+Pesan ditulis sebagai fakta dan arah, bukan jawaban. Contoh: “Pesanan
+\#1 muncul 3 kali setelah JOIN, jadi totalnya ikut dijumlahkan 3 kali.
+Apa yang harus diringkas lebih dulu?”
+
+Peringatan tidak otomatis berarti salah. Kalau hasil user benar,
+FANOUT_SUM tidak ditampilkan.
+
+## Layar
+
+Layar pelajaran adalah layar utama. Empat layar lain hanya mengantar
+user ke sana.
+
+| Layar           | Isi                                                                          |
+|-----------------|------------------------------------------------------------------------------|
+| Beranda         | Satu animasi yang langsung bisa dicoba, daftar level, tombol mulai           |
+| Peta belajar    | 13 modul, progres, dan modul yang terkunci                                   |
+| Pelajaran       | Panggung, editor, penjelasan, dan panel angka                                |
+| Tempat coba     | Editor bebas dengan data kedai dan animasi                                   |
+| Rangkuman modul | Perintah yang dipelajari, kesalahan yang pernah dibuat, tantangan berikutnya |
+
+### Susunan layar pelajaran
+
+- **Kiri, sekitar 65%:** panggung animasi, panel angka di atasnya,
+  tombol langkah di bawahnya.
+
+- **Kanan:** penjelasan langkah, editor SQL, dan pesan pemeriksa.
+
+- **Sorotan dua arah:** langkah WHERE di panggung menyalakan teks WHERE
+  di editor. Klik bagian query membawa panggung ke langkahnya.
+
+- **Di ponsel:** panggung di atas, lalu tab Penjelasan dan Editor. Tabel
+  lebar digeser ke samping.
+
+### Perilaku wajib
+
+- Tombol keyboard: panah untuk langkah, R untuk ulang, Ctrl+Enter untuk
+  menjalankan query.
+
+- Saat database dimuat pertama kali, tahap Masalah dan Lihat sudah bisa
+  dipakai dari Trace yang disimpan sebelumnya.
+
+- Hasil kosong menampilkan langkah yang membuatnya kosong, bukan layar
+  putih.
+
+- Tombol “Kembalikan data” selalu tersedia.
+
+- Query terakhir tersimpan di browser saat halaman ditutup.
+
+## Tech stack
+
+Semua SQL berjalan di browser user, jadi rilis pertama tidak butuh
+server database. Versi di bawah adalah versi terbaru di npm pada 28
+Desember 2026.
+
+| Bagian                   | Pilihan                                  | Alasan                                                                                 |
+|--------------------------|------------------------------------------|----------------------------------------------------------------------------------------|
+| Kerangka web             | Next.js 16.5 dan TypeScript              | Halaman pelajaran bisa ditemukan Google, dan akun serta pembayaran bisa ditambah nanti |
+| Database latihan         | PGlite 0.6 (PostgreSQL di browser)       | SQL yang dipelajari sama dengan PostgreSQL di dunia kerja                              |
+| Parser                   | libpg-query 18.3 dan pgsql-deparser 18.5 | Memakai parser asli PostgreSQL                                                         |
+| Animasi                  | Motion 15                                | Mendukung perpindahan benda antar-posisi dan pengaturan gerak dikurangi                |
+| Editor                   | CodeMirror 6 dengan @codemirror/lang-sql | Ringan dan bisa menyorot potongan query                                                |
+| Tampilan                 | Tailwind CSS 4                           | Cepat untuk satu pengembang                                                            |
+| State                    | Zustand 5                                | Cukup untuk langkah, query, dan progres                                                |
+| Validasi isi             | Zod 4                                    | Pelajaran yang formatnya salah gagal saat build                                        |
+| Tes                      | Vitest 5 dan Playwright 1.66             | Vitest untuk mesin, Playwright untuk alur belajar                                      |
+| Akun dan progres, fase 4 | PostgreSQL, Prisma 8, Better Auth        | Belum dipasang sebelum fase 4                                                          |
+
+**Kenapa PostgreSQL, bukan SQLite:** PGlite lebih besar, tetapi tipe
+data, error, EXPLAIN, dan ON CONFLICT-nya langsung sesuai dengan materi
+data engineer.
+
+### Hasil uji yang harus diikuti
+
+PGlite dan parser gagal di Web Worker Next.js dengan pemasangan biasa.
+Susunan ini berhasil pada build produksi di Chrome:
+
+1.  Tambahkan @electric-sql/pglite ke transpilePackages.
+
+2.  Di baris pertama worker, isi self.window = self.
+
+3.  Muat PGlite dan parser dengan await import(...) setelah baris itu.
+
+4.  Salin libpg-query.wasm ke folder public, ambil isinya, lalu kirim ke
+    loadModule({ wasm }).
+
+(self as any).window = self;  
+  
+const { PGlite } = await import("@electric-sql/pglite");  
+const { parse, loadModule } = await import("libpg-query");  
+  
+const res = await fetch("/libpg-query.wasm");  
+await loadModule({ wasm: new Uint8Array(await res.arrayBuffer()) });  
+const db = new PGlite();
+
+Pesan wasm streaming compile failed masih muncul di konsol, tetapi query
+dan parser tetap berjalan.
+
+**Ukuran:** total unduhan mesin sekitar 5,8 MB jika dikompresi. Database
+siap dalam sekitar 1,9 detik saat diuji dari komputer yang sama, belum
+termasuk waktu unduh. Muat hanya saat user mulai menulis, lalu simpan di
+cache. Pastikan hosting ikut mengompresi berkas .wasm dan .data.
+
+**Selisih versi:** PGlite 0.6.4 berisi PostgreSQL 19, sedangkan parser
+mengikuti PostgreSQL 18. Sintaks khusus versi 19 dianggap di luar
+cakupan.
+
+## Struktur kode
+
+Mesin, isi pelajaran, dan tampilan dipisah. Pelajaran baru harus bisa
+ditambah tanpa mengubah mesin.
+
+app/  
+page.tsx beranda  
+belajar/page.tsx peta belajar  
+belajar/\[modul\]/\[pelajaran\]/ layar pelajaran  
+coba/page.tsx tempat coba  
+engine/  
+worker.ts PGlite dan parser  
+client.ts kirim query, batas waktu, buat ulang worker  
+trace/ satu berkas per perintah: join.ts, group.ts, ...  
+diagnose/ satu berkas per kode kesalahan  
+grade.ts penilaian jawaban  
+stage/  
+Stage.tsx memutar Trace  
+scenes/ satu komponen per jenis langkah  
+content/  
+schema.ts format pelajaran (Zod)  
+seeds/ data awal tiap modul  
+modules/06-join/05-fanout.ts  
+tests/  
+engine/ e2e/
+
+### Format satu pelajaran
+
+export default defineLesson({  
+id: "6.5",  
+title: "Kenapa totalnya dobel?",  
+minutes: 12,  
+seed: "06-join",  
+problem: "Pemilik kedai minta total penjualan dan jumlah gelas per
+kota.",  
+goals: \["Menemukan baris yang tergandakan", "Meringkas item sebelum
+JOIN"\],  
+demo: {  
+sql: \`SELECT p.kota, SUM(o.total) AS penjualan, SUM(i.jumlah) AS
+gelas  
+FROM pesanan o  
+JOIN pelanggan p ON p.id = o.pelanggan_id  
+JOIN item_pesanan i ON i.pesanan_id = o.id  
+GROUP BY p.kota\`,  
+notes: { join: "Perhatikan pesanan \#1. Sekarang ada berapa barisnya?"
+},  
+},  
+exercises: \[  
+{  
+kind: "write",  
+prompt: "Perbaiki query supaya total Sleman menjadi 115.000.",  
+solution: \`WITH isi AS (  
+SELECT pesanan_id, SUM(jumlah) AS gelas  
+FROM item_pesanan GROUP BY pesanan_id  
+)  
+SELECT p.kota, SUM(o.total) AS penjualan, SUM(isi.gelas) AS gelas  
+FROM pesanan o  
+JOIN pelanggan p ON p.id = o.pelanggan_id  
+JOIN isi ON isi.pesanan_id = o.id  
+GROUP BY p.kota\`,  
+ordered: false,  
+hints: \[  
+"Baris mana yang muncul lebih dari sekali?",  
+"Ringkas item_pesanan dulu, satu baris per pesanan.",  
+\],  
+},  
+\],  
+});
+
+Pelajaran 6.5 muncul sebelum materi CTE. Di sana kerangka WITH sudah
+disediakan dan user hanya mengisi bagian ringkasannya. Modul 8
+mengajarkannya dari kosong.
+
+Progres rilis pertama disimpan di browser: pelajaran selesai, query
+terakhir, dan kode kesalahan yang pernah muncul.
+
+## Tahap bangun
+
+Kerjakan berurutan. Fase 2 baru dimulai setelah tiga pelajaran di fase 1
+dicoba orang lain.
+
+### Fase 0: Mesin
+
+- [ ] Worker berjalan pada build produksi Next.js.
+
+- [ ] Trace untuk SELECT, WHERE, JOIN, GROUP BY, ORDER BY, dan LIMIT
+  lulus tes.
+
+- [ ] Langkah terakhir selalu sama dengan hasil query asli pada minimal
+  50 query uji.
+
+- [ ] Query tanpa akhir dihentikan dan database pulih.
+
+### Fase 1: Tiga pelajaran lengkap
+
+- [ ] 1.2 CREATE TABLE, 3.2 WHERE, dan 6.5 total dobel punya lima tahap
+  belajar.
+
+- [ ] Query salah buatan user ikut dianimasikan, dan FANOUT_SUM muncul
+  di 6.5.
+
+- [ ] Bisa dipakai dengan keyboard dan di layar ponsel 390 px.
+
+- [ ] Diuji ke 10 mahasiswa. Hasilnya dibandingkan dengan target di
+  bagian Tujuan.
+
+### Fase 2: Fondasi
+
+- [ ] Modul 1–4 selesai, 16 pelajaran.
+
+- [ ] Peta belajar, progres, dan titik simpan berjalan.
+
+### Fase 3: Rilis pertama
+
+- [ ] Modul 5–8 selesai, total 31 pelajaran.
+
+- [ ] Semua solusi pelajaran dijalankan dan dinilai benar oleh tes
+  otomatis.
+
+- [ ] Beranda, tempat coba, dan judul halaman untuk Google siap.
+
+### Fase 4: Mulai berbayar
+
+- [ ] Akun, progres antarperangkat, dan pembayaran.
+
+- [ ] Modul 9 dan 10, termasuk animasi window function.
+
+### Fase 5: Data engineer dan kelas
+
+- [ ] Modul 11–13.
+
+- [ ] Kelas untuk dosen: undang mahasiswa, beri tugas, lihat kesalahan
+  yang paling sering.
+
+## Model bisnis dan risiko
+
+Modul 1–8 gratis supaya produknya mudah menyebar. Pendapatan datang dari
+modul lanjutan, studi kasus, dan kelas.
+
+| Paket  | Isi                                          | Harga awal untuk diuji           |
+|--------|----------------------------------------------|----------------------------------|
+| Gratis | Modul 1–8 dan tempat coba                    | Rp0                              |
+| Penuh  | Modul 9–13, studi kasus, latihan interview   | Rp99.000 sekali bayar            |
+| Kelas  | Undangan mahasiswa, tugas, laporan kesalahan | Rp300.000 per kelas per semester |
+
+Harga berbayar adalah dugaan dan harus diuji di fase 1.
+
+| Risiko                                                                                                 | Cara menguranginya                                                        |
+|--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
+| Sudah ada visualizer SQL lain, misalnya [Let’s Data Science](https://letsdatascience.com/problems/sql) | Fokus pada query yang salah, bahasa Indonesia, dan alur dari CREATE TABLE |
+| Animasi menarik tetapi tidak menambah pemahaman                                                        | Tes singkat sebelum dan sesudah pelajaran di fase 1                       |
+| Animasi menampilkan proses yang keliru                                                                 | Bandingkan dengan query asli, dan tampilkan hasil saja kalau berbeda      |
+| Unduhan berat di ponsel                                                                                | Tahap Lihat memakai Trace tersimpan, database dimuat belakangan           |
+| Membuat 48 pelajaran terlalu lama                                                                      | Rilis per modul dan pakai satu format isi                                 |
+
+Satu penelitian tentang
+[viSQLizer](https://www.academia.edu/73242723/viSQLizer_Using_visualization_for_learning_SQL)
+mendapat nilai rata-rata 90% untuk kelompok visualisasi dan 89% untuk
+pembanding. Karena itu, latihan menulis dan umpan balik lebih penting
+daripada animasi saja.
+
+Urutan di panggung adalah urutan logis SQL. PostgreSQL bisa
+menjalankannya dengan urutan lain, dan pelajaran 11.3 menjelaskan
+perbedaannya.
+
+### Keputusan terbuka
+
+- [ ] Nama produk final dan ketersediaan domainnya
+
+- [ ] Gaya visual: warna, ilustrasi kedai, dan karakter
+
+- [ ] Layanan pembayaran, diputuskan sebelum fase 4
+
+- [ ] Siapa 10 mahasiswa untuk uji fase 1
+
+## Prompt untuk Claude Code
+
+Simpan dokumen ini sebagai docs/PRD.md di repo kosong, lalu mulai dari
+fase 0 saja.
+
+Baca docs/PRD.md sampai selesai. Kerjakan Fase 0 saja.  
+  
+Sebelum menulis kode:  
+1. Tulis CLAUDE.md singkat berisi perintah proyek, struktur folder, dan
+aturan di bawah.  
+2. Buat rencana Fase 0 dan tunjukkan ke saya. Tunggu persetujuan.  
+  
+Aturan:  
+- engine/ tidak boleh mengimpor React. stage/ hanya membaca Trace.  
+- Ikuti susunan worker di bagian Tech stack, karena susunan biasa
+gagal.  
+- Tulis tes sebelum menambah jenis langkah baru.  
+- Langkah terakhir Trace harus sama dengan hasil query asli.  
+Kalau berbeda, kembalikan coverage "result_only".  
+- Jangan memasang akun, pembayaran, atau database server sebelum Fase
+4.  
+- Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.  
+- Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web
+contoh.  
+  
+Setelah selesai, jalankan build produksi dan semua tes,  
+lalu laporkan syarat Fase 0 yang sudah dan belum terpenuhi.
+
+## Sumber
+
+- [System Design, Dilum Sanjaya](https://designed-to-scale.vercel.app):
+  pola belajar yang dijadikan contoh
+
+- [PGlite](https://github.com/electric-sql/pglite): database di browser
+  dan catatan pemasangan
+
+- [libpg-query](https://github.com/constructive-io/libpg-query-node):
+  parser PostgreSQL untuk JavaScript
+
+- [Motion](https://motion.dev/docs/react-accessibility): pengaturan
+  gerak dikurangi
