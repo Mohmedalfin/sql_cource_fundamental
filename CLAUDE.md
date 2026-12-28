@@ -3,7 +3,8 @@
 Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya bergerak
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
-Tahap sekarang: **Fase 0 (mesin)**. Rencana dan hasilnya di `docs/plans/fase-0.md`.
+Tahap sekarang: **Fase 1, pelajaran 3.2**. Rencana di `docs/plans/pelajaran-3.2.md`.
+Hasil Fase 0 (mesin) di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
 
@@ -66,6 +67,13 @@ docs/             PRD.md, plans/
 Tulis tes di `tests/engine/` dulu. Tambahkan satu berkas di `engine/trace/`,
 sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
 `tests/engine/corpus.ts`.
+
+## Menambah pelajaran
+
+Satu berkas di `content/modules/`, lalu daftarkan di `content/modules/index.ts`.
+`tests/content/lessons.test.ts` memeriksa semua pelajaran: solusinya benar dan bisa
+dianimasikan, isi awalnya belum benar. Untuk tiap soal, tambahkan jawaban yang hanya
+cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
 
 ## Trace tersimpan
 

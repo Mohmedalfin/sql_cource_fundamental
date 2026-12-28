@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createEngineClient, type WorkerLike } from "../../engine/client";
+import type { AnswerCheck } from "../../engine/grade";
 import type { FromWorker, ToWorker } from "../../engine/protocol";
 import type { Trace } from "../../engine/trace/types";
 
@@ -54,6 +55,32 @@ describe("createEngineClient", () => {
     expect(workers[0]!.received[0]).toEqual({ type: "init", seed: "SEED" });
     workers[0]!.answer();
     await expect(result).resolves.toEqual({ ok: true, trace: trace("SELECT 1") });
+  });
+
+  it("mengirim jawaban beserta kuncinya, dan mengembalikan penilaiannya", async () => {
+    const client = setup();
+    const key = { solution: "SELECT 1", ordered: false, hiddenData: "" };
+    const result = client.check("SELECT 2", key);
+    await tick();
+    workers[0]!.boot();
+    await tick();
+
+    const sent = workers[0]!.received.at(-1)!;
+    expect(sent).toMatchObject({ type: "check", sql: "SELECT 2", key });
+    const check: AnswerCheck = { verdict: { status: "correct" }, trace: null, expected: { columns: [], rows: [] } };
+    workers[0]!.send({ type: "checked", id: (sent as { id: number }).id, check });
+    await expect(result).resolves.toEqual({ ok: true, check });
+  });
+
+  it("menghentikan penilaian yang terlalu lama", async () => {
+    const client = setup();
+    const result = client.check("SELECT 2", { solution: "SELECT 1", ordered: false, hiddenData: "" });
+    await tick();
+    workers[0]!.boot();
+    await tick(3_100);
+
+    await expect(result).resolves.toMatchObject({ ok: false, error: { code: "TIMEOUT" } });
+    expect(workers[0]!.terminated).toBe(true);
   });
 
   it("tidak menghitung waktu muat database sebagai waktu query", async () => {

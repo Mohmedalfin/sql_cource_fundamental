@@ -41,25 +41,24 @@ PostgreSQL.
 
 ## Cara belajar
 
-Setiap pelajaran berjalan 8–12 menit dan selalu memakai lima tahap yang
+Setiap pelajaran berjalan 8–12 menit dan selalu memakai susunan yang
 sama:
 
-1.  **Masalah.** Satu pertanyaan dari kedai, misalnya “Kota mana yang
-    paling banyak belanja?”
+1.  **Materi.** Satu gagasan dijelaskan singkat, lalu query contoh
+    berjalan langkah demi langkah. User menekan Maju atau Mundur.
 
-2.  **Lihat.** Query contoh berjalan langkah demi langkah. User menekan
-    Lanjut, Kembali, atau Ulangi.
+2.  **Soal 1 sampai 4.** Setiap soal berisi pertanyaan dari kedai, isi
+    tabelnya, editor, dan hasil yang diminta. Bantuannya makin sedikit,
+    dan soal terakhir adalah tantangan tanpa contoh.
 
-3.  **Tulis.** User melengkapi query, lalu menulis dari kosong.
-    Bantuannya makin sedikit di tiap latihan.
+3.  **Lihat penyebabnya.** Query user sendiri dianimasikan. Kalau
+    hasilnya salah, animasi berhenti di langkah yang menyebabkannya.
 
-4.  **Lihat query-mu.** Query user sendiri dianimasikan. Kalau hasilnya
-    salah, animasi berhenti di langkah yang menyebabkannya.
+4.  **Selesai.** Ringkasan, catatan untuk diingat, dan pelajaran
+    berikutnya.
 
-5.  **Tantangan.** Satu soal baru tanpa contoh, dinilai otomatis.
-
-Tahap 4 adalah inti produk. Kalau waktu terbatas, tahap lain boleh
-sederhana, tapi tahap ini tidak boleh dipotong.
+“Lihat penyebabnya” adalah inti produk. Kalau waktu terbatas, bagian
+lain boleh sederhana, tapi bagian ini tidak boleh dipotong.
 
 ## Hubungan dengan web contoh
 
@@ -324,23 +323,29 @@ user ke sana.
 
 ### Susunan layar pelajaran
 
-- **Kiri, sekitar 65%:** panggung animasi, panel angka di atasnya,
-  tombol langkah di bawahnya.
+- **Kiri:** soal, petunjuk, dan isi tabel kedai. Tabel lain dibuka
+  dengan satu klik.
 
-- **Kanan:** penjelasan langkah, editor SQL, dan pesan pemeriksa.
+- **Kanan:** editor SQL di atas. Di bawahnya tiga tab: hasil yang
+  diminta, hasil user, dan prosesnya (panggung animasi).
+
+- **Hasil salah:** hasil user dan hasil yang diminta tampil
+  bersebelahan, baris yang berbeda diberi warna, dan ada tombol ke
+  langkah penyebabnya.
 
 - **Sorotan dua arah:** langkah WHERE di panggung menyalakan teks WHERE
   di editor. Klik bagian query membawa panggung ke langkahnya.
 
-- **Di ponsel:** panggung di atas, lalu tab Penjelasan dan Editor. Tabel
-  lebar digeser ke samping.
+- **Di ponsel:** tiga tab, yaitu Soal dan data, Query, dan Hasil.
+
+Mockup-nya bernama “Mockup BarisSQL” di claude.ai.
 
 ### Perilaku wajib
 
 - Tombol keyboard: panah untuk langkah, R untuk ulang, Ctrl+Enter untuk
   menjalankan query.
 
-- Saat database dimuat pertama kali, tahap Masalah dan Lihat sudah bisa
+- Saat database dimuat pertama kali, Materi dan soal sudah bisa
   dipakai dari Trace yang disimpan sebelumnya.
 
 - Hasil kosong menampilkan langkah yang membuatnya kosong, bukan layar
@@ -503,8 +508,8 @@ dicoba orang lain.
 
 ### Fase 1: Tiga pelajaran lengkap
 
-- [ ] 1.2 CREATE TABLE, 3.2 WHERE, dan 6.5 total dobel punya lima tahap
-  belajar.
+- [ ] 1.2 CREATE TABLE, 3.2 WHERE, dan 6.5 total dobel punya materi dan
+  empat soal.
 
 - [ ] Query salah buatan user ikut dianimasikan, dan FANOUT_SUM muncul
   di 6.5.

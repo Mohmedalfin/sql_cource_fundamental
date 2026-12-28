@@ -7,6 +7,7 @@
 // Impor statis di bawah tidak boleh memuat PGlite atau parser (hanya tipe).
 import type { PGlite } from "@electric-sql/pglite";
 import { createDatabase, type Database } from "./database";
+import { checkAnswer } from "./grade";
 import type { SqlParser } from "./parser";
 import type { FromWorker, QueryError, ToWorker } from "./protocol";
 import { buildTrace } from "./trace/build";
@@ -56,6 +57,11 @@ scope.onmessage = async ({ data }) => {
     return;
   }
   try {
+    if (data.type === "check") {
+      const check = await checkAnswer(data.sql, data.key, engine!);
+      scope.postMessage({ type: "checked", id: data.id, check });
+      return;
+    }
     const trace = await buildTrace(data.sql, engine!);
     scope.postMessage({ type: "result", id: data.id, trace });
   } catch (error) {
