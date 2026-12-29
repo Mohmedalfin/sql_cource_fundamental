@@ -101,7 +101,8 @@
   /* Wadahnya selalu ada supaya pembaca layar mendengar isinya muncul. */
   .phoneVerdict:empty { position: absolute; }
   .views { width: 100%; }
-  .caption { min-height: 77px; }
+  /* Tiga baris, dan tempat untuk tombol "baris di atas". */
+  .caption { min-height: 94px; }
   .verdictHead { column-gap: 10px; }
   .cause { padding: 0 11px; }
   .tables button { padding: 0 11px; font-size: 14px; }

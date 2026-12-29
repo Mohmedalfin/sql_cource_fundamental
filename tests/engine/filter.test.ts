@@ -45,10 +45,10 @@ describe("WHERE: ujian tiap baris", () => {
   it("mengganti nama kolom dengan isi barisnya, hasilnya dari PostgreSQL", async () => {
     const [first, , , fourth] = await testsOf("harga > 15000");
     expect(first).toEqual([
-      { text: "20000 > 15000", verdict: "true", compare: { column: "harga", operator: ">", left: "20000", right: "15000" } },
+      { text: "20000 > 15000", verdict: "true", reason: { kind: "compare", column: "harga", operator: ">", left: "20000", right: "15000" } },
     ]);
     expect(fourth).toEqual([
-      { text: "15000 > 15000", verdict: "false", compare: { column: "harga", operator: ">", left: "15000", right: "15000" } },
+      { text: "15000 > 15000", verdict: "false", reason: { kind: "compare", column: "harga", operator: ">", left: "15000", right: "15000" } },
     ]);
   });
 
@@ -62,6 +62,37 @@ describe("WHERE: ujian tiap baris", () => {
   it("syarat OR tetap satu kalimat", async () => {
     const [first] = await testsOf("harga < 13000 OR kategori = 'kopi'");
     expect(first!.map((test) => [test.text, test.verdict])).toEqual([["20000 < 13000 OR 'kopi' = 'kopi'", "true"]]);
+  });
+
+  it.each([
+    ["harga BETWEEN 15000 AND 20000", { kind: "between", column: "harga", left: "20000", low: "15000", high: "20000", negated: false }],
+    ["harga NOT BETWEEN 1 AND 2", { kind: "between", column: "harga", left: "20000", low: "1", high: "2", negated: true }],
+    ["kategori IN ('kopi', NULL)", { kind: "in", column: "kategori", left: "'kopi'", items: ["'kopi'", "NULL"], negated: false }],
+    ["kategori NOT IN ('kopi')", { kind: "in", column: "kategori", left: "'kopi'", items: ["'kopi'"], negated: true }],
+    ["nama LIKE '%Susu'", { kind: "like", column: "nama", left: "'Kopi Susu'", pattern: "'%Susu'", negated: false, anyCase: false }],
+    ["nama NOT ILIKE 'teh%'", { kind: "like", column: "nama", left: "'Kopi Susu'", pattern: "'teh%'", negated: true, anyCase: true }],
+    ["harga IS NULL", { kind: "null", column: "harga", left: "20000", negated: false }],
+    ["harga IS NOT NULL", { kind: "null", column: "harga", left: "20000", negated: true }],
+  ])("%s: jenis syarat dan nilainya", async (where, reason) => {
+    expect((await testsOf(where))[0]![0]!.reason).toEqual(reason);
+  });
+
+  it("bagian OR dan NOT diuji sendiri-sendiri", async () => {
+    const [ayu, , , dimas] = await testsOf("NOT (kota = 'Sleman' OR kota IS NULL)", "pelanggan");
+    const brief = (row: typeof ayu) => {
+      const not = row![0]!.reason;
+      if (not?.kind !== "not" || not.part.reason?.kind !== "or") throw new Error("bukan NOT (… OR …)");
+      return [row![0]!.verdict, not.part.verdict, ...not.part.reason.parts.map((part) => [part.text, part.verdict])];
+    };
+    expect(brief(ayu)).toEqual(["false", "true", ["'Sleman' = 'Sleman'", "true"], ["'Sleman' IS NULL", "false"]]);
+    expect(brief(dimas)).toEqual(["false", "true", ["NULL = 'Sleman'", "unknown"], ["NULL IS NULL", "true"]]);
+  });
+
+  it("tanda != tampil seperti yang ditulis user, juga setelah huruf beraksen", async () => {
+    const texts = async (where: string) => (await testsOf(where))[0]!.map((test) => test.text);
+    expect(await texts("nama != 'é' AND kategori != 'teh' AND harga <> 1")).toEqual(["'Kopi Susu' != 'é'", "'kopi' != 'teh'", "20000 <> 1"]);
+    expect(await texts("NOT (kategori!='kopi' OR harga <> 1)")).toEqual(["NOT ('kopi' != 'kopi' OR 20000 <> 1)"]);
+    expect((await testsOf("harga != 1"))[0]![0]!.reason).toMatchObject({ operator: "!=" });
   });
 
   it("kolom di dalam subquery tidak ikut diganti", async () => {

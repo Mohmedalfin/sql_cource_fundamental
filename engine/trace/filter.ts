@@ -9,7 +9,7 @@ import type { DropReason, TraceRow } from "./types";
  * Nilai syarat WHERE diminta sebagai kolom boolean, jadi benar, salah, dan
  * tidak diketahui ditentukan PostgreSQL sendiri.
  */
-export async function filterStep(context: Context, plan: Plan, inputs: TraceRow[], sqlRange: Range) {
+export async function filterStep(context: Context, sql: string, plan: Plan, inputs: TraceRow[], sqlRange: Range) {
   const { statement, relations } = plan;
   const result = await run(
     context,
@@ -35,6 +35,6 @@ export async function filterStep(context: Context, plan: Plan, inputs: TraceRow[
     if (verdict === "t") kept.push(row);
     else dropped.push({ key: row.key, reason: verdict === "f" ? "false" : "unknown" });
   }
-  const tests = await rowTests(context, plan, inputs);
+  const tests = await rowTests(context, sql, plan, inputs);
   return step("filter", sqlRange, { in: inputs, out: kept }, { dropped, tests });
 }

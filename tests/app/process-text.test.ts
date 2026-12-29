@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { captionOf, prettyTest, testCaption } from "../../app/_ui/process-text";
+import { prettyTest } from "../../app/_ui/condition-text";
+import { captionOf, testCaption } from "../../app/_ui/process-text";
 import { checkAnswer } from "../../engine/grade";
 import { settled, stageAt } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
@@ -19,8 +20,8 @@ const from = "SELECT nama, harga FROM menu WHERE ";
 describe("keterangan tiap langkah", () => {
   it("FROM dan WHERE yang sedang menguji", async () => {
     expect(await say(`${from}harga > 15000`, 0)).toBe("Semua baris di tabel menu diambil dulu. Belum ada yang dibuang.");
-    expect(await say(`${from}harga > 15000`, 1, 0)).toBe("Gerbang WHERE menguji Kopi Susu. Syaratnya cocok, jadi lolos.");
-    expect(await say(`${from}harga > 15000`, 1, 3)).toBe("Gerbang WHERE menguji Americano. Syaratnya tidak cocok, jadi masuk kolam.");
+    expect(await say(`${from}harga > 15000`, 1, 0)).toBe("Kopi Susu, harganya 20.000. Cocok, jadi lolos.");
+    expect(await say(`${from}harga > 15000`, 1, 3)).toBe("Americano, harganya 15.000. Tidak cocok, jadi masuk kolam.");
   });
 
   it("WHERE yang tidak salah dihitung saja", async () => {
@@ -41,7 +42,7 @@ describe("keterangan tiap langkah", () => {
       "Pesanan 2 totalnya tepat 40.000. Tanda < tidak menghitung angka yang sama, jadi barisnya terbuang.");
     expect(await say(kecil.replace("<= 40000", "< 1000"), 1, undefined, kecil)).toBe(
       "Pesanan 2 dan pesanan 3 terbuang di sini, padahal diminta soal.");
-    expect(await say(kecil, 1, 0)).toContain("menguji pesanan 1.");
+    expect(await say(kecil, 1, 0)).toBe("Pesanan 1, totalnya 75.000. Tidak cocok, jadi masuk kolam.");
   });
 
   it("kesalahan lain menyebut barisnya", async () => {
@@ -53,7 +54,36 @@ describe("keterangan tiap langkah", () => {
   it("NULL dijelaskan", async () => {
     const semua = "SELECT nama FROM pelanggan";
     expect(await say("SELECT nama FROM pelanggan WHERE kota <> 'Solo'", 1, undefined, semua)).toBe(
-      "Dimas terbuang karena kotanya belum diisi (NULL). NULL tidak bisa dibandingkan, jadi syaratnya tidak pernah benar.");
+      "Dimas terbuang karena kotanya belum diisi (NULL). Jawaban syaratnya tidak diketahui, dan WHERE hanya meloloskan yang pasti cocok.");
+  });
+
+  it.each([
+    // Tanda = selalu cocok dengan nilai yang sama, jadi bukan soal angka batas.
+    ["menu", "kategori = 'non-kopi'", "nama = 'Matcha'", "Teh Melati lolos di sini, padahal tidak diminta soal."],
+    ["menu", "harga BETWEEN 15000 AND 20000", "harga BETWEEN 15000 AND 19000",
+      "Kopi Susu harganya tepat 20.000. BETWEEN ikut menghitung angka batasnya, jadi barisnya lolos, padahal tidak diminta."],
+    ["menu", "harga NOT BETWEEN 12000 AND 25000", "harga > 23000",
+      "Croissant harganya tepat 25.000. NOT BETWEEN tidak menghitung angka batasnya, jadi barisnya terbuang."],
+    ["menu", "harga > 10000 AND harga <= 20000", "harga < 20000",
+      "Kopi Susu harganya tepat 20.000. Tanda <= ikut menghitung angka yang sama, jadi barisnya lolos, padahal tidak diminta."],
+    ["menu", "harga BETWEEN 25000 AND 18000", "harga BETWEEN 18000 AND 25000",
+      "Tidak ada angka yang mulai dari 25.000 dan berhenti di 18.000, jadi semua baris terbuang."],
+    ["menu", "nama LIKE 'teh%'", "nama LIKE 'Teh%'",
+      "Teh Melati, namanya tidak diawali “teh”. Huruf besar dan kecil dibedakan, jadi terbuang, padahal diminta soal."],
+    ["menu", "nama LIKE '%susu' AND harga > 1000", "nama LIKE '%Susu'",
+      "Kopi Susu, namanya tidak diakhiri “susu”. Huruf besar dan kecil dibedakan, jadi terbuang, padahal diminta soal."],
+    ["menu", "kategori = 'Kopi'", "kategori = 'kopi'",
+      "Kopi Susu, kategorinya kopi, bukan Kopi. Huruf besar dan kecil dibedakan, jadi terbuang, padahal diminta soal."],
+    ["menu", "kategori = 'kopi' OR harga < 15000", "kategori = 'kopi'",
+      "Teh Melati: kategorinya kopi? Tidak. Harganya di bawah 15.000? Ya. Cukup satu yang cocok, jadi lolos, padahal tidak diminta soal."],
+    ["menu", "nama LIKE '%Susu'", "nama LIKE '%Susu%'",
+      "Kopi Susu Gula Aren, namanya tidak diakhiri “Susu”. Tidak cocok, jadi terbuang, padahal diminta soal."],
+    ["pelanggan", "kota = NULL", "kota IS NULL", "Dibandingkan dengan NULL, jawabannya selalu tidak diketahui. Jadi tidak ada baris yang lolos."],
+    ["pelanggan", "kota != 'Sleman' OR kota = NULL", "kota != 'Sleman' OR kota IS NULL",
+      "Dimas: kotanya bukan Sleman? Tidak diketahui. Kotanya sama dengan NULL? Tidak diketahui. Tidak ada yang pasti cocok, jadi terbuang, padahal diminta soal."],
+  ])("penyebab di %s: %s", async (table, wrong, right, text) => {
+    const query = (where: string) => `SELECT nama FROM ${table} WHERE ${where}`;
+    expect(await say(query(wrong), 1, undefined, query(right))).toBe(text);
   });
 
   it("LIMIT yang memotong baris yang diminta", async () => {
@@ -77,5 +107,5 @@ it("di Materi, ujian tiap baris menyebut nilainya", async () => {
   expect(await says(demo, 0)).toBe("Kopi Susu, kategorinya kopi. Cocok, jadi lolos.");
   expect(await says(demo, 1)).toBe("Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam.");
   expect(await says("SELECT nama FROM menu WHERE harga > 15000", 3)).toBe("Americano, harganya 15.000. Tidak cocok, jadi masuk kolam.");
-  expect(await says("SELECT nama FROM pelanggan WHERE kota = 'Sleman'", 3)).toBe("Dimas, kotanya belum diisi. Tidak cocok, jadi masuk kolam.");
+  expect(await says("SELECT nama FROM pelanggan WHERE kota = 'Sleman'", 3)).toBe("Dimas, kotanya belum diisi. Jawabannya tidak diketahui, jadi masuk kolam.");
 });

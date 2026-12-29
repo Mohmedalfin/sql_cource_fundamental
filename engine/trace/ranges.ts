@@ -15,7 +15,7 @@ export type Ranges = {
 };
 
 /** Parser menghitung posisi dalam byte UTF-8, editor dalam indeks string. */
-function byteToIndex(sql: string): number[] {
+export function byteToIndex(sql: string): number[] {
   const map: number[] = [];
   const encoder = new TextEncoder();
   let byte = 0;

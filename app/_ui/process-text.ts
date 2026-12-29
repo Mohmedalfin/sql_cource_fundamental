@@ -1,7 +1,8 @@
 /** Kalimat di atas panggung "Hasilmu": apa yang sedang terjadi, atau kenapa barisnya salah. */
 import type { AnswerCheck } from "../../engine/grade";
 import type { Trace } from "../../engine/trace/types";
-import { stageAt, type Gate, type Moment, type StagedRow } from "../../stage/process";
+import { limitTest, reversed, stageAt, touchesLimit, type Gate, type Moment, type StagedRow } from "../../stage/process";
+import { nounOf, onlyCaseDiffers, ownedBy, plainValue, sentenceStart, tellRow } from "./condition-text";
 
 export type Caption = { text: string; names: string[] };
 
@@ -21,7 +22,7 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
     return plain(`Semua baris di tabel ${table} diambil${filtered ? " dulu. Belum ada yang dibuang." : "."}`);
   }
   if (step.kind === "filter") {
-    if (gate?.asking) return plain(`Gerbang WHERE menguji ${gate.name}. ${fates[gate.verdict]}`);
+    if (gate?.asking) return plain(testCaption(gate));
     if (blamed && gate) return explainGate(gate, rows);
     return plain(`Setiap baris diuji. ${step.stats.rowsOut} lolos, ${step.dropped.length} terbuang.`);
   }
@@ -33,49 +34,48 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
 
 const plain = (text: string): Caption => ({ text, names: [] });
 
-const fates = {
-  true: "Syaratnya cocok, jadi lolos.",
-  false: "Syaratnya tidak cocok, jadi masuk kolam.",
-  unknown: "Isinya NULL, jadi syaratnya tidak pernah benar. Masuk kolam.",
-};
-
-/** Kalimat ujian satu baris di Materi, dengan nilai kolomnya. */
-export function testCaption({ name, verdict, test }: Gate): string {
-  const compare = test?.compare;
-  if (!compare) return `${name}. ${fates[verdict]}`;
-  const value = compare.left === "NULL" ? "belum diisi" : prettyTest(compare.left).replace(/^'|'$/g, "").replaceAll("''", "'");
-  const fate = verdict === "true" ? "Cocok, jadi lolos." : "Tidak cocok, jadi masuk kolam.";
-  return `${name}, ${ownedBy(compare.column)} ${value}. ${fate}`;
+/** Satu baris di gerbang: isinya, lalu kenapa ia lolos atau masuk kolam. Dipakai di Materi dan Hasilmu. */
+export function testCaption({ name, verdict, whole }: Gate): string {
+  const { facts, judgement } = tellRow(sentenceStart(name), whole, verdict);
+  return `${facts} ${judgement}, jadi ${verdict === "true" ? "lolos" : "masuk kolam"}.`;
 }
-
-/** "harganya", tetapi "menu_id-nya". */
-const ownedBy = (column: string) => (/^[a-z]+$/.test(column) ? `${column}nya` : `${column}-nya`);
 
 /** Kenapa baris di gerbang ini lolos atau terbuang, padahal soal meminta sebaliknya. */
 function explainGate(gate: Gate, rows: StagedRow[]): Caption {
-  const compare = gate.test?.compare;
   const lost = gate.verdict !== "true";
   const name = sentenceStart(gate.name);
   const names = [name];
-  const owned = compare && ownedBy(compare.column);
-  if (compare && gate.verdict === "unknown" && compare.left === "NULL") {
-    const text = `${name} terbuang karena ${owned} belum diisi (NULL). NULL tidak bisa dibandingkan, jadi syaratnya tidak pernah benar.`;
-    return { text, names };
+  const reason = (limitTest(gate.tests) ?? gate.test)?.reason;
+  if (reason && "left" in reason) {
+    const owned = ownedBy(reason.column);
+    if (reason.kind === "compare" && reason.right === "NULL") {
+      return plain("Dibandingkan dengan NULL, jawabannya selalu tidak diketahui. Jadi tidak ada baris yang lolos.");
+    }
+    if (gate.verdict === "unknown" && reason.left === "NULL") {
+      return { text: `${name} terbuang karena ${owned} belum diisi (NULL). Jawaban syaratnya tidak diketahui, dan WHERE hanya meloloskan yang pasti cocok.`, names };
+    }
+    if (reason.kind === "between" && lost && !reason.negated && reversed(reason)) {
+      const noun = nounOf(reason.low);
+      return plain(`Tidak ada ${noun} yang mulai dari ${plainValue(reason.low)} dan berhenti di ${plainValue(reason.high)}, jadi semua baris terbuang.`);
+    }
+    if (touchesLimit(reason)) {
+      const sign = reason.kind === "compare" ? `Tanda ${reason.operator}` : reason.negated ? "NOT BETWEEN" : "BETWEEN";
+      const same = reason.kind === "compare" ? `${nounOf(reason.left)} yang sama` : `${nounOf(reason.left)} batasnya`;
+      const effect = lost ? `tidak menghitung ${same}, jadi barisnya terbuang.` : `ikut menghitung ${same}, jadi barisnya lolos, padahal tidak diminta.`;
+      return { text: `${name} ${owned} tepat ${plainValue(reason.left)}. ${sign} ${effect}`, names };
+    }
   }
-  if (compare && compare.left === compare.right) {
-    const isNumber = /^-?\d/.test(compare.left);
-    const same = `${isNumber ? "angka" : "nilai"} yang sama`;
-    const effect = lost
-      ? `tidak menghitung ${same}, jadi barisnya terbuang.`
-      : `ikut menghitung ${same}, jadi barisnya lolos, padahal tidak diminta.`;
-    return { text: `${name} ${owned} tepat ${prettyTest(compare.left)}. Tanda ${compare.operator} ${effect}`, names };
+  const alone = rows.filter((row) => row.problem === (lost ? "missing" : "extra")).length === 1;
+  const simple = gate.whole?.reason?.kind === "compare";
+  const wrongCase = reason !== undefined && onlyCaseDiffers(reason);
+  if (gate.whole?.reason && (wrongCase || (alone && !simple))) {
+    const { facts, judgement } = tellRow(name, wrongCase ? gate.test : gate.whole, gate.verdict);
+    return { text: `${facts} ${judgement}, jadi ${lost ? "terbuang, padahal diminta" : "lolos, padahal tidak diminta"} soal.`, names };
   }
   return lost
     ? listed(rows, "missing", "terbuang di sini, padahal diminta soal.")
     : listed(rows, "extra", "lolos di sini, padahal tidak diminta soal.");
 }
-
-const sentenceStart = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function listed(rows: StagedRow[], problem: "missing" | "extra", ending: string): Caption {
   const all = rows.filter((row) => row.problem === problem).map((row) => row.name);
@@ -97,8 +97,3 @@ export function describeResult({ trace, verdict }: AnswerCheck): string {
   ];
   return parts.filter(Boolean).join(" ");
 }
-
-/** Angka ditulis seperti di tabel, misalnya 15.000. Teks di dalam petik tidak diubah. */
-export const prettyTest = (text: string) =>
-  text.replace(/'(?:[^']|'')*'|(?<![\w.])\d{4,}(?![\w.])/g, (part) =>
-    part.startsWith("'") ? part : part.replace(/\B(?=(\d{3})+$)/g, "."));

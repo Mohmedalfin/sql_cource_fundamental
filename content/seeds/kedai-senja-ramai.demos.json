@@ -572,10 +572,11 @@
       {
        "text": "'kopi' = 'kopi'",
        "verdict": "true",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -584,10 +585,11 @@
       {
        "text": "'non-kopi' = 'kopi'",
        "verdict": "false",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'non-kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -596,10 +598,11 @@
       {
        "text": "'makanan' = 'kopi'",
        "verdict": "false",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'makanan'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -608,10 +611,11 @@
       {
        "text": "'kopi' = 'kopi'",
        "verdict": "true",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -620,10 +624,11 @@
       {
        "text": "'kopi' = 'kopi'",
        "verdict": "true",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -632,10 +637,11 @@
       {
        "text": "'non-kopi' = 'kopi'",
        "verdict": "false",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'non-kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -644,10 +650,11 @@
       {
        "text": "'kopi' = 'kopi'",
        "verdict": "true",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -656,10 +663,11 @@
       {
        "text": "'makanan' = 'kopi'",
        "verdict": "false",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'makanan'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -668,10 +676,11 @@
       {
        "text": "'makanan' = 'kopi'",
        "verdict": "false",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'makanan'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }
@@ -680,10 +689,11 @@
       {
        "text": "'non-kopi' = 'kopi'",
        "verdict": "false",
-       "compare": {
+       "reason": {
+        "kind": "compare",
         "column": "kategori",
-        "operator": "=",
         "left": "'non-kopi'",
+        "operator": "=",
         "right": "'kopi'"
        }
       }

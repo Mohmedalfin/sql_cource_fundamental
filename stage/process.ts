@@ -2,7 +2,7 @@
  * Panggung "Hasilmu": letak tiap baris di satu saat, dibaca dari Trace. Fungsi murni.
  * Baris yang terbuang pindah ke kolam dan tetap di sana sampai akhir.
  */
-import type { Cause, Step, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
+import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
 
 /** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. */
 export type Moment = { step: number; tested: number };
@@ -27,6 +27,10 @@ export type StagedRow = {
 
 export type Gate = {
   key: string; slot: number; name: string; verdict: Verdict;
+  /** Syarat AND satu per satu. */
+  tests: Test[];
+  /** Semua syaratnya sebagai satu ujian. */
+  whole: Test | null;
   /** Syarat yang menentukan nasib baris ini. */
   test: Test | null;
   /** Masih menguji. Kalau tidak, gerbangnya berhenti menunjuk baris penyebab. */
@@ -163,6 +167,8 @@ function gateOf(step: Step, tested: number, testing: boolean, rows: StagedRow[],
     slot: step.rowsIn.findIndex((row) => row.key === key),
     name: rows.find((row) => row.key === key)!.name,
     verdict,
+    tests,
+    whole: wholeTest(tests, verdict),
     test: decisive(tests),
     asking: testing,
   };
@@ -171,19 +177,41 @@ function gateOf(step: Step, tested: number, testing: boolean, rows: StagedRow[],
 /** Baris yang paling menjelaskan: nilainya tepat di batas, lalu yang hilang, lalu yang berlebih. */
 function suspectOf(step: Step, cause: Cause | null): string | undefined {
   if (!cause) return undefined;
-  const onEdge = [...cause.missing, ...cause.extra].find((key) => {
-    const compare = decisive(step.tests?.[key] ?? [])?.compare;
-    return compare !== undefined && compare.left === compare.right;
-  });
-  return onEdge ?? cause.missing[0] ?? cause.extra[0];
+  const atLimit = [...cause.missing, ...cause.extra].find((key) => limitTest(step.tests?.[key] ?? []));
+  return atLimit ?? cause.missing[0] ?? cause.extra[0];
 }
 
-/** Dari beberapa syarat AND, yang gagal lebih dulu. Kalau semuanya cocok, gabungkan. */
+/** Syarat yang menentukan nasib barisnya: yang gagal, atau semuanya kalau tidak ada yang gagal. */
 export function decisive(tests: Test[]): Test | null {
-  const failed = tests.find((test) => test.verdict !== "true");
-  if (failed || tests.length < 2) return failed ?? tests[0] ?? null;
-  return { text: tests.map((test) => test.text).join(" AND "), verdict: "true" };
+  const failed = tests.find((test) => test.verdict === "false") ?? tests.find((test) => test.verdict === "unknown");
+  return failed ?? wholeTest(tests, "true");
 }
+
+function wholeTest(tests: Test[], verdict: Verdict): Test | null {
+  if (tests.length < 2) return tests[0] ?? null;
+  return { text: tests.map((test) => test.text).join(" AND "), verdict, reason: { kind: "and", parts: tests } };
+}
+
+/** Syarat yang nilainya tepat di angka batas, tempat orang paling sering keliru. */
+export function limitTest(tests: Test[]): Test | undefined {
+  const failed = decisive(tests);
+  return (failed?.verdict === "true" ? tests : failed ? [failed] : []).find(({ reason }) => reason && touchesLimit(reason));
+}
+
+export function touchesLimit(reason: Reason): boolean {
+  if (reason.kind === "compare") return /^[<>]=?$/.test(reason.operator) && sameValue(reason.left, reason.right);
+  if (reason.kind !== "between" || reversed(reason)) return false;
+  return sameValue(reason.left, reason.low) || sameValue(reason.left, reason.high);
+}
+
+/** BETWEEN yang angka besarnya ditulis lebih dulu tidak pernah cocok. */
+export function reversed({ low, high }: { low: string; high: string }): boolean {
+  if (isNumber(low) && isNumber(high)) return Number(low) > Number(high);
+  return /^'\d{4}-\d\d-\d\d'$/.test(low) && /^'\d{4}-\d\d-\d\d'$/.test(high) && low > high;
+}
+
+const isNumber = (value: string) => /^-?\d+(\.\d+)?$/.test(value);
+const sameValue = (a: string, b: string) => (isNumber(a) && isNumber(b) ? Number(a) === Number(b) : a === b && a !== "NULL");
 
 const bare = (name: string) => name.slice(name.indexOf(".") + 1);
 const sourceColumns = (rows: TraceRow[]) => Object.keys(rows[0]?.cells ?? {}).map(bare);

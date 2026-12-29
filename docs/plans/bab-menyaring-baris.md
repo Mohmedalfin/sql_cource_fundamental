@@ -7,7 +7,7 @@ dicoba di browser.
 - [x] **1. Data dan panggung sepuluh baris.** Data awal baru khusus bab ini, data
   tersembunyinya, dan panggung yang tetap muat di laptop kecil. Dikerjakan pertama karena
   paling berisiko.
-- [ ] **2. Kalimat di gerbang.** Alasan untuk OR, NOT, BETWEEN, IN, LIKE, dan IS NULL,
+- [x] **2. Kalimat di gerbang.** Alasan untuk OR, NOT, BETWEEN, IN, LIKE, dan IS NULL,
   jawaban “tidak diketahui” untuk NULL, dan `!=` tampil seperti yang ditulis user.
 - [ ] **3. Pelajaran 3.2 versi baru.** Materi enam bagian dan enam soal. Pelajaran ini
   menjadi contoh untuk yang lain, jadi tampilannya disetujui dulu sebelum lanjut.
@@ -39,8 +39,9 @@ terakhir menjadi "+3 lainnya", dan baris yang salah dibuang selalu mendapat temp
 
 **Kalimat gerbang.** Hasil ujian tetap dari PostgreSQL. Yang ditambah di
 `engine/trace/conditions.ts` hanya jenis syarat dan nilainya, lalu kalimatnya disusun di
-`app/_ui/process-text.ts`. Untuk OR, tiap bagian diuji sendiri, dan gerbang menampilkan
-jawaban masing-masing. Parser mengubah `!=` menjadi `<>`, jadi tandanya dibaca lagi dari
+`app/_ui/condition-text.ts`. Untuk OR, tiap bagian diuji sendiri, dan gerbang menampilkan
+jawaban masing-masing. Kalau syaratnya lebih dari dua, hanya yang menentukan yang disebut, supaya
+kalimatnya tetap dua baris. Parser mengubah `!=` menjadi `<>`, jadi tandanya dibaca lagi dari
 teks query lewat posisinya, yang dihitung dalam byte.
 
 **Format pelajaran.** Di `content/schema.ts`, Materi mendapat `request`, `rules`, `play`,

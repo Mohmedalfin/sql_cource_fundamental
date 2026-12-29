@@ -90,7 +90,7 @@ async function buildSteps(
   }
 
   if (plan.statement.whereClause) {
-    const filter = await filterStep(context, plan, current, ranges.where);
+    const filter = await filterStep(context, sql, plan, current, ranges.where);
     steps.push(filter);
     current = filter.rowsOut;
   }

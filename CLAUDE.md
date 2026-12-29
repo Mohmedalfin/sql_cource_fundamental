@@ -34,6 +34,7 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 app/              halaman Next.js: landing page, belajar/, coba/, contoh/
   _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
+    condition-text.ts  kalimat ujian satu baris di gerbang, satu bentuk untuk tiap jenis syarat
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
     progress.ts   kemajuan user di localStorage
     brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama

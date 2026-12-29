@@ -71,12 +71,15 @@
   transition: top 0.35s cubic-bezier(0.45, 0.05, 0.3, 1);
 }
 .gate b {
-  position: absolute; left: 50%; top: -22px; max-width: 80%; padding: 1px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  position: absolute; left: 50%; top: -22px; display: flex; gap: 1ch; max-width: 80%; padding: 1px 12px; white-space: nowrap;
   background: var(--brand-blue); border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; line-height: 22px; transform: translateX(-50%);
 }
 .gate span { flex: none; font-weight: 600; }
+/* Kalau syaratnya panjang, yang dipotong syaratnya, bukan jawabannya. */
+.gate b > span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.gate b > em { flex: none; font-style: normal; }
 .emptied { z-index: 0; background: rgb(255 255 255 / 0.55); }
-.emptied b { position: static; transform: none; }
+.emptied b { position: static; min-width: 0; transform: none; }
 
 .pool {
   position: absolute; left: 0; right: 0; bottom: 22px; height: var(--pool); background: #66cdeb;
@@ -124,7 +127,9 @@
   .swimmer { padding: 0 8px; font-size: 14px; }
   .swimming svg { left: 4px; top: -16px; }
   .gate { left: -6px; right: -6px; padding-left: 12px; }
-  .gate b { font-size: 14px; }
+  .gate b { max-width: 96%; font-size: 14px; }
+  /* Syarat yang panjang memakai dua baris di dalam gerbang. */
+  .emptied b { max-height: 38px; padding: 2px 10px; white-space: normal; font-size: 13px; line-height: 17px; }
 }
 
 @keyframes hop { 50% { transform: translateY(-6px); } }

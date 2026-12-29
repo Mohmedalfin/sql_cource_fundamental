@@ -21,9 +21,22 @@ export type Verdict = "true" | "false" | "unknown";
 export type Test = {
   text: string;
   verdict: Verdict;
-  /** Ada kalau syaratnya membandingkan satu kolom, misalnya `harga > 15000`. */
-  compare?: { column: string; operator: string; left: string; right: string };
+  /** Tidak ada kalau bentuk syaratnya tidak dikenal, misalnya `harga * 2 > 30000`. */
+  reason?: Reason;
 };
+
+/** `left` adalah isi kolomnya. Semua nilai ditulis seperti di SQL, jadi teks memakai petik. */
+type Subject = { column: string; left: string };
+export type Reason =
+  | (Subject & { kind: "compare"; operator: string; right: string })
+  | (Subject & { kind: "between"; low: string; high: string; negated: boolean })
+  | (Subject & { kind: "in"; items: string[]; negated: boolean })
+  | (Subject & { kind: "like"; pattern: string; negated: boolean; anyCase: boolean })
+  /** `negated`: IS NOT NULL. */
+  | (Subject & { kind: "null"; negated: boolean })
+  | { kind: "not"; part: Test }
+  | { kind: "and"; parts: Test[] }
+  | { kind: "or"; parts: Test[] };
 
 export type Step = {
   id: string;

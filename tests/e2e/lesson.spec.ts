@@ -18,6 +18,13 @@ async function answer(page: Page, sql: string) {
   await page.getByRole("button", { name: "Jalankan" }).click();
 }
 
+/** Di ponsel, editornya ada di tab lain setelah query pertama. */
+async function answerAgain(page: Page, sql: string) {
+  const tab = page.getByRole("button", { name: "Soal dan query" });
+  if (await tab.isVisible()) await tab.click();
+  await answer(page, sql);
+}
+
 test("soal, isi tabel, dan hasil yang diminta tampil tanpa memuat database", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(new URL(request.url()).pathname));
@@ -76,10 +83,10 @@ test("prosesnya diputar dari FROM sampai SELECT, baru dinilai", async ({ page })
   const playing = (await shots()).filter((shot) => !shot.verdict);
   expect(playing).toContainEqual({ caption: "Semua baris di tabel menu diambil dulu. Belum ada yang dibuang.", lit: "FROM menu", verdict: false });
   expect(playing).toContainEqual({
-    caption: "Gerbang WHERE menguji Americano. Syaratnya tidak cocok, jadi masuk kolam.", lit: "WHERE harga > 15000", verdict: false,
+    caption: "Americano, harganya 15.000. Tidak cocok, jadi masuk kolam.", lit: "WHERE harga > 15000", verdict: false,
   });
   // Tiap baris diuji satu kali, urut dari atas.
-  const tested = playing.flatMap((shot) => /menguji (.+?)\. Syaratnya/.exec(shot.caption)?.[1] ?? []);
+  const tested = playing.flatMap((shot) => /^(.+?), harganya/.exec(shot.caption)?.[1] ?? []);
   expect(tested.filter((name, i) => name !== tested[i - 1])).toEqual([
     "Kopi Susu", "Matcha", "Croissant", "Americano", "Kopi Susu Gula Aren", "Teh Melati", "Es Kopi Hitam", "Roti Bakar", "Donat Kopi", "Teh Susu",
   ]);
@@ -92,7 +99,7 @@ test("Lihat penyebabnya membuka langkah yang membuang barisnya", async ({ page }
 
   await expect(page.getByText("Americano harganya tepat 15.000. Tanda > tidak menghitung angka yang sama, jadi barisnya terbuang.")).toBeVisible();
   await expect(step(page, "WHERE")).toHaveAttribute("aria-current", "step");
-  await expect(page.getByText("15.000 > 15.000 ? tidak")).toBeVisible();
+  await expect(page.getByText("15.000 > 15.000? tidak")).toBeVisible();
   await expect(rows(page, "Hasilmu").filter({ hasText: "padahal diminta" })).toHaveText("Americanopadahal diminta");
   await expect(rows(page, "Hasilmu").filter({ hasText: "lolos" })).toHaveCount(7);
   await expect(lit(page)).toHaveText("WHERE harga > 15000");
@@ -299,6 +306,26 @@ for (const [width, height, seen] of [[1280, 600, 6], [1366, 650, 6], [1280, 720,
     const [first, second] = await rows(page, "Hasilmu").evaluateAll((all) => all.slice(0, 2).map((row) => row.getBoundingClientRect()));
     expect(first!.height).toBeGreaterThanOrEqual(26);
     expect(second!.top - first!.bottom).toBeGreaterThanOrEqual(7);
+  });
+}
+
+for (const [width, height] of [[1280, 600], [390, 844]] as const) {
+  test(`syarat yang panjang: alasannya lengkap, dan jawabannya tetap di dalam label: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    await answer(page, `${base}NOT (kategori != 'kopi' OR harga < 18000)`);
+    await expect(verdict(page)).toContainText("Belum cocok");
+    await page.getByRole("button", { name: "Lihat penyebabnya" }).filter({ visible: true }).click();
+    await expect(page.locator("[class*=gate]")).toContainText("NOT ('non-kopi' != 'kopi' OR 30.000 < 18.000)? tidak");
+    const [label, reply] = await page.locator("[class*=gate] b").evaluate((node) =>
+      [node, node.querySelector("em")!].map((item) => item.getBoundingClientRect().right));
+    expect(reply!).toBeLessThanOrEqual(label!);
+    expect(label!).toBeLessThanOrEqual(width);
+
+    await answerAgain(page, `${base}nama LIKE '%susu' AND harga >= 15000`);
+    await expect(verdict(page)).toContainText("8 baris hilang");
+    await page.getByRole("button", { name: "Lihat penyebabnya" }).filter({ visible: true }).click();
+    await expect(page.getByText("Kopi Susu, namanya tidak diakhiri “susu”. Huruf besar dan kecil dibedakan")).toBeVisible();
   });
 }
 
