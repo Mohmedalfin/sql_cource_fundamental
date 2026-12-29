@@ -16,9 +16,9 @@ test("tujuh pelajaran, yang belum jadi bertanda Segera", async ({ page }) => {
   await expect(page.getByRole("listitem").getByRole("heading")).toHaveText([
     "1. SELECT dan FROM", "2. WHERE dan pembanding", "3. AND, OR, dan NOT", "4. BETWEEN dan IN", "5. LIKE", "6. NULL", "7. Tantangan akhir",
   ]);
-  await expect(page.getByText("Segera")).toHaveCount(4);
+  await expect(page.getByText("Segera")).toHaveCount(2);
   await expect(page.getByText("0 dari 7 pelajaran selesai")).toBeVisible();
-  await expect(links(page)).toHaveCount(3);
+  await expect(links(page)).toHaveCount(5);
   await expect(page.getByText("Mulai dari sini")).toHaveCount(1);
   await expect(lesson(page, "SELECT dan FROM")).toContainText("Mulai dari sini");
   await lesson(page, "SELECT dan FROM").click();

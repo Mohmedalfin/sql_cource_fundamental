@@ -72,6 +72,32 @@ const combine = z.strictObject({
   conditions: z.tuple([condition, condition]),
 });
 
+/** Coba sendiri: dua batas BETWEEN digeser di garis angka. Batasnya boleh terbalik. */
+const range = z.strictObject({
+  kind: z.literal("range"),
+  heading: text,
+  intro: text,
+  table: text,
+  /** Kolom angka yang disaring. */
+  column: text,
+  /** Ujung garisnya. */
+  min: z.int(),
+  max: z.int(),
+  step: z.int().positive(),
+  start: z.tuple([z.int(), z.int()]),
+}).refine(({ min, max, step, start }) => [max, ...start].every((value) => value >= min && value <= max && (value - min) % step === 0), "Batas harus tepat di salah satu langkah garisnya");
+
+/** Coba sendiri: satu kata dan letaknya disusun menjadi pola LIKE. */
+const pattern = z.strictObject({
+  kind: z.literal("pattern"),
+  heading: text,
+  intro: text,
+  table: text,
+  /** Kolom teks yang dicocokkan. */
+  column: text,
+  words: z.array(z.string().regex(/^\p{L}+$/u)).min(2).max(3),
+});
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -100,7 +126,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -116,6 +142,8 @@ export type Rule = z.infer<typeof rule>;
 export type SignPlay = z.infer<typeof signs>;
 export type ColumnPlay = z.infer<typeof columns>;
 export type CombinePlay = z.infer<typeof combine>;
+export type RangePlay = z.infer<typeof range>;
+export type PatternPlay = z.infer<typeof pattern>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

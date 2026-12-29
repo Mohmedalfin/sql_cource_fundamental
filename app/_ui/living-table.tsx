@@ -87,12 +87,17 @@ export function LivingTable({ label, columns, rows, cheering = false, absent = t
   );
 }
 
-export type EyeMood = "awake" | "sad" | "cool";
+export type EyeMood = "awake" | "sad" | "cool" | "asleep";
 
-/** cool: berkacamata hitam, untuk baris yang santai di kolam. */
+/** cool: berkacamata hitam, untuk baris yang santai di kolam. asleep: terpejam, untuk yang tidak ikut. */
 export const Eyes = ({ mood }: { mood: EyeMood }) => (
   <svg className={`${styles.eyes} ${mood === "awake" ? styles.blinking : ""}`} viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">
-    {mood === "cool" ? (
+    {mood === "asleep" ? (
+      <>
+        {[11, 33].map((x) => <circle key={x} cx={x} cy="12" r="10" fill="#FFFFFF" />)}
+        {[11, 33].map((x) => <path key={x} d={`M${x - 5} 12q5 5 10 0`} fill="none" stroke={INK} strokeWidth="2.6" strokeLinecap="round" />)}
+      </>
+    ) : mood === "cool" ? (
       <>
         <path d="M16 9h12v4H16z" fill={INK} />
         {[1, 24].map((x) => <rect key={x} x={x} y="5" width="19" height="15" rx="6" fill={INK} />)}

@@ -197,6 +197,96 @@ const conditions: Record<string, Answers> = {
     ],
     lucky: ["harga != 23000", "nama != 'Kopi Susu Gula Aren'", "NOT (kategori = 'kopi' AND harga >= 23000)"],
   },
+  "Paket hadiah": {
+    right: ["harga >= 18000 AND harga <= 25000", "NOT (harga < 18000 OR harga > 25000)"],
+    wrong: [
+      ["harga > 18000 AND harga < 25000", { missing: [1, 3, 4], extra: [] }],
+      ["harga BETWEEN 25000 AND 18000", { missing: [0, 1, 2, 3, 4], extra: [] }],
+    ],
+    lucky: ["harga BETWEEN 17000 AND 25000", "harga >= 18000 AND harga < 30000", "harga IN (18000, 20000, 23000, 25000)"],
+  },
+  "Rute kurir": {
+    right: ["kota = 'Bantul' OR kota = 'Yogyakarta'", "kota IN ('Yogyakarta', 'Bantul')"],
+    wrong: [
+      ["kota IN ('Bantul, Yogyakarta')", { missing: [0, 1, 2], extra: [] }],
+      ["kota IN ('Bantul', 'yogyakarta')", { missing: [1], extra: [] }],
+    ],
+    lucky: ["kota != 'Sleman'", "kota NOT IN ('Sleman')", "id IN (3, 5, 6)"],
+  },
+  "Minggu pertama": {
+    right: ["tanggal >= '2026-12-01' AND tanggal <= '2026-12-07'", "tanggal >= '2026-12-01' AND tanggal < '2026-12-08'"],
+    wrong: [
+      ["tanggal > '2026-12-01' AND tanggal < '2026-12-07'", { missing: [0, 1, 5], extra: [] }],
+      ["tanggal BETWEEN '2026-12-07' AND '2026-12-01'", { missing: [0, 1, 2, 3, 4, 5], extra: [] }],
+    ],
+    lucky: ["tanggal <= '2026-12-07'", "id <= 6", "id BETWEEN 1 AND 6"],
+  },
+  "Pemenang undian": {
+    right: ["id = 1 OR id = 3 OR id = 5", "id BETWEEN 1 AND 5 AND id NOT IN (2, 4)"],
+    wrong: [["id BETWEEN 1 AND 5", { missing: [], extra: [1, 3] }]],
+    lucky: ["nama IN ('Ayu', 'Citra', 'Eka')", "id < 6 AND nama != 'Bima' AND nama != 'Dimas'"],
+  },
+  "Rentang yang kosong": {
+    right: ["total >= 30000 AND total <= 60000", "NOT (total < 30000 OR total > 60000)"],
+    wrong: [["total > 30000 AND total < 60000", { missing: [1], extra: [] }]],
+    lucky: ["total BETWEEN 30000 AND 55000", "total BETWEEN 25000 AND 60000", "total BETWEEN 30000 AND 70000", "id IN (2, 3, 5, 6)"],
+  },
+  "Di luar kelas tengah": {
+    right: ["kategori != 'makanan' AND (harga < 15000 OR harga > 20000)", "NOT (kategori = 'makanan' OR harga BETWEEN 15000 AND 20000)"],
+    wrong: [
+      ["kategori IN ('kopi', 'non-kopi') AND harga < 15000 AND harga > 20000", { missing: [0, 1, 2], extra: [] }],
+      ["harga NOT BETWEEN 15000 AND 20000", { missing: [], extra: [1, 4] }],
+    ],
+    lucky: ["kategori IN ('kopi', 'non-kopi') AND harga NOT BETWEEN 14000 AND 21000", "kategori != 'makanan' AND harga IN (30000, 23000, 12000)"],
+  },
+  "Pencinta teh": {
+    right: ["nama LIKE 'Teh%' AND id > 0", "nama LIKE 'T%' AND nama LIKE 'Teh%'"],
+    wrong: [
+      ["nama LIKE 'teh%'", { missing: [0, 1], extra: [] }],
+      ["nama LIKE 'Teh'", { missing: [0, 1], extra: [] }],
+    ],
+    lucky: ["nama LIKE '%Teh%'", "nama LIKE 'T%'", "nama IN ('Teh Melati', 'Teh Susu')"],
+  },
+  "Ada susunya": {
+    right: ["NOT nama NOT LIKE '%Susu%'", "nama LIKE '%Susu' OR nama LIKE '%Susu%'"],
+    wrong: [
+      ["nama LIKE '%Susu'", { missing: [1], extra: [] }],
+      ["nama LIKE 'Susu%'", { missing: [0, 1, 2], extra: [] }],
+    ],
+    lucky: ["nama LIKE '% Susu%'", "nama LIKE 'Kopi%' OR nama LIKE '%Susu'", "id IN (1, 5, 10)"],
+  },
+  "Dimas atau Dimaz": {
+    right: ["nama LIKE '_ima_' AND nama LIKE 'Dima%'"],
+    wrong: [
+      ["nama LIKE 'Dima%'", { missing: [], extra: [2] }],
+      ["nama LIKE 'Dima'", { missing: [0, 1], extra: [] }],
+    ],
+    lucky: ["nama IN ('Dimas', 'Dimaz')", "nama LIKE 'Dim__'", "nama LIKE 'Di%' AND nama != 'Dimas Aji'"],
+  },
+  "Bebas susu": {
+    right: ["NOT nama LIKE '%Susu%'"],
+    wrong: [
+      ["nama NOT LIKE 'Susu%'", { missing: [], extra: [0, 4, 9] }],
+      ["nama NOT LIKE '%Susu'", { missing: [], extra: [3] }],
+    ],
+    lucky: ["nama NOT LIKE '% Susu%'", "id NOT IN (1, 5, 10)"],
+  },
+  "Pencarian macet": {
+    right: ["nama LIKE '%Kopi%' AND id > 0"],
+    wrong: [
+      ["nama LIKE '%kopi%'", { missing: [0, 1, 2, 3], extra: [] }],
+      ["kategori = 'kopi'", { missing: [3], extra: [1] }],
+    ],
+    lucky: ["nama LIKE '%Kopi' OR nama LIKE 'Kopi%' OR id = 7", "id IN (1, 5, 7, 9)"],
+  },
+  "Minuman bernama Kopi": {
+    right: ["nama LIKE '%Kopi%' AND kategori IN ('kopi', 'non-kopi') AND harga <= 20000", "NOT (nama NOT LIKE '%Kopi%' OR kategori = 'makanan' OR harga > 20000)"],
+    wrong: [
+      ["nama LIKE '%Kopi%' AND harga <= 20000", { missing: [], extra: [2] }],
+      ["kategori = 'kopi' AND harga <= 20000", { missing: [], extra: [1] }],
+    ],
+    lucky: ["nama LIKE '%Kopi%' AND kategori != 'makanan' AND harga < 23000", "nama LIKE '%Kopi%' AND harga BETWEEN 15000 AND 20000", "id IN (1, 7)"],
+  },
 };
 
 const answered = lessons.map((lesson) => ({

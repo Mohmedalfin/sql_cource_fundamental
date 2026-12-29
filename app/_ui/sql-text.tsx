@@ -20,8 +20,8 @@ export function SqlText({ sql, mark: [from, to] = [0, 0], tone = "bad" }: Props)
   );
 }
 
-/** Satu syarat beserta AND atau OR di depannya. Query panjang dilipat di antaranya, tidak di tengahnya. */
-const condition = /((?:\b(?:AND|OR) )?\(*\w+ (?:!=|<>|<=|>=|=|<|>) (?:'[^']*'|\w+)\)*)/;
+/** Satu syarat beserta AND atau OR di depannya, dan batas kedua BETWEEN beserta AND-nya. Query panjang dilipat di antaranya. */
+const condition = /((?:\b(?:AND|OR) )?\(*\w+ (?:!=|<>|<=|>=|=|<|>|(?:NOT )?I?LIKE) (?:'[^']*'|\w+)\)*|\bAND (?:'[^']*'|\d+)\)*)/;
 
 const colored = (sql: string) =>
   sql.split(condition).map((part, index) => (

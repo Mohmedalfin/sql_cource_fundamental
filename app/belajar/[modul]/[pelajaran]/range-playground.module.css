@@ -1,0 +1,57 @@
+.stepper { --limit: var(--brand-blue); display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 6px 4px; padding: 9px 10px 12px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-ink); }
+.stepper[data-limit="2"] { --limit: #d9480f; }
+.stepper p { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
+.stepper i { width: 16px; height: 16px; border: 2px solid var(--brand-ink); border-radius: 50%; background: var(--limit); }
+div.stepper button { justify-content: center; min-height: 44px; padding: 0 0 3px; border-radius: 12px; box-shadow: 0 3px 0 var(--brand-ink); font-size: 24px; font-weight: 600; }
+div.stepper button[aria-disabled="true"] { opacity: 0.4; }
+div.stepper b { width: auto; color: inherit; font-size: 20px; text-align: center; }
+div > button.swap { grid-column: 1 / -1; justify-content: center; min-height: 50px; }
+.where { font-size: 18px; }
+.limits { white-space: nowrap; }
+
+/* Tiap menu berdiri tepat di atas harganya. Yang berdekatan naik setingkat, dan tiangnya tetap sampai ke garis. */
+.stage { --tier: 58px; padding: 0 clamp(46px, 5vw, 76px) 14px; }
+.stage ul { position: relative; height: calc(var(--levels) * var(--tier) + 20px); list-style: none; }
+.stage ul li { position: absolute; left: calc(var(--at) * 100%); bottom: calc(var(--level) * var(--tier) + 14px); }
+.stage ul li::before { content: ""; position: absolute; left: -2px; top: 40px; width: 4px; height: calc(var(--level) * var(--tier) + 24px); border-radius: 2px; background: var(--row-shade); }
+.stage ul li[data-joins="false"]::before { background: #a9b8dd; }
+.menu { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 46px; padding: 3px 11px 6px; background: var(--row); border-radius: 12px; box-shadow: inset 0 -5px 0 var(--row-shade), inset 0 3px 0 rgb(255 255 255 / 0.4); line-height: 18px; text-align: center; white-space: nowrap; transform: translateX(-50%); transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.menu > svg { position: absolute; left: 50%; top: -13px; width: 36px; height: 20px; margin-left: -18px; }
+.menu span { font-size: 15px; font-weight: 600; }
+.menu small { font: 500 14px/16px var(--brand-code); }
+.stage li[data-joins="false"] .menu { background: #dde5f8; box-shadow: inset 0 -5px 0 #b9c6e6; color: #454b63; }
+.stage li[data-joins="true"] .menu { transform: translateX(-50%) translateY(-3px); }
+
+.line { position: relative; height: 62px; }
+.line::before, .line::after { content: ""; position: absolute; top: 9px; height: 14px; border-radius: 7px; }
+.line::before { left: -14px; right: -14px; background: #fff; border: 2px solid var(--brand-ink); }
+.line::after { left: calc(var(--from) * 100%); width: calc((var(--to) - var(--from)) * 100%); background: var(--brand-sun); border: 2px solid var(--brand-ink); }
+.line[data-reversed]::after { background: repeating-linear-gradient(115deg, #fff 0 7px, #f3a59d 7px 12px); }
+/* Kedua geseran memakai garis yang sama, jadi hanya gagangnya yang bisa disentuh. */
+.line input { position: absolute; z-index: 1; left: -17px; top: 0; width: calc(100% + 34px); height: 34px; margin: 0; appearance: none; background: none; pointer-events: none; }
+.line input::-webkit-slider-runnable-track { height: 34px; background: none; }
+.line input::-moz-range-track { background: none; }
+.line input::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; border: 3px solid var(--brand-ink); border-radius: 50%; background: radial-gradient(circle, #fff 0 5px, var(--limit) 6px); box-shadow: 0 3px 0 var(--brand-ink); cursor: grab; pointer-events: auto; }
+.line input::-moz-range-thumb { box-sizing: border-box; width: 34px; height: 34px; border: 3px solid var(--brand-ink); border-radius: 50%; background: radial-gradient(circle, #fff 0 5px, var(--limit) 6px); box-shadow: 0 3px 0 var(--brand-ink); cursor: grab; pointer-events: auto; }
+.line input:active::-webkit-slider-thumb { cursor: grabbing; }
+.line input[data-limit="1"] { --limit: var(--brand-blue); }
+.line input[data-limit="2"] { --limit: #d9480f; }
+.line input:focus-visible { outline: none; }
+.line input:focus-visible::-webkit-slider-thumb { outline: 3px solid #ffb81c; outline-offset: 3px; }
+.line input:focus-visible::-moz-range-thumb { outline: 3px solid #ffb81c; outline-offset: 3px; }
+.line ol { position: absolute; left: 0; right: 0; top: 40px; list-style: none; }
+.line ol li { position: absolute; left: calc(var(--at) * 100%); font: 500 14px/20px var(--brand-code); transform: translateX(-50%); }
+
+@media (max-width: 900px) {
+  .stepper { padding-inline: 6px; }
+  div.stepper b { font-size: 16px; }
+  .where { font-size: 15px; }
+  /* Garisnya terlalu pendek untuk sepuluh nama, jadi menunya berbaris di bawahnya, urut dari yang termurah. */
+  .stage { display: flex; flex-direction: column-reverse; gap: 14px; padding: 4px 16px 18px; }
+  .stage ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 10px; height: auto; padding-top: 10px; }
+  .stage ul li { position: static; }
+  .stage ul li::before { content: none; }
+  .menu, .stage li[data-joins="true"] .menu { transform: none; }
+  .line { margin: 0 18px; }
+  .line ol li:nth-child(even) { display: none; }
+}

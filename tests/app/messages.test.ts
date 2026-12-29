@@ -88,6 +88,7 @@ describe("explainCheck", () => {
 describe("explainError", () => {
   it.each([
     ["42703", 'column "nma" does not exist', "Kolom nma tidak ada. Periksa ejaan dan tabelnya di Data kedai."],
+    ["42703", 'column "Teh%" does not exist', "Petik dua dipakai untuk nama kolom. Teks ditulis dengan petik satu: 'Teh%'."],
     ["22P02", 'invalid input syntax for type boolean: "Yogyakarta"', "'Yogyakarta' belum menjadi syarat. Di kedua sisi AND dan OR, tulis juga kolom dan tandanya."],
     ["42P01", 'relation "mnu" does not exist', "Tabel mnu tidak ada. Lihat daftar tabelnya di Data kedai."],
     ["42601", 'syntax error at or near "WHER"', "Susunan query-nya keliru di dekat WHER."],

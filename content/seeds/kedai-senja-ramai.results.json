@@ -617,5 +617,293 @@
     ]
    ]
   }
+ ],
+ "3.4": [
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ],
+    [
+     "Roti Bakar",
+     "18000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "kota"
+   ],
+   "rows": [
+    [
+     "Citra",
+     "Bantul"
+    ],
+    [
+     "Eka",
+     "Yogyakarta"
+    ],
+    [
+     "Dimaz",
+     "Bantul"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "id",
+    "tanggal",
+    "total"
+   ],
+   "rows": [
+    [
+     "1",
+     "2026-12-01",
+     "75000"
+    ],
+    [
+     "2",
+     "2026-12-01",
+     "40000"
+    ],
+    [
+     "3",
+     "2026-12-02",
+     "30000"
+    ],
+    [
+     "4",
+     "2026-12-03",
+     "15000"
+    ],
+    [
+     "5",
+     "2026-12-05",
+     "55000"
+    ],
+    [
+     "6",
+     "2026-12-07",
+     "40000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "id",
+    "nama"
+   ],
+   "rows": [
+    [
+     "1",
+     "Ayu"
+    ],
+    [
+     "3",
+     "Citra"
+    ],
+    [
+     "5",
+     "Eka"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "id",
+    "tanggal",
+    "total"
+   ],
+   "rows": [
+    [
+     "2",
+     "2026-12-01",
+     "40000"
+    ],
+    [
+     "3",
+     "2026-12-02",
+     "30000"
+    ],
+    [
+     "5",
+     "2026-12-05",
+     "55000"
+    ],
+    [
+     "6",
+     "2026-12-07",
+     "40000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Teh Melati",
+     "12000"
+    ]
+   ]
+  }
+ ],
+ "3.5": [
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Teh Melati",
+     "12000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "kota"
+   ],
+   "rows": [
+    [
+     "Dimas",
+     null
+    ],
+    [
+     "Dimaz",
+     "Bantul"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "kategori"
+   ],
+   "rows": [
+    [
+     "Matcha",
+     "non-kopi"
+    ],
+    [
+     "Croissant",
+     "makanan"
+    ],
+    [
+     "Americano",
+     "kopi"
+    ],
+    [
+     "Teh Melati",
+     "non-kopi"
+    ],
+    [
+     "Es Kopi Hitam",
+     "kopi"
+    ],
+    [
+     "Roti Bakar",
+     "makanan"
+    ],
+    [
+     "Donat Kopi",
+     "makanan"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ],
+    [
+     "Donat Kopi",
+     "14000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ]
+   ]
+  }
  ]
 }

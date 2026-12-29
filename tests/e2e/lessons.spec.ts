@@ -19,6 +19,15 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Dua kota": [["SELECT nama, kota FROM pelanggan WHERE kota = 'Sleman' OR 'Yogyakarta'", "'Yogyakarta' belum menjadi syarat."]],
   "Minuman murah": [[menu("harga <= 16000"), "1 baris tidak diminta: Donat Kopi."]],
   "Terlalu banyak yang lolos": [[menu("kategori = 'kopi' OR (kategori = 'non-kopi' AND harga < 16000)"), "3 baris tidak diminta: Kopi Susu, Kopi Susu Gula Aren, Es Kopi Hitam."]],
+  "Paket hadiah": [
+    [menu("harga > 18000 AND harga < 25000"), "3 baris hilang: Croissant, Es Kopi Hitam, Roti Bakar."],
+    [menu("harga BETWEEN 25000 AND 18000"), "5 baris hilang"],
+  ],
+  "Rute kurir": [["SELECT nama, kota FROM pelanggan WHERE kota IN ('Bantul, Yogyakarta')", "3 baris hilang: Citra, Eka, Dimaz."]],
+  "Pemenang undian": [["SELECT id, nama FROM pelanggan WHERE id BETWEEN 1 AND 5", "2 baris tidak diminta: pelanggan 2, pelanggan 4."]],
+  "Pencinta teh": [[menu("nama LIKE 'Teh'"), "2 baris hilang: Teh Melati, Teh Susu."], [menu("nama LIKE '%Teh%'"), "Kebetulan cocok"]],
+  "Dimas atau Dimaz": [["SELECT nama, kota FROM pelanggan WHERE nama LIKE 'Dima%'", "1 baris tidak diminta: Dimas Aji."]],
+  "Minuman bernama Kopi": [[menu("nama LIKE '%Kopi%' AND harga <= 20000"), "1 baris tidak diminta: Donat Kopi."]],
 };
 
 for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.id !== "3.2")) {

@@ -1,0 +1,9 @@
+.group { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+div.group button { flex-direction: column; justify-content: center; gap: 0; padding-inline: 6px; text-align: center; }
+div.group:first-child button { min-height: 54px; font-size: 18px; font-weight: 600; }
+div.group button b { width: auto; font-size: 22px; line-height: 1.3; }
+/* Garis bawah penuh kalau letaknya sesuai pola, putus-putus kalau katanya ada di tempat lain. */
+.found { margin: 0 -2px; padding: 0 2px; border-bottom: 2px solid transparent; border-radius: 4px; color: inherit; }
+.found[data-matches="true"] { background: #fff; border-bottom-color: #0d6238; }
+.found[data-matches="false"] { background: none; border-bottom: 2px dashed var(--brand-ink); border-radius: 0; }
+@media (max-width: 900px) { .where { font-size: 17px; } }

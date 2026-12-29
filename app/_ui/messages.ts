@@ -104,7 +104,10 @@ export function explainError({ code, message }: QueryError): Message {
 
   const name = /"([^"]+)"/.exec(message)?.[1] ?? /column (\S+) does not exist/.exec(message)?.[1];
   const details: Record<string, string> = {
-    "42703": `Kolom ${name} tidak ada. Periksa ejaan dan tabelnya di Data kedai.`,
+    // Nama kolom tidak memuat spasi atau tanda persen, jadi ini teks yang memakai petik dua.
+    "42703": name && /[^\p{L}\p{N}_.]/u.test(name)
+      ? `Petik dua dipakai untuk nama kolom. Teks ditulis dengan petik satu: '${name}'.`
+      : `Kolom ${name} tidak ada. Periksa ejaan dan tabelnya di Data kedai.`,
     ...(/type boolean/.test(message) && { "22P02": `'${name}' belum menjadi syarat. Di kedua sisi AND dan OR, tulis juga kolom dan tandanya.` }),
     "42P01": `Tabel ${name} tidak ada. Lihat daftar tabelnya di Data kedai.`,
     "42601": name ? `Susunan query-nya keliru di dekat ${name}.` : "Query-nya belum selesai ditulis.",

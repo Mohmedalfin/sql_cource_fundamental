@@ -2,7 +2,7 @@
 import type { AnswerCheck } from "../../engine/grade";
 import type { Trace } from "../../engine/trace/types";
 import { limitTest, reversed, stageAt, touchesLimit, type Gate, type Moment, type StagedRow } from "../../stage/process";
-import { nounOf, onlyCaseDiffers, ownedBy, plainValue, sentenceStart, tellRow } from "./condition-text";
+import { misreadText, nounOf, onlyCaseDiffers, ownedBy, plainValue, sentenceStart, tellRow } from "./condition-text";
 
 export type Caption = { text: string; names: string[] };
 
@@ -50,6 +50,8 @@ function explainGate(gate: Gate, rows: StagedRow[], asked = false): Caption {
   const name = sentenceStart(gate.name);
   const names = [name];
   const reason = (limitTest(gate.tests) ?? gate.test)?.reason;
+  const misread = lost && reason && misreadText(reason);
+  if (misread) return plain(misread);
   if (reason && "left" in reason) {
     const owned = ownedBy(reason.column);
     if (reason.kind === "compare" && reason.right === "NULL") {

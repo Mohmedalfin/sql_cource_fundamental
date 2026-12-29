@@ -15,7 +15,7 @@ dicoba di browser.
   beranda, dan jalan dari satu pelajaran ke pelajaran berikutnya. Pelajaran yang belum
   jadi bertanda Segera.
 - [x] **5. Pelajaran 3.1 dan 3.3.** Coba sendiri: menyalakan kolom, dan menggabung dua syarat.
-- [ ] **6. Pelajaran 3.4 dan 3.5.** Coba sendiri: menggeser batas harga, dan menyusun pola.
+- [x] **6. Pelajaran 3.4 dan 3.5.** Coba sendiri: menggeser batas harga, dan menyusun pola.
 - [ ] **7. Pelajaran 3.6 dan 3.7.** Coba sendiri: menguji NULL. Lalu tantangan akhir dan
   catatan kata yang bisa dibuka dari setiap soal.
 - [ ] **8. Pemeriksaan.** 390 px, laptop 1280 × 600 sampai 1920 × 1080, keyboard, build

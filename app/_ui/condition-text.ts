@@ -131,6 +131,21 @@ export function onlyCaseDiffers(reason: Reason): boolean {
 export const ownedBy = (column: string) => (/^[a-z]+$/.test(column) ? `${column}nya` : `${column}-nya`);
 export const sentenceStart = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
+/** Teks yang ditulis di tempat yang keliru, sehingga artinya lain dari yang dimaksud. Dipakai kalau barisnya terbuang. */
+export function misreadText(reason: Reason): string | null {
+  if (reason.kind === "compare" && reason.operator === "=" && reason.right.startsWith("'")) {
+    const text = unquoted(reason.right);
+    if (/^[%_]|[%_]$/.test(text)) return `Tanda = tidak mengenal pola. Syarat ini hanya cocok dengan ${reason.column} yang persis tertulis “${text}”.`;
+  }
+  if (reason.kind === "like" && !reason.negated && reason.pattern.startsWith("'") && !/[%_]/.test(reason.pattern) && !onlyCaseDiffers(reason)) {
+    return `Polanya tidak memakai % atau _, jadi hanya cocok dengan ${reason.column} yang persis “${unquoted(reason.pattern)}”.`;
+  }
+  if (reason.kind === "in" && !reason.negated && reason.items.length === 1 && /^'.*,.*'$/s.test(reason.items[0]!)) {
+    return `Daftarnya hanya berisi satu teks, yaitu “${unquoted(reason.items[0]!)}”. Tiap nilai butuh petiknya sendiri.`;
+  }
+  return null;
+}
+
 const isDate = (value: string) => /^'\d{4}-\d{2}-\d{2}'/.test(value);
 export const nounOf = (value: string) => (/^-?\d/.test(value) ? "angka" : isDate(value) ? "tanggal" : "nilai");
 

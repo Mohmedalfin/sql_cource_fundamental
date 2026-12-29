@@ -10,13 +10,15 @@ import { RowCharacter } from "../../../_iso/row-character";
 import { paletteColor } from "../../../_ui/living-table";
 import { resultRows } from "../../../_ui/table-rows";
 import { ColumnPlayground } from "./column-playground";
-import { CombinePlayground, type Contestant } from "./combine-playground";
+import { CombinePlayground, type Tested } from "./combine-playground";
 import { Explainer } from "./explainer";
 import frame from "./lesson-frame.module.css";
 import { LessonHeader } from "./lesson-header";
 import { infoOf } from "./lesson-info";
 import { LessonSky } from "./lesson-sky";
 import styles from "./material.module.css";
+import { PatternPlayground, type Named } from "./pattern-playground";
+import { RangePlayground, type Priced } from "./range-playground";
 import { RecapList } from "./recap-list";
 import { RuleBook } from "./rule-book";
 import { SignPlayground } from "./sign-playground";
@@ -109,8 +111,16 @@ function Play({ lesson: { seed, play } }: { lesson: Lesson }) {
     case "columns": return <ColumnPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "combine": {
       const [first, second] = play.conditions;
-      const players = table.rows.map((_, row): Contestant => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));
+      const players = table.rows.map((_, row): Tested => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));
       return <CombinePlayground play={play} players={players} />;
+    }
+    case "range": {
+      const players = table.rows.map((_, row): Priced => ({ name: cell(row, "nama"), value: Number(cell(row, play.column)), color: row }));
+      return <RangePlayground play={play} players={players} />;
+    }
+    case "pattern": {
+      const players = table.rows.map((_, row): Named => ({ name: cell(row, "nama"), text: cell(row, play.column), color: row }));
+      return <PatternPlayground play={play} players={players} />;
     }
   }
 }

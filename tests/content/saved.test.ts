@@ -68,10 +68,11 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     const table = savedTables(seed).find((item) => item.name === play.table)!;
     const columns = table.columns.map((column) => column.name);
     const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
-    const used = play.kind === "signs" ? [play.column] : play.kind === "columns" ? play.start : play.conditions.map(({ column }) => column);
+    const used = play.kind === "columns" ? play.start : play.kind === "combine" ? play.conditions.map(({ column }) => column) : [play.column];
     expect(columns).toEqual(expect.arrayContaining(["nama", ...used]));
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
-    if (play.kind === "combine") for (const name of used) expect(cellsOf(name)).not.toContain(null);
+    if (play.kind === "range") for (const value of cellsOf(play.column).map(Number)) expect(value >= play.min && value <= play.max).toBe(true);
+    if (play.kind === "combine" || play.kind === "pattern") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     const trace = savedDemo(lesson);
     const dropped = new Set(trace.steps.flatMap((step) => step.dropped.map((item) => item.key)));
     const row = trace.steps[0]!.rowsOut.find((item) => Object.values(item.cells).includes(aside.row));
@@ -103,6 +104,28 @@ it("isi contoh di Materi 3.3 sama dengan dokumennya", () => {
   expect(trap.wrong.rows.map((row) => row[0])).toEqual(["Kopi Susu", "Croissant", "Americano", "Kopi Susu Gula Aren", "Es Kopi Hitam"]);
   expect(trap.right.rows.map((row) => row[0])).toEqual(["Croissant", "Kopi Susu Gula Aren"]);
   expect(trap.difference).toMatchObject({ missing: [], extra: [0, 2, 4] });
+});
+
+it("isi contoh di Materi 3.4 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("3.4");
+  const middle = ["Kopi Susu", "Americano", "Es Kopi Hitam", "Roti Bakar", "Teh Susu"];
+  expect(rules.map((result) => result.rows.map((row) => row[0]))).toEqual([
+    middle, ["3", "4", "5"], ["Ayu", "Bima", "Citra", "Dimaz", "Dimas Aji"],
+    ["Matcha", "Croissant", "Kopi Susu Gula Aren", "Teh Melati", "Donat Kopi"],
+  ]);
+  expect(trap.wrong.rows).toEqual([]);
+  expect(trap.right.rows.map((row) => row[0])).toEqual(middle);
+});
+
+it("isi contoh di Materi 3.5 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("3.5");
+  const coffee = ["Kopi Susu", "Kopi Susu Gula Aren", "Es Kopi Hitam", "Donat Kopi"];
+  expect(rules.map((result) => result.rows.map((row) => row[0]))).toEqual([
+    ["Teh Melati", "Teh Susu"], ["Donat Kopi"], coffee, ["Ayu"],
+    ["Matcha", "Croissant", "Americano", "Teh Melati", "Es Kopi Hitam", "Roti Bakar", "Donat Kopi"], coffee,
+  ]);
+  expect(trap.wrong.rows).toEqual([]);
+  expect(trap.right.rows.map((row) => row[0])).toEqual(coffee);
 });
 
 it("isi contoh di Materi 3.2 sama dengan dokumennya", () => {

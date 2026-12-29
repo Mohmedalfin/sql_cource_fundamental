@@ -146,7 +146,70 @@ test.describe("dengan gerak dikurangi", () => {
     expect(Math.max(...boxes.filter((box) => box.joins).map((box) => box.bottom))).toBeLessThan(Math.min(...boxes.filter((box) => !box.joins).map((box) => box.top)));
   });
 
-  for (const lesson of [1, 2, 3]) {
+  test("3.4, geser batasnya: kedua batas ikut, dan batas terbalik tidak memilih siapa pun", async ({ page }) => {
+    await page.goto("/belajar/3/4");
+    const play = page.getByRole("region", { name: "Geser batasnya, lihat siapa yang menyala" });
+    const joining = play.locator("[data-joins=true]");
+    await expect(joining).toHaveText([/^Americano/, /^Teh Susu/, /^Es Kopi Hitam/, /^Roti Bakar/, /^Kopi Susu/]);
+    await play.getByRole("button", { name: "Kurangi batas kedua" }).click();
+    await expect(joining).toHaveCount(4);
+    await expect(play.getByRole("status")).toContainText("BETWEEN 15000 AND 19000");
+
+    const first = play.getByRole("slider", { name: "Batas pertama, geser" });
+    await first.focus();
+    await page.keyboard.press("ArrowRight");
+    await expect(first).toHaveAttribute("aria-valuetext", "16.000");
+    await expect(joining).toHaveText([/^Teh Susu/, /^Es Kopi Hitam/, /^Roti Bakar/]);
+    await page.keyboard.press("Home");
+    await expect(play.getByRole("button", { name: "Kurangi batas pertama" })).toHaveAttribute("aria-disabled", "true");
+    await play.getByRole("button", { name: "Kurangi batas pertama" }).press("Enter");
+    await expect(first).toHaveAttribute("aria-valuetext", "10.000");
+
+    await play.getByRole("button", { name: "Tukar kedua batasnya" }).click();
+    await expect(joining).toHaveCount(0);
+    await expect(play.getByRole("status")).toContainText("BETWEEN 19000 AND 10000");
+    await expect(play.getByRole("status")).toContainText("jadi nol baris");
+  });
+
+  test("3.4, kedua bulatan bisa ditarik, juga setelah bertemu", async ({ page }) => {
+    await page.goto("/belajar/3/4");
+    const play = page.getByRole("region", { name: "Geser batasnya, lihat siapa yang menyala" });
+    const [first, second] = [play.getByRole("slider", { name: "Batas pertama, geser" }), play.getByRole("slider", { name: "Batas kedua, geser" })];
+    const drag = async (from: number, to: number) => {
+      await first.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = (await first.boundingBox())!;
+      const at = (value: number) => x + 17 + ((value - 10000) / 20000) * (width - 34);
+      await page.mouse.move(at(from), y + height / 2);
+      await page.mouse.down();
+      await page.mouse.move(at(to), y + height / 2, { steps: 5 });
+      await page.mouse.up();
+    };
+    await drag(15000, 20000);
+    await expect(first).toHaveValue("20000");
+    await drag(20000, 25000);
+    await expect(second).toHaveValue("25000");
+    await drag(20000, 12000);
+    await expect(first).toHaveValue("12000");
+  });
+
+  test("3.5, susun polanya: kata yang ditemukan ditandai, letaknya menentukan siapa yang ikut", async ({ page }) => {
+    await page.goto("/belajar/3/5");
+    const play = page.getByRole("region", { name: "Susun polanya, lihat nama yang cocok" });
+    const joining = play.locator("[data-joins=true]");
+    await expect(joining).toHaveText([/^Kopi Susu/, /^Kopi Susu Gula Aren/]);
+    await expect(play.locator("mark")).toHaveCount(4);
+    await play.getByRole("button", { name: "di mana saja" }).click();
+    await expect(joining).toHaveCount(4);
+    await play.getByRole("button", { name: "di akhir" }).click();
+    await expect(joining).toHaveText([/^Donat Kopi/]);
+    await play.getByRole("button", { name: "Teh", exact: true }).click();
+    await expect(joining).toHaveCount(0);
+    await expect(play.getByRole("status")).toContainText("LIKE '%Teh'");
+    await expect(play.getByRole("status")).toContainText("Tidak ada nama yang diakhiri Teh.");
+    await expect(play.getByRole("listitem").filter({ hasText: "Teh Melati" })).toContainText("bukan di akhir");
+  });
+
+  for (const lesson of [1, 2, 3, 4, 5]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`3.${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
