@@ -22,6 +22,7 @@ export type EngineClientOptions = {
   seed: string;
   createWorker?: () => WorkerLike;
   queryTimeoutMs?: number;
+  /** Unduhannya sekitar 6 MB, dan internet user bisa pelan. */
   loadTimeoutMs?: number;
 };
 
@@ -29,7 +30,7 @@ const errors = {
   TIMEOUT: "Query dihentikan karena berjalan lebih dari 3 detik. Data dikembalikan ke titik simpan.",
   RESET: "Query dibatalkan karena data dikembalikan.",
   CRASH: "Database berhenti mendadak. Data dikembalikan ke titik simpan.",
-  ENGINE: "Database tidak bisa dimuat. Coba muat ulang halaman.",
+  ENGINE: "Periksa koneksi internetmu, lalu jalankan lagi.",
 } as const;
 
 type Code = keyof typeof errors;
@@ -49,7 +50,7 @@ function openSession(options: EngineClientOptions, onBroken: (code: Code) => voi
     settleReady = { resolve, reject };
   });
   ready.catch(() => {});
-  const loadTimer = setTimeout(() => onBroken("ENGINE"), options.loadTimeoutMs ?? 60_000);
+  const loadTimer = setTimeout(() => onBroken("ENGINE"), options.loadTimeoutMs ?? 180_000);
   let loaded = false;
 
   worker.onmessage = ({ data }) => {

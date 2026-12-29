@@ -31,7 +31,7 @@ test("soal, isi tabel, dan hasil yang diminta tampil tanpa memuat database", asy
   await expect(rows(page, "Hasil yang diminta")).toHaveCount(5);
   await expect(page.getByRole("button", { name: "Hasilmu" })).toBeDisabled();
   await page.waitForLoadState("networkidle");
-  expect(requests.filter((path) => /\.(wasm|data)$/.test(path))).toEqual([]);
+  expect(requests.filter((path) => /\.(wasm|data|gz)$/.test(path))).toEqual([]);
 });
 
 test("jawaban salah menunjuk baris yang hilang, lalu diperbaiki sampai benar", async ({ page }) => {

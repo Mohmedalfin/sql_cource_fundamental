@@ -465,7 +465,8 @@ dan parser tetap berjalan.
 **Ukuran:** total unduhan mesin sekitar 5,8 MB jika dikompresi. Database
 siap dalam sekitar 1,9 detik saat diuji dari komputer yang sama, belum
 termasuk waktu unduh. Muat hanya saat user mulai menulis, lalu simpan di
-cache. Pastikan hosting ikut mengompresi berkas .wasm dan .data.
+cache. Berkas .data dikompresi saat build. Pastikan hosting ikut
+mengompresi berkas .wasm.
 
 **Selisih versi:** PGlite 0.6.4 berisi PostgreSQL 19, sedangkan parser
 mengikuti PostgreSQL 18. Sintaks khusus versi 19 dianggap di luar

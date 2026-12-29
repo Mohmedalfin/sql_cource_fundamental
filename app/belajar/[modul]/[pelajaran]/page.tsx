@@ -63,8 +63,8 @@ export default async function Page(props: Props) {
           ))}
         </section>
       )}
-      <section className={styles.closing}>
-        <h2>{lesson.closing}</h2>
+      <section className={styles.closing} aria-labelledby="giliranmu">
+        <h2 id="giliranmu">{lesson.closing}</h2>
         <Link href={lessonPath(lesson.id, 1)} className={styles.start}>Kerjakan Soal 1</Link>
         <div className={styles.crowd} aria-hidden="true">
           {[3, 0, 2, 1].map((color) => (

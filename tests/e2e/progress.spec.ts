@@ -40,7 +40,7 @@ const remember = (page: Page, solved: number[]) =>
 for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]] as const) {
   test(`keempat soal sampai Selesai, dengan satu database: ${width} × ${height}`, async ({ page }) => {
     const downloads: string[] = [];
-    page.on("request", (request) => { if (/\.data$/.test(new URL(request.url()).pathname)) downloads.push(request.url()); });
+    page.on("request", (request) => { if (/\.data(\.gz)?$/.test(new URL(request.url()).pathname)) downloads.push(request.url()); });
     await page.setViewportSize({ width, height });
     await page.goto(`${lesson}/1`);
     const fits = async (state: string) => {

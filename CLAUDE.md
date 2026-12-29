@@ -78,6 +78,7 @@ docs/             PRD.md, plans/
 2. Baris pertama worker: `self.window = self`.
 3. PGlite dan parser dimuat dengan `await import(...)` setelah baris itu.
 4. `libpg-query.wasm` disalin ke `public/`, isinya dikirim ke `loadModule({ wasm })`.
+5. `pglite.data` dikompresi ke `public/pglite.data.gz`, dibuka di worker, dan dikirim sebagai `fsBundle`.
 
 ## Menambah jenis langkah
 

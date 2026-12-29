@@ -34,7 +34,7 @@ test("database belum dimuat sebelum user mulai menulis", async ({ page }) => {
   await page.waitForLoadState("networkidle");
 
   await expect(page.getByRole("status")).toHaveText("Database belum dimuat");
-  const engineFiles = () => downloads.filter((path) => /\.(wasm|data)$/.test(path));
+  const engineFiles = () => downloads.filter((path) => /\.(wasm|data|gz)$/.test(path));
   expect(engineFiles()).toEqual([]);
 
   // Pembanding: permintaan dari worker memang terpantau setelah user mulai menulis.

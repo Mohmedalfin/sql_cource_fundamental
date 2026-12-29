@@ -21,7 +21,7 @@ test("maju dengan keyboard sampai pesanan #1 menjadi tiga baris, tanpa memuat da
   await page.keyboard.press("ArrowLeft");
   await expect(page.getByRole("heading", { name: "Baca item_pesanan" })).toBeVisible();
   await expect(copies(page)).toHaveCount(0);
-  expect(requests.filter((item) => /\.(wasm|data)$/.test(item))).toEqual([]);
+  expect(requests.filter((item) => /\.(wasm|data|gz)$/.test(item))).toEqual([]);
 });
 
 test("tombol yang ditekan beruntun tidak ada yang hilang", async ({ page }) => {

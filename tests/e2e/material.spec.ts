@@ -17,7 +17,7 @@ test("dari landing page ke Materi, lalu ke Soal 1 dan kembali, tanpa memuat data
   await expect(page.getByRole("heading", { name: "Menu untuk promo" })).toBeVisible();
   await page.getByRole("link", { name: "Materi" }).click();
   await expect(page).toHaveURL(url);
-  expect(requests.filter((path) => /\.(wasm|data)$/.test(path))).toEqual([]);
+  expect(requests.filter((path) => /\.(wasm|data|gz)$/.test(path))).toEqual([]);
 });
 
 test("contohnya berputar sendiri: FROM, tiap baris di gerbang, lalu SELECT", async ({ page }) => {

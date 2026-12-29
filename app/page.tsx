@@ -44,8 +44,8 @@ export default function Home() {
 
       <DoubleTotalSection data={doubleTotal} />
 
-      <section className={styles.closing}>
-        <h2 className={styles.heading}>Barisnya sudah siap. Tinggal kamu.</h2>
+      <section className={styles.closing} aria-labelledby="ajakan">
+        <h2 id="ajakan" className={styles.heading}>Barisnya sudah siap. Tinggal kamu.</h2>
         <Link href={firstLesson} className={`${styles.primary} ${styles.sunny}`}>Mulai Belajar</Link>
         <WaitingRows />
       </section>

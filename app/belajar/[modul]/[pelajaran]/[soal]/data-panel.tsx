@@ -106,7 +106,7 @@ function Process({ check, table, moment, results }: { check: AnswerCheck; table:
         label="Hasilmu"
         view={stageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") })}
         counting={moment.step > 0}
-        ghosts={gaps.map((slot) => ({ slot, name: rowName(trace.result.columns, results[slot]!.cells, table) }))}
+        ghosts={gaps.map((slot) => ({ slot, name: rowName(trace.result.columns, results[slot]!.cells, table), cells: results[slot]!.cells }))}
         celebrates={solved}
         finish={solved && ended ? <Finish arrived={results.map((row) => row.color)} /> : undefined}
       />

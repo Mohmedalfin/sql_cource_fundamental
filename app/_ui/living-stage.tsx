@@ -19,7 +19,7 @@ type Props = {
   /** Kolamnya sudah dipakai, jadi yang terbuang bisa dihitung. */
   counting: boolean;
   /** Baris yang diminta tetapi tidak ada di hasil, dengan tempatnya. */
-  ghosts: { slot: number; name: string }[];
+  ghosts: { slot: number; name: string; cells: SqlValue[] }[];
   /** Jawabannya benar, jadi tempat perayaan disiapkan sejak langkah pertama. */
   celebrates: boolean;
   /** Pengganti kolam di langkah terakhir. */
@@ -30,7 +30,7 @@ export function LivingStage({ label, view, counting, ghosts, celebrates, finish 
   const { columns, rows, slots, pool, gate } = view;
   const inTable = rows.filter((row) => row.place === "table");
   const named = columns.map((name) => ({ name }));
-  const { template, minimum, numeric, tail } = columnTracks(named, rows.map(valuesOf).filter((cells) => cells.length > 0));
+  const { template, minimum, numeric, tail } = columnTracks(named, [...rows.map(valuesOf), ...ghosts.map((ghost) => ghost.cells)].filter((cells) => cells.length > 0));
   const used = Math.max(0, ...inTable.map((row) => row.slot + 1), ...ghosts.map((ghost) => ghost.slot + 1));
   const size = {
     "--tracks": template,

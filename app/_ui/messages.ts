@@ -68,6 +68,13 @@ const engineTitles: Record<string, string> = {
   ENGINE: "Database tidak bisa dimuat",
 };
 
+/** Tampil kalau unduhan databasenya terasa lama. */
+export const loadingMessage: Message = {
+  tone: "note",
+  title: "Menyiapkan database",
+  detail: "Ukurannya sekitar 6 MB dan cukup diunduh sekali. Query-mu langsung dijalankan setelah siap.",
+};
+
 export function explainError({ code, message }: QueryError): Message {
   if (engineTitles[code]) return { tone: "note", title: engineTitles[code], detail: message };
 

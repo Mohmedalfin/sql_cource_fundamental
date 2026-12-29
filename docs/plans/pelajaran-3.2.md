@@ -18,13 +18,26 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
   di `/belajar/3/2/1`.
 - [x] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
   sudah benar dan query terakhir disimpan di browser. Selesai di `/belajar/3/2/selesai`.
-- [ ] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
-  build produksi, semua tes. Setelah itu dicoba orang lain.
+- [x] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
+  internet pelan dan putus, build produksi, semua tes. Hasilnya di bawah.
+- [ ] **8. Dicoba orang lain.** Caranya di `uji-coba.md`. Butuh alamat yang bisa dibuka
+  dari ponsel penguji.
 
 Peta belajar dibuat saat pelajaran kedua ada. Landing page sudah dibuat lebih dulu atas
 permintaan pemilik proyek; tokoh barisnya di `app/_iso/` dipakai lagi di sini. Sampai
 Peta ada, tombol Mulai Belajar langsung membuka pelajaran 3.2. Tombol “Traktir kopi”
 dipasang setelah alamat donasinya ada.
+
+## Hasil pemeriksaan, 29 Des 2026
+
+- axe-core di enam halaman dan lima ukuran layar (390, 768, 1280, 1366, 1920), termasuk
+  jawaban salah, benar, kosong, dan error: tidak ada temuan tersisa.
+- Satu soal bisa diselesaikan hanya dengan keyboard, dan fokusnya selalu terlihat.
+- `pglite.data` 6,3 MB tidak dikompresi oleh `next start`, dan mungkin juga oleh hosting.
+  Sekarang dikompresi `scripts/copy-wasm.mjs` menjadi 2,1 MB dan dibuka di worker.
+- Unduhan yang lebih dari 1,5 detik dijelaskan di kotak penilaian. Batas memuat database
+  menjadi 3 menit, supaya cukup untuk internet pelan.
+- Yang dites hanya Chromium. Safari dan Firefox belum dicoba.
 
 ## Cara membuat panggungnya
 

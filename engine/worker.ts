@@ -19,7 +19,22 @@ const scope = self as unknown as {
 
 type Engine = { db: Database; parser: SqlParser };
 
+/** Isi awal PostgreSQL, dikompresi scripts/copy-wasm.mjs. Tanpa ini, PGlite mengunduh berkas aslinya sendiri. */
+async function fetchFiles(): Promise<Blob | undefined> {
+  if (typeof DecompressionStream === "undefined") return undefined;
+  const response = await fetch("/pglite.data.gz");
+  if (!response.ok) return undefined;
+  const file = await response.blob();
+  const [first, second] = new Uint8Array(await file.slice(0, 2).arrayBuffer());
+  // Ada server yang membuat browser membuka kompresinya lebih dulu.
+  if (first !== 0x1f || second !== 0x8b) return file;
+  return new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).blob();
+}
+
 async function load(seed: string): Promise<Engine> {
+  const files = fetchFiles();
+  // Kegagalannya ditangani saat ditunggu di bawah.
+  files.catch(() => {});
   const { PGlite: PGliteClass } = await import("@electric-sql/pglite");
   const { parse, scan, loadModule } = await import("libpg-query");
   const { deparse } = await import("pgsql-deparser");
@@ -28,7 +43,7 @@ async function load(seed: string): Promise<Engine> {
   if (!response.ok) throw new Error(`libpg-query.wasm: ${response.status}`);
   await loadModule({ wasm: new Uint8Array(await response.arrayBuffer()) });
 
-  const pg: PGlite = new PGliteClass();
+  const pg: PGlite = new PGliteClass({ fsBundle: await files });
   const db = createDatabase(pg);
   await db.exec(seed);
   return { db, parser: { parse, scan, deparse: (node) => deparse(node) } };

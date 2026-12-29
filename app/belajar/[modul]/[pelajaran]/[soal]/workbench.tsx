@@ -8,7 +8,7 @@ import type { Exercise } from "../../../../../content/schema";
 import type { CheckResult } from "../../../../../engine/client";
 import type { QueryResult } from "../../../../../engine/database";
 import { canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
-import { explainCheck, explainError } from "../../../../_ui/messages";
+import { explainCheck, explainError, loadingMessage } from "../../../../_ui/messages";
 import { nextStep, progress, solvedOf, useLessonProgress } from "../../../../_ui/progress";
 import { usePlayback } from "../../../../_ui/use-playback";
 import { CafeCat } from "../../../../_ui/scenery";
@@ -51,10 +51,18 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
   /** Penilaian menunggu prosesnya selesai diputar, atau user mulai melangkah sendiri. */
   const [told, setTold] = useState(false);
 
+  /** Unduhan yang cepat tidak perlu dijelaskan. */
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (busy !== "loading") return setSlow(false);
+    const timer = setTimeout(() => setSlow(true), 1500);
+    return () => clearTimeout(timer);
+  }, [busy]);
+
   // Di ponsel, penilaian yang muncul di bawah editor bisa berada di luar layar.
   useEffect(() => {
-    if (attempt && told) verdict.current?.scrollIntoView({ block: "nearest" });
-  }, [attempt, told]);
+    if (slow || (attempt && told)) verdict.current?.scrollIntoView({ block: "nearest" });
+  }, [slow, attempt, told]);
 
   // Database baru diunduh saat user mulai menulis. Kegagalannya muncul saat Jalankan.
   const prepare = () => void engine().ready().catch(() => {});
@@ -126,7 +134,7 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
     if (step >= 0 && step !== moment.step) goTo(step, false);
   };
 
-  const message = attempt && told && (attempt.result.ok
+  const message = slow ? loadingMessage : attempt && told && (attempt.result.ok
     ? explainCheck(attempt.result.check, attempt.sql, exercise)
     : explainError(attempt.result.error));
 
