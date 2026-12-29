@@ -32,8 +32,8 @@ export const Playground = ({ heading, intro, choices, query, meaning, children }
 /** Permukaan air di dasar panggung. */
 export const Water = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 800 86" preserveAspectRatio="none" aria-hidden="true">
-    <path d={wave(12)} fill="#66CDEB" fillOpacity=".82" />
-    <path d={wave(30)} fill="#46B6DA" fillOpacity=".75" />
+    <path d={wave(12)} fill="var(--world-water)" fillOpacity=".82" />
+    <path d={wave(30)} fill="var(--world-water-deep)" fillOpacity=".75" />
   </svg>
 );
 

@@ -7,7 +7,7 @@
 .rules, .rules > li { display: contents; list-style: none; }
 .rules > li > button {
   grid-column: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; padding: 11px 18px 13px; text-align: left; line-height: 1.4;
-  background: #fff; border: 2px solid var(--brand-ink); border-radius: 18px; box-shadow: 0 4px 0 var(--brand-ink); transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
+  background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 18px; box-shadow: 0 4px 0 var(--brand-line); transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
 }
 /* Tinggi tombolnya mengikuti isinya, supaya enam aturan pun muat di satu layar laptop. */
 .section[data-many] { grid-template-rows: auto repeat(var(--rules), auto); }
@@ -17,20 +17,20 @@
   .section[data-many] .rules > li > button { padding-block: 3px 6px; }
 }
 .rules button b { font-size: 20px; font-weight: 600; }
-.rules button span { color: #454b63; }
-.rules button code { --sign-back: #eaf0ff; padding-block: 0; }
-.rules button:hover { background: #fff6da; }
-.rules button[aria-expanded="true"] { background: #fff1c4; box-shadow: 0 1px 0 var(--brand-ink); transform: translateY(3px); }
-.rules button[aria-expanded="true"] code { --sign-back: #fff; }
+.rules button span { color: var(--brand-label); }
+.rules button code { --sign-back: var(--brand-blue-faint); padding-block: 0; }
+.rules button:hover { background: var(--brand-hover); }
+.rules button[aria-expanded="true"] { background: var(--brand-picked); box-shadow: 0 1px 0 var(--brand-line); transform: translateY(3px); }
+.rules button[aria-expanded="true"] code { --sign-back: var(--brand-surface); }
 
 .example {
   grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-width: 0; min-height: min(480px, 100svh - 100px); padding: 24px clamp(18px, 2.2vw, 32px) 20px;
-  background: linear-gradient(#7f9ff0, #7f9ff0) bottom / 100% 38px no-repeat, var(--brand-sky); border-radius: 28px;
+  background: linear-gradient(var(--sky-ground), var(--sky-ground)) bottom / 100% 38px no-repeat, var(--brand-sky); border-radius: 28px;
 }
 /* Contoh yang tertutup tetap menahan tingginya, supaya halaman tidak melonjak saat aturannya diganti. */
 .example[data-closed] { visibility: hidden; }
 .example[data-closed] [role="row"] { animation: none; }
-.query { align-self: flex-start; max-width: 100%; padding: 10px 18px 12px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-ink); font-size: 18px; line-height: 1.5; }
+.query { align-self: flex-start; max-width: 100%; padding: 10px 18px 12px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-line); font-size: 18px; line-height: 1.5; }
 .count { margin: 14px 0 6px; font-weight: 600; }
 /* Barisnya berdatangan setiap kali aturannya dibuka. */
 .example [role="row"] { animation: arrive 0.42s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
@@ -44,10 +44,10 @@
 .values li > span:first-child { display: block; margin-bottom: 14px; font-weight: 600; }
 .written { display: inline-flex; align-items: flex-start; gap: 5px; }
 .written[data-quoted="true"]::before, .written[data-quoted="true"]::after {
-  content: "'"; height: 44px; color: var(--brand-blue); font: 700 56px/56px var(--brand-title); animation: hop 1.6s ease-in-out infinite;
+  content: "'"; height: 44px; color: var(--brand-blue-ink); font: 700 56px/56px var(--brand-title); animation: hop 1.6s ease-in-out infinite;
 }
 .written[data-quoted="true"]::after { animation-delay: -0.8s; }
-.token { position: relative; height: 50px; padding: 7px 16px 0 66px; background: var(--row); border-radius: 14px; box-shadow: inset 0 -7px 0 var(--row-shade), inset 0 3px 0 rgb(255 255 255 / 0.4); font: 600 20px/1.5 var(--brand-code); }
+.token { position: relative; height: 50px; padding: 7px 16px 0 66px; background: var(--row); border-radius: 14px; box-shadow: inset 0 -7px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); font: 600 20px/1.5 var(--brand-code); }
 .token svg { left: 13px; top: -10px; }
 
 @media (min-width: 901px) and (max-height: 645px) {

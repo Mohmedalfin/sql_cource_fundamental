@@ -1,18 +1,18 @@
 /** Latar bagian atas dan barisan penutup landing page. */
 import { RowCharacter, rowStyles } from "../_iso/row-character";
+import { rowColors } from "../_iso/colors";
 import { Cloud } from "../_iso/shapes";
-import { rowColors } from "../_iso/space";
 import { Mountain, sceneryStyles } from "../_ui/scenery";
 import styles from "./landing.module.css";
 
 export const Sky = () => (
   <svg className={styles.sky} viewBox="0 0 1440 860" width="1440" height="860" aria-hidden="true">
-    <circle cx="566" cy="630" r="78" fill="#FFB81C" />
+    <circle cx="566" cy="630" r="78" fill="var(--sky-sun)" />
     <Mountain x={168} y={524} />
-    <path d="M-900 780V740C-500 690-200 700 60 712S420 750 700 728s560 20 800 4 600-30 900 10v60z" fill="#93B1F8" />
-    <rect x="-900" y="763" width="3300" height="600" fill="#7F9FF0" />
+    <path d="M-900 780V740C-500 690-200 700 60 712S420 750 700 728s560 20 800 4 600-30 900 10v60z" fill="var(--sky-hill)" />
+    <rect x="-900" y="763" width="3300" height="600" fill="var(--sky-ground)" />
     <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={505} y={262} scale={0.6} />
-    <Cloud className={`${sceneryStyles.cloud} ${sceneryStyles.slowCloud} ${styles.cloud}`} x={1310} y={330} scale={0.55} fill="#E6EEFF" />
+    <Cloud className={`${sceneryStyles.cloud} ${sceneryStyles.slowCloud} ${styles.cloud}`} x={1310} y={330} scale={0.55} fill="var(--sky-cloud-soft)" />
   </svg>
 );
 

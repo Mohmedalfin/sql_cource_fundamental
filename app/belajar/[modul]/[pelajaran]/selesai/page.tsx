@@ -47,7 +47,7 @@ export default async function Page(props: Props) {
       </div>
       <div className={styles.after}>
         {next ? (
-          <section className={styles.next} style={{ background: "#FFF0B8" }} aria-label="Pelajaran berikutnya">
+          <section className={styles.next} style={{ background: "var(--brand-tile-yellow)" }} aria-label="Pelajaran berikutnya">
             <div className={styles.art}><IslandArt id={next.id} awake={next.exercises > 0} whole /></div>
             <div className={styles.words}>
               <p className={styles.command}>{next.id}{next.exercises === 0 && <span>Segera</span>}</p>

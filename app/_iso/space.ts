@@ -26,22 +26,3 @@ export function createSpace(unit: number, originX = 0, originY = 0) {
     onFront: (point: Point) => `matrix(${COS} ${-SIN} 0 1 ${at(point).join(" ")})`,
   };
 }
-
-/** Warna yang sama, lebih gelap untuk sisi yang tidak kena cahaya. */
-export function shade(color: string, factor: number): string {
-  const channels = [1, 3, 5].map((start) => Math.round(parseInt(color.slice(start, start + 2), 16) * factor));
-  return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
-}
-
-export const INK = "#1D2033";
-
-/** Warna tiap menu, sama di semua layar. */
-export const rowColors = {
-  orange: "#F7A072",
-  green: "#8FD694",
-  yellow: "#FFC83D",
-  purple: "#B79CF2",
-  pink: "#F9A8C5",
-  teal: "#6FD0DC",
-};
-export type RowColor = keyof typeof rowColors;

@@ -4,14 +4,14 @@
 import type { ReactNode } from "react";
 import { formatValue } from "../../stage/read";
 import { ROW_WIDTH, RowCharacter, rowStyles } from "../_iso/row-character";
-import { Box, Cloud, Island, land, Pool, Slot, Tree } from "../_iso/shapes";
-import { COS, INK, SIN, type Point } from "../_iso/space";
+import { INK, lampColors, land, WHITE } from "../_iso/colors";
+import { Box, Cloud, Island, Pool, Slot, Tree } from "../_iso/shapes";
+import { COS, SIN, type Point } from "../_iso/space";
 import type { MenuRow } from "./data";
 import { rowPosition, type ParadeFrame, type Place, type World } from "./filter";
 import { sceneryStyles } from "../_ui/scenery";
 import styles from "./landing.module.css";
 
-const lampColors = { wait: "#FFC02E", result: "#4FD08A", pool: "#FF7A5C" };
 const order: Record<Place, number> = { table: 10, gate: 16, result: 40, pool: 50 };
 
 type Props = { world: World; menu: MenuRow[]; frame: ParadeFrame; rest: Place[]; condition: string; className?: string };
@@ -34,14 +34,14 @@ export function FilterWorld({ world, menu, frame, rest, condition, className = "
           textAnchor="middle"
           className={styles.code}
           fontSize={(labels ? 0.44 : 0.5) * u}
-          fill="#FFFFFF"
+          fill={WHITE}
         >
           {labels ? condition : "WHERE"}
         </text>
         <g transform={`translate(${space.at([world.gate + 0.27, L / 2, 4.15]).join(" ")}) scale(${u})`}>
           <rect x={-0.42} y={-0.1} width={0.84} height={0.36} rx={0.1} fill={INK} />
           <circle cy={-0.3} r={0.36} fill={lampColors[frame.lamp]} stroke={INK} strokeWidth={0.1} />
-          <circle cx={-0.12} cy={-0.42} r={0.09} fill="#FFFFFF" opacity={0.8} />
+          <circle cx={-0.12} cy={-0.42} r={0.09} fill={WHITE} opacity={0.8} />
         </g>
       </Layer>
 
@@ -124,7 +124,7 @@ function Ground({ world }: { world: World }) {
       {[1, 2, 3, 4, 5, 6].map((plank) => {
         const x = bridge.from + (bridge.width * plank) / 7;
         const ends: Point[] = [[x, 0.35, -0.1], [x, L - 0.35, -0.1]];
-        return <polyline key={plank} points={space.points(ends)} stroke="#C9D3EE" strokeWidth={u * 0.06} />;
+        return <polyline key={plank} points={space.points(ends)} stroke={land.bridge[1]} strokeWidth={u * 0.06} />;
       })}
       <Island space={space} at={[result, -0.45]} size={[end - result - 0.05, L + 0.9]} />
       {[0.3, result + 0.35].flatMap((start) =>

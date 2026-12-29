@@ -1,9 +1,9 @@
 /* Landing page. Batas lebar 1241 px untuk bagian atas, 1001 px untuk bagian lain. */
 .page {
-  font-family: var(--brand-body); color: var(--brand-ink); background: #fff;
+  font-family: var(--brand-body); color: var(--brand-ink); background: var(--brand-page);
   font-size: 17px; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
-.page :focus-visible { outline: 3px solid #ffb81c; outline-offset: 3px; }
+.page :focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 3px; }
 .page p { text-wrap: pretty; }
 .code { font-family: var(--brand-code); font-variant-ligatures: none; font-weight: 600; white-space: pre; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -14,12 +14,12 @@
 .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
 .primary {
   display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px 3px;
-  border-radius: 14px; background: var(--brand-blue); color: #fff; box-shadow: inset 0 -4px 0 var(--brand-blue-deep);
+  border-radius: 14px; background: var(--brand-blue); color: var(--brand-on-blue); box-shadow: inset 0 -4px 0 var(--brand-blue-deep);
   font-size: 19px; font-weight: 600;
 }
-.primary:hover { background: #1c45c2; }
-.sunny { background: var(--brand-sun); color: var(--brand-ink); box-shadow: inset 0 -4px 0 var(--brand-sun-deep); }
-.sunny:hover { background: #ffd566; }
+.primary:hover { background: var(--brand-blue-hover); }
+.sunny { background: var(--brand-sun); color: var(--brand-on-bright); box-shadow: inset 0 -4px 0 var(--brand-sun-deep); }
+.sunny:hover { background: var(--brand-sun-hover); }
 
 /* Bagian atas */
 .hero {
@@ -42,18 +42,18 @@
 .cat { display: none; }
 
 .queryCard {
-  padding: 14px 16px; margin-bottom: 6px; background: #fff;
-  border: 2px solid var(--brand-ink); border-radius: 20px; box-shadow: 0 5px 0 var(--brand-ink);
+  padding: 14px 16px; margin-bottom: 6px; background: var(--brand-surface);
+  border: 2px solid var(--brand-line); border-radius: 20px; box-shadow: 0 5px 0 var(--brand-line);
 }
 .query { font-family: var(--brand-code); font-variant-ligatures: none; font-size: 15.5px; line-height: 1.6; white-space: nowrap; }
-.query b { color: var(--brand-blue); font-weight: 600; }
+.query b { color: var(--brand-blue-ink); font-weight: 600; }
 .where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
 .stepper { display: flex; align-items: center; border-radius: 12px; background: var(--brand-blue-faint); }
 .amount { width: 62px; text-align: center; font-weight: 600; }
 .key { min-width: 44px; height: 44px; border-radius: 12px; background: var(--brand-blue-soft); font-size: 18px; font-weight: 600; }
-.key:hover { background: #c3d3ff; }
-.key:disabled { color: #8c93ab; background: var(--brand-blue-faint); }
-.hint { margin-top: 10px; font-size: 16px; line-height: 1.4; color: #545a73; }
+.key:hover { background: var(--brand-blue-touched); }
+.key:disabled { color: var(--brand-off); background: var(--brand-blue-faint); }
+.hint { margin-top: 10px; font-size: 16px; line-height: 1.4; color: var(--brand-muted); }
 
 .scene { position: relative; }
 .wideOnly { display: none; }
@@ -67,7 +67,7 @@
 .sprite { position: absolute; max-width: none; overflow: visible; }
 .pill {
   position: absolute; z-index: 60; transform: translate(-50%, -50%); padding: 3px 9px; white-space: nowrap;
-  background: #fff; border: 2px solid var(--brand-ink); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-ink);
+  background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-line);
   font-size: 14px; font-weight: 600;
 }
 
@@ -122,10 +122,10 @@
 a.card:hover .tile svg { transform: translateY(-6px) scale(1.04); }
 a.card:hover .cardTitle { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 .start, .soon { position: absolute; left: 16px; top: 16px; padding: 5px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; }
-.start { background: var(--brand-ink); color: #fff; }
-.soon { background: #fff; color: var(--brand-muted); }
+.start { background: var(--brand-solid); color: var(--brand-on-solid); }
+.soon { background: var(--brand-surface); color: var(--brand-muted); }
 .cardText { display: flex; flex-direction: column; gap: 4px; }
-.command { font-family: var(--brand-code); font-size: 15px; font-weight: 600; color: var(--brand-blue); }
+.command { font-family: var(--brand-code); font-size: 15px; font-weight: 600; color: var(--brand-blue-ink); }
 .cardTitle { font-size: 25px; letter-spacing: -0.015em; }
 .summary { color: var(--brand-muted); }
 
@@ -135,22 +135,22 @@ a.card:hover .cardTitle { text-decoration: underline; text-underline-offset: 4px
 .doubleText { display: flex; flex-direction: column; gap: 20px; max-width: 560px; }
 .lead { font-size: 19px; }
 .storyCard {
-  display: flex; flex-direction: column; gap: 14px; margin-top: 6px; padding: 16px 16px 20px; background: #fff;
-  border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink);
+  display: flex; flex-direction: column; gap: 14px; margin-top: 6px; padding: 16px 16px 20px; background: var(--brand-surface);
+  border: 2px solid var(--brand-line); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-line);
 }
 .track { position: relative; margin: 0 -8px; }
 .track ol { position: relative; display: flex; justify-content: space-between; }
-.rail { position: absolute; left: 32px; right: 32px; top: 13px; height: 4px; border-radius: 2px; background: #dce3f5; }
-.rail div { height: 4px; border-radius: 2px; background: var(--brand-ink); transition: width 0.6s; }
+.rail { position: absolute; left: 32px; right: 32px; top: 13px; height: 4px; border-radius: 2px; background: var(--brand-line-soft); }
+.rail div { height: 4px; border-radius: 2px; background: var(--brand-solid); transition: width 0.6s; }
 .track button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; min-height: 50px; padding-top: 4px; font-family: var(--brand-code); font-size: 15px; font-weight: 500; }
-.track button span { width: 22px; height: 22px; border: 4px solid var(--brand-ink); border-radius: 11px; background: #fff; transition: background-color 0.3s; }
-.track button[data-past] span { background: var(--brand-ink); }
+.track button span { width: 22px; height: 22px; border: 4px solid var(--brand-line); border-radius: 11px; background: var(--brand-surface); transition: background-color 0.3s; }
+.track button[data-past] span { background: var(--brand-solid); }
 .track button[aria-current] { font-weight: 700; }
 .track button[aria-current] span { border-color: var(--brand-blue); background: var(--brand-blue); }
 .story { min-height: 81px; font-size: 18px; }
 .story mark { padding: 1px 7px; border-radius: 7px; background: var(--brand-bad-soft); color: var(--brand-bad); font-weight: 600; }
-.replay { align-self: flex-start; min-height: 46px; padding: 0 18px 3px; border: 2px solid var(--brand-ink); border-radius: 14px; background: #fff; box-shadow: 0 3px 0 var(--brand-ink); font-size: 16px; font-weight: 600; }
-.replay:hover { background: #ffdc85; }
+.replay { align-self: flex-start; min-height: 46px; padding: 0 18px 3px; border: 2px solid var(--brand-line); border-radius: 14px; background: var(--brand-surface); box-shadow: 0 3px 0 var(--brand-line); font-size: 16px; font-weight: 600; }
+.replay:hover { background: var(--brand-mark); }
 .doubleScene { max-width: 640px; }
 .doubleSvg { width: 100%; overflow: visible; }
 
@@ -164,7 +164,7 @@ a.card:hover .cardTitle { text-decoration: underline; text-underline-offset: 4px
 .should { transition: opacity 0.4s; }
 
 /* Penutup */
-.closing { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 84px 20px 0; background: var(--brand-blue); color: #fff; text-align: center; }
+.closing { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 84px 20px 0; background: var(--brand-closing); color: var(--brand-on-blue); text-align: center; }
 .closing .heading { max-width: 720px; }
 .waiting { width: 100%; max-width: 800px; margin-top: 20px; }
 

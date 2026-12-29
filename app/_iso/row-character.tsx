@@ -2,7 +2,8 @@
 import type { ReactNode } from "react";
 import styles from "./row-character.module.css";
 import { Box, Face, slab } from "./shapes";
-import { createSpace, INK } from "./space";
+import { INK, WHITE } from "./colors";
+import { createSpace } from "./space";
 
 export const ROW_WIDTH = 0.95;
 export const ROW_HEIGHT = 0.72;
@@ -43,8 +44,8 @@ export function RowCharacter({ unit: u, length, color, name, price, legs = false
         <Shine unit={u} length={length} z={top} />
         <g transform={`${space.onFront([ROW_WIDTH, length, top])} scale(${u})`}>
           <path d={mood === "sad" ? "M.66 .5q.2 -.26 .4 0" : "M.66 .34q.2 .26 .4 0"} fill="none" stroke={INK} strokeWidth={0.075} strokeLinecap="round" />
-          <ellipse cx={0.24} cy={0.36} rx={0.15} ry={0.09} fill="#FFFFFF" opacity={0.55} />
-          <ellipse cx={1.48} cy={0.36} rx={0.15} ry={0.09} fill="#FFFFFF" opacity={0.55} />
+          <ellipse cx={0.24} cy={0.36} rx={0.15} ry={0.09} fill={WHITE} opacity={0.55} />
+          <ellipse cx={1.48} cy={0.36} rx={0.15} ry={0.09} fill={WHITE} opacity={0.55} />
         </g>
         {name && <TopText unit={u} y={length - 1.57} z={top} size={0.345}>{name}</TopText>}
         {price && (
@@ -66,7 +67,7 @@ export function RowCharacter({ unit: u, length, color, name, price, legs = false
 
 /** Garis cahaya di tepi atas balok. */
 export const Shine = ({ unit, length, z }: { unit: number; length: number; z: number }) => (
-  <Face space={createSpace(unit)} radius={0} fill="#FFFFFF" opacity={0.45} points={slab(0.1, 0.1, z, 0.1, length - 0.2)} />
+  <Face space={createSpace(unit)} radius={0} fill={WHITE} opacity={0.45} points={slab(0.1, 0.1, z, 0.1, length - 0.2)} />
 );
 
 type TopTextProps = {
@@ -90,9 +91,9 @@ export const TopText = ({ unit, y, z, size, baseline = 0.62, align = "start", we
 
 export const Eye = ({ at: [x, y], radius: r, look = 1 }: { at: [number, number]; radius: number; look?: 1 | -1 }) => (
   <g transform={`translate(${x} ${y}) scale(${r})`}>
-    <circle cy={-0.7} r={1} fill="#FFFFFF" />
+    <circle cy={-0.7} r={1} fill={WHITE} />
     <circle cx={look * 0.24} cy={-0.53} r={0.52} fill={INK} />
-    <circle cx={look * 0.24 + 0.17} cy={-0.78} r={0.17} fill="#FFFFFF" />
+    <circle cx={look * 0.24 + 0.17} cy={-0.78} r={0.17} fill={WHITE} />
   </g>
 );
 
@@ -107,7 +108,7 @@ function Glasses({ eyes, radius: r, on }: { eyes: [number, number][]; radius: nu
       {eyes.map(([x, y]) => (
         <g key={x} transform={`translate(${x} ${y}) scale(${r})`}>
           <rect x={-1.02} y={-0.65} width={2.04} height={1.45} rx={0.55} transform="translate(0 -.7) skewY(-12)" fill={INK} />
-          <path d="M-.5 -.7l.5 -.45" stroke="#FFFFFF" strokeWidth={0.22} strokeLinecap="round" opacity={0.8} />
+          <path d="M-.5 -.7l.5 -.45" stroke={WHITE} strokeWidth={0.22} strokeLinecap="round" opacity={0.8} />
         </g>
       ))}
       <path d={`M${near[0]} ${near[1] - r * 0.95}L${far[0]} ${far[1] - r * 0.95}`} stroke={INK} strokeWidth={r * 0.35} />

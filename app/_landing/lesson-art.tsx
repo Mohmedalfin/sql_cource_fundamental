@@ -2,8 +2,9 @@
 import type { ReactNode } from "react";
 import { ART_UNIT as U, ArtRow as Row } from "../_iso/art-row";
 import { rowStyles } from "../_iso/row-character";
-import { Box, Island, land, Slot } from "../_iso/shapes";
-import { createSpace, rowColors } from "../_iso/space";
+import { land, orderColors, rowColors, WHITE } from "../_iso/colors";
+import { Box, Island, Slot } from "../_iso/shapes";
+import { createSpace } from "../_iso/space";
 import styles from "./landing.module.css";
 
 function CreateTable() {
@@ -29,7 +30,7 @@ function Where() {
       <Row space={space} at={[1.15, 0]} color={rowColors.purple} text="15.000" />
       <Box space={space} at={[2.3, 3.9, 0]} size={[0.5, 0.5, 2.6]} colors={land.gate} radius={3} />
       <Box space={space} at={[2.25, -0.85, 2.5]} size={[0.6, 5.35, 0.8]} colors={land.gateTop} radius={3} />
-      <text transform={space.onFront([2.88, 4.5, 3.3])} x={72} y={16} textAnchor="middle" className={styles.code} fontSize={17} fill="#FFFFFF">WHERE</text>
+      <text transform={space.onFront([2.88, 4.5, 3.3])} x={72} y={16} textAnchor="middle" className={styles.code} fontSize={17} fill={WHITE}>WHERE</text>
       <Row space={space} at={[3.7, 0]} color={rowColors.green} text="30.000" />
       <Row space={space} at={[5.1, 0]} color={rowColors.yellow} text="25.000" legs motion={rowStyles.trotting} />
     </>
@@ -80,7 +81,7 @@ function DoubledRows() {
     <>
       <Island space={space} at={[-0.4, -0.4]} size={[5.8, 4.4]} depth={0.6} />
       {[0, 1, 2].map((copy) => (
-        <Row key={copy} space={space} at={[0.1 + copy * 1.7, 0]} color={copy ? "#FF9C8F" : "#A9C2FC"} text="75.000" />
+        <Row key={copy} space={space} at={[0.1 + copy * 1.7, 0]} color={copy ? orderColors.copy : orderColors.first} text="75.000" />
       ))}
     </>
   );
@@ -94,19 +95,19 @@ function Cte() {
       <Row space={space} at={[0, 0]} color={rowColors.purple} text="1 menu" />
       <Row space={space} at={[1.2, 0]} color={rowColors.pink} text="2 menu" />
       <Box space={space} at={[2.5, -0.2, 0]} size={[1.6, 4, 2.1]} colors={land.gate} />
-      <text transform={space.onFront([4.1, 3.8, 2.1])} x={54} y={36} textAnchor="middle" className={styles.code} fontSize={22} fill="#FFFFFF">WITH</text>
+      <text transform={space.onFront([4.1, 3.8, 2.1])} x={54} y={36} textAnchor="middle" className={styles.code} fontSize={22} fill={WHITE}>WITH</text>
       <Row space={space} at={[5, 0]} color={rowColors.yellow} text="3 menu" legs motion={rowStyles.trotting} />
     </>
   );
 }
 
 const art: Record<string, { background: string; viewBox: string; drawing: ReactNode }> = {
-  "1.2": { background: "#CFE0FF", viewBox: "41.2 26.4 330 214.5", drawing: <CreateTable /> },
-  "3": { background: "#FFD9C7", viewBox: "-15.4 -25.2 440.3 286.2", drawing: <Where /> },
-  "5.2": { background: "#FFF0B8", viewBox: "-30 17.5 411.4 267.4", drawing: <GroupBy /> },
-  "6.2": { background: "#FFD3E2", viewBox: "-27.7 14.8 391.6 254.5", drawing: <InnerJoin /> },
-  "6.5": { background: "#D5F0E0", viewBox: "34.8 34.9 331.1 215.2", drawing: <DoubledRows /> },
-  "8.3": { background: "#DDD3FF", viewBox: "-3.7 25.3 363.5 236.3", drawing: <Cte /> },
+  "1.2": { background: "var(--brand-tile-blue)", viewBox: "41.2 26.4 330 214.5", drawing: <CreateTable /> },
+  "3": { background: "var(--brand-tile-peach)", viewBox: "-15.4 -25.2 440.3 286.2", drawing: <Where /> },
+  "5.2": { background: "var(--brand-tile-yellow)", viewBox: "-30 17.5 411.4 267.4", drawing: <GroupBy /> },
+  "6.2": { background: "var(--brand-tile-pink)", viewBox: "-27.7 14.8 391.6 254.5", drawing: <InnerJoin /> },
+  "6.5": { background: "var(--brand-tile-green)", viewBox: "34.8 34.9 331.1 215.2", drawing: <DoubledRows /> },
+  "8.3": { background: "var(--brand-tile-violet)", viewBox: "-3.7 25.3 363.5 236.3", drawing: <Cte /> },
 };
 
 export const artBackground = (id: string) => art[id]!.background;

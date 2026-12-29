@@ -5,8 +5,9 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { lessonPath } from "../../../../../content/paths";
 import { RowCharacter, rowStyles } from "../../../../_iso/row-character";
+import { INK, quietColors } from "../../../../_iso/colors";
 import { Island } from "../../../../_iso/shapes";
-import { createSpace, INK } from "../../../../_iso/space";
+import { createSpace } from "../../../../_iso/space";
 import { paletteColor } from "../../../../_ui/living-table";
 import { solvedOf, useLessonProgress } from "../../../../_ui/progress";
 import { Confetti, Flag } from "../celebration";
@@ -17,7 +18,6 @@ import styles from "./finish.module.css";
 
 const list = new Intl.ListFormat("id");
 const colorOrder = [3, 0, 2, 1];
-const ASLEEP = "#B9C6EA";
 
 type Props = { lesson: LessonInfo; heading: string; recap: string[] };
 
@@ -57,7 +57,7 @@ function Stand({ numbers, solved }: { numbers: number[]; solved: number[] }) {
         return (
           <g key={number} transform={`translate(${space.at([0.05 + index * STRIDE, 0]).join(" ")})`} fill={INK}>
             <g className={awake ? `${rowStyles.trotting} ${styles.jumping}` : undefined} style={{ "--delay": `${index * -0.13}s` } as CSSProperties}>
-              <RowCharacter unit={44} length={4.8} color={awake ? paletteColor(colorOrder[index % 4]!) : ASLEEP} price={`Soal ${number}`} mood={awake ? "happy" : "asleep"} legs />
+              <RowCharacter unit={44} length={4.8} color={awake ? paletteColor(colorOrder[index % 4]!) : quietColors.asleepOnIsland} price={`Soal ${number}`} mood={awake ? "happy" : "asleep"} legs />
             </g>
           </g>
         );

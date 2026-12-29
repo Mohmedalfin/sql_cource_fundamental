@@ -1,6 +1,6 @@
-.opener { min-height: 26px; color: var(--brand-blue); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.note { width: min(620px, 53vw); max-width: none; max-height: calc(100svh - 24px); margin: auto max(clamp(16px, 2.6vw, 38px), 50vw - 802px) auto auto; padding: 0; overflow: auto; background: #fff; color: var(--brand-ink); border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
-.note::backdrop { background: rgb(23 26 45 / 0.28); }
+.opener { min-height: 26px; color: var(--brand-blue-ink); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.note { width: min(620px, 53vw); max-width: none; max-height: calc(100svh - 24px); margin: auto max(clamp(16px, 2.6vw, 38px), 50vw - 802px) auto auto; padding: 0; overflow: auto; background: var(--brand-surface); color: var(--brand-ink); border: 2px solid var(--brand-line); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-line); }
+.note::backdrop { background: var(--brand-veil); }
 .inside { --clue-height: clamp(41px, 6.6svh, 52px); padding: 14px 22px 12px; }
 .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 .head h2 { font-size: 27px; }

@@ -1,7 +1,7 @@
 /** Garis akhir di bawah tabel: benderanya menunggu, lalu baris yang benar berkumpul di sana. */
 import type { CSSProperties } from "react";
 import { RowCharacter, rowStyles } from "../../../../_iso/row-character";
-import { INK } from "../../../../_iso/space";
+import { INK } from "../../../../_iso/colors";
 import { paletteColor } from "../../../../_ui/living-table";
 import { Confetti, Flag } from "../celebration";
 import styles from "./exercise.module.css";

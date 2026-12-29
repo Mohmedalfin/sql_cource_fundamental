@@ -1,18 +1,18 @@
 /** Bendera dan kertas warna-warni untuk jawaban benar dan layar Selesai. */
 import type { CSSProperties } from "react";
-import { INK, rowColors } from "../../../_iso/space";
+import { BLUE, INK, rowColors, WHITE } from "../../../_iso/colors";
 import styles from "./celebration.module.css";
 
 /** Tiangnya berdiri di x = 10, dari y = 4 sampai 195. */
 export const Flag = () => (
   <>
     <rect x="6" y="4" width="8" height="191" rx="4" fill={INK} />
-    <path d="M14 10q32-14 60 0t60 0v62q-32 14-60 0t-60 0z" fill="#2450D8" />
-    <path d="m58 42 12 13 24-27" fill="none" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M14 10q32-14 60 0t60 0v62q-32 14-60 0t-60 0z" fill={BLUE} />
+    <path d="m58 42 12 13 24-27" fill="none" stroke={WHITE} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
   </>
 );
 
-const colors = [...Object.values(rowColors), "#2450D8", "#FFFFFF"];
+const colors = [...Object.values(rowColors), BLUE, WHITE];
 /** Letaknya tetap, supaya server dan browser menggambar hal yang sama. */
 const pieces = Array.from({ length: 34 }, (_, index) => ({
   left: `${(index * 37) % 98}%`,

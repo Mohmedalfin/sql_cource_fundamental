@@ -1,5 +1,6 @@
 /** Bentuk dasar dunia isometrik: balok, pulau, pohon, awan, kolam. */
-import { INK, shade, type Point, type Space } from "./space";
+import { INK, land, shade, SLOT, treeColors } from "./colors";
+import type { Point, Space } from "./space";
 
 type FaceProps = { space: Space; points: Point[]; fill: string; radius?: number; opacity?: number };
 
@@ -39,16 +40,6 @@ export function Box({ space, at: [x, y, z], size: [w, d, h], colors, radius }: B
   );
 }
 
-export const land = {
-  sand: ["#FFE08A", "#F2B53C", "#DB9722"],
-  white: ["#FFFFFF", "#C3CFF2", "#A5B5E6"],
-  bridge: ["#FFFFFF", "#C9D3EE", "#AEBBE0"],
-  green: ["#C9F0D8", "#86D3A5", "#63B585"],
-  violet: ["#E3D9FF", "#B7A2F2", "#957CDD"],
-  gate: ["#4C74F0", "#2450D8", "#173AA8"],
-  gateTop: ["#6C8FF7", "#2450D8", "#173AA8"],
-} satisfies Record<string, [string, string, string]>;
-
 type IslandProps = { space: Space; at: [number, number]; size: [number, number]; depth?: number; colors?: BoxProps["colors"] };
 
 export const Island = ({ space, at: [x, y], size: [w, d], depth = 1, colors = land.sand }: IslandProps) => (
@@ -57,7 +48,7 @@ export const Island = ({ space, at: [x, y], size: [w, d], depth = 1, colors = la
 
 /** Tempat satu baris di pulau tabel. */
 export const Slot = ({ space, x, y, length }: { space: Space; x: number; y: number; length: number }) => (
-  <Face space={space} radius={space.unit * 0.12} fill="#F3C95A" points={slab(x, y, 0, 0.95, length)} />
+  <Face space={space} radius={space.unit * 0.12} fill={SLOT} points={slab(x, y, 0, 0.95, length)} />
 );
 
 export function Tree({ space, x, y, scale = 1 }: { space: Space; x: number; y: number; scale?: number }) {
@@ -65,16 +56,16 @@ export function Tree({ space, x, y, scale = 1 }: { space: Space; x: number; y: n
   return (
     <g transform={`translate(${space.at([x, y]).join(" ")})`}>
       <ellipse rx={u * 0.4} ry={u * 0.16} fill={INK} opacity={0.16} />
-      <rect x={-u * 0.07} y={-u * 0.6} width={u * 0.14} height={u * 0.6} rx={u * 0.05} fill="#8A4B2A" />
-      <circle cy={-u * 0.95} r={u * 0.5} fill="#2E9E63" />
-      <circle cx={-u * 0.13} cy={-u * 1.1} r={u * 0.3} fill="#58C086" />
+      <rect x={-u * 0.07} y={-u * 0.6} width={u * 0.14} height={u * 0.6} rx={u * 0.05} fill={treeColors.trunk} />
+      <circle cy={-u * 0.95} r={u * 0.5} fill={treeColors.leaf} />
+      <circle cx={-u * 0.13} cy={-u * 1.1} r={u * 0.3} fill={treeColors.light} />
     </g>
   );
 }
 
 type CloudProps = { x: number; y: number; scale: number; fill?: string; className?: string };
 
-export const Cloud = ({ x, y, scale, fill = "#FFFFFF", className }: CloudProps) => (
+export const Cloud = ({ x, y, scale, fill = "var(--sky-cloud)", className }: CloudProps) => (
   <g className={className}>
     <path
       transform={`translate(${x} ${y}) scale(${scale})`}
@@ -93,18 +84,18 @@ export function Pool({ space, at: [x, y], size: [w, d] }: { space: Space; at: [n
   const ripples = [[0.12, 0.2], [0.9, 0.75], [0.2, 0.9]].map(([a, b]) => space.at([x + w * a!, y + d * b!]));
   return (
     <>
-      {layer(-0.95, "#C4482A")}
-      {layer(-0.55, "#FFFFFF")}
-      {layer(-0.3, "#E25C33")}
-      {layer(0, "#F9835C")}
-      {layer(0, "#2F9FCB", u * 0.35)}
-      <g transform={`translate(0 ${u * 0.16})`}>{layer(0, "#66CDEB", u * 0.16)}</g>
+      {layer(-0.95, "var(--world-rim-deep)")}
+      {layer(-0.55, "var(--world-rim-stripe)")}
+      {layer(-0.3, "var(--world-rim-shade)")}
+      {layer(0, "var(--world-rim)")}
+      {layer(0, "var(--world-water-edge)", u * 0.35)}
+      <g transform={`translate(0 ${u * 0.16})`}>{layer(0, "var(--world-water)", u * 0.16)}</g>
       {ripples.map(([cx, cy]) => (
         <path
           key={cx}
           d={`M${cx - u * 0.4} ${cy}q${u * 0.2} ${-u * 0.12} ${u * 0.4} 0t${u * 0.4} 0`}
           fill="none"
-          stroke="#FFFFFF"
+          stroke="var(--world-rim-stripe)"
           strokeWidth={u * 0.07}
           strokeLinecap="round"
           opacity={0.8}

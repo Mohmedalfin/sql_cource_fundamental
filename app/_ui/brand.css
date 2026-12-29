@@ -1,4 +1,5 @@
-/* Huruf dan warna desain "tokoh baris". Dipakai landing page dan layar soal. */
+/* Huruf dan warna desain "tokoh baris". Semua warna ada di berkas ini, kecuali warna tokoh baris
+   dan pulau yang sisi gelapnya dihitung: _iso/colors.ts. tests/app/colors.test.ts menjaganya. */
 @import "@fontsource-variable/figtree/wght.css";
 @import "@fontsource-variable/gabarito/wght.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
@@ -8,15 +9,109 @@
   --brand-title: "Gabarito Variable", "Trebuchet MS", sans-serif;
   --brand-code: "JetBrains Mono Variable", Menlo, monospace;
 
+  /* Tiap nama menyebut perannya, bukan warnanya: yang nilainya sama belum tentu berubah bersama. */
+
+  /* Tulisan */
   --brand-ink: #1d2033;
+  --brand-label: #454b63;
   --brand-muted: #565b6e;
-  --brand-blue: #2450d8;
-  --brand-blue-deep: #173aa8;
+  --brand-faint: #666b7e;
+  --brand-off: #8c93ab;
+  --brand-calm: #3b4467;
+  --brand-calm-soft: #4b5580;
+  --brand-blue-ink: #2450d8;
+  --brand-sign: #1b3fb5;
+  --brand-number: #8a4300;
+  --brand-good: #0d6238;
+  --brand-bad: #a8211a;
+
+  /* Permukaan: halaman, kartu, editor, tombol, penanda */
+  --brand-page: #fff;
+  --brand-surface: #fff;
+  --brand-field: #f3f6ff;
   --brand-blue-soft: #dce6ff;
   --brand-blue-faint: #eef2ff;
+  --brand-blue-touched: #c3d3ff;
+  --brand-hover: #fff6da;
+  --brand-picked: #fff1c4;
+  --brand-mark: #ffdf85;
+  --brand-lit: #cbd9ff;
+  --brand-good-soft: #cdefd8;
+  --brand-good-faint: #e3f6ea;
+  --brand-bad-soft: #ffd6d2;
+  --brand-bad-faint: #ffecea;
+  --brand-bad-stripe: #f3a59d;
+  --brand-ghost: rgb(255 255 255 / 0.55);
+  --brand-trap: #ffecb5;
+  --brand-veil: rgb(23 26 45 / 0.28);
+
+  /* Garis tepi, bayangan tegas di bawah kartu, dan garis lain */
+  --brand-line: #1d2033;
+  --brand-line-soft: #dce3f5;
+  --brand-dash: #6687de;
+  --brand-scroll: #8fa3dc;
+  --brand-focus: #ffb81c;
+
+  /* Isian penuh beserta tulisannya */
+  --brand-solid: #1d2033;
+  --brand-on-solid: #fff;
+  --brand-bad-solid: #a8211a;
+  --brand-blue: #2450d8;
+  --brand-blue-deep: #173aa8;
+  --brand-blue-hover: #1c45c2;
+  --brand-blue-off: #5d6ea6;
   --brand-sun: #ffc83d;
   --brand-sun-deep: #db9722;
+  --brand-sun-hover: #ffd566;
+  /* Tulisan di atas biru dan merah, lalu tulisan di atas kuning dan tokoh baris. Latarnya selalu cerah. */
+  --brand-on-blue: #fff;
+  --brand-on-bright: #1d2033;
+
+  /* Menu yang tidak ikut terpilih di "coba sendiri" */
+  --brand-idle: #dde5f8;
+  --brand-idle-shade: #b9c6e6;
+  --brand-idle-post: #a9b8dd;
+  --brand-limit: #d9480f;
+
+  /* Latar gambar bab */
+  --brand-tile-blue: #cfe0ff;
+  --brand-tile-peach: #ffd9c7;
+  --brand-tile-yellow: #fff0b8;
+  --brand-tile-pink: #ffd3e2;
+  --brand-tile-green: #d5f0e0;
+  --brand-tile-violet: #ddd3ff;
+
+  /* Pita ajakan dan kaki landing page */
+  --brand-closing: #2450d8;
+  --brand-footer: #1d2033;
+  --brand-footer-line: #474d6b;
+  --brand-footer-text: #c5cadb;
+  --brand-footer-link: #e3e6f1;
+
+  /* Langit dan pemandangan */
   --brand-sky: #c9daff;
-  --brand-bad: #a8211a;
-  --brand-bad-soft: #ffd6d2;
+  --sky-sun: #ffb81c;
+  --sky-cloud: #fff;
+  --sky-cloud-soft: #e6eeff;
+  --sky-mountain: #a9c2fc;
+  --sky-snow: #fff;
+  --sky-hill: #93b1f8;
+  --sky-ground: #7f9ff0;
+  --sky-shadow: #6687de;
+  --sky-island-shadow: #a9bcf0;
+  --sky-road: #fff;
+
+  /* Benda yang warnanya tetap: kolam, meja kasir, kilap di punggung baris */
+  --world-water: #66cdeb;
+  --world-water-calm: #57c1e2;
+  --world-water-deep: #46b6da;
+  --world-water-edge: #2f9fcb;
+  --world-rim: #f9835c;
+  --world-rim-shade: #e25c33;
+  --world-rim-deep: #c4482a;
+  --world-rim-stripe: #fff;
+  --world-wood: #c98a4b;
+  --world-wood-shade: #a86f36;
+  --world-shine: rgb(255 255 255 / 0.4);
+  --world-shine-strong: rgb(255 255 255 / 0.5);
 }

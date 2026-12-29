@@ -78,8 +78,8 @@ export function DoubleTotalSection({ data }: { data: DoubleTotalData }) {
 
 const Hills = () => (
   <svg className={styles.hills} viewBox="0 0 1440 300" width="1440" height="300" aria-hidden="true">
-    <path d="M-900 300V150C-500 90-200 60 60 92S420 190 700 128s560-60 800-10 600 30 900 60v122z" fill="#A9C2FC" />
-    <path d="M-900 300V210C-500 180-200 200 60 206S420 180 700 210s560-30 800-10 600 10 900 10v90z" fill="#93B1F8" />
-    <rect x="-900" y="236" width="3300" height="64" fill="#7F9FF0" />
+    <path d="M-900 300V150C-500 90-200 60 60 92S420 190 700 128s560-60 800-10 600 30 900 60v122z" fill="var(--sky-mountain)" />
+    <path d="M-900 300V210C-500 180-200 200 60 206S420 180 700 210s560-30 800-10 600 10 900 10v90z" fill="var(--sky-hill)" />
+    <rect x="-900" y="236" width="3300" height="64" fill="var(--sky-ground)" />
   </svg>
 );

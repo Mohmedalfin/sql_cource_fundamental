@@ -10,7 +10,7 @@ Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Landing page dan versi
 pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku ada di
 `docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
 dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
-dan aturannya di bagian Layar PRD. Garis besar bab lain di `docs/plans/isi-belajar.md`. Hasil
+dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
@@ -38,8 +38,8 @@ app/              halaman Next.js: landing page, belajar/, coba/, contoh/
     signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
     progress.ts   kemajuan user di localStorage
-    brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama
-  _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
+    brand.css     huruf dan semua warna desain baru, dinamai menurut perannya; /contoh dan /coba masih gaya lama
+  _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
   _map/           peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
   belajar/[modul]/ page.tsx: peta bab. [pelajaran]/page.tsx: Materi, atau opening.tsx untuk tantangan akhir (`defineChallenge`). [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
@@ -77,6 +77,8 @@ docs/             PRD.md, plans/
   kembalikan coverage `"result_only"`.
 - Jangan memasang akun, pembayaran, atau database server.
 - Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.
+- Kode warna hanya ditulis di `app/_ui/brand.css` dan `app/_iso/colors.ts`. Pilih nama menurut
+  perannya, bukan warnanya, karena tiap peran bisa berbeda di mode malam.
 - Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web contoh.
 
 ## Susunan worker (wajib)

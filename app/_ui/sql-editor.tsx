@@ -12,21 +12,21 @@ import { useEffect, useRef, useState } from "react";
 const theme = EditorView.theme({
   "&": { color: "var(--brand-ink)", fontSize: "17px", height: "100%" },
   "&.cm-focused": { outline: "none" },
-  ".cm-scroller": { fontFamily: "var(--brand-code)", fontVariantLigatures: "none", lineHeight: "1.6", overflow: "auto", scrollbarWidth: "thin", scrollbarColor: "#8fa3dc transparent" },
+  ".cm-scroller": { fontFamily: "var(--brand-code)", fontVariantLigatures: "none", lineHeight: "1.6", overflow: "auto", scrollbarWidth: "thin", scrollbarColor: "var(--brand-scroll) transparent" },
   ".cm-content": { padding: "11px 0", caretColor: "var(--brand-blue)" },
   ".cm-line": { padding: "0 16px 0 10px" },
-  ".cm-gutters": { background: "transparent", border: "none", paddingLeft: "8px", color: "#666b7e" },
+  ".cm-gutters": { background: "transparent", border: "none", paddingLeft: "8px", color: "var(--brand-faint)" },
   ".cm-lineNumbers .cm-gutterElement": { minWidth: "24px", padding: "0 4px 0 0", fontSize: "14px", lineHeight: "27.2px" },
-  ".cm-lit": { background: "#cbd9ff", borderRadius: "4px", boxShadow: "0 0 0 2px #cbd9ff" },
-  ".cm-placeholder": { color: "#666b7e" },
+  ".cm-lit": { background: "var(--brand-lit)", borderRadius: "4px", boxShadow: "0 0 0 2px var(--brand-lit)" },
+  ".cm-placeholder": { color: "var(--brand-faint)" },
   ".cm-cursor": { borderLeft: "2px solid var(--brand-blue)" },
-  ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "#cbd9ff" },
+  ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "var(--brand-lit)" },
 });
 
 const colors = syntaxHighlighting(HighlightStyle.define([
-  { tag: tags.keyword, color: "var(--brand-blue)", fontWeight: "600" },
-  { tag: [tags.number, tags.bool, tags.null], color: "#8a4300" },
-  { tag: tags.string, color: "#0d6238" },
+  { tag: tags.keyword, color: "var(--brand-blue-ink)", fontWeight: "600" },
+  { tag: [tags.number, tags.bool, tags.null], color: "var(--brand-number)" },
+  { tag: tags.string, color: "var(--brand-good)" },
   { tag: tags.comment, color: "var(--brand-muted)", fontStyle: "italic" },
 ]));
 
@@ -125,7 +125,7 @@ export function SqlEditor({ value, onChange, onRun, onFocus, lit = null, onPick 
   }, [from, to]);
 
   return (
-    <div className="grid min-h-0 flex-[1_1_var(--editor-height)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border-2 border-(--brand-ink) bg-[#f3f6ff] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[#ffb81c]">
+    <div className="grid min-h-0 flex-[1_1_var(--editor-height)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border-2 border-(--brand-line) bg-(--brand-field) focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-(--brand-focus)">
       {/* Satu petak dengan editor, supaya halaman tidak melonjak saat keduanya bertukar. */}
       {!mounted && (
         <pre className="overflow-hidden py-[11px] pr-4 pl-[42px] [grid-area:1/1] font-(family-name:--brand-code) text-[17px] leading-[1.6] whitespace-pre-wrap">

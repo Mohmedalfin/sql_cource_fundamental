@@ -26,18 +26,18 @@ a.stop:hover .art { transform: translateY(-5px) scale(1.06); }
 .words h2 { font-size: clamp(19px, 3.1svh, 23px); }
 a.stop:hover h2 { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 /* Yang belum jadi lebih tenang daripada yang bisa dibuka. */
-div.stop h2 { color: #3b4467; }
-.soon { margin-top: 2px; color: #4b5580; }
+div.stop h2 { color: var(--brand-calm); }
+.soon { margin-top: 2px; color: var(--brand-calm-soft); }
 .go, .done { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; font-weight: 600; border-radius: 11px; }
-.go { min-height: 38px; padding: 2px 16px 4px; background: #fff; border: 2px solid var(--brand-ink); }
-.go[data-suggested] { padding-bottom: 6px; background: var(--brand-blue); color: #fff; border: 0; box-shadow: inset 0 -4px 0 var(--brand-blue-deep); }
-a.stop:hover .go[data-suggested] { background: #1c45c2; }
-.done { padding: 3px 12px; background: #cdefd8; color: #0d6238; }
+.go { min-height: 38px; padding: 2px 16px 4px; background: var(--brand-surface); border: 2px solid var(--brand-line); }
+.go[data-suggested] { padding-bottom: 6px; background: var(--brand-blue); color: var(--brand-on-blue); border: 0; box-shadow: inset 0 -4px 0 var(--brand-blue-deep); }
+a.stop:hover .go[data-suggested] { background: var(--brand-blue-hover); }
+.done { padding: 3px 12px; background: var(--brand-good-soft); color: var(--brand-good); }
 .code { font-family: var(--brand-code); font-variant-ligatures: none; font-weight: 600; white-space: pre; }
 
 /* Titiknya tetap bulat walau jalurnya ditarik, karena tebal garisnya tidak ikut diskalakan. */
 .road { position: absolute; left: 50%; top: calc(var(--road-y) - 10px); width: 100%; height: 20px; overflow: visible; pointer-events: none; }
-.road path { display: none; fill: none; stroke: #fff; stroke-width: 9px; stroke-linecap: round; stroke-dasharray: 0.1 23; vector-effect: non-scaling-stroke; }
+.road path { display: none; fill: none; stroke: var(--sky-road); stroke-width: 9px; stroke-linecap: round; stroke-dasharray: 0.1 23; vector-effect: non-scaling-stroke; }
 .road .straight { display: block; }
 li:nth-child(n + 5) > .road { left: -50%; }
 

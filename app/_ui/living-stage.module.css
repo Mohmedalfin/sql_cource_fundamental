@@ -50,10 +50,10 @@
 .frame .swimming.problem { z-index: calc(7 - var(--line)); }
 .swimming::before, .swimming::after { opacity: 0; }
 .more {
-  position: absolute; border: 2px solid var(--brand-ink); border-radius: 13px; background: #fff; text-align: center;
+  position: absolute; border: 2px solid var(--brand-line); border-radius: 13px; background: var(--brand-surface); text-align: center;
   font: 600 16px/32px var(--brand-body); white-space: nowrap;
 }
-.badMore { background: var(--brand-bad); border-color: var(--brand-bad); color: #fff; }
+.badMore { background: var(--brand-bad-solid); border-color: var(--brand-bad); color: var(--brand-on-blue); }
 .swimmer { display: block; padding: 0 10px 0 68px; font: 600 16px/32px var(--brand-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .problem > :first-child { outline: 3px solid var(--brand-bad); outline-offset: 1px; }
 
@@ -67,9 +67,9 @@
 
 .tag {
   position: absolute; right: calc(var(--end) + var(--tail) * var(--font) * 0.6 + 16px); top: calc(50% - 14px); padding: 0 8px;
-  background: #fff; border: 2px solid var(--brand-ink); border-radius: 9px; font: 600 14px/21px var(--brand-body); white-space: nowrap;
+  background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 9px; font: 600 14px/21px var(--brand-body); white-space: nowrap;
 }
-.badTag { background: var(--brand-bad); border-color: var(--brand-bad); color: #fff; }
+.badTag { background: var(--brand-bad-solid); border-color: var(--brand-bad); color: var(--brand-on-blue); }
 .swimming .tag { right: auto; left: 50%; top: 27px; font-size: 13px; line-height: 18px; transform: translateX(-50%); }
 
 .gate {
@@ -80,32 +80,32 @@
 }
 .gate b {
   position: absolute; left: 50%; top: -22px; display: flex; gap: 1ch; max-width: 80%; padding: 1px 12px; white-space: nowrap;
-  background: var(--brand-blue); border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; line-height: 22px; transform: translateX(-50%);
+  background: var(--brand-blue); border-radius: 10px; color: var(--brand-on-blue); font-size: 15px; font-weight: 600; line-height: 22px; transform: translateX(-50%);
 }
 .gate span { flex: none; font-weight: 600; }
 /* Kalau syaratnya panjang, yang dipotong syaratnya, bukan jawabannya. */
 .gate b > span { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .gate b > em { flex: none; font-style: normal; }
-.emptied { z-index: 0; background: rgb(255 255 255 / 0.55); }
+.emptied { z-index: 0; background: var(--brand-ghost); }
 .emptied b { position: static; min-width: 0; transform: none; }
 
 .pool {
-  position: absolute; left: 0; right: 0; bottom: 22px; height: var(--pool); background: #66cdeb;
-  border: 11px solid #f9835c; border-radius: 34px; box-shadow: 0 6px 0 #fff, 0 12px 0 #e25c33, inset 0 7px 0 #2f9fcb; transition: opacity 0.3s;
+  position: absolute; left: 0; right: 0; bottom: 22px; height: var(--pool); background: var(--world-water);
+  border: 11px solid var(--world-rim); border-radius: 34px; box-shadow: 0 6px 0 var(--world-rim-stripe), 0 12px 0 var(--world-rim-shade), inset 0 7px 0 var(--world-water-edge); transition: opacity 0.3s;
 }
 .pool span {
-  position: absolute; left: 14px; bottom: -28px; padding: 1px 11px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 10px;
-  box-shadow: 0 3px 0 var(--brand-ink); font: 600 15px/1.5 var(--brand-body);
+  position: absolute; left: 14px; bottom: -28px; padding: 1px 11px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 10px;
+  box-shadow: 0 3px 0 var(--brand-line); font: 600 15px/1.5 var(--brand-body);
 }
 .pool .hint { left: auto; right: 14px; }
 .frame .ghost { position: absolute; left: 0; right: 0; top: calc(var(--place) * var(--step)); margin: 0; transition: top 0.35s, opacity 0.3s; }
 .finish { position: absolute; left: 0; right: 0; bottom: 0; top: calc(min(var(--used), var(--window)) * var(--step) + 4px); display: flex; flex-direction: column; }
-.empty { position: absolute; left: 0; right: 0; top: 0; padding: 8px 18px; border: 2.5px dashed #6687de; border-radius: 13px; font-family: var(--brand-body); }
+.empty { position: absolute; left: 0; right: 0; top: 0; padding: 8px 18px; border: 2.5px dashed var(--brand-dash); border-radius: 13px; font-family: var(--brand-body); }
 .frame .gone { opacity: 0; }
 
 .hidden {
-  position: absolute; z-index: 7; padding: 0 10px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 999px;
-  box-shadow: 0 2px 0 var(--brand-ink); font: 600 14px/22px var(--brand-body); white-space: nowrap; cursor: pointer;
+  position: absolute; z-index: 7; padding: 0 10px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 999px;
+  box-shadow: 0 2px 0 var(--brand-line); font: 600 14px/22px var(--brand-body); white-space: nowrap; cursor: pointer;
 }
 .hidden::before { content: ""; position: absolute; inset: -9px -8px; }
 .hidden:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }

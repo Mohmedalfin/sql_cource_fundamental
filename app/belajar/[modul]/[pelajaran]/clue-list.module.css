@@ -1,8 +1,8 @@
 .clues { width: 100%; border-collapse: collapse; line-height: 1.35; }
-.clues th { padding: 0 8px 7px; color: #454b63; font-size: 15px; font-weight: 500; text-align: left; }
-.clues td { height: var(--clue-height, 43px); padding: 0 8px; border-top: 1.5px solid #dbe3f7; }
+.clues th { padding: 0 8px 7px; color: var(--brand-label); font-size: 15px; font-weight: 500; text-align: left; }
+.clues td { height: var(--clue-height, 43px); padding: 0 8px; border-top: 1.5px solid var(--brand-line-soft); }
 .clues td:last-child { width: 1%; white-space: nowrap; }
-.clues code { display: inline-block; margin-right: 6px; padding: 2px 9px; background: #eaf0ff; border-radius: 8px; color: #1b3fb5; font: 600 16px/1.4 var(--brand-code); font-variant-ligatures: none; }
+.clues code { display: inline-block; margin-right: 6px; padding: 2px 9px; background: var(--brand-blue-faint); border-radius: 8px; color: var(--brand-sign); font: 600 16px/1.4 var(--brand-code); font-variant-ligatures: none; }
 .clues code:last-child { margin-right: 0; }
 
 @media (max-width: 900px) {

@@ -35,7 +35,7 @@ export const CatSpeech = ({ children }: { children: ReactNode }) => (
 
 const Tail = () => (
   <svg className={styles.tail} viewBox="0 0 22 28" aria-hidden="true">
-    <path d="M0 0 20 20 0 28" stroke="var(--brand-ink)" strokeWidth="2" strokeLinejoin="round" />
+    <path d="M0 0 20 20 0 28" stroke="var(--brand-line)" strokeWidth="2" strokeLinejoin="round" />
   </svg>
 );
 

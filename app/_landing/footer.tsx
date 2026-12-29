@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { chapterPath, outline } from "../../content/outline";
 import { Eye, rowStyles } from "../_iso/row-character";
-import { INK, rowColors, shade } from "../_iso/space";
+import { INK, rowColors, shade, WHITE } from "../_iso/colors";
 import { creator } from "./creator";
 import styles from "./footer.module.css";
 
@@ -40,7 +40,7 @@ const Buddy = ({ x, y, color, delay = 0 }: { x: number; y: number; color: string
     {[5, 13, 21, 29].map((leg) => <rect key={leg} x={leg} y={-5} width={1.8} height={5} rx={0.9} fill={shade(color, 0.72)} />)}
     <g className={styles.breathe} style={{ animationDelay: `${delay}s` }}>
       <rect y={-17} width={36} height={14} rx={4} fill={color} />
-      <path d="M4 -15.2h28" stroke="#fff" strokeOpacity={0.5} strokeWidth={1} strokeLinecap="round" />
+      <path d="M4 -15.2h28" stroke={WHITE} strokeOpacity={0.5} strokeWidth={1} strokeLinecap="round" />
       <g className={rowStyles.eyes} style={{ animationDelay: `${delay * 2}s` }}><Eye at={[8, -7.5]} radius={3.2} /><Eye at={[16, -7.5]} radius={3.2} /></g>
       <path d="M10.2 -6q1.8 2 3.6 0" fill="none" stroke={INK} strokeWidth={0.9} strokeLinecap="round" />
     </g>

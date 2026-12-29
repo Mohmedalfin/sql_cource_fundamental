@@ -3,8 +3,9 @@
 /** Panggung tiga langkahnya: baris pesanan disalin untuk tiap isinya, lalu masuk mesin SUM. */
 import { formatValue } from "../../stage/read";
 import { Eye, ROW_HEIGHT, ROW_WIDTH, RowCharacter, Shine, TopText } from "../_iso/row-character";
-import { Box, Cloud, Island, land, Slot } from "../_iso/shapes";
-import { COS, createSpace, INK, rowColors, SIN } from "../_iso/space";
+import { INK, land, orderColors, rowColors, screenColors, WHITE } from "../_iso/colors";
+import { Box, Cloud, Island, Slot } from "../_iso/shapes";
+import { COS, createSpace, SIN } from "../_iso/space";
 import type { DoubleTotalData, JoinedRow } from "./data";
 import type { DoubleTotalFrame } from "./double-total";
 import { sceneryStyles } from "../_ui/scenery";
@@ -24,7 +25,7 @@ const itemColors: Record<string, string> = {
   Croissant: rowColors.yellow,
 };
 const orderColor = (row: JoinedRow, first: JoinedRow) =>
-  row.copy ? "#FF9C8F" : row.customer === first.customer ? "#A9C2FC" : rowColors.purple;
+  row.copy ? orderColors.copy : row.customer === first.customer ? orderColors.first : rowColors.purple;
 
 const shift = (x: number, y: number) => ({ "--x": `${(x - y) * COS * U}px`, "--y": `${(x + y) * SIN * U}px` });
 const money = (value: number) => formatValue("total", value);
@@ -87,10 +88,10 @@ export function DoubleTotalScene({ data: { rows, sums, actual }, frame }: { data
       {/* Mesin hitung berdiri di depan barisnya, jadi digambar sesudahnya. */}
       <Island space={space} at={[mx - 0.35, my - 0.35]} size={[mw + 0.7, md + 0.7]} depth={0.8} />
       <Box space={space} at={[mx, my, 0]} size={[mw, md, mh]} colors={land.gate} radius={8} />
-      <text transform={space.onTop([mx + 0.15, my + md / 2 - 0.85, mh])} y={1.12 * U} textAnchor="middle" className={styles.code} fontSize={0.95 * U} fill="#FFFFFF">SUM</text>
+      <text transform={space.onTop([mx + 0.15, my + md / 2 - 0.85, mh])} y={1.12 * U} textAnchor="middle" className={styles.code} fontSize={0.95 * U} fill={WHITE}>SUM</text>
       <g transform={space.onFront([mx + mw, my + md, mh])}>
         <rect x={0.35 * U} y={0.42 * U} width={(md - 0.7) * U} height={1.45 * U} rx={12} fill={INK} />
-        <text x={(md - 0.62) * U} y={1.43 * U} textAnchor="end" className={styles.code} fontSize={0.82 * U} fill={frame.added > 1 ? "#FF9C8F" : "#8FE3B0"}>
+        <text x={(md - 0.62) * U} y={1.43 * U} textAnchor="end" className={styles.code} fontSize={0.82 * U} fill={frame.added > 1 ? screenColors.doubled : screenColors.right}>
           {money(sum)}
         </text>
       </g>
@@ -102,16 +103,16 @@ export function DoubleTotalScene({ data: { rows, sums, actual }, frame }: { data
         const [x, y] = space.at([0.05 + index * GAP + 0.4, ORDER_Y + ORDER * 0.42, 1.5]);
         return (
           <g key={index} className={`${styles.plus} ${frame.adding === index ? styles.rise : ""}`}>
-            <text x={x} y={y} textAnchor="middle" fontWeight={700} fontSize={30} fill={row.copy ? "#A8211A" : INK} stroke="#FFFFFF" strokeWidth={8} strokeLinejoin="round" paintOrder="stroke">
+            <text x={x} y={y} textAnchor="middle" fontWeight={700} fontSize={30} fill={row.copy ? "var(--brand-bad)" : "var(--brand-ink)"} stroke="var(--brand-surface)" strokeWidth={8} strokeLinejoin="round" paintOrder="stroke">
               +{money(row.total)}
             </text>
           </g>
         );
       })}
       <g className={styles.should} transform={`translate(${note.join(" ")})`} opacity={frame.step === 2 && frame.added === rows.length ? 1 : 0}>
-        <rect x={-128} y={-19} width={256} height={46} rx={14} fill={INK} />
-        <rect x={-127} y={-22} width={254} height={44} rx={13} fill="#FFFFFF" stroke={INK} strokeWidth={2} />
-        <text y={8} textAnchor="middle" fontWeight={600} fontSize={23} fill={INK}>seharusnya {money(actual)}</text>
+        <rect x={-128} y={-19} width={256} height={46} rx={14} fill="var(--brand-line)" />
+        <rect x={-127} y={-22} width={254} height={44} rx={13} fill="var(--brand-surface)" stroke="var(--brand-line)" strokeWidth={2} />
+        <text y={8} textAnchor="middle" fontWeight={600} fontSize={23} fill="var(--brand-ink)">seharusnya {money(actual)}</text>
       </g>
     </svg>
   );

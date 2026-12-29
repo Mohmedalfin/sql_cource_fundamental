@@ -1,7 +1,7 @@
 /** Isi landing page, diambil dari data kedai dan Trace tersimpan. Hanya dipakai di server. */
 import { totalDobel } from "../../content/demos/total-dobel";
 import { savedTables } from "../../content/saved";
-import { rowColors, type RowColor } from "../_iso/space";
+import { rowColors, type RowColor } from "../_iso/colors";
 
 export type MenuRow = { name: string; price: number; color: string };
 export type JoinedRow = { customer: string; item: string; total: number; copy: boolean };

@@ -2,15 +2,14 @@
 import type { ReactNode } from "react";
 import { ART_UNIT as U, ArtRow } from "../_iso/art-row";
 import { rowStyles } from "../_iso/row-character";
-import { Box, Face, Island, land, slab } from "../_iso/shapes";
-import { createSpace, rowColors, type Space } from "../_iso/space";
+import { land, quietColors, rowColors, SLOT, WHITE } from "../_iso/colors";
+import { Box, Face, Island, slab } from "../_iso/shapes";
+import { createSpace, type Space } from "../_iso/space";
 import { Flag } from "../belajar/[modul]/[pelajaran]/celebration";
 import styles from "./map.module.css";
 
 const { orange, green, yellow, purple, pink, teal } = rowColors;
 const space = createSpace(U);
-/** Warna sel dan baris yang tidak terpilih. */
-const PALE = "#DCE4F7";
 
 type Awake = { awake: boolean };
 type RowProps = Awake & { at: [x: number, y: number, z?: number]; color: string; text?: string; length?: number; walks?: boolean; mood?: "sad" | "asleep" };
@@ -21,7 +20,7 @@ const Row = ({ awake, walks = false, mood, ...row }: RowProps) => (
 
 const Ground = ({ size: [w, d], colors }: { size: [number, number]; colors?: [string, string, string] }) => (
   <>
-    <Face space={space} radius={U * 0.42} fill="#A9BCF0" points={slab(-0.4, -0.4, -1.15, w, d)} />
+    <Face space={space} radius={U * 0.42} fill="var(--sky-island-shadow)" points={slab(-0.4, -0.4, -1.15, w, d)} />
     <Island space={space} at={[-0.4, -0.4]} size={[w, d]} depth={0.6} colors={colors} />
   </>
 );
@@ -35,7 +34,7 @@ const Beam = ({ x, children }: { x: number; children: string }) => (
   </>
 );
 const Sign = ({ space, at, middle, size, children }: { space: Space; at: [number, number, number]; middle: number; size: number; children: string }) => (
-  <text transform={space.onFront(at)} x={middle} y={size - 1} textAnchor="middle" className={styles.code} fontSize={size} fill="#FFFFFF">{children}</text>
+  <text transform={space.onFront(at)} x={middle} y={size - 1} textAnchor="middle" className={styles.code} fontSize={size} fill={WHITE}>{children}</text>
 );
 
 /** Kolom yang dipilih maju, sisanya tinggal di tabel. */
@@ -44,7 +43,7 @@ const Select = ({ awake }: Awake) => (
     <Ground size={[4.7, 5.6]} />
     {[orange, green, yellow].map((color, index) => (
       <g key={color}>
-        <Box space={space} at={[index * 1.45, 0, 0]} size={[0.95, 1.5, 0.72]} colors={[PALE]} radius={3} />
+        <Box space={space} at={[index * 1.45, 0, 0]} size={[0.95, 1.5, 0.72]} colors={[quietColors.cell]} radius={3} />
         <Row awake={awake} at={[index * 1.45, 1.9]} length={2.9} color={color} walks={index === 2} />
       </g>
     ))}
@@ -83,13 +82,13 @@ const Combined = ({ awake }: Awake) => (
 const Range = ({ awake }: Awake) => (
   <>
     <Ground size={[7.6, 4.4]} />
-    <Row awake={awake} at={[0, 0]} color={PALE} mood="asleep" />
-    <Face space={space} radius={U * 0.2} fill="#F3C95A" points={slab(1.6, -0.15, 0, 3.7, 3.9)} />
+    <Row awake={awake} at={[0, 0]} color={quietColors.cell} mood="asleep" />
+    <Face space={space} radius={U * 0.2} fill={SLOT} points={slab(1.6, -0.15, 0, 3.7, 3.9)} />
     <Box space={space} at={[1.4, -0.35, 0]} size={[0.32, 4.2, 0.34]} colors={land.gate} radius={3} />
     <Row awake={awake} at={[2, 0]} color={green} />
     <Row awake={awake} at={[3.7, 0]} color={purple} />
     <Box space={space} at={[5.1, -0.35, 0]} size={[0.32, 4.2, 0.34]} colors={land.gate} radius={3} />
-    <Row awake={awake} at={[5.95, 0]} color={PALE} mood="asleep" />
+    <Row awake={awake} at={[5.95, 0]} color={quietColors.cell} mood="asleep" />
   </>
 );
 
@@ -110,7 +109,7 @@ const Unknown = ({ awake }: Awake) => (
     <Ground size={[5.8, 4.4]} colors={land.white} />
     <Row awake={awake} at={[0.1, 0]} color={pink} />
     <Row awake={awake} at={[1.8, 0]} color={green} />
-    <Row awake={awake} at={[3.5, 0]} color={PALE} text="NULL" mood="sad" />
+    <Row awake={awake} at={[3.5, 0]} color={quietColors.cell} text="NULL" mood="sad" />
   </>
 );
 

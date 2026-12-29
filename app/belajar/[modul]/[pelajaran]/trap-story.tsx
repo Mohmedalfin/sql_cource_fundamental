@@ -52,7 +52,7 @@ const STRIPES = 9;
 const Awning = () => (
   <svg className={styles.awning} viewBox={`0 0 ${STRIPES * 100} 76`} preserveAspectRatio="none" aria-hidden="true">
     {Array.from({ length: STRIPES }, (_, index) => (
-      <path key={index} d={`M${index * 100} 0h100v52c0 30-100 30-100 0z`} fill={index % 2 ? "#FFFFFF" : "#F9835C"} />
+      <path key={index} d={`M${index * 100} 0h100v52c0 30-100 30-100 0z`} fill={index % 2 ? "var(--world-rim-stripe)" : "var(--world-rim)"} />
     ))}
   </svg>
 );
