@@ -9,6 +9,7 @@
   grid-column: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; padding: 11px 18px 13px; text-align: left; line-height: 1.4;
   background: #fff; border: 2px solid var(--brand-ink); border-radius: 18px; box-shadow: 0 4px 0 var(--brand-ink); transition: transform 0.15s, box-shadow 0.15s, background-color 0.2s;
 }
+.section[data-many] .rules > li > button { padding: 6px 16px 8px; }
 .rules button b { font-size: 20px; font-weight: 600; }
 .rules button span { color: #454b63; }
 .rules button code { --sign-back: #eaf0ff; padding-block: 0; }
@@ -20,7 +21,9 @@
   grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; min-width: 0; min-height: min(480px, 100svh - 100px); padding: 24px clamp(18px, 2.2vw, 32px) 20px;
   background: linear-gradient(#7f9ff0, #7f9ff0) bottom / 100% 38px no-repeat, var(--brand-sky); border-radius: 28px;
 }
-.example[hidden] { display: none; }
+/* Contoh yang tertutup tetap menahan tingginya, supaya halaman tidak melonjak saat aturannya diganti. */
+.example[data-closed] { visibility: hidden; }
+.example[data-closed] [role="row"] { animation: none; }
 .query { align-self: flex-start; max-width: 100%; padding: 10px 18px 12px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-ink); font-size: 18px; line-height: 1.5; }
 .count { margin: 14px 0 6px; font-weight: 600; }
 /* Barisnya berdatangan setiap kali aturannya dibuka. */
@@ -52,6 +55,7 @@
 @media (max-width: 900px) {
   .section { display: block; padding: 48px 16px 0; }
   .section h2 { margin-bottom: 18px; font-size: 32px; }
+  .example[data-closed] { display: none; }
   .rules { display: flex; flex-direction: column; gap: 14px; }
   .rules > li { display: block; }
   .rules button { scroll-margin-top: 12px; }

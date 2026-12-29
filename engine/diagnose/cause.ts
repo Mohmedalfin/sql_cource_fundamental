@@ -25,6 +25,14 @@ export function findCause(trace: Trace, wanted: Trace): Cause | null {
   return { step, missing: droppedAt[step]!, extra: step === filter ? extra : [] };
 }
 
+/** Baris kedua hasil yang berasal dari baris tabel yang sama. Null kalau barisnya tidak sama persis. */
+export function pairRows(trace: Trace, wanted: Trace): [TraceRow, TraceRow][] | null {
+  if (!followsRows(trace) || !followsRows(wanted)) return null;
+  const rows = new Map(trace.steps.at(-1)!.rowsOut.map((row) => [originOf(row), row]));
+  const pairs = wanted.steps.at(-1)!.rowsOut.map((row) => [rows.get(originOf(row)), row] as const);
+  return pairs.length === rows.size && pairs.every(([row]) => row) ? (pairs as [TraceRow, TraceRow][]) : null;
+}
+
 const followsRows = (trace: Trace) =>
   trace.steps.length > 0 && trace.steps.every((step) => ["scan", "join", "filter", "project", "sort", "limit"].includes(step.kind));
 

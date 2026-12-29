@@ -3,7 +3,7 @@
  * pada data yang terlihat user dan pada data tersembunyi.
  */
 import type { QueryResult, SqlValue } from "./database";
-import { findCause } from "./diagnose/cause";
+import { findCause, pairRows } from "./diagnose/cause";
 import type { Context } from "./trace/helpers";
 import { buildTrace } from "./trace/build";
 import type { Cause, Trace } from "./trace/types";
@@ -24,6 +24,8 @@ export type Difference = {
   /** Nomor baris di hasil user yang tidak diminta. */
   extra: number[];
   order: "same" | "different";
+  /** Kolom yang isinya salah, padahal barisnya benar. `missing` dan `extra` kosong. */
+  values?: string[];
 };
 
 export type Verdict =
@@ -71,8 +73,10 @@ export async function checkAnswer(sql: string, key: AnswerKey, context: Context)
   const difference = compare(trace.result as QueryResult, expected, key.ordered);
   if (difference) {
     const rowsDiffer = difference.missing.length > 0 || difference.extra.length > 0;
-    const cause = rowsDiffer ? findCause(trace, await buildTrace(key.solution, context)) : null;
-    return { verdict: { status: "wrong", difference }, trace, expected, cause };
+    const wanted = rowsDiffer ? await buildTrace(key.solution, context) : null;
+    const values = wanted && wrongValues(trace, wanted, expected.columns);
+    if (values) return { verdict: { status: "wrong", difference: { ...difference, missing: [], extra: [], values } }, trace, expected, cause: null };
+    return { verdict: { status: "wrong", difference }, trace, expected, cause: wanted && findCause(trace, wanted) };
   }
 
   const status = (await matchesHiddenData(sql, key, context)) ? "correct" : "wrong_on_other_data";
@@ -137,6 +141,13 @@ function compare(actual: QueryResult, expected: QueryResult, ordered: boolean): 
   return sameRows && difference.columns === "same" && difference.order === "same" ? null : difference;
 }
 
+/** Kolom yang isinya berbeda di baris asal yang sama. Null kalau barisnya sendiri sudah berbeda. */
+function wrongValues(trace: Trace, wanted: Trace, columns: string[]): string[] | null {
+  const pairs = pairRows(trace, wanted);
+  const wrong = columns.filter((name) => pairs?.some(([row, target]) => plain(row.cells[name] as SqlValue) !== plain(target.cells[name] as SqlValue)));
+  return wrong.length > 0 ? wrong : null;
+}
+
 /** Letak tiap kolom yang diminta di hasil user. Null kalau kolomnya memang lain. */
 function matchColumns(actual: string[], expected: string[]): number[] | null {
   if (actual.length !== expected.length) return null;
@@ -158,5 +169,5 @@ function unmatched(keys: string[], others: string[]): number[] {
 }
 
 /** Nilai berupa teks PostgreSQL, jadi 20 dan 20.00 disamakan dulu. */
-const rowKey = (row: SqlValue[]) =>
-  JSON.stringify(row.map((value) => (value && /^-?\d+\.\d+$/.test(value) ? value.replace(/\.?0+$/, "") : value)));
+const plain = (value: SqlValue) => (value && /^-?\d+\.\d+$/.test(value) ? value.replace(/\.?0+$/, "") : value);
+const rowKey = (row: SqlValue[]) => JSON.stringify(row.map(plain));

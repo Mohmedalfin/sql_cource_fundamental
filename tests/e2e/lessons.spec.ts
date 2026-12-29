@@ -1,0 +1,58 @@
+/** Soal di pelajaran 3.1 dan 3.3: kesalahan yang dipancing, lalu keenam jawabannya sampai layar selesai. */
+import { expect, test, type Page } from "@playwright/test";
+import { lessons } from "../../content/modules";
+
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });
+const menu = (where: string) => `SELECT nama, harga\nFROM menu\nWHERE ${where}`;
+
+/** Jawaban salah per soal, dan yang dibaca user. */
+const mistakes: Record<string, [sql: string, says: string][]> = {
+  "Papan menu": [["SELECT nama, kategori harga FROM menu", "Yang muncul: nama, lalu harga."]],
+  "Kota dulu": [["SELECT nama, kota FROM pelanggan", "Isinya sudah benar, urutan kolomnya belum."]],
+  "Rekap kasir": [["SELECT tanggal, total FROM menu", "Kolom tanggal tidak ada."]],
+  "Harga ojek online": [
+    ["SELECT nama, harga, harga + 2000 FROM menu", "lalu kolom tanpa judul."],
+    ["SELECT nama, harga, harga AS harga_online FROM menu", "Di baris Kopi Susu harusnya 22.000, bukan 20.000."],
+  ],
+  "Dua kota": [["SELECT nama, kota FROM pelanggan WHERE kota = 'Sleman' OR 'Yogyakarta'", "'Yogyakarta' belum menjadi syarat."]],
+  "Minuman murah": [[menu("harga <= 16000"), "1 baris tidak diminta: Donat Kopi."]],
+  "Terlalu banyak yang lolos": [[menu("kategori = 'kopi' OR (kategori = 'non-kopi' AND harga < 16000)"), "3 baris tidak diminta: Kopi Susu, Kopi Susu Gula Aren, Es Kopi Hitam."]],
+};
+
+for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.id !== "3.2")) {
+  for (const [width, height] of [[1280, 600], [390, 844]] as const) {
+    test(`${id}, keenam soal sampai Selesai: ${width} × ${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      const path = `/belajar/${id.replace(".", "/")}`;
+      await page.goto(`${path}/1`);
+      const answer = async (sql: string) => {
+        const tab = page.getByRole("button", { name: "Soal dan query" });
+        if (await tab.isVisible()) await tab.click();
+        await page.getByRole("textbox", { name: "Tulis query SQL" }).fill(sql);
+        await page.getByRole("button", { name: "Jalankan" }).click();
+      };
+      const fits = async (state: string) => {
+        const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight] as const);
+        expect.soft(size[0], state).toBeLessThanOrEqual(width);
+        if (width > 900) expect.soft(size[1], state).toBe(height);
+      };
+      for (const [index, { title, solution }] of exercises.entries()) {
+        await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+        for (const [sql, says] of mistakes[title] ?? []) {
+          await answer(sql);
+          await expect(verdict(page)).toContainText(says);
+          await fits(`${title}: ${says}`);
+        }
+        await answer(solution);
+        await expect(verdict(page)).toContainText("Benar, semua baris cocok");
+        await fits(`${title}, benar`);
+        await page.getByRole("link", { name: index < 5 ? "Soal berikutnya" : "Lihat ringkasan", exact: true }).filter({ visible: true }).click();
+      }
+      await expect(page).toHaveURL(`${path}/selesai`);
+      await expect(page.getByRole("heading", { name: achievement })).toBeVisible();
+      await fits("Selesai");
+    });
+  }
+}

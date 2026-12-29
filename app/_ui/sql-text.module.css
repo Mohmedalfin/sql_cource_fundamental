@@ -1,4 +1,5 @@
 .sql { font-family: var(--brand-code); font-variant-ligatures: none; white-space: pre-wrap; }
+.whole { white-space: nowrap; }
 .sql b { color: var(--brand-blue); font-weight: 600; }
 .sql q { color: #0d6238; quotes: none; }
 .sql mark { margin: 0 -3px; padding: 2px 3px; border-radius: 6px; color: inherit; }

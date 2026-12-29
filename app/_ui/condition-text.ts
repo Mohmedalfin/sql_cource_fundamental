@@ -138,6 +138,25 @@ const unquoted = (value: string) => (/^'.*'$/s.test(value) ? value.slice(1, -1).
 /** Nilai SQL seperti yang tampil di tabel: tanpa petik, dan angkanya bertitik. */
 export const plainValue = (value: string) => (value.startsWith("'") ? unquoted(value) : prettyTest(value));
 
+/** Lebih panjang dari ini terpotong di gerbang. */
+const GATE_FITS = 52;
+
+/** Tulisan di gerbang. Syarat gabungan yang panjang diringkas menjadi jawaban tiap bagiannya: "ya OR (tidak AND tidak)". */
+export function gateText(test: Test): string {
+  const text = prettyTest(test.text);
+  return text.length > GATE_FITS && isCombined(test) ? answersOnly(test, true) : text;
+}
+
+const isCombined = ({ reason }: Test): boolean => reason?.kind === "and" || reason?.kind === "or" || (reason?.kind === "not" && isCombined(reason.part));
+
+function answersOnly(test: Test, outermost = false): string {
+  const { reason, verdict } = test;
+  if (reason?.kind === "not") return `NOT ${answersOnly(reason.part)}`;
+  if (reason?.kind !== "and" && reason?.kind !== "or") return answers[verdict].toLowerCase();
+  const joined = reason.parts.map((part) => answersOnly(part)).join(` ${reason.kind.toUpperCase()} `);
+  return outermost ? joined : `(${joined})`;
+}
+
 /** Angka ditulis seperti di tabel, misalnya 15.000. Teks di dalam petik tidak diubah. */
 export const prettyTest = (text: string) =>
   text.replace(/'(?:[^']|'')*'|(?<![\w.])\d{4,}(?![\w.])/g, (part) =>

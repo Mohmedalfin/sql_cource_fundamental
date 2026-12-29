@@ -66,18 +66,47 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
   for (const lesson of lessons) {
     const { seed, play, aside } = lesson;
     const table = savedTables(seed).find((item) => item.name === play.table)!;
-    expect(table.columns.map((column) => column.name)).toEqual(expect.arrayContaining(["nama", play.column]));
-    const names = table.rows.map((row) => row[table.columns.findIndex((column) => column.name === "nama")]);
-    expect(names).toEqual(expect.arrayContaining(play.rows));
+    const columns = table.columns.map((column) => column.name);
+    const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
+    const used = play.kind === "signs" ? [play.column] : play.kind === "columns" ? play.start : play.conditions.map(({ column }) => column);
+    expect(columns).toEqual(expect.arrayContaining(["nama", ...used]));
+    if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
+    if (play.kind === "combine") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     const trace = savedDemo(lesson);
     const dropped = new Set(trace.steps.flatMap((step) => step.dropped.map((item) => item.key)));
     const row = trace.steps[0]!.rowsOut.find((item) => Object.values(item.cells).includes(aside.row));
-    expect(dropped).toContain(row?.key);
+    expect(row).toBeDefined();
+    if (dropped.size > 0) expect(dropped).toContain(row!.key);
   }
 });
 
+const examplesOf = (id: string) => savedExamples(lessons.find((lesson) => lesson.id === id)!);
+
+it("isi contoh di Materi 3.1 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("3.1");
+  expect(rules.map((result) => [result.rows.length, ...result.columns])).toEqual([
+    [10, "nama", "kategori"], [10, "harga", "nama"], [8, "id", "nama", "kota"], [10, "menu", "harga"], [10, "nama", "harga_dua"],
+  ]);
+  expect(trap.wrong).toMatchObject({ columns: ["harga"], rows: { length: 10, 0: ["Kopi Susu"] } });
+  expect(trap.right).toMatchObject({ columns: ["nama", "harga"], rows: { length: 10 } });
+  expect(trap.difference).toMatchObject({ columns: "different", missing: [], extra: [] });
+});
+
+it("isi contoh di Materi 3.3 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("3.3");
+  expect(rules.map((result) => result.rows.map((row) => row[0]))).toEqual([
+    ["Roti Bakar", "Donat Kopi"],
+    ["Kopi Susu", "Croissant", "Americano", "Kopi Susu Gula Aren", "Es Kopi Hitam", "Roti Bakar", "Donat Kopi"],
+    ["Matcha", "Croissant", "Teh Melati", "Roti Bakar", "Donat Kopi", "Teh Susu"],
+    ["Teh Melati", "Roti Bakar", "Donat Kopi", "Teh Susu"],
+  ]);
+  expect(trap.wrong.rows.map((row) => row[0])).toEqual(["Kopi Susu", "Croissant", "Americano", "Kopi Susu Gula Aren", "Es Kopi Hitam"]);
+  expect(trap.right.rows.map((row) => row[0])).toEqual(["Croissant", "Kopi Susu Gula Aren"]);
+  expect(trap.difference).toMatchObject({ missing: [], extra: [0, 2, 4] });
+});
+
 it("isi contoh di Materi 3.2 sama dengan dokumennya", () => {
-  const { rules, trap } = savedExamples(lessons.find((lesson) => lesson.id === "3.2")!);
+  const { rules, trap } = examplesOf("3.2");
   expect(rules.map((result) => result.rows.map((row) => row[0]))).toEqual([
     ["Matcha", "Croissant", "Teh Melati", "Roti Bakar", "Donat Kopi", "Teh Susu"],
     ["Matcha", "Croissant", "Kopi Susu Gula Aren"],

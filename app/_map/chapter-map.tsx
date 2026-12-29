@@ -17,7 +17,9 @@ export function ChapterMap({ title, summary, lessons }: Props) {
   const progress = useProgress();
   const steps = lessons.map(({ id, exercises }) => exercises > 0 ? resumeStep(progress[id], exercises) : null);
   const done = steps.map((step) => step === "selesai");
-  const suggested = steps.findIndex((step) => step !== null && step !== "selesai");
+  // Yang sudah mulai dikerjakan didahulukan, lalu pelajaran pertama yang belum dibuka.
+  const started = steps.findIndex((step) => typeof step === "number" && step > 0);
+  const suggested = started >= 0 ? started : steps.indexOf(0);
   return (
     <main className={styles.main}>
       <div className={styles.top}>
@@ -79,7 +81,7 @@ function Status({ step, exercises, suggested }: { step: LessonStep | null; exerc
       </span>
     );
   }
-  return <span className={styles.go} data-suggested={suggested || undefined}>{step === 0 ? "Mulai dari sini" : `Lanjutkan, Soal ${step} dari ${exercises}`}</span>;
+  return <span className={styles.go} data-suggested={suggested || undefined}>{step === 0 ? (suggested ? "Mulai dari sini" : "Mulai") : `Lanjutkan, Soal ${step} dari ${exercises}`}</span>;
 }
 
 /** Jalur putus-putus ke pulau berikutnya. CSS memilih lurus, berbelok, atau serong sesuai letak pulaunya. */

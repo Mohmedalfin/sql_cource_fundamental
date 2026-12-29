@@ -12,6 +12,9 @@ import styles from "./rule-book.module.css";
 /** `total`: banyaknya baris di tabel yang dibaca contohnya. */
 export type RuleExample = { columns: string[]; rows: TableRow[]; total: number };
 
+/** Hasil yang lebih panjang dari ini tidak muat di satu layar laptop, jadi hanya sebagian yang digambar. */
+export const MOST = 7, SHOWN = 5;
+
 export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExample[] }) {
   const [open, setOpen] = useState(0);
   const pressed = useRef<HTMLButtonElement>(null);
@@ -22,7 +25,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
   }, [open]);
 
   return (
-    <section className={styles.section} aria-labelledby="aturan" style={{ "--rules": rules.length } as CSSProperties}>
+    <section className={styles.section} data-many={rules.length > 4 || undefined} aria-labelledby="aturan" style={{ "--rules": rules.length } as CSSProperties}>
       <h2 id="aturan">Aturan menulisnya</h2>
       <ol className={styles.rules} role="list">
         {rules.map(({ title, detail, sql, values }, index) => {
@@ -42,10 +45,10 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
                 <b>{title}</b>
                 <span><Highlighted text={detail} /></span>
               </button>
-              <div id={`aturan-${index + 1}`} role="group" aria-label={`Contoh: ${title}`} hidden={!active} className={styles.example}>
+              <div id={`aturan-${index + 1}`} role="group" aria-label={`Contoh: ${title}`} data-closed={!active || undefined} className={styles.example}>
                 <div className={styles.query}><SqlText sql={sql} /></div>
                 <p className={styles.count}>{rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`}</p>
-                <LivingTable label={`Hasil: ${title}`} columns={columns.map((name) => ({ name }))} rows={rows} />
+                <LivingTable label={`Hasil: ${title}`} columns={columns.map((name) => ({ name }))} rows={rows} most={rows.length > MOST ? SHOWN : undefined} />
                 {values.length > 0 && (
                   <ul className={styles.values}>
                     {values.map(({ kind, value, quoted }, color) => (

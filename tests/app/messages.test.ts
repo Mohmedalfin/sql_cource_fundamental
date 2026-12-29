@@ -47,9 +47,23 @@ describe("explainCheck", () => {
   });
 
   it("menyebut kolom yang diminta kalau kolomnya lain atau terbalik", () => {
-    expect(explain(check(wrong({ columns: "different" }))).detail).toBe("Kolomnya harus nama, lalu harga.");
+    expect(explain(check(wrong({ columns: "different" }))).detail).toBe("Kolomnya harus nama, lalu harga. Yang muncul: nama, lalu harga.");
+    expect(explain(check(wrong({ columns: "reordered" }))).detail).toBe("Isinya sudah benar, urutan kolomnya belum. Kolomnya harus nama, lalu harga.");
     expect(explain(check(wrong({ columns: "reordered", missing: [1] }))).detail).toBe(
       "Kolomnya harus nama, lalu harga. 1 baris hilang: Americano.",
+    );
+  });
+
+  it("kolom hitungan tanpa AS disebut tanpa judul", () => {
+    const result = check(wrong({ columns: "different" }));
+    result.trace!.result = { columns: ["nama", "?column?"], rows: [] };
+    expect(explain(result).detail).toBe("Kolomnya harus nama, lalu harga. Yang muncul: nama, lalu kolom tanpa judul.");
+  });
+
+  it("isi kolom yang salah dijelaskan dengan contoh dari baris pertamanya", () => {
+    const rows = [["Matcha", "32000"], ["Americano", "17000"], ["Kopi", "22000"]];
+    expect(explain(check(wrong({ values: ["harga"] }), rows)).detail).toBe(
+      "Barisnya sudah benar, isi kolom harga belum. Di baris Matcha harusnya 30.000, bukan 32.000.",
     );
   });
 
@@ -73,7 +87,8 @@ describe("explainCheck", () => {
 
 describe("explainError", () => {
   it.each([
-    ["42703", 'column "nma" does not exist', "Kolom nma tidak ada. Periksa ejaannya di Data kedai."],
+    ["42703", 'column "nma" does not exist', "Kolom nma tidak ada. Periksa ejaan dan tabelnya di Data kedai."],
+    ["22P02", 'invalid input syntax for type boolean: "Yogyakarta"', "'Yogyakarta' belum menjadi syarat. Di kedua sisi AND dan OR, tulis juga kolom dan tandanya."],
     ["42P01", 'relation "mnu" does not exist', "Tabel mnu tidak ada. Lihat daftar tabelnya di Data kedai."],
     ["42601", 'syntax error at or near "WHER"', "Susunan query-nya keliru di dekat WHER."],
     ["42601", "syntax error at end of input", "Query-nya belum selesai ditulis."],

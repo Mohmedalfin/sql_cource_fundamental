@@ -27,9 +27,11 @@ type Props = {
   cheering?: boolean;
   /** Keterangan untuk baris yang seharusnya ada. */
   absent?: string;
+  /** Hanya sebanyak ini yang digambar, sisanya disebut jumlahnya. */
+  most?: number;
 };
 
-export function LivingTable({ label, columns, rows, cheering = false, absent = tags.missing }: Props) {
+export function LivingTable({ label, columns, rows, cheering = false, absent = tags.missing, most = MOST_ROWS }: Props) {
   const { template, minimum, numeric } = columnTracks(columns, rows.map((row) => row.cells));
   const size = {
     "--tracks": template,
@@ -37,7 +39,7 @@ export function LivingTable({ label, columns, rows, cheering = false, absent = t
   } as CSSProperties;
 
   return (
-    <div className={styles.scroller} {...(rows.length > ALWAYS_FITS && { tabIndex: 0, role: "group", "aria-label": `${label}, bisa digulir` })}>
+    <div className={styles.scroller} {...(Math.min(rows.length, most) > ALWAYS_FITS && { tabIndex: 0, role: "group", "aria-label": `${label}, bisa digulir` })}>
       <div role="table" aria-label={label} aria-rowcount={rows.length + 1} className={styles.table} style={size}>
         <div role="row" className={`${styles.cells} ${styles.header}`}>
           {columns.map(({ name, hint }, i) => (
@@ -47,7 +49,7 @@ export function LivingTable({ label, columns, rows, cheering = false, absent = t
             </span>
           ))}
         </div>
-        {rows.slice(0, MOST_ROWS).map((row, index) => {
+        {rows.slice(0, most).map((row, index) => {
           if (row.state === "missing") {
             return (
               <div key={index} role="row" data-state="missing" className={styles.missing}>
@@ -80,7 +82,7 @@ export function LivingTable({ label, columns, rows, cheering = false, absent = t
         })}
         {rows.length === 0 && <p className={styles.empty}>Tidak ada baris.</p>}
       </div>
-      {rows.length > MOST_ROWS && <p className={styles.rest}>Dan {rows.length - MOST_ROWS} baris lain.</p>}
+      {rows.length > most && <p className={styles.rest}>Dan {rows.length - most} baris lain.</p>}
     </div>
   );
 }

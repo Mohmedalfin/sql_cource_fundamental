@@ -26,6 +26,12 @@ describe("warna baris", () => {
     ]);
   });
 
+  test("dua baris yang nilainya sama tetap memakai warnanya sendiri", () => {
+    const twins = { columns: ["nama", "harga"], rows: [["Es Kopi", "18000"], ["Roti", "18000"]] };
+    const prices = { columns: ["menu", "harga"], rows: twins.rows };
+    expect(resultRows(prices, prices, null, twins).map((row) => row.color)).toEqual([0, 1]);
+  });
+
   test("hasil yang bukan baris tabel, misalnya hitungan, tetap punya warna", () => {
     const totals = { columns: ["jumlah"], rows: [["6"], ["7"]] };
     expect(resultRows(totals, totals, null, menu).map((row) => row.color)).toEqual([0, 1]);

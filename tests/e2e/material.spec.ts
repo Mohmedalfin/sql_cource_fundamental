@@ -105,37 +105,90 @@ test.describe("dengan gerak dikurangi", () => {
     await expect(trap.getByRole("status")).toHaveText("Hasilnya 0 baris");
   });
 
-  for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
-    test(`tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
-      await page.setViewportSize({ width, height });
-      await page.goto(url);
-      for (const name of ["FROM", "WHERE", "SELECT"]) {
-        await step(page, name).click();
-        const { sky, hidden, sections } = await page.evaluate(() => {
-          const stage = document.querySelector<HTMLElement>("[role=table]")!;
-          return {
-            sky: document.querySelector("[class*=sky]")!.getBoundingClientRect().height,
-            hidden: stage.offsetHeight - stage.parentElement!.clientHeight,
-            sections: [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height),
-          };
-        });
-        expect.soft(sky, name).toBe(height);
-        expect.soft(hidden, name).toBeLessThanOrEqual(0);
-        expect.soft(sections).toHaveLength(6);
-        expect.soft(Math.max(...sections)).toBeLessThanOrEqual(height);
+  test("3.1, nyalakan kolomnya: tabelnya mengikuti urutan menekan", async ({ page }) => {
+    await page.goto("/belajar/3/1");
+    const play = page.getByRole("region", { name: "Nyalakan kolomnya, lihat tabelnya berubah" });
+    const table = play.getByRole("table");
+    await expect(table.getByRole("columnheader")).toHaveText(["nama"]);
+    await play.getByRole("button", { name: "harga" }).click();
+    await play.getByRole("button", { name: "nama" }).click();
+    await play.getByRole("button", { name: "nama" }).click();
+    await expect(play.getByRole("status")).toContainText("SELECT harga, nama");
+    await expect(table.getByRole("columnheader")).toHaveText(["harga", "nama"]);
+    await expect(table.getByRole("row").nth(1)).toHaveText("20.000Kopi Susu");
+
+    const height = (await play.boundingBox())!.height;
+    await play.getByRole("button", { name: "harga" }).click();
+    await play.getByRole("button", { name: "nama" }).click();
+    await expect(play.getByRole("status")).toContainText("Belum ada kolom yang menyala");
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
+  test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
+    await page.goto("/belajar/3/3");
+    const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
+    const joining = play.locator("[data-joins=true]");
+    await expect(joining).toHaveText([/^Americano/, /^Es Kopi Hitam/]);
+    await play.getByRole("button", { name: /^NOT/ }).click();
+    await expect(joining).toHaveCount(8);
+    await play.getByRole("button", { name: /^OR/ }).click();
+    await expect(joining).toHaveText([/^Matcha/, /^Croissant/]);
+    await expect(play.getByRole("status")).toContainText("WHERE NOT (kategori = 'kopi' OR harga < 20000)");
+    await play.getByRole("button", { name: /^NOT/ }).click();
+    await expect(joining).toHaveCount(8);
+
+    // Yang ikut berdiri di atas yang terbuang, dan tidak ada yang bertumpuk.
+    const boxes = await play.getByRole("listitem").evaluateAll((items) => items.map((item) => {
+      const { left, top, bottom } = item.getBoundingClientRect();
+      return { at: `${Math.round(left)},${Math.round(top)}`, top, bottom, joins: (item as HTMLElement).dataset.joins === "true" };
+    }));
+    expect(new Set(boxes.map((box) => box.at)).size).toBe(10);
+    expect(Math.max(...boxes.filter((box) => box.joins).map((box) => box.bottom))).toBeLessThan(Math.min(...boxes.filter((box) => !box.joins).map((box) => box.top)));
+  });
+
+  for (const lesson of [1, 2, 3]) {
+    for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
+      test(`3.${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
+        await page.setViewportSize({ width, height });
+        await page.goto(`/belajar/3/${lesson}`);
+        const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|SELECT)$/ }).all()) {
+          await button.click();
+          const { sky, hidden } = await page.evaluate(() => {
+            const stage = document.querySelector<HTMLElement>("[role=table]")!;
+            return {
+              sky: document.querySelector("[class*=sky]")!.getBoundingClientRect().height,
+              hidden: stage.offsetHeight - stage.parentElement!.clientHeight,
+            };
+          });
+          expect.soft(sky).toBe(height);
+          expect.soft(hidden).toBeLessThanOrEqual(0);
+        }
+        const before = await sectionHeights();
+        expect(before).toHaveLength(6);
+        expect.soft(Math.max(...before)).toBeLessThanOrEqual(height);
+        // Mengganti aturan tidak menggeser bagian di bawahnya.
+        for (const rule of await page.getByRole("region", { name: "Aturan menulisnya" }).getByRole("button").all()) {
+          await rule.click();
+          expect.soft(await sectionHeights()).toEqual(before);
+        }
+      });
+    }
+
+    test(`3.${lesson}, di ponsel 390 px tidak ada yang keluar layar`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(`/belajar/3/${lesson}`);
+      for (const rule of await page.getByRole("region", { name: "Aturan menulisnya" }).getByRole("button").all()) {
+        await rule.click();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+        await expect(rule).toBeInViewport();
       }
     });
   }
 
-  test("di ponsel 390 px tidak ada yang keluar layar", async ({ page }) => {
+  test("ganti tandanya di ponsel: tiga baris, yang tepat di batas ada di tengah", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(url);
-    for (const rule of await page.getByRole("region", { name: "Aturan menulisnya" }).getByRole("button").all()) {
-      await rule.click();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-      await expect(rule).toBeInViewport();
-    }
-    // Hanya tiga baris yang ikut bermain, dan yang tepat di batas ada di tengah.
     await expect(page.locator("[data-joins]").filter({ visible: true })).toHaveText([/^15\.000/, /^20\.000/, /^25\.000/]);
   });
 });

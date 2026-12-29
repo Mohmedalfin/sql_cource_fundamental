@@ -20,7 +20,7 @@ export const tableRows = (rows: SqlValue[][]): TableRow[] =>
 export function resultRows(result: Cells, expected: Cells, difference: Difference | null, source: Cells): TableRow[] {
   const rows: TableRow[] = result.rows.map((cells, index) => ({
     cells,
-    color: colorOf(result.columns, cells, source) ?? index,
+    color: colorOf(result.columns, cells, source, index) ?? index,
     state: difference?.extra.includes(index) ? "extra" : "normal",
   }));
 
@@ -36,14 +36,16 @@ export function resultRows(result: Cells, expected: Cells, difference: Differenc
   return rows;
 }
 
-/** Baris pertama di tabel asal yang nilainya sama di semua kolom yang namanya sama. */
-function colorOf(columns: string[], cells: SqlValue[], source: Cells): number | null {
+/** Baris di tabel asal yang nilainya sama di semua kolom yang namanya sama. `guess` didahulukan kalau cocok. */
+function colorOf(columns: string[], cells: SqlValue[], source: Cells, guess = 0): number | null {
   const shared = columns.flatMap((name, i) => {
     const j = source.columns.indexOf(name);
     return j === -1 ? [] : [[i, j] as const];
   });
   if (shared.length === 0) return null;
-  const index = source.rows.findIndex((row) => shared.every(([i, j]) => row[j] === cells[i]));
+  const fits = (row: SqlValue[] | undefined) => row !== undefined && shared.every(([i, j]) => row[j] === cells[i]);
+  if (fits(source.rows[guess])) return guess;
+  const index = source.rows.findIndex(fits);
   return index === -1 ? null : index;
 }
 

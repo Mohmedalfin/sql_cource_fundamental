@@ -8,6 +8,7 @@ import { Highlighted } from "../../../_ui/highlighted";
 import { LivingTable } from "../../../_ui/living-table";
 import { SqlText } from "../../../_ui/sql-text";
 import type { TableRow } from "../../../_ui/table-rows";
+import { MOST, SHOWN } from "./rule-book";
 import styles from "./trap-story.module.css";
 
 type Shown = { columns: string[]; rows: TableRow[] };
@@ -36,7 +37,7 @@ export function TrapStory({ trap: { intro, wrong, why, right }, before, after }:
         <div className={styles.shop}>
           <Awning />
           <div className={styles.glass} data-solved={solved || undefined}>
-            <LivingTable label="Isi etalase" columns={columns.map((name) => ({ name }))} rows={rows} cheering={solved} absent="tidak muncul" />
+            <LivingTable label="Isi etalase" columns={columns.map((name) => ({ name }))} rows={rows} cheering={solved} absent="tidak muncul" most={rows.length > MOST ? SHOWN : undefined} />
           </div>
           <p className={styles.counter}><span role="status">Hasilnya {count} baris</span></p>
         </div>

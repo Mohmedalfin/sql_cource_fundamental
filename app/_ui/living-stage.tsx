@@ -10,7 +10,7 @@ import { POOL_SEATS, type Gate, type StagedRow, type StageView } from "../../sta
 import { Eyes, rowColor } from "./living-table";
 import table from "./living-table.module.css";
 import styles from "./living-stage.module.css";
-import { prettyTest } from "./condition-text";
+import { gateText } from "./condition-text";
 import { columnTracks, formatCell } from "./table-rows";
 import { useRowWindow } from "./use-row-window";
 
@@ -212,7 +212,7 @@ function Actor({ row, numeric, done, asked, pointed, children }: ActorProps) {
 const answers = { true: "ya", false: "tidak", unknown: "tidak diketahui" };
 
 function GateFrame({ gate, asked }: { gate: Gate; asked: boolean }) {
-  const question = gate.test ? prettyTest(gate.test.text) : "cocok";
+  const question = gate.test ? gateText(gate.test) : "cocok";
   const emptied = !gate.asking && gate.verdict !== "true";
   return (
     <div className={`${styles.gate} ${emptied ? styles.emptied : ""}`} style={{ "--slot": gate.slot } as CSSProperties} aria-hidden="true">

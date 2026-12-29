@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { lessons } from "../../content/modules";
 import { defineLesson } from "../../content/schema";
 import { seeds } from "../../content/seeds";
-import { checkAnswer } from "../../engine/grade";
+import { checkAnswer, type Difference } from "../../engine/grade";
 import { canStage } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
@@ -55,9 +55,63 @@ describe.each(lessons)("pelajaran $id", (lesson) => {
   });
 });
 
-/** Jawaban yang benar, yang salah dengan barisnya, dan yang hanya cocok karena kebetulan. */
-type Answers = { right: string[]; wrong: [string, { missing: number[]; extra: number[] }][]; lucky: string[] };
-const answers: Record<string, Answers> = {
+/** Jawaban yang benar, yang salah dengan bedanya, dan yang hanya cocok karena kebetulan. */
+type Answers = { right: string[]; wrong: [string, Partial<Difference>][]; lucky: string[] };
+
+/** Ditulis sebagai query utuh, karena yang dilatih kolomnya. */
+const queries: Record<string, Answers> = {
+  "Papan menu": {
+    right: ["SELECT nama, kategori, harga FROM menu ORDER BY harga", "SELECT m.nama, m.kategori, m.harga FROM menu AS m"],
+    wrong: [
+      ["SELECT nama, kategori harga FROM menu", { columns: "different" }],
+      ["SELECT nama, harga, kategori FROM menu", { columns: "reordered", missing: [], extra: [] }],
+      ["SELECT * FROM menu", { columns: "different" }],
+    ],
+    lucky: ["SELECT nama, kategori, harga FROM menu LIMIT 10", "SELECT nama, kategori, harga FROM menu WHERE id <= 10"],
+  },
+  "Kota dulu": {
+    right: ["SELECT kota AS kota, nama FROM pelanggan"],
+    wrong: [
+      ["SELECT nama, kota FROM pelanggan", { columns: "reordered", missing: [], extra: [] }],
+      ["SELECT kota nama FROM pelanggan", { columns: "different" }],
+      ["SELECT kota, nama FROM pelanggan WHERE kota != ''", { missing: [3, 7], extra: [] }],
+    ],
+    lucky: ["SELECT kota, nama FROM pelanggan LIMIT 8", "SELECT DISTINCT kota, nama FROM pelanggan WHERE id < 9"],
+  },
+  "Intip pesanan": {
+    right: ["SELECT id, pelanggan_id, tanggal, total FROM pesanan", "SELECT pesanan.* FROM pesanan"],
+    wrong: [["SELECT id, tanggal, total FROM pesanan", { columns: "different" }], ["SELECT * FROM menu", { columns: "different" }]],
+    lucky: ["SELECT * FROM pesanan LIMIT 8", "SELECT * FROM pesanan WHERE total >= 15000 AND tanggal >= '2026-12-01'"],
+  },
+  "Rekap kasir": {
+    right: ["SELECT p.tanggal, p.total FROM pesanan p"],
+    wrong: [["SELECT tanggal total FROM pesanan", { columns: "different" }], ["SELECT * FROM pesanan", { columns: "different" }]],
+    lucky: ["SELECT tanggal, total FROM pesanan LIMIT 8", "SELECT tanggal, total FROM pesanan WHERE id < 9"],
+  },
+  "Kolom yang hilang": {
+    right: ["SELECT nama AS nama, kategori AS kategori FROM menu"],
+    wrong: [
+      ["SELECT nama AS kategori FROM menu", { columns: "different" }],
+      ["SELECT nama, nama AS kategori FROM menu", { missing: [], extra: [], values: ["kategori"] }],
+    ],
+    lucky: ["SELECT nama, kategori FROM menu LIMIT 10", "SELECT nama, kategori FROM menu WHERE id BETWEEN 1 AND 10"],
+  },
+  "Harga ojek online": {
+    right: ["SELECT nama, harga, 2000 + harga harga_online FROM menu"],
+    wrong: [
+      ["SELECT nama, harga, harga + 2000 FROM menu", { columns: "different" }],
+      ["SELECT nama, harga, harga AS harga_online FROM menu", { missing: [], extra: [], values: ["harga_online"] }],
+      ["SELECT nama, harga, harga + 200 AS harga_online FROM menu", { missing: [], extra: [], values: ["harga_online"] }],
+    ],
+    lucky: [
+      "SELECT nama, harga, harga + 2000 AS harga_online FROM menu LIMIT 10",
+      "SELECT nama, harga, harga + 2000 AS harga_online FROM menu WHERE harga BETWEEN 12000 AND 30000",
+    ],
+  },
+};
+
+/** Hanya syaratnya yang ditulis, sisanya mengikuti solusi soalnya. */
+const conditions: Record<string, Answers> = {
   "Menu untuk promo": {
     right: ["harga > 14999", "NOT harga < 15000"],
     wrong: [["harga > 15000", { missing: [3], extra: [] }]],
@@ -94,31 +148,88 @@ const answers: Record<string, Answers> = {
     wrong: [["kota = 'bantul'", { missing: [0, 1], extra: [] }]],
     lucky: ["id IN (3, 6)", "nama IN ('Citra', 'Dimaz')"],
   },
+  "Makanan ringan": {
+    right: ["harga < 18001 AND kategori = 'makanan'", "NOT (kategori != 'makanan' OR harga > 18000)"],
+    wrong: [
+      ["kategori = 'makanan' OR harga <= 18000", { missing: [], extra: [0, 1, 2, 3, 6] }],
+      ["kategori = 'makanan' AND harga < 18000", { missing: [0], extra: [] }],
+    ],
+    lucky: ["kategori = 'makanan' AND harga < 20000", "kategori = 'makanan' AND harga != 25000", "id IN (8, 9)"],
+  },
+  "Dua kota": {
+    right: ["kota IN ('Sleman', 'Yogyakarta')", "NOT (kota != 'Sleman' AND kota != 'Yogyakarta')"],
+    wrong: [
+      ["kota = 'Sleman' AND kota = 'Yogyakarta'", { missing: [0, 1, 2, 3], extra: [] }],
+      ["NOT kota = 'Sleman'", { missing: [0, 1, 3], extra: [0, 2] }],
+    ],
+    lucky: ["kota != 'Bantul'", "NOT kota = 'Bantul'", "id IN (1, 2, 5, 7)"],
+  },
+  "Minuman murah": {
+    right: ["NOT kategori = 'makanan' AND harga <= 16000", "(kategori = 'kopi' OR kategori = 'non-kopi') AND harga <= 16000"],
+    wrong: [
+      ["harga <= 16000", { missing: [], extra: [2] }],
+      ["kategori != 'makanan' AND harga < 16000", { missing: [2], extra: [] }],
+      ["kategori = 'non-kopi' AND harga <= 16000", { missing: [0], extra: [] }],
+    ],
+    lucky: ["kategori != 'makanan' AND harga < 18000", "harga <= 16000 AND harga != 14000", "harga <= 16000 AND nama != 'Donat Kopi'"],
+  },
+  "Pesanan untuk dicek": {
+    right: ["total >= 75000 OR tanggal = '2026-12-01'", "NOT (tanggal != '2026-12-01' AND total < 75000)"],
+    wrong: [
+      ["tanggal = '2026-12-01' AND total >= 75000", { missing: [1, 2], extra: [] }],
+    ],
+    lucky: ["tanggal = '2026-12-01' OR total > 75000", "tanggal = '2026-12-01' OR total >= 60000", "tanggal <= '2026-12-01' OR total >= 75000", "id IN (1, 2, 7)"],
+  },
+  "Terlalu banyak yang lolos": {
+    right: ["kategori != 'makanan' AND harga < 16000", "kategori = 'kopi' AND harga < 16000 OR kategori = 'non-kopi' AND harga < 16000"],
+    wrong: [
+      ["kategori = 'kopi' OR (kategori = 'non-kopi' AND harga < 16000)", { missing: [], extra: [0, 2, 4] }],
+      ["(kategori = 'kopi' OR kategori = 'non-kopi') AND harga <= 16000", { missing: [], extra: [2] }],
+    ],
+    lucky: ["(kategori = 'kopi' OR kategori = 'non-kopi') AND harga <= 15000", "harga < 16000 AND harga != 14000", "id IN (4, 6)"],
+  },
+  "Kecuali kopi mahal": {
+    right: ["kategori != 'kopi' OR harga <= 20000", "NOT kategori = 'kopi' OR NOT harga > 20000"],
+    wrong: [
+      ["NOT kategori = 'kopi' AND harga > 20000", { missing: [0, 3, 4, 5, 6, 7, 8], extra: [] }],
+      ["kategori != 'kopi' AND harga <= 20000", { missing: [0, 1, 2, 3, 5], extra: [] }],
+      ["NOT (kategori = 'kopi' OR harga > 20000)", { missing: [0, 1, 2, 3, 5], extra: [] }],
+    ],
+    lucky: ["harga != 23000", "nama != 'Kopi Susu Gula Aren'", "NOT (kategori = 'kopi' AND harga >= 23000)"],
+  },
 };
 
-it("3.2 memakai enam soal: dua melengkapi, dua menulis, satu memperbaiki, satu tantangan", () => {
-  expect(where.exercises.map((exercise) => exercise.kind)).toEqual(["complete", "complete", "write", "write", "fix", "challenge"]);
-});
+const answered = lessons.map((lesson) => ({
+  id: lesson.id, seed: seeds[lesson.seed],
+  exercises: lesson.exercises.map((exercise) => {
+    const queried = queries[exercise.title];
+    const { right, wrong, lucky } = queried ?? conditions[exercise.title]!;
+    const sqlOf = (answer: string) => (queried ? answer : exercise.solution.replace(/WHERE .*$/, `WHERE ${answer}`));
+    return { exercise, title: exercise.title, right, wrong, lucky, sqlOf };
+  }),
+}));
 
-describe.each(where.exercises)("3.2, soal $title", (exercise) => {
-  const { right, wrong, lucky } = answers[exercise.title]!;
-  let engine: TestEngine;
-  beforeAll(async () => { engine = await createTestEngine(seeds[where.seed].data); });
-  afterAll(async () => { await engine.close(); });
-  const verdict = async (condition: string) => {
-    const sql = exercise.solution.replace(/WHERE .*$/, `WHERE ${condition}`);
-    return (await checkAnswer(sql, { ...exercise, hiddenData: seeds[where.seed].hiddenData }, engine)).verdict;
-  };
-
-  it.each(right)("%s juga benar", async (condition) => {
-    expect(await verdict(condition)).toEqual({ status: "correct" });
+describe.each(answered)("jawaban untuk soal pelajaran $id", ({ seed: { data, hiddenData }, exercises }) => {
+  it("dua melengkapi, dua menulis, satu memperbaiki, satu tantangan", () => {
+    expect(exercises.map(({ exercise }) => exercise.kind)).toEqual(["complete", "complete", "write", "write", "fix", "challenge"]);
   });
 
-  it.each(wrong)("%s salah, dan barisnya ditunjuk", async (condition, difference) => {
-    expect(await verdict(condition)).toMatchObject({ status: "wrong", difference });
-  });
+  describe.each(exercises)("$title", ({ exercise, right, wrong, lucky, sqlOf }) => {
+    let engine: TestEngine;
+    beforeAll(async () => { engine = await createTestEngine(data); });
+    afterAll(async () => { await engine.close(); });
+    const verdict = async (answer: string) => (await checkAnswer(sqlOf(answer), { ...exercise, hiddenData }, engine)).verdict;
 
-  it.each(lucky)("%s hanya cocok karena kebetulan", async (condition) => {
-    expect(await verdict(condition)).toEqual({ status: "wrong_on_other_data" });
+    it.each(right)("%s juga benar", async (answer) => {
+      expect(await verdict(answer)).toEqual({ status: "correct" });
+    });
+
+    it.each(wrong)("%s salah, dan bedanya ditunjuk", async (answer, difference) => {
+      expect(await verdict(answer)).toMatchObject({ status: "wrong", difference });
+    });
+
+    it.each(lucky)("%s hanya cocok karena kebetulan", async (answer) => {
+      expect(await verdict(answer)).toEqual({ status: "wrong_on_other_data" });
+    });
   });
 });

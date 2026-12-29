@@ -14,7 +14,7 @@ dicoba di browser.
 - [x] **4. Halaman bab.** Daftar tujuh pelajaran di `/belajar/3`, kemajuan di kartu
   beranda, dan jalan dari satu pelajaran ke pelajaran berikutnya. Pelajaran yang belum
   jadi bertanda Segera.
-- [ ] **5. Pelajaran 3.1 dan 3.3.** Coba sendiri: menyalakan kolom, dan menggabung dua syarat.
+- [x] **5. Pelajaran 3.1 dan 3.3.** Coba sendiri: menyalakan kolom, dan menggabung dua syarat.
 - [ ] **6. Pelajaran 3.4 dan 3.5.** Coba sendiri: menggeser batas harga, dan menyusun pola.
 - [ ] **7. Pelajaran 3.6 dan 3.7.** Coba sendiri: menguji NULL. Lalu tantangan akhir dan
   catatan kata yang bisa dibuka dari setiap soal.

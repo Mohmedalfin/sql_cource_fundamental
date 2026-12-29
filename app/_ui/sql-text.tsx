@@ -20,7 +20,15 @@ export function SqlText({ sql, mark: [from, to] = [0, 0], tone = "bad" }: Props)
   );
 }
 
+/** Satu syarat beserta AND atau OR di depannya. Query panjang dilipat di antaranya, tidak di tengahnya. */
+const condition = /((?:\b(?:AND|OR) )?\(*\w+ (?:!=|<>|<=|>=|=|<|>) (?:'[^']*'|\w+)\)*)/;
+
 const colored = (sql: string) =>
+  sql.split(condition).map((part, index) => (
+    index % 2 === 0 ? <Fragment key={index}>{words(part)}</Fragment> : <span key={index} className={styles.whole}>{words(part)}</span>
+  ));
+
+const words = (sql: string) =>
   sql.split(/('[^']*'|\b[A-Z]{2,}\b)/).map((part, index) => {
     if (index % 2 === 0) return <Fragment key={index}>{part}</Fragment>;
     return part.startsWith("'") ? <q key={index}>{part}</q> : <b key={index}>{part}</b>;

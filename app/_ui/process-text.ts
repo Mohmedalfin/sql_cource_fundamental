@@ -96,6 +96,9 @@ export function describeResult({ trace, verdict }: AnswerCheck): string {
   const difference = verdict.status === "wrong" ? verdict.difference : null;
   const parts = [
     `Hasilmu ${count} baris.`,
+    difference?.values && `Isi kolom ${new Intl.ListFormat("id").format(difference.values)} belum sama dengan yang diminta.`,
+    !difference?.values && difference?.columns === "different" && "Kolomnya belum sama dengan yang diminta.",
+    difference?.columns === "reordered" && "Urutan kolomnya belum sama dengan yang diminta.",
     difference?.missing.length && "Yang bergaris putus-putus diminta soal, tetapi tidak ada di hasilmu.",
     difference?.extra.length && "Yang bertanda merah ikut tampil, padahal tidak diminta.",
   ];

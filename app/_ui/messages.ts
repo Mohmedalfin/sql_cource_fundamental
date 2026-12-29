@@ -2,7 +2,7 @@
 import type { SqlValue } from "../../engine/database";
 import type { AnswerCheck } from "../../engine/grade";
 import type { QueryError } from "../../engine/protocol";
-import { rowName, type Cells } from "./table-rows";
+import { formatCell, rowName, type Cells } from "./table-rows";
 
 export type Message = {
   tone: "pass" | "problem" | "note";
@@ -25,13 +25,17 @@ export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: str
     };
   }
 
-  const { columns, missing, extra, order } = verdict.difference;
+  const { columns, missing, extra, order, values = [] } = verdict.difference;
   const rows = (trace?.result.rows ?? []) as SqlValue[][];
+  const shown = trace?.result.columns ?? [];
   const read = trace?.steps[0]?.rowsOut[0]?.sources[0]?.table ?? table;
   const lost = names(missing, expected, table);
   const unwanted = names(extra, { columns: trace?.result.columns ?? [], rows }, read);
   const parts = [
+    columns === "reordered" && missing.length + extra.length + values.length === 0 && "Isinya sudah benar, urutan kolomnya belum.",
     columns !== "same" && `Kolomnya harus ${expected.columns.join(", lalu ")}.`,
+    columns === "different" && `Yang muncul: ${shown.map((name) => (name === "?column?" ? "kolom tanpa judul" : name)).join(", lalu ")}.`,
+    values.length > 0 && wrongValue(values, expected, { columns: shown, rows }),
     missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
     extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
     order === "different" && "Isinya sudah sama, urutan barisnya belum.",
@@ -54,6 +58,26 @@ function listRows(names: string[], total: number): string {
   const rest = total - names.length;
   return rest > 0 ? `${names.join(", ")}, dan ${rest} lainnya` : names.join(", ");
 }
+
+/** Kolom yang isinya salah, dengan contoh dari baris pertama yang berbeda. */
+function wrongValue(values: string[], expected: Cells, result: Cells): string {
+  const list = new Intl.ListFormat("id").format(values);
+  const told = `Barisnya sudah benar, isi kolom ${list} belum.`;
+  const column = values[0]!;
+  // Barisnya dipasangkan lewat kolom pertama yang isinya sudah benar.
+  const label = expected.columns.find((name) => !values.includes(name));
+  if (!label) return told;
+  const cell = ({ columns }: Cells, row: SqlValue[] | undefined, name: string) => row?.[columns.indexOf(name)] ?? null;
+  for (const row of expected.rows) {
+    const name = cell(expected, row, label);
+    const twins = result.rows.filter((other) => cell(result, other, label) === name);
+    const [wanted, got] = [cell(expected, row, column), cell(result, twins[0], column)];
+    if (twins.length === 1 && wanted !== got) return `${told} Di baris ${name} harusnya ${readable(wanted)}, bukan ${readable(got)}.`;
+  }
+  return told;
+}
+
+const readable = (value: SqlValue) => formatCell(value, /^-?\d+(\.\d+)?$/.test(value ?? ""));
 
 /** Layar menulis 15.000, tetapi bagi PostgreSQL itu lima belas koma nol. */
 function dottedNumber(sql: string): string | false {
@@ -80,7 +104,8 @@ export function explainError({ code, message }: QueryError): Message {
 
   const name = /"([^"]+)"/.exec(message)?.[1] ?? /column (\S+) does not exist/.exec(message)?.[1];
   const details: Record<string, string> = {
-    "42703": `Kolom ${name} tidak ada. Periksa ejaannya di Data kedai.`,
+    "42703": `Kolom ${name} tidak ada. Periksa ejaan dan tabelnya di Data kedai.`,
+    ...(/type boolean/.test(message) && { "22P02": `'${name}' belum menjadi syarat. Di kedua sisi AND dan OR, tulis juga kolom dan tandanya.` }),
     "42P01": `Tabel ${name} tidak ada. Lihat daftar tabelnya di Data kedai.`,
     "42601": name ? `Susunan query-nya keliru di dekat ${name}.` : "Query-nya belum selesai ditulis.",
   };

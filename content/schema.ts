@@ -47,6 +47,31 @@ const signs = z.strictObject({
   rows: z.array(text).min(3).max(6),
 });
 
+/** Coba sendiri: kolom dinyalakan dan dimatikan, urutannya mengikuti urutan menekan. */
+const columns = z.strictObject({
+  kind: z.literal("columns"),
+  heading: text,
+  intro: text,
+  table: text,
+  /** Kolom yang sudah menyala, berurutan. */
+  start: z.array(text).min(1),
+});
+
+/** Satu syarat yang digabung. Kolomnya tidak boleh berisi NULL. */
+const condition = z.discriminatedUnion("sign", [
+  z.strictObject({ column: text, sign: z.literal("="), value: text }),
+  z.strictObject({ column: text, sign: z.enum(["<", "<=", ">", ">="]), value: z.int() }),
+]);
+
+/** Coba sendiri: dua syarat digabung dengan AND atau OR, lalu boleh dibalik dengan NOT. */
+const combine = z.strictObject({
+  kind: z.literal("combine"),
+  heading: text,
+  intro: text,
+  table: text,
+  conditions: z.tuple([condition, condition]),
+});
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -72,10 +97,10 @@ const lesson = z.strictObject({
       note: text,
     })).min(1),
   }),
-  /** Diucapkan satu baris yang terbuang di contoh. */
+  /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: signs,
+  play: z.discriminatedUnion("kind", [signs, columns, combine]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -89,6 +114,8 @@ const lesson = z.strictObject({
 export type Lesson = z.infer<typeof lesson>;
 export type Rule = z.infer<typeof rule>;
 export type SignPlay = z.infer<typeof signs>;
+export type ColumnPlay = z.infer<typeof columns>;
+export type CombinePlay = z.infer<typeof combine>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

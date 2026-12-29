@@ -68,7 +68,31 @@ describe("checkAnswer: baris yang berbeda", () => {
     const { verdict } = await check("SELECT nama, NULL AS harga FROM barang WHERE harga >= 20", {
       solution: "SELECT nama, '' AS harga FROM barang WHERE harga >= 20",
     });
-    expect(verdict).toMatchObject({ status: "wrong", difference: { missing: [0, 1, 2], extra: [0, 1, 2] } });
+    expect(verdict).toMatchObject({ status: "wrong", difference: { values: ["harga"] } });
+  });
+});
+
+describe("checkAnswer: barisnya benar, isi kolomnya salah", () => {
+  const raised = { solution: "SELECT nama, harga, harga + 2 AS baru FROM barang" };
+
+  it("yang disebut kolomnya, bukan semua barisnya", async () => {
+    const { verdict, cause } = await check("SELECT nama, harga, harga AS baru FROM barang ORDER BY id DESC", raised);
+    expect(verdict).toEqual({
+      status: "wrong",
+      difference: { columns: "same", missing: [], extra: [], order: "same", values: ["baru"] },
+    });
+    expect(cause).toBeNull();
+  });
+
+  it("kolomnya boleh terbalik, dan bisa lebih dari satu", async () => {
+    const { verdict } = await check("SELECT harga AS baru, nama, 0 AS harga FROM barang", raised);
+    expect(verdict).toMatchObject({ difference: { columns: "reordered", missing: [], extra: [], values: ["harga", "baru"] } });
+  });
+
+  it("kalau barisnya juga salah, barisnya yang ditunjuk", async () => {
+    const { verdict } = await check("SELECT nama, harga, harga AS baru FROM barang WHERE harga > 10", raised);
+    expect(verdict).toMatchObject({ difference: { missing: [0, 1, 2, 3], extra: [0, 1, 2] } });
+    expect(verdict).not.toHaveProperty("difference.values");
   });
 });
 

@@ -3,7 +3,8 @@ import { expect, test, type Page } from "@playwright/test";
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const url = "/belajar/3";
-const lesson = (page: Page) => page.getByRole("listitem").getByRole("link");
+const links = (page: Page) => page.getByRole("listitem").getByRole("link");
+const lesson = (page: Page, title: string) => links(page).filter({ hasText: title });
 
 /** Kemajuan yang sudah tersimpan sebelum halamannya dibuka. */
 const remember = (page: Page, exercises: Record<number, { sql?: string; solved?: true }>) =>
@@ -15,19 +16,22 @@ test("tujuh pelajaran, yang belum jadi bertanda Segera", async ({ page }) => {
   await expect(page.getByRole("listitem").getByRole("heading")).toHaveText([
     "1. SELECT dan FROM", "2. WHERE dan pembanding", "3. AND, OR, dan NOT", "4. BETWEEN dan IN", "5. LIKE", "6. NULL", "7. Tantangan akhir",
   ]);
-  await expect(page.getByText("Segera")).toHaveCount(6);
+  await expect(page.getByText("Segera")).toHaveCount(4);
   await expect(page.getByText("0 dari 7 pelajaran selesai")).toBeVisible();
-  await expect(lesson(page)).toHaveCount(1);
-  await expect(lesson(page)).toContainText("Mulai dari sini");
-  await lesson(page).click();
-  await expect(page).toHaveURL("/belajar/3/2");
+  await expect(links(page)).toHaveCount(3);
+  await expect(page.getByText("Mulai dari sini")).toHaveCount(1);
+  await expect(lesson(page, "SELECT dan FROM")).toContainText("Mulai dari sini");
+  await lesson(page, "SELECT dan FROM").click();
+  await expect(page).toHaveURL("/belajar/3/1");
 });
 
 test("melanjutkan dari soal pertama yang belum benar", async ({ page }) => {
   await remember(page, { ...solved(1, 2, 4), 5: { sql: "SELECT" } });
   await page.goto(url);
-  await expect(lesson(page)).toContainText("Lanjutkan, Soal 3 dari 6");
-  await lesson(page).click();
+  // Yang sudah mulai dikerjakan didahulukan dari pelajaran sebelumnya.
+  await expect(page.getByText("Mulai dari sini")).toHaveCount(0);
+  await expect(lesson(page, "WHERE dan pembanding")).toContainText("Lanjutkan, Soal 3 dari 6");
+  await lesson(page, "WHERE dan pembanding").click();
   await expect(page).toHaveURL("/belajar/3/2/3");
   // Judul bab di kepala pelajaran kembali ke peta.
   await page.getByRole("link", { name: "Menyaring baris", exact: true }).click();
@@ -37,7 +41,8 @@ test("melanjutkan dari soal pertama yang belum benar", async ({ page }) => {
 test("pelajaran yang selesai terhitung di peta dan di kartu beranda", async ({ page }) => {
   await remember(page, solved(1, 2, 3, 4, 5, 6));
   await page.goto(url);
-  await expect(lesson(page)).toContainText("Selesai");
+  await expect(lesson(page, "WHERE dan pembanding")).toContainText("Selesai");
+  await expect(lesson(page, "SELECT dan FROM")).toContainText("Mulai dari sini");
   await expect(page.getByText("1 dari 7 pelajaran selesai")).toBeVisible();
   await page.getByRole("link", { name: "Semua bab" }).click();
   await expect(page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Menyaring baris/ })).toContainText("1 dari 7 selesai");

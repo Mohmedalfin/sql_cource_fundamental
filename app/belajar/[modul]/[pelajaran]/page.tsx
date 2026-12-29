@@ -9,6 +9,8 @@ import type { Difference } from "../../../../engine/grade";
 import { RowCharacter } from "../../../_iso/row-character";
 import { paletteColor } from "../../../_ui/living-table";
 import { resultRows } from "../../../_ui/table-rows";
+import { ColumnPlayground } from "./column-playground";
+import { CombinePlayground, type Contestant } from "./combine-playground";
 import { Explainer } from "./explainer";
 import frame from "./lesson-frame.module.css";
 import { LessonHeader } from "./lesson-header";
@@ -17,7 +19,7 @@ import { LessonSky } from "./lesson-sky";
 import styles from "./material.module.css";
 import { RecapList } from "./recap-list";
 import { RuleBook } from "./rule-book";
-import { SignPlayground, type Player } from "./sign-playground";
+import { SignPlayground } from "./sign-playground";
 import { Speech } from "./speech";
 import { TrapStory } from "./trap-story";
 
@@ -55,7 +57,7 @@ export default async function Page(props: Props) {
         <Explainer heading={lesson.heading} request={lesson.request} trace={trace} steps={lesson.demo.steps} />
       </div>
       <RuleBook rules={lesson.rules} examples={lesson.rules.map(({ sql }, index) => shownOf(sql, rules[index]!))} />
-      <SignPlayground play={lesson.play} players={playersOf(lesson)} />
+      <Play lesson={lesson} />
       <TrapStory trap={lesson.trap} before={shownOf(lesson.trap.wrong, trap.wrong, trap)} after={shownOf(lesson.trap.right, trap.right)} />
       <section className={styles.closing} aria-label="Catatan ringkas">
         <div className={styles.notes}>
@@ -91,12 +93,24 @@ function shownIn(lesson: Lesson) {
   };
 }
 
-/** Baris yang ikut bermain, dengan warna yang sama seperti di tabelnya. */
-function playersOf({ seed, play: { table: name, column, rows } }: Lesson): Player[] {
-  const table = savedTables(seed).find((item) => item.name === name)!;
-  const at = (wanted: string) => table.columns.findIndex((item) => item.name === wanted);
-  return rows.map((label) => {
-    const index = table.rows.findIndex((row) => row[at("nama")] === label);
-    return { name: label, value: Number(table.rows[index]![at(column)]), color: paletteColor(index) };
-  });
+/** Bagian "coba sendiri", dengan baris yang warnanya sama seperti di tabelnya. */
+function Play({ lesson: { seed, play } }: { lesson: Lesson }) {
+  const table = savedTables(seed).find((item) => item.name === play.table)!;
+  const columns = table.columns.map((column) => column.name);
+  const cell = (row: number, name: string) => table.rows[row]![columns.indexOf(name)]!;
+  switch (play.kind) {
+    case "signs": {
+      const players = play.rows.map((name) => {
+        const row = table.rows.findIndex((_, index) => cell(index, "nama") === name);
+        return { name, value: Number(cell(row, play.column)), color: paletteColor(row) };
+      });
+      return <SignPlayground play={play} players={players} />;
+    }
+    case "columns": return <ColumnPlayground play={play} source={{ columns, rows: table.rows }} />;
+    case "combine": {
+      const [first, second] = play.conditions;
+      const players = table.rows.map((_, row): Contestant => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));
+      return <CombinePlayground play={play} players={players} />;
+    }
+  }
 }

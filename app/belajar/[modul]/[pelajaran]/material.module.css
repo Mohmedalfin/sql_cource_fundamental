@@ -18,9 +18,10 @@
 .card > p { font-size: clamp(16px, 1.9svh, 18px); }
 
 .query { padding: calc(7px + var(--extra) * 0.02) 14px; background: #f3f6ff; border: 2px solid var(--brand-ink); border-radius: 16px; font: clamp(16px, 2.4svh, 22px) / calc(27px + var(--extra) * 0.07) var(--brand-code); font-variant-ligatures: none; }
-.query > div { display: flex; align-items: center; gap: 12px; }
+/* Baris query yang dilipat lebih rapat dari jarak antarperintah. */
+.query > div { display: flex; align-items: center; gap: 12px; min-height: 1lh; }
 .query i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; background: var(--brand-ink); color: #fff; border-radius: 50%; font: 600 14px var(--brand-body); }
-.query span { padding: 0 7px; border-radius: 7px; transition: background-color 0.3s; }
+.query > div > span { padding: 0 7px; line-height: 1.35; border-radius: 7px; transition: background-color 0.3s; }
 .query span[data-current] { background: #ffdf85; }
 
 .steps { display: flex; flex-direction: column; gap: calc(2px + var(--extra) * 0.03); margin: 0 -8px; list-style: none; }
@@ -34,7 +35,7 @@
 .steps button[aria-pressed="true"] i { background: var(--brand-ink); color: #fff; }
 .steps b { font-size: clamp(18px, 2.6svh, 22px); font-weight: 600; }
 .steps em { color: var(--brand-blue); font-style: normal; }
-.steps small { display: block; color: #454b63; font-size: clamp(16px, 1.9svh, 18px); }
+.steps small { display: block; text-wrap: balance; color: #454b63; font-size: clamp(16px, 1.9svh, 18px); }
 
 .controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .controls > :first-child { max-width: 560px; }

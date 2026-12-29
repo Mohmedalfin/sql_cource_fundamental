@@ -131,7 +131,7 @@ Hasil: 10 baris, kolom nama, harga_dua.
 
 **4. Coba sendiri.** Empat tombol: id, nama, kategori, harga. Menekannya menyalakan atau mematikan kolom. Query dan tabelnya ikut berubah, dan urutan kolom mengikuti urutan menekan.
 
-**5. Kelihatannya benar.** Query ini jalan tanpa pesan error, tetapi harganya hilang.
+**5. Kelihatannya benar.** Papan menunya sudah dicetak, tetapi harganya hilang.
 
 ```sql
 SELECT nama harga

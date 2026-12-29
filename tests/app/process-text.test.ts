@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { prettyTest } from "../../app/_ui/condition-text";
+import { gateText, prettyTest } from "../../app/_ui/condition-text";
 import { captionOf, testCaption } from "../../app/_ui/process-text";
 import { checkAnswer } from "../../engine/grade";
 import { askAbout, settled, stageAt } from "../../stage/process";
@@ -111,6 +111,15 @@ describe("keterangan tiap langkah", () => {
 it("angka di gerbang memakai titik, teks tidak diubah", () => {
   expect(prettyTest("15000 > 15000")).toBe("15.000 > 15.000");
   expect(prettyTest("'20000' = 'kopi 15000' AND 1500 < 900")).toBe("'20000' = 'kopi 15000' AND 1.500 < 900");
+});
+
+it("syarat gabungan yang panjang diringkas menjadi jawaban tiap bagiannya", async () => {
+  const gate = async (where: string, tested: number) => gateText(stageAt(await engine.trace(from + where), { step: 1, tested }).gate!.test!);
+  const loose = "kategori = 'kopi' OR kategori = 'non-kopi' AND harga < 16000";
+  expect(await gate(loose, 0)).toBe("ya OR (tidak AND tidak)");
+  expect(await gate(loose, 1)).toBe("tidak OR (ya AND tidak)");
+  expect(await gate("NOT (kategori = 'non-kopi' OR kategori = 'makanan' OR harga > 20000)", 0)).toBe("NOT (tidak OR tidak OR tidak)");
+  expect(await gate("kategori = 'kopi' OR harga > 20000", 0)).toBe("'kopi' = 'kopi' OR 20.000 > 20.000");
 });
 
 it("di Materi, ujian tiap baris menyebut nilainya", async () => {

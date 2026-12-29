@@ -85,7 +85,9 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]
     await expect(page.getByRole("heading", { name: "Sekarang kamu bisa menyaring baris" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Pelajaran berikutnya" })).toContainText("AND, OR, dan NOT");
     await fits("Selesai");
-    await follow(page, "Kembali ke peta");
+    await follow(page, "Lanjut ke pelajaran ini");
+    await expect(page.getByRole("heading", { name: /^AND butuh semuanya cocok/ })).toBeVisible();
+    await page.goto("/belajar/3");
     await expect(page.getByText("1 dari 7 pelajaran selesai")).toBeVisible();
     expect(downloads).toHaveLength(1);
   });

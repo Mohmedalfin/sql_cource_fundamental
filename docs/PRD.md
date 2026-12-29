@@ -344,7 +344,7 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
   berakhir di bendera. Di laptop semuanya muat satu layar. Di
   ponsel jalurnya turun, dan pulaunya bergantian di kiri dan kanan.
 
-- **Tiap pulau:** gambar kecil tentang perintahnya, judul, dan keadaannya: “Mulai dari sini”, “Lanjutkan, Soal 2 dari 6”, “Selesai”, atau
+- **Tiap pulau:** gambar kecil tentang perintahnya, judul, dan keadaannya: “Mulai dari sini”, “Mulai”, “Lanjutkan, Soal 2 dari 6”, “Selesai”, atau
   “Segera”. Baris di pulau yang belum jadi masih tidur. Hanya pelajaran yang
   disarankan yang punya kalimat penjelas dan tombol biru, supaya jelas mana
   yang ditekan.
@@ -379,7 +379,8 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
   dan yang tidak cocok masuk kolam.
 
 - **Aturan menulisnya:** daftar aturan di kiri, contoh dan hasilnya di kanan.
-  Di ponsel, contohnya terbuka di bawah aturannya.
+  Di ponsel, contohnya terbuka di bawah aturannya. Hasil yang lebih dari tujuh
+  baris hanya digambar lima, sisanya disebut jumlahnya.
 
 - **Coba sendiri:** satu hal yang bisa diubah, dan baris-barisnya langsung
   menanggapi.
