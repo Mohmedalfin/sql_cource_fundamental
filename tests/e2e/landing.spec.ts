@@ -53,14 +53,27 @@ test("Kenapa totalnya dobel baru diputar saat terlihat, dan bisa dipilih per lan
   await expect(machine(page)).toHaveAttribute("data-step", "0");
 });
 
-for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950]] as const) {
-  test(`tiap bagian muat satu layar di laptop ${width} px`, async ({ page }) => {
+for (const [width, height] of [[1280, 600], [1366, 650], [1440, 780], [1536, 730], [1920, 950], [2560, 1300]] as const) {
+  test(`bagian atas mengisi layar ${width} × ${height}, tanpa mengintip bagian berikutnya`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    const parts = [page.getByRole("banner").locator(".."), page.getByRole("region", { name: /Enam pelajaran/ }), page.getByRole("region", { name: "Kenapa totalnya dobel?" })];
-    for (const part of parts) expect((await part.boundingBox())!.height).toBeLessThanOrEqual(height);
+    const lessons = page.getByRole("region", { name: /Enam pelajaran/ });
+    expect(Math.round((await lessons.boundingBox())!.y)).toBe(height);
+    // Isinya sendiri tidak terpotong tepi layar.
+    const pill = await page.getByText(/^hasil: \d baris$/).filter({ visible: true }).boundingBox();
+    expect(pill!.y + pill!.height).toBeLessThanOrEqual(height);
+    expect((await page.getByRole("region", { name: "Kenapa totalnya dobel?" }).boundingBox())!.height).toBeLessThanOrEqual(height);
   });
 }
+
+test("gambar kartu pelajaran tidak gepeng", async ({ page }) => {
+  for (const width of [390, 820, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto("/");
+    const box = (await page.getByRole("link", { name: /Menyaring baris/ }).locator("svg").boundingBox())!;
+    expect(box.width / box.height).toBeLessThan(1.6);
+  }
+});
 
 test("halaman tidak melebar dan tidak error, dari ponsel sampai laptop", async ({ page }) => {
   const errors: string[] = [];

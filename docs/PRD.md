@@ -367,7 +367,11 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 ### Ukuran layar
 
 - Setiap bagian harus muat utuh di laptop 1366 × 768, yaitu ruang terlihat
-  sekitar 1366 × 650. Gulir tetap bebas.
+  sekitar 1366 × 650. Gulir tetap bebas. Kecuali daftar enam pelajaran di
+  landing page: gambarnya tidak boleh dipipihkan supaya muat.
+
+- Bagian atas landing page selalu setinggi layar, dan bagian di bawahnya tidak
+  mengintip.
 
 - Di layar soal, aturan itu berlaku juga saat jawaban salah, benar, error,
   dan saat semua petunjuk terbuka. Query yang jauh lebih dari tiga baris

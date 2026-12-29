@@ -12,7 +12,7 @@ export const Sky = () => (
       <path d="M214 92q14-14 26 0l14-6q12-6 22 6l26 30-22-8-14 16-18-20-20 18-14-14-26 10z" fill="#FFFFFF" />
     </g>
     <path d="M-900 780V740C-500 690-200 700 60 712S420 750 700 728s560 20 800 4 600-30 900 10v60z" fill="#93B1F8" />
-    <rect x="-900" y="763" width="3300" height="97" fill="#7F9FF0" />
+    <rect x="-900" y="763" width="3300" height="600" fill="#7F9FF0" />
     <Cloud className={styles.cloud} x={505} y={262} scale={0.6} />
     <Cloud className={`${styles.cloud} ${styles.slowCloud}`} x={1310} y={330} scale={0.55} fill="#E6EEFF" />
   </svg>
