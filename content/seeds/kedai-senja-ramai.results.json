@@ -131,6 +131,39 @@
      "23000"
     ]
    ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Teh Melati",
+     "12000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama"
+   ],
+   "rows": [
+    [
+     "Citra"
+    ],
+    [
+     "Dimaz"
+    ]
+   ]
   }
  ]
 }

@@ -6,6 +6,8 @@ const text = z.string().trim().min(1);
 
 const exercise = z.strictObject({
   title: text,
+  /** Melengkapi query, menulis dari kosong, memperbaiki yang salah, atau tantangan. */
+  kind: z.enum(["complete", "write", "fix", "challenge"]),
   prompt: text,
   /** Tabel yang dibuka lebih dulu di panel data. */
   table: text,
@@ -22,18 +24,31 @@ const exercise = z.strictObject({
 
 const stepKind = z.enum(["scan", "join", "filter", "group", "project", "sort", "limit"]);
 
-/** Satu tombol tanda pembanding, dan baris yang ikut atau tidak. */
+/** Satu aturan menulis, dengan contoh yang hasilnya disimpan mesin. */
+const rule = z.strictObject({
+  title: text,
+  detail: text,
+  sql: text,
+  /** Cara menulis nilai, ditampilkan di bawah hasilnya. */
+  values: z.array(z.strictObject({ kind: text, value: text, quoted: z.boolean() })).default([]),
+});
+
+/** Coba sendiri: satu tombol tanda pembanding, dan baris yang ikut atau tidak. */
 const signs = z.strictObject({
+  kind: z.literal("signs"),
   heading: text,
   intro: text,
   table: text,
   /** Kolom angka yang dibandingkan. */
   column: text,
   limit: z.int(),
-  start: z.enum(["=", "<>", "<", "<=", ">", ">="]),
+  start: z.enum(["=", "!=", "<", "<=", ">", ">="]),
   /** Nama baris yang ikut bermain, urut dari kiri. */
   rows: z.array(text).min(3).max(6),
 });
+
+/** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
+const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
 const lesson = z.strictObject({
   id: z.string().regex(/^\d+\.\d+$/),
@@ -43,6 +58,8 @@ const lesson = z.strictObject({
   goals: z.array(text).min(1),
   /** Materi: satu gagasan. Kata SQL di awal judulnya ditonjolkan. */
   heading: text,
+  /** Kebutuhan di kedai yang membuat gagasannya diperlukan. */
+  request: text,
   demo: z.strictObject({
     sql: text,
     /** Satu per langkah query, sesuai urutan kerjanya. */
@@ -57,20 +74,22 @@ const lesson = z.strictObject({
   }),
   /** Diucapkan satu baris yang terbuang di contoh. */
   aside: z.strictObject({ row: text, says: text }),
-  signs: signs.optional(),
-  /** Cara menulis nilai di query. */
-  literals: z.array(z.strictObject({ kind: z.enum(["text", "number"]), value: text, title: text, detail: text })).default([]),
+  rules: z.array(rule).min(1).max(6),
+  play: signs,
+  trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
   exercises: z.array(exercise).min(1),
   /** Judul layar selesai: apa yang sekarang bisa dilakukan user. */
   achievement: text,
-  /** Catatan untuk diingat di layar selesai. */
+  /** Catatan untuk diingat, di akhir Materi dan di layar selesai. */
   recap: z.array(text).min(1).max(4),
 });
 
 export type Lesson = z.infer<typeof lesson>;
+export type Rule = z.infer<typeof rule>;
 export type SignPlay = z.infer<typeof signs>;
+export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 
 export function defineLesson(input: z.input<typeof lesson>): Lesson {

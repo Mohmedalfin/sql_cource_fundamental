@@ -1,28 +1,29 @@
 "use client";
 
-/** Bagian atas Materi: query contoh dengan urutan kerjanya, dan tabel yang bergerak. */
-import { Fragment, useCallback, useEffect, useRef } from "react";
+/** Bagian atas Materi: permintaannya, query contoh dengan urutan kerjanya, dan tabel yang bergerak. */
+import { useCallback, useEffect, useRef } from "react";
 import type { Lesson } from "../../../../content/schema";
 import type { Trace } from "../../../../engine/trace/types";
 import { askAbout, momentsOf, settled, stageAt, type Moment, type Pace } from "../../../../stage/process";
 import { LivingStage } from "../../../_ui/living-stage";
 import { testCaption } from "../../../_ui/process-text";
+import { SqlText } from "../../../_ui/sql-text";
 import { StepBar, stepLabels } from "../../../_ui/step-bar";
 import { usePlayback } from "../../../_ui/use-playback";
 import styles from "./material.module.css";
-import { Speech } from "./speech";
+import { CatSpeech } from "./speech";
 
 /** Lebih pelan dari Hasilmu, karena ini pertama kalinya user melihat gerbangnya. */
 const calm: Pace = { step: 2400, row: 950 };
 
 type Props = {
   heading: string;
+  request: string;
   trace: Trace;
   steps: Lesson["demo"]["steps"];
-  aside: { says: string; color: string };
 };
 
-export function Explainer({ heading, trace, steps, aside }: Props) {
+export function Explainer({ heading, request, trace, steps }: Props) {
   const { frame: moment, play } = usePlayback<Moment & { hold: number }>({ step: 0, tested: 0, hold: 0 });
   const stage = useRef<HTMLElement>(null);
   const started = useRef(false);
@@ -58,6 +59,7 @@ export function Explainer({ heading, trace, steps, aside }: Props) {
   return (
     <main className={styles.main}>
       <section aria-label="Cara kerjanya" className={styles.left}>
+        <CatSpeech><p>{request}</p></CatSpeech>
         <div className={styles.card}>
           <Heading text={heading} />
           <Query trace={trace} current={moment.step} />
@@ -72,9 +74,6 @@ export function Explainer({ heading, trace, steps, aside }: Props) {
               </li>
             ))}
           </ol>
-        </div>
-        <div className={styles.aside}>
-          <Speech tone="note" color={aside.color} sunglasses><p>{aside.says}</p></Speech>
         </div>
       </section>
       <section aria-label="Contoh yang bergerak" ref={stage} className={styles.right}>
@@ -108,15 +107,9 @@ function Query({ trace, current }: { trace: Trace; current: number }) {
       {clauses.map(({ index, range }) => (
         <div key={index}>
           <i aria-label={`Dikerjakan ke-${index + 1}`}>{index + 1}</i>
-          <code data-current={index === current || undefined}>{colored(trace.sql.slice(...range))}</code>
+          <span data-current={index === current || undefined}><SqlText sql={trace.sql.slice(...range)} /></span>
         </div>
       ))}
     </div>
   );
 }
-
-const colored = (sql: string) =>
-  sql.split(/('[^']*'|\b[A-Z]{2,}\b)/).map((part, index) => {
-    if (index % 2 === 0) return <Fragment key={index}>{part}</Fragment>;
-    return part.startsWith("'") ? <q key={index}>{part}</q> : <b key={index}>{part}</b>;
-  });

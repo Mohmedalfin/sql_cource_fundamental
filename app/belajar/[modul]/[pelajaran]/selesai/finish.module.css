@@ -7,10 +7,6 @@
 }
 .told { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2.2svh, 28px); }
 .told h1 { font-size: clamp(34px, 6.2svh, 60px); line-height: 1.06; }
-.recap { display: flex; flex-direction: column; gap: clamp(6px, 1.4svh - 1px, 18px); padding: clamp(10px, 2.4svh - 4px, 26px) 22px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); font-size: clamp(16px, 2.5svh, 20px); list-style: none; }
-.recap li { display: flex; gap: 12px; }
-.recap code { --sign-back: #eaf0ff; }
-.recap svg { flex: none; width: 28px; height: 28px; }
 .party { position: relative; justify-self: center; height: clamp(250px, 49svh, 540px); max-width: 100%; aspect-ratio: 580 / 460; }
 .party > svg { width: 100%; height: 100%; overflow: visible; }
 .jumping g { animation-delay: var(--delay); }
@@ -34,7 +30,6 @@
   .words { gap: 2px; }
   .words h2 { font-size: 25px; }
   .words a { min-height: 40px; margin-top: 5px; }
-  .recap li { line-height: 1.38; }
 }
 
 @media (max-width: 1180px) { .cat { display: none; } .art { width: 190px; } }
@@ -44,7 +39,6 @@
   .party { order: -1; align-self: center; width: min(100%, 330px); height: auto; }
   .told { gap: 20px; }
   .told h1 { font-size: 36px; }
-  .recap { gap: 16px; padding: 20px; font-size: 17px; }
   .after { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 16px 36px; }
   .next, .again { flex-direction: column; align-items: stretch; gap: 14px; padding: 20px; }
   .art { width: 100%; }

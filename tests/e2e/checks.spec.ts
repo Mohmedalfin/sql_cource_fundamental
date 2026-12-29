@@ -9,7 +9,7 @@ const focused = (page: Page) => page.locator(":focus");
 
 /** Tekan Tab sampai fokusnya di tujuan. Tiap pemberhentian harus terlihat dan punya garis fokus. */
 async function tabTo(page: Page, name: string) {
-  for (let presses = 0; presses < 30; presses++) {
+  for (let presses = 0; presses < 60; presses++) {
     await page.keyboard.press("Tab");
     const stop = await focused(page).evaluate((element) => ({
       name: (element.getAttribute("aria-label") ?? element.textContent ?? "").trim(),

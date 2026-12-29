@@ -1,5 +1,6 @@
 .spoken { display: flex; align-items: flex-end; gap: 20px; }
 .speaker { flex: none; width: 119px; height: 120px; overflow: visible; }
+.cat { flex: none; width: 54px; margin: 0 14px 0 4px; }
 .bubble { --tone: #ffecea; position: relative; flex: 1; min-width: 0; padding: 12px 18px 15px; background: var(--tone); border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
 .bubble[data-tone="pass"] { --tone: #cdefd8; }
 .bubble[data-tone="note"] { --tone: #fff; }

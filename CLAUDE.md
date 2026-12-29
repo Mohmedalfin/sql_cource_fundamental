@@ -61,7 +61,7 @@ content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
   paths.ts        alamat layar pelajaran
   outline.ts      enam bab; yang belum ada di modules/ bertanda Segera
-  saved.ts        isi tabel, hasil yang diminta, dan Trace contoh Materi, tampil sebelum database dimuat
+  saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/
 ```
@@ -101,7 +101,7 @@ cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
 
 ## Trace tersimpan
 
-`content/demos/*.trace.json` serta `content/seeds/*.tables.json`, `*.results.json`, dan `*.demos.json`
+`content/demos/*.trace.json` serta `content/seeds/*.tables.json`, `*.results.json`, `*.examples.json`, dan `*.demos.json`
 dibuat oleh mesin, jangan disunting tangan. Kalau mesin
 atau query contoh berubah, perbarui dengan `npm test -- -u` dan periksa bedanya.
 Peringatan di `content/demos/total-dobel.ts` masih ditulis tangan sampai

@@ -81,7 +81,24 @@ const answers: Record<string, Answers> = {
     wrong: [["total < 40000", { missing: [0, 3], extra: [] }]],
     lucky: ["total < 55000", "total <= 50000", "id IN (2, 3, 4, 6, 8)"],
   },
+  "Etalase kosong": {
+    right: ["kategori NOT IN ('kopi', 'makanan')", "NOT kategori != 'non-kopi'"],
+    wrong: [
+      ["kategori = 'non kopi'", { missing: [0, 1, 2], extra: [] }],
+      ["kategori != 'kopi'", { missing: [], extra: [1, 3, 4] }],
+    ],
+    lucky: ["id IN (2, 6, 10)", "nama IN ('Matcha', 'Teh Melati', 'Teh Susu')"],
+  },
+  "Kurir ke Bantul": {
+    right: ["kota IN ('Bantul')", "NOT kota != 'Bantul'"],
+    wrong: [["kota = 'bantul'", { missing: [0, 1], extra: [] }]],
+    lucky: ["id IN (3, 6)", "nama IN ('Citra', 'Dimaz')"],
+  },
 };
+
+it("3.2 memakai enam soal: dua melengkapi, dua menulis, satu memperbaiki, satu tantangan", () => {
+  expect(where.exercises.map((exercise) => exercise.kind)).toEqual(["complete", "complete", "write", "write", "fix", "challenge"]);
+});
 
 describe.each(where.exercises)("3.2, soal $title", (exercise) => {
   const { right, wrong, lucky } = answers[exercise.title]!;

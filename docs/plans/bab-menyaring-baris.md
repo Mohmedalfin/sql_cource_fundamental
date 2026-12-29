@@ -9,7 +9,7 @@ dicoba di browser.
   paling berisiko.
 - [x] **2. Kalimat di gerbang.** Alasan untuk OR, NOT, BETWEEN, IN, LIKE, dan IS NULL,
   jawaban “tidak diketahui” untuk NULL, dan `!=` tampil seperti yang ditulis user.
-- [ ] **3. Pelajaran 3.2 versi baru.** Materi enam bagian dan enam soal. Pelajaran ini
+- [x] **3. Pelajaran 3.2 versi baru.** Materi enam bagian dan enam soal. Pelajaran ini
   menjadi contoh untuk yang lain, jadi tampilannya disetujui dulu sebelum lanjut.
 - [ ] **4. Halaman bab.** Daftar tujuh pelajaran di `/belajar/3`, kemajuan di kartu
   beranda, dan jalan dari satu pelajaran ke pelajaran berikutnya. Pelajaran yang belum

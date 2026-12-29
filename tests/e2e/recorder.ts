@@ -15,7 +15,7 @@ export async function recordStage(page: Page) {
     new MutationObserver(() => {
       const shot = {
         caption: textOf("p[class*=caption]"),
-        lit: textOf(".cm-lit, code[data-current]"),
+        lit: textOf(".cm-lit, span[data-current]"),
         verdict: textOf("[role=status]") !== "",
       };
       if (shot.caption && JSON.stringify(shot) !== JSON.stringify(shots.at(-1))) shots.push(shot);

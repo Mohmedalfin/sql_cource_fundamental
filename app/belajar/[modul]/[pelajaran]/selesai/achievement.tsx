@@ -7,12 +7,12 @@ import { lessonPath } from "../../../../../content/paths";
 import { RowCharacter, rowStyles } from "../../../../_iso/row-character";
 import { Island } from "../../../../_iso/shapes";
 import { createSpace, INK } from "../../../../_iso/space";
-import { Highlighted } from "../../../../_ui/highlighted";
 import { paletteColor } from "../../../../_ui/living-table";
 import { solvedOf, useLessonProgress } from "../../../../_ui/progress";
 import { Confetti, Flag } from "../celebration";
 import frame from "../lesson-frame.module.css";
 import type { LessonInfo } from "../lesson-info";
+import { RecapList } from "../recap-list";
 import styles from "./finish.module.css";
 
 const list = new Intl.ListFormat("id");
@@ -23,23 +23,13 @@ type Props = { lesson: LessonInfo; heading: string; recap: string[] };
 
 export function Achievement({ lesson: { id, exercises }, heading, recap }: Props) {
   const solved = solvedOf(useLessonProgress(id));
-  const numbers = Array.from({ length: exercises }, (_, index) => index + 1);
+  const numbers = exercises.map((_, index) => index + 1);
   const left = numbers.filter((number) => !solved.includes(number));
   return (
     <main className={styles.main}>
       <div className={styles.told}>
-        <h1>{left.length === 0 ? heading : left.length === exercises ? "Belum ada soal yang selesai" : `Tinggal Soal ${list.format(left.map(String))}`}</h1>
-        <ul className={styles.recap}>
-          {recap.map((note) => (
-            <li key={note}>
-              <svg viewBox="0 0 28 28" aria-hidden="true">
-                <rect width="28" height="28" rx="9" fill="#CDEFD8" />
-                <path d="m8.5 14.5 4 4 7.5-8.5" fill="none" stroke="#0D6238" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              <span><Highlighted text={note} /></span>
-            </li>
-          ))}
-        </ul>
+        <h1>{left.length === 0 ? heading : left.length === exercises.length ? "Belum ada soal yang selesai" : `Tinggal Soal ${list.format(left.map(String))}`}</h1>
+        <RecapList notes={recap} />
         {left.length > 0 && <Link href={lessonPath(id, left[0]!)} className={frame.primary}>Kerjakan Soal {left[0]}</Link>}
       </div>
       <div className={styles.party} aria-hidden="true">
@@ -56,8 +46,10 @@ const STRIDE = 1.35;
 function Stand({ numbers, solved }: { numbers: number[]; solved: number[] }) {
   const space = createSpace(44, 330, 170);
   const [poleX, poleY] = space.at([-0.1, -0.1]);
+  // Ruang untuk empat tokoh, lalu bertambah searah sumbu pulaunya.
+  const extra = (numbers.length - 4) * STRIDE * 44;
   return (
-    <svg viewBox="40 -20 580 460">
+    <svg viewBox={`40 -20 ${580 + extra * 0.87} ${460 + extra * 0.5}`}>
       {solved.length === numbers.length && <g transform={`translate(${poleX - 10} ${poleY - 180})`}><Flag /></g>}
       <Island space={space} at={[-0.45, -0.45]} size={[numbers.length * STRIDE + 0.5, 5.7]} />
       {numbers.map((number, index) => {

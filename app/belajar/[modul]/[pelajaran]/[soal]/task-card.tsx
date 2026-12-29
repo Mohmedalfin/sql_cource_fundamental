@@ -7,8 +7,6 @@ import styles from "./exercise.module.css";
 
 type Props = {
   exercise: Exercise;
-  /** Nomor soal dan jumlahnya. */
-  position: [number, number];
   columns: string[];
   sql: string;
   busy: "loading" | "running" | null;
@@ -22,13 +20,15 @@ type Props = {
   onFocus: () => void;
 };
 
+const kinds: Record<Exercise["kind"], string> = { complete: "Lengkapi", write: "Tulis sendiri", fix: "Perbaiki", challenge: "Tantangan" };
+
 const list = new Intl.ListFormat("id");
 
-export function TaskCard({ exercise, position: [number, total], columns, sql, busy, solved, lit, onPick, onChange, onRun, onReset, onFocus }: Props) {
+export function TaskCard({ exercise, columns, sql, busy, solved, lit, onPick, onChange, onRun, onReset, onFocus }: Props) {
   return (
     <div className={styles.task}>
       <div className={styles.question}>
-        <p className={styles.position}>Soal {number} dari {total}</p>
+        <p className={styles.kind} data-kind={exercise.kind}>{kinds[exercise.kind]}</p>
         <h1>{exercise.title}</h1>
         <p className={styles.prompt}>{exercise.prompt}</p>
         <p className={styles.columns}>Tampilkan kolom {list.format(columns)}.</p>

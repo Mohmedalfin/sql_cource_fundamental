@@ -25,9 +25,11 @@ type Props = {
   rows: TableRow[];
   /** Barisnya melompat senang. */
   cheering?: boolean;
+  /** Keterangan untuk baris yang seharusnya ada. */
+  absent?: string;
 };
 
-export function LivingTable({ label, columns, rows, cheering = false }: Props) {
+export function LivingTable({ label, columns, rows, cheering = false, absent = tags.missing }: Props) {
   const { template, minimum, numeric } = columnTracks(columns, rows.map((row) => row.cells));
   const size = {
     "--tracks": template,
@@ -50,7 +52,7 @@ export function LivingTable({ label, columns, rows, cheering = false }: Props) {
             return (
               <div key={index} role="row" data-state="missing" className={styles.missing}>
                 <span role="cell">{formatCell(row.cells[0] ?? null, numeric[0] ?? false)}</span>
-                <b role="cell">{tags.missing}</b>
+                <b role="cell">{absent}</b>
               </div>
             );
           }

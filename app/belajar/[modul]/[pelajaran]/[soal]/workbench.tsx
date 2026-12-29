@@ -118,7 +118,7 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
     if (!told) return mark;
     mark();
   }, [solved, told, lesson.id, number]);
-  const next = nextStep(number, [...solvedOf(saved), number], lesson.exercises);
+  const next = nextStep(number, [...solvedOf(saved), number], lesson.exercises.length);
   const onward = solved ? {
     href: lessonPath(lesson.id, next),
     label: next === "selesai" ? "Lihat ringkasan" : next > number ? "Soal berikutnya" : `Kerjakan Soal ${next}`,
@@ -164,7 +164,6 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
         <section aria-label="Soal dan query" className={styles.left}>
           <TaskCard
             exercise={exercise}
-            position={[number, lesson.exercises]}
             columns={expected.columns}
             sql={sql}
             busy={busy}

@@ -357,16 +357,27 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 ### Susunan layar Materi
 
-- **Kiri:** judul, query contoh dengan nomor urutan kerjanya, dan tiga
-  langkah yang bisa ditekan. Di bawahnya satu tokoh yang terbuang bilang
-  bahwa ia masih ada di tabelnya.
+- **Kiri:** permintaan dari kedai, disampaikan kucingnya. Di bawahnya judul,
+  query contoh dengan nomor urutan kerjanya, dan tiga langkah yang bisa
+  ditekan.
 
 - **Kanan:** tabel yang bergerak. Gerbang WHERE menguji baris satu per satu,
   dan yang tidak cocok masuk kolam.
 
-- **Di bawahnya:** aturan menulisnya dengan contoh pendek, bagian yang bisa
-  dicoba, query yang kelihatannya benar tapi salah, catatan ringkas, lalu
-  tombol ke Soal 1.
+- **Aturan menulisnya:** daftar aturan di kiri, contoh dan hasilnya di kanan.
+  Di ponsel, contohnya terbuka di bawah aturannya.
+
+- **Coba sendiri:** satu hal yang bisa diubah, dan baris-barisnya langsung
+  menanggapi.
+
+- **Kelihatannya benar:** query yang jalan tanpa error tetapi hasilnya
+  salah. User menebak dulu, baru melihat sebabnya dan query yang benar.
+
+- **Penutup:** catatan ringkas, satu tokoh yang terbuang bilang bahwa ia masih
+  ada di tabelnya, dan tombol ke Soal 1.
+
+Di ponsel, nomor soal di kepala halaman menjadi satu tombol, misalnya “Soal 2
+dari 6”, yang membuka daftar langkahnya.
 
 ### Ukuran layar
 

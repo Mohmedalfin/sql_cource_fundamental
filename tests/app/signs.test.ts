@@ -16,6 +16,6 @@ describe("ganti tandanya", () => {
   it("artinya menyebut nasib angka batasnya", () => {
     expect(meaningOf(">", 20000)).toBe("Yang di atas 20.000. Angka 20.000 sendiri tidak ikut.");
     expect(meaningOf("<=", 20000)).toBe("Yang di bawah 20.000, dan angka 20.000 juga ikut.");
-    expect(meaningOf("<>", 20000)).toBe("Semuanya, kecuali yang tepat 20.000.");
+    expect(meaningOf("!=", 20000)).toBe("Semuanya, kecuali yang tepat 20.000.");
   });
 });

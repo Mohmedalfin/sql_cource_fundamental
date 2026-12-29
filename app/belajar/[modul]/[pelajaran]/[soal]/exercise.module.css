@@ -17,7 +17,11 @@
 .question { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
 .question h1 { order: -1; font-size: 30px; }
 .prompt, .columns { grid-column: 1 / -1; }
-.position, .columns, .shortcut { color: var(--brand-muted); }
+/* Jenis soalnya. Nomornya ada di kepala halaman. */
+.kind { align-self: center; padding: 1px 11px; background: #eaf0ff; border-radius: 9px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+.kind[data-kind="fix"] { background: var(--brand-bad-soft); }
+.kind[data-kind="challenge"] { background: #ffdf85; }
+.columns, .shortcut { color: var(--brand-muted); }
 /* --editor-height adalah tinggi terkecil editor. */
 .answer { --editor-height: 92px; position: relative; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; }
 .editorLabel { margin-bottom: -6px; font-weight: 600; }
@@ -85,6 +89,7 @@
   .task { gap: 14px; padding: 18px; }
   .question { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
   .question h1 { order: 0; font-size: 34px; }
+  .kind { align-self: flex-start; }
   .prompt { font-size: 18px; }
   .answer { --editor-height: 185px; gap: 14px; }
   .editorLabel { margin-bottom: -8px; }
