@@ -6,11 +6,12 @@ const step = (page: Page, name: string) => page.getByRole("group", { name: "Lang
 const stage = (page: Page) => page.getByRole("table", { name: "Contoh query, langkah demi langkah" });
 const isCurrent = (page: Page, name: string) => expect(step(page, name)).toHaveAttribute("aria-current", "step");
 
-test("dari landing page ke Materi, lalu ke Soal 1 dan kembali, tanpa memuat database", async ({ page }) => {
+test("dari landing page ke peta, Materi, lalu ke Soal 1 dan kembali, tanpa memuat database", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", (request) => requests.push(new URL(request.url()).pathname));
   await page.goto("/");
   await page.getByRole("link", { name: "Mulai Belajar" }).first().click();
+  await page.getByRole("link", { name: /WHERE dan pembanding/ }).click();
   await expect(page.getByRole("heading", { name: "WHERE membuang baris yang tidak kamu minta" })).toBeVisible();
 
   await page.getByRole("link", { name: "Kerjakan Soal 1" }).click();

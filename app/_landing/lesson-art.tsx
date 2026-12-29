@@ -1,24 +1,10 @@
-/** Satu gambar kecil per pelajaran: apa yang dilakukan perintahnya pada baris data. */
+/** Satu gambar kecil per bab: apa yang dilakukan perintahnya pada baris data. */
 import type { ReactNode } from "react";
-import { RowCharacter, rowStyles } from "../_iso/row-character";
+import { ART_UNIT as U, ArtRow as Row } from "../_iso/art-row";
+import { rowStyles } from "../_iso/row-character";
 import { Box, Island, land, Slot } from "../_iso/shapes";
-import { createSpace, rowColors, type Space } from "../_iso/space";
+import { createSpace, rowColors } from "../_iso/space";
 import styles from "./landing.module.css";
-
-const U = 27;
-
-type RowProps = {
-  space: Space; at: [x: number, y: number, z?: number]; color: string; text: string;
-  length?: number; legs?: boolean; motion?: string;
-};
-
-const Row = ({ space, at, color, text, length = 3.6, legs, motion }: RowProps) => (
-  <g transform={`translate(${space.at(at).join(" ")})`}>
-    <g className={motion}>
-      <RowCharacter unit={U} length={length} color={color} price={text} legs={legs} />
-    </g>
-  </g>
-);
 
 function CreateTable() {
   const space = createSpace(U, 205, 84);
@@ -116,7 +102,7 @@ function Cte() {
 
 const art: Record<string, { background: string; viewBox: string; drawing: ReactNode }> = {
   "1.2": { background: "#CFE0FF", viewBox: "41.2 26.4 330 214.5", drawing: <CreateTable /> },
-  "3.2": { background: "#FFD9C7", viewBox: "-15.4 -25.2 440.3 286.2", drawing: <Where /> },
+  "3": { background: "#FFD9C7", viewBox: "-15.4 -25.2 440.3 286.2", drawing: <Where /> },
   "5.2": { background: "#FFF0B8", viewBox: "-30 17.5 411.4 267.4", drawing: <GroupBy /> },
   "6.2": { background: "#FFD3E2", viewBox: "-27.7 14.8 391.6 254.5", drawing: <InnerJoin /> },
   "6.5": { background: "#D5F0E0", viewBox: "34.8 34.9 331.1 215.2", drawing: <DoubledRows /> },

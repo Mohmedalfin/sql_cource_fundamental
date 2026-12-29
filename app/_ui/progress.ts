@@ -9,10 +9,12 @@ const KEY = "barissql:kemajuan";
 export type ExerciseProgress = { sql?: string; solved?: true };
 /** Kuncinya nomor soal. */
 export type LessonProgress = Record<number, ExerciseProgress>;
-type Progress = Record<string, LessonProgress>;
+/** Kuncinya nomor pelajaran. */
+export type Progress = Record<string, LessonProgress>;
 type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void };
 
 const nothing: LessonProgress = {};
+const nowhere: Progress = {};
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 
@@ -73,10 +75,13 @@ export function createProgress(storage: () => Storage) {
 
   let loaded = false;
   return {
-    lesson(id: string): LessonProgress {
+    all(): Progress {
       if (!loaded) load();
       loaded = true;
-      return progress[id] ?? nothing;
+      return progress;
+    },
+    lesson(id: string): LessonProgress {
+      return this.all()[id] ?? nothing;
     },
     /** `null` kembali ke isi awal soal. */
     saveQuery: (id: string, number: number, sql: string | null) =>
@@ -110,6 +115,9 @@ function subscribe(listener: () => void) {
 export const useLessonProgress = (id: string) =>
   useSyncExternalStore(subscribe, useCallback(() => progress.lesson(id), [id]), () => nothing);
 
+/** Kemajuan semua pelajaran. */
+export const useProgress = () => useSyncExternalStore(subscribe, () => progress.all(), () => nowhere);
+
 export const solvedOf = (lesson: LessonProgress) =>
   Object.keys(lesson).map(Number).filter((number) => lesson[number]!.solved);
 
@@ -119,3 +127,7 @@ export function nextStep(current: number, solved: number[], total: number): Less
   for (let number = 1; number <= total; number++) if (!solved.includes(number)) return number;
   return "selesai";
 }
+
+/** Tempat melanjutkan pelajaran. 0 berarti belum pernah dibuka soalnya, jadi mulai dari Materi. */
+export const resumeStep = (lesson: LessonProgress | undefined, total: number): LessonStep =>
+  !lesson || Object.keys(lesson).length === 0 ? 0 : nextStep(total, solvedOf(lesson), total);

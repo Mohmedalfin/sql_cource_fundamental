@@ -338,6 +338,19 @@ layar lain mengantar user ke sana.
 
 Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
+### Susunan peta bab
+
+- **Jalur:** satu pulau untuk tiap pelajaran, disambung jalur putus-putus yang
+  berakhir di meja kucing kedai. Di laptop semuanya muat satu layar. Di
+  ponsel jalurnya turun, dan pulaunya bergantian di kiri dan kanan.
+
+- **Tiap pulau:** gambar kecil tentang perintahnya, judul, satu kalimat, dan
+  keadaannya: “Mulai dari sini”, “Lanjutkan, Soal 2 dari 6”, “Selesai”, atau
+  “Segera”. Baris di pulau yang belum jadi masih tidur.
+
+- **Kemajuan:** jumlah pelajaran yang selesai tampil di atas peta dan di kartu
+  bab di landing page.
+
 ### Susunan layar pelajaran
 
 - **Kiri:** soal, editor SQL, tombol Jalankan, hasil penilaian, dan

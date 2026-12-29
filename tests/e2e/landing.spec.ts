@@ -27,15 +27,16 @@ test("mengubah syarat dengan keyboard mengubah baris yang lolos", async ({ page 
   await expect(scene(page).getByRole("button", { name: "Kurangi harga" })).toBeDisabled();
 });
 
-test("Mulai Belajar dan kartu yang siap membuka pelajaran, sisanya bertanda Segera", async ({ page }) => {
+test("Mulai Belajar dan kartu yang siap membuka peta bab, sisanya bertanda Segera", async ({ page }) => {
   await page.goto("/");
-  const cards = page.getByRole("region", { name: /Enam pelajaran/ });
+  const cards = page.getByRole("region", { name: /Enam bab/ });
   await expect(cards.getByRole("listitem")).toHaveCount(6);
   await expect(cards.getByText("Segera")).toHaveCount(5);
   await expect(cards.getByRole("link")).toHaveCount(1);
-  await expect(cards.getByRole("link", { name: /Menyaring baris/ })).toHaveAttribute("href", "/belajar/3/2");
+  await expect(cards.getByRole("link", { name: /Menyaring baris/ })).toHaveAttribute("href", "/belajar/3");
   await page.getByRole("link", { name: "Mulai Belajar" }).first().click();
-  await expect(page.getByRole("heading", { name: "WHERE membuang baris yang tidak kamu minta" })).toBeVisible();
+  await expect(page).toHaveURL("/belajar/3");
+  await expect(page.getByRole("heading", { name: "Menyaring baris", exact: true })).toBeVisible();
 });
 
 test("Kenapa totalnya dobel baru diputar saat terlihat, dan bisa dipilih per langkah", async ({ page }) => {
@@ -57,7 +58,7 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1440, 780], [1536, 730
   test(`bagian atas mengisi layar ${width} × ${height}, tanpa mengintip bagian berikutnya`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    const lessons = page.getByRole("region", { name: /Enam pelajaran/ });
+    const lessons = page.getByRole("region", { name: /Enam bab/ });
     expect(Math.round((await lessons.boundingBox())!.y)).toBe(height);
     // Isinya sendiri tidak terpotong tepi layar.
     const pill = await page.getByText(/^hasil: \d baris$/).filter({ visible: true }).boundingBox();

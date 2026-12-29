@@ -83,8 +83,10 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]
 
     await expect(page).toHaveURL(`${lesson}/selesai`);
     await expect(page.getByRole("heading", { name: "Sekarang kamu bisa menyaring baris" })).toBeVisible();
-    await expect(page.getByRole("region", { name: "Pelajaran berikutnya" })).toContainText("Segera");
+    await expect(page.getByRole("region", { name: "Pelajaran berikutnya" })).toContainText("AND, OR, dan NOT");
     await fits("Selesai");
+    await follow(page, "Kembali ke peta");
+    await expect(page.getByText("1 dari 7 pelajaran selesai")).toBeVisible();
     expect(downloads).toHaveLength(1);
   });
 }
@@ -141,7 +143,7 @@ test("di ponsel, daftar langkah menutup dengan Escape, tekan di luar, atau setel
   await expect(links).toHaveCount(0);
 
   await opener.click();
-  await expect(links).toHaveText(["Materi", /1Menu untuk promo$/, /2Menu hemat$/, /3Selain kopi$/, /4Pesanan kecil$/, /5Etalase kosong$/, /6Kurir ke Bantul$/]);
+  await expect(links).toHaveText(["Peta Menyaring baris", "Materi", /1Menu untuk promo$/, /2Menu hemat$/, /3Selain kopi$/, /4Pesanan kecil$/, /5Etalase kosong$/, /6Kurir ke Bantul$/]);
   // Tidak ada langkah yang tertutup tab di bawahnya.
   for (const link of await links.all()) await link.click({ trial: true, timeout: 2000 });
   await page.keyboard.press("Escape");

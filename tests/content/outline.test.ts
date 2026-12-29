@@ -1,10 +1,24 @@
 import { expect, test } from "vitest";
 import { lessons } from "../../content/modules";
-import { firstLesson, outline } from "../../content/outline";
+import { chapterOf, chapterPath, outline, startPath } from "../../content/outline";
 
-test("pelajaran yang isinya sudah ada bisa dibuka, sisanya belum", () => {
-  expect(outline.map((item) => item.id)).toEqual(["1.2", "3.2", "5.2", "6.2", "6.5", "8.3"]);
-  expect(outline.find((item) => item.id === "3.2")!.href).toBe("/belajar/3/2");
-  expect(outline.filter((item) => item.href)).toHaveLength(lessons.length);
-  expect(outline.some((item) => item.href === firstLesson)).toBe(true);
+test("bab yang punya pelajaran jadi bisa dibuka, sisanya belum", () => {
+  expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5.2", "6.2", "6.5", "8.3"]);
+  expect(outline.filter((chapter) => chapter.open).map((chapter) => chapter.id)).toEqual(["3"]);
+  expect(startPath).toBe("/belajar/3");
+  expect(chapterPath("3")).toBe("/belajar/3");
+});
+
+test("bab Menyaring baris berisi tujuh pelajaran, dan yang belum ada isinya tidak punya soal", () => {
+  const { lessons: listed } = chapterOf("3.2");
+  expect(listed.map((lesson) => lesson.id)).toEqual(["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "3.7"]);
+  for (const { id, title, exercises } of listed) {
+    const made = lessons.find((lesson) => lesson.id === id);
+    expect(exercises).toBe(made?.exercises.length ?? 0);
+    if (made) expect(title).toBe(made.title);
+  }
+});
+
+test("semua pelajaran yang jadi ada di sebuah bab", () => {
+  for (const { id } of lessons) expect(chapterOf(id).lessons.some((lesson) => lesson.id === id)).toBe(true);
 });

@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { createProgress, nextStep, readProgress, solvedOf } from "../../app/_ui/progress";
+import { createProgress, nextStep, readProgress, resumeStep, solvedOf } from "../../app/_ui/progress";
 
 /** Penyimpanan tiruan seperti localStorage. */
 function fakeStorage(text: string | null = null) {
@@ -77,4 +77,13 @@ it.each([
   [2, [1, 2, 3, 4], 3],
 ] as const)("setelah soal %s benar, dengan %j sudah benar, lanjut ke %s", (current, solved, expected) => {
   expect(nextStep(current, [...solved], 4)).toBe(expected);
+});
+
+it.each([
+  ["belum disentuh", {}, 0],
+  ["baru menulis query", { 1: { sql: "SELECT" } }, 1],
+  ["sebagian benar", { 1: { solved: true }, 2: { solved: true }, 4: { solved: true } }, 3],
+  ["semua benar", { 1: { solved: true }, 2: { solved: true }, 3: { solved: true }, 4: { solved: true } }, "selesai"],
+] as const)("pelajaran yang %s dilanjutkan dari %3$s", (_, lesson, expected) => {
+  expect(resumeStep(lesson, 4)).toBe(expected);
 });

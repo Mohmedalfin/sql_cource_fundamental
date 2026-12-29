@@ -1,22 +1,45 @@
-/** Enam pelajaran versi pertama, berurutan. Yang isinya sudah ada di modules/ bisa dibuka. */
-import { lessons } from "./modules";
-import { lessonPath } from "./paths";
+/** Enam bab di beranda, berurutan. Pelajaran yang isinya sudah ada di modules/ bisa dibuka. */
+import { lessons as made } from "./modules";
 
-export type OutlineItem = { id: string; title: string; command: string; summary: string; href: string | null };
+export type OutlineLesson = {
+  id: string;
+  title: string;
+  summary: string;
+  /** Banyaknya soal. 0 berarti pelajarannya belum jadi. */
+  exercises: number;
+};
+export type Chapter = { id: string; title: string; command: string; summary: string; lessons: OutlineLesson[]; open: boolean };
 
-const items = [
-  { id: "1.2", title: "Menyiapkan tabel", command: "CREATE TABLE", summary: "Bikin tabel kosong yang menolak data berantakan." },
-  { id: "3.2", title: "Menyaring baris", command: "WHERE", summary: "Pilih baris yang cocok, sisanya terbuang." },
-  { id: "5.2", title: "Meringkas penjualan", command: "GROUP BY", summary: "Kumpulkan baris sejenis, lalu hitung isinya." },
-  { id: "6.2", title: "Menggabungkan tabel", command: "INNER JOIN", summary: "Pasangkan baris yang kuncinya sama." },
-  { id: "6.5", title: "Kenapa totalnya dobel?", command: "JOIN dan SUM", summary: "Temukan baris yang diam-diam terhitung berkali-kali." },
-  { id: "8.3", title: "Ringkas dulu, baru gabungkan", command: "CTE", summary: "Perbaiki laporannya dengan dua langkah yang rapi." },
+const chapter = (id: string, title: string, command: string, summary: string, lessons: [id: string, title: string, summary: string][] = []): Chapter => ({
+  id, title, command, summary,
+  lessons: lessons.map(([lesson, name, idea]) => ({
+    id: lesson, title: name, summary: idea,
+    exercises: made.find((item) => item.id === lesson)?.exercises.length ?? 0,
+  })),
+  open: lessons.some(([lesson]) => made.some((item) => item.id === lesson)),
+});
+
+export const outline: Chapter[] = [
+  chapter("1.2", "Menyiapkan tabel", "CREATE TABLE", "Bikin tabel kosong yang menolak data berantakan."),
+  chapter("3", "Menyaring baris", "WHERE", "Pilih baris yang cocok, sisanya terbuang.", [
+    ["3.1", "SELECT dan FROM", "Pilih tabelnya, lalu kolomnya."],
+    ["3.2", "WHERE dan pembanding", "Uji tiap baris dengan satu syarat."],
+    ["3.3", "AND, OR, dan NOT", "Gabungkan beberapa syarat."],
+    ["3.4", "BETWEEN dan IN", "Saring dengan rentang dan daftar."],
+    ["3.5", "LIKE", "Cari teks yang mirip."],
+    ["3.6", "NULL", "Temukan nilai yang belum diisi."],
+    ["3.7", "Tantangan akhir", "Jawab pertanyaan pemilik kedai."],
+  ]),
+  chapter("5.2", "Meringkas penjualan", "GROUP BY", "Kumpulkan baris sejenis, lalu hitung isinya."),
+  chapter("6.2", "Menggabungkan tabel", "INNER JOIN", "Pasangkan baris yang kuncinya sama."),
+  chapter("6.5", "Kenapa totalnya dobel?", "JOIN dan SUM", "Temukan baris yang diam-diam terhitung berkali-kali."),
+  chapter("8.3", "Ringkas dulu, baru gabungkan", "CTE", "Perbaiki laporannya dengan dua langkah yang rapi."),
 ];
 
-export const outline: OutlineItem[] = items.map((item) => ({
-  ...item,
-  href: lessons.some((lesson) => lesson.id === item.id) ? lessonPath(item.id) : null,
-}));
+export const chapterOf = (lessonId: string) => outline.find((item) => item.lessons.some((lesson) => lesson.id === lessonId))!;
+
+/** Peta belajar sebuah bab. */
+export const chapterPath = (id: string) => `/belajar/${id}`;
 
 /** Tujuan tombol Mulai Belajar. */
-export const firstLesson = outline.find((item) => item.href)!.href!;
+export const startPath = chapterPath(outline.find((item) => item.open)!.id);

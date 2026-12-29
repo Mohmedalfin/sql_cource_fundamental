@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lessons } from "../../../../../content/modules";
-import { outline } from "../../../../../content/outline";
+import { chapterOf, chapterPath, outline } from "../../../../../content/outline";
 import { lessonPath } from "../../../../../content/paths";
 import { artBackground, LessonArt } from "../../../../_landing/lesson-art";
+import { IslandArt } from "../../../../_map/island-art";
 import { CafeCat } from "../../../../_ui/scenery";
 import frame from "../lesson-frame.module.css";
 import { LessonHeader } from "../lesson-header";
@@ -33,7 +34,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /** Selesai: apa yang sudah dikuasai, catatan untuk diingat, dan pelajaran berikutnya. */
 export default async function Page(props: Props) {
   const lesson = await lessonOf(props);
-  const next = outline[outline.findIndex((item) => item.id === lesson.id) + 1];
+  const { id, lessons: siblings } = chapterOf(lesson.id);
+  const map = chapterPath(id);
+  const next = siblings[siblings.findIndex((item) => item.id === lesson.id) + 1];
+  const nextChapter = outline[outline.findIndex((item) => item.id === id) + 1];
   return (
     <div className={`${frame.base} ${styles.page}`}>
       <div className={`${frame.sky} ${styles.top}`}>
@@ -42,15 +46,27 @@ export default async function Page(props: Props) {
         <Achievement lesson={infoOf(lesson)} heading={lesson.achievement} recap={lesson.recap} />
       </div>
       <div className={styles.after}>
-        {next && (
-          <section className={styles.next} style={{ background: artBackground(next.id) }} aria-label="Pelajaran berikutnya">
-            <div className={styles.art}><LessonArt id={next.id} /></div>
+        {next ? (
+          <section className={styles.next} style={{ background: "#FFF0B8" }} aria-label="Pelajaran berikutnya">
+            <div className={styles.art}><IslandArt id={next.id} awake={next.exercises > 0} whole /></div>
             <div className={styles.words}>
-              <p className={styles.command}>{next.command}{!next.href && <span>Segera</span>}</p>
+              <p className={styles.command}>{next.id}{next.exercises === 0 && <span>Segera</span>}</p>
               <h2>{next.title}</h2>
               <p>{next.summary}</p>
-              {next.href
-                ? <Link href={next.href} className={frame.primary}>Lanjut ke pelajaran ini</Link>
+              {next.exercises > 0
+                ? <Link href={lessonPath(next.id)} className={frame.primary}>Lanjut ke pelajaran ini</Link>
+                : <Link href={map} className={frame.primary}>Kembali ke peta</Link>}
+            </div>
+          </section>
+        ) : nextChapter && (
+          <section className={styles.next} style={{ background: artBackground(nextChapter.id) }} aria-label="Bab berikutnya">
+            <div className={styles.art}><LessonArt id={nextChapter.id} /></div>
+            <div className={styles.words}>
+              <p className={styles.command}>{nextChapter.command}{!nextChapter.open && <span>Segera</span>}</p>
+              <h2>{nextChapter.title}</h2>
+              <p>{nextChapter.summary}</p>
+              {nextChapter.open
+                ? <Link href={chapterPath(nextChapter.id)} className={frame.primary}>Lanjut ke bab ini</Link>
                 : <Link href="/" className={frame.primary}>Kembali ke beranda</Link>}
             </div>
           </section>

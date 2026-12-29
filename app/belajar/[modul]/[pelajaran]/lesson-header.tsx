@@ -9,7 +9,7 @@ import styles from "./lesson-frame.module.css";
 import type { LessonInfo } from "./lesson-info";
 
 /** `current` 0 adalah Materi. Di ponsel nomornya tidak muat, jadi langkahnya dibuka lewat satu tombol. */
-export function LessonHeader({ lesson: { id, title, exercises }, current }: { lesson: LessonInfo; current: LessonStep }) {
+export function LessonHeader({ lesson: { id, title, chapter, exercises }, current }: { lesson: LessonInfo; current: LessonStep }) {
   const solved = solvedOf(useLessonProgress(id));
   const finished = exercises.every((_, index) => solved.includes(index + 1));
   const marker = (step: LessonStep) => (step === current ? "page" : undefined);
@@ -18,7 +18,7 @@ export function LessonHeader({ lesson: { id, title, exercises }, current }: { le
   return (
     <header className={styles.header}>
       <Logo className={styles.logo} />
-      <p>{title}</p>
+      <p><Link href={chapter.href}>{chapter.title}</Link> <span aria-hidden="true">/</span> {title}</p>
       <nav aria-label="Langkah pelajaran" ref={menu}>
         <button type="button" className={styles.opener} aria-expanded={open} aria-controls="langkah-pelajaran" onClick={() => setOpen(!open)}>
           {here}
@@ -27,6 +27,7 @@ export function LessonHeader({ lesson: { id, title, exercises }, current }: { le
           </svg>
         </button>
         <div id="langkah-pelajaran" className={styles.links} data-open={open || undefined}>
+          <Link href={chapter.href} className={styles.up}>Peta {chapter.title}</Link>
           <Link href={lessonPath(id)} aria-current={marker(0)}>Materi</Link>
           {exercises.map((name, index) => {
             const number = index + 1;

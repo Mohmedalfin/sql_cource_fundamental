@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { firstLesson, outline, type OutlineItem } from "../content/outline";
+import { chapterPath, outline, startPath, type Chapter } from "../content/outline";
+import { ChapterBadge } from "./_landing/chapter-badge";
 import { doubleTotal, landingMenu } from "./_landing/data";
 import { DoubleTotalSection } from "./_landing/double-total-section";
 import { FilterPlayground } from "./_landing/filter-playground";
@@ -22,23 +23,23 @@ export default function Home() {
         <Sky />
         <header className={styles.header}>
           <Logo className={styles.logo} />
-          <a href="#pelajaran" className={styles.navLink}>Lihat semua pelajaran</a>
+          <a href="#bab" className={styles.navLink}>Lihat semua bab</a>
         </header>
         <main className={styles.heroInner}>
           <section className={styles.words}>
             <h1 className={styles.title}>Belajar SQL sambil melihat datanya bergerak</h1>
             <p>Tulis query, lalu ikuti tiap barisnya sampai kamu tahu dari mana angka itu datang. Gratis dan tanpa akun.</p>
-            <Link href={firstLesson} className={styles.primary}>Mulai Belajar</Link>
+            <Link href={startPath} className={styles.primary}>Mulai Belajar</Link>
           </section>
           <FilterPlayground menu={landingMenu} />
         </main>
         <CafeCat className={styles.cat} />
       </div>
 
-      <section className={styles.lessons} aria-labelledby="pelajaran">
-        <h2 id="pelajaran" className={styles.heading}>Enam pelajaran, dari tabel kosong sampai laporan yang benar</h2>
+      <section className={styles.lessons} aria-labelledby="bab">
+        <h2 id="bab" className={styles.heading}>Enam bab, dari tabel kosong sampai laporan yang benar</h2>
         <ul className={styles.grid}>
-          {outline.map((item) => <li key={item.id}><LessonCard item={item} /></li>)}
+          {outline.map((chapter) => <li key={chapter.id}><ChapterCard chapter={chapter} /></li>)}
         </ul>
       </section>
 
@@ -46,7 +47,7 @@ export default function Home() {
 
       <section className={styles.closing} aria-labelledby="ajakan">
         <h2 id="ajakan" className={styles.heading}>Barisnya sudah siap. Tinggal kamu.</h2>
-        <Link href={firstLesson} className={`${styles.primary} ${styles.sunny}`}>Mulai Belajar</Link>
+        <Link href={startPath} className={`${styles.primary} ${styles.sunny}`}>Mulai Belajar</Link>
         <WaitingRows />
       </section>
       <footer className={styles.footer}>
@@ -59,20 +60,20 @@ export default function Home() {
   );
 }
 
-function LessonCard({ item }: { item: OutlineItem }) {
+function ChapterCard({ chapter: { id, title, command, summary, lessons, open } }: { chapter: Chapter }) {
   const text = (
     <span className={styles.cardText}>
-      <span className={styles.command}>{item.command}</span>
-      <span className={styles.cardTitle}>{item.title}</span>
-      <span className={styles.summary}>{item.summary}</span>
+      <span className={styles.command}>{command}</span>
+      <span className={styles.cardTitle}>{title}</span>
+      <span className={styles.summary}>{summary}</span>
     </span>
   );
-  if (!item.href) {
-    return <div className={styles.card}><LessonArt id={item.id}><span className={styles.soon}>Segera</span></LessonArt>{text}</div>;
+  if (!open) {
+    return <div className={styles.card}><LessonArt id={id}><span className={styles.soon}>Segera</span></LessonArt>{text}</div>;
   }
   return (
-    <Link href={item.href} className={styles.card}>
-      <LessonArt id={item.id}>{item.href === firstLesson && <span className={styles.start}>Mulai dari sini</span>}</LessonArt>
+    <Link href={chapterPath(id)} className={styles.card}>
+      <LessonArt id={id}><ChapterBadge lessons={lessons.map((lesson) => ({ id: lesson.id, exercises: lesson.exercises }))} /></LessonArt>
       {text}
     </Link>
   );

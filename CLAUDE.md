@@ -40,7 +40,8 @@ app/              halaman Next.js: landing page, belajar/, coba/, contoh/
     brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama
   _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
-  belajar/        page.tsx: Materi. [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
+  _map/           peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
+  belajar/[modul]/ page.tsx: peta bab. [pelajaran]/page.tsx: Materi. [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
                   lesson-frame.module.css, satu database untuk semua soal di engine-provider.tsx
 engine/
   worker.ts       PGlite dan parser
@@ -60,7 +61,7 @@ stage/
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
   paths.ts        alamat layar pelajaran
-  outline.ts      enam bab; yang belum ada di modules/ bertanda Segera
+  outline.ts      enam bab dan pelajarannya; yang belum ada di modules/ bertanda Segera
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/
@@ -94,7 +95,8 @@ sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
 ## Menambah pelajaran
 
 Satu berkas di `content/modules/`, lalu daftarkan di `content/modules/index.ts`.
-Kartunya di landing page langsung bisa dibuka.
+Pulaunya di peta bab langsung terbuka. Pelajaran yang belum terdaftar di `content/outline.ts`
+juga butuh gambar pulau di `app/_map/island-art.tsx`.
 `tests/content/lessons.test.ts` memeriksa semua pelajaran: solusinya benar dan bisa
 dianimasikan, isi awalnya belum benar. Untuk tiap soal, tambahkan jawaban yang hanya
 cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.

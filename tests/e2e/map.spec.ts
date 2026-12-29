@@ -1,0 +1,75 @@
+import { expect, test, type Page } from "@playwright/test";
+
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+const url = "/belajar/3";
+const lesson = (page: Page) => page.getByRole("listitem").getByRole("link");
+
+/** Kemajuan yang sudah tersimpan sebelum halamannya dibuka. */
+const remember = (page: Page, exercises: Record<number, { sql?: string; solved?: true }>) =>
+  page.addInitScript((saved) => localStorage.setItem("barissql:kemajuan", JSON.stringify({ "3.2": saved })), exercises);
+const solved = (...numbers: number[]) => Object.fromEntries(numbers.map((number) => [number, { solved: true as const }]));
+
+test("tujuh pelajaran, yang belum jadi bertanda Segera", async ({ page }) => {
+  await page.goto(url);
+  await expect(page.getByRole("listitem").getByRole("heading")).toHaveText([
+    "1. SELECT dan FROM", "2. WHERE dan pembanding", "3. AND, OR, dan NOT", "4. BETWEEN dan IN", "5. LIKE", "6. NULL", "7. Tantangan akhir",
+  ]);
+  await expect(page.getByText("Segera")).toHaveCount(6);
+  await expect(page.getByText("0 dari 7 pelajaran selesai")).toBeVisible();
+  await expect(lesson(page)).toHaveCount(1);
+  await expect(lesson(page)).toContainText("Mulai dari sini");
+  await lesson(page).click();
+  await expect(page).toHaveURL("/belajar/3/2");
+});
+
+test("melanjutkan dari soal pertama yang belum benar", async ({ page }) => {
+  await remember(page, { ...solved(1, 2, 4), 5: { sql: "SELECT" } });
+  await page.goto(url);
+  await expect(lesson(page)).toContainText("Lanjutkan, Soal 3 dari 6");
+  await lesson(page).click();
+  await expect(page).toHaveURL("/belajar/3/2/3");
+  // Judul bab di kepala pelajaran kembali ke peta.
+  await page.getByRole("link", { name: "Menyaring baris", exact: true }).click();
+  await expect(page).toHaveURL(url);
+});
+
+test("pelajaran yang selesai terhitung di peta dan di kartu beranda", async ({ page }) => {
+  await remember(page, solved(1, 2, 3, 4, 5, 6));
+  await page.goto(url);
+  await expect(lesson(page)).toContainText("Selesai");
+  await expect(page.getByText("1 dari 7 pelajaran selesai")).toBeVisible();
+  await page.getByRole("link", { name: "Semua bab" }).click();
+  await expect(page.getByRole("link", { name: /Menyaring baris/ })).toContainText("1 dari 7 selesai");
+});
+
+test("kartu beranda mengajak melanjutkan sebelum ada pelajaran yang selesai", async ({ page }) => {
+  await remember(page, solved(1));
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: /Menyaring baris/ })).toContainText("Lanjutkan");
+});
+
+for (const [width, height] of [[1000, 700], [1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
+  test(`peta muat satu layar di ${width} × ${height}`, async ({ page }) => {
+    await remember(page, solved(1));
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([width, height]);
+    for (const tag of await page.getByText("Segera").all()) await expect(tag).toBeInViewport({ ratio: 1 });
+  });
+}
+
+test("di ponsel petanya turun, tanpa melebar", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(url);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  const tops = await page.getByRole("listitem").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
+  expect(tops).toHaveLength(7);
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+
+  // Dari layar soal, petanya ada di daftar langkah.
+  await page.goto("/belajar/3/2/1");
+  await page.getByRole("button", { name: "Soal 1 dari 6" }).click();
+  await page.getByRole("link", { name: "Peta Menyaring baris" }).click();
+  await expect(page).toHaveURL(url);
+});

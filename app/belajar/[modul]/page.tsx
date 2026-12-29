@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { outline } from "../../../content/outline";
+import { ChapterMap } from "../../_map/chapter-map";
+import { Logo } from "../../_ui/logo";
+import frame from "./[pelajaran]/lesson-frame.module.css";
+import { LessonSky } from "./[pelajaran]/lesson-sky";
+
+type Props = { params: Promise<{ modul: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => outline.filter((chapter) => chapter.open).map(({ id }) => ({ modul: id }));
+
+const chapterFrom = async ({ params }: Props) => {
+  const { modul } = await params;
+  return outline.find((chapter) => chapter.id === modul)!;
+};
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  return { title: `Peta ${(await chapterFrom(props)).title} | BarisSQL` };
+}
+
+/** Peta belajar: semua pelajaran di satu bab. */
+export default async function Page(props: Props) {
+  const { title, lessons } = await chapterFrom(props);
+  return (
+    <div className={`${frame.base} ${frame.sky}`}>
+      <LessonSky peak={false} />
+      <header className={frame.header}>
+        <Logo className={frame.logo} />
+        <Link href="/#bab" className={frame.away}>Semua bab</Link>
+      </header>
+      <ChapterMap title={title} summary="Belajar memilih baris dari satu tabel." lessons={lessons} />
+    </div>
+  );
+}

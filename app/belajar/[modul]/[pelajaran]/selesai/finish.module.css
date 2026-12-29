@@ -15,6 +15,7 @@
 .next, .again { display: flex; align-items: center; gap: 28px; min-height: 186px; padding: 14px 26px; border-radius: 28px; }
 .again { justify-content: space-between; background: var(--brand-sky); }
 .art { flex: none; width: 236px; }
+.art > svg { display: block; width: 100%; height: 156px; }
 .words { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
 .words h2 { font-size: 27px; }
 .words a { margin-top: 7px; }
@@ -27,6 +28,7 @@
   .after { padding-block: 12px 14px; }
   .next, .again { min-height: 160px; padding-block: 10px; }
   .art { width: 210px; }
+  .art > svg { height: 138px; }
   .words { gap: 2px; }
   .words h2 { font-size: 25px; }
   .words a { min-height: 40px; margin-top: 5px; }
@@ -42,6 +44,7 @@
   .after { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 16px 36px; }
   .next, .again { flex-direction: column; align-items: stretch; gap: 14px; padding: 20px; }
   .art { width: 100%; }
+  .art > svg { height: 200px; }
   .words { gap: 8px; }
   .cat { display: block; flex: none; align-self: center; width: 240px; }
 }

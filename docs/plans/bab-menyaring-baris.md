@@ -11,7 +11,7 @@ dicoba di browser.
   jawaban “tidak diketahui” untuk NULL, dan `!=` tampil seperti yang ditulis user.
 - [x] **3. Pelajaran 3.2 versi baru.** Materi enam bagian dan enam soal. Pelajaran ini
   menjadi contoh untuk yang lain, jadi tampilannya disetujui dulu sebelum lanjut.
-- [ ] **4. Halaman bab.** Daftar tujuh pelajaran di `/belajar/3`, kemajuan di kartu
+- [x] **4. Halaman bab.** Daftar tujuh pelajaran di `/belajar/3`, kemajuan di kartu
   beranda, dan jalan dari satu pelajaran ke pelajaran berikutnya. Pelajaran yang belum
   jadi bertanda Segera.
 - [ ] **5. Pelajaran 3.1 dan 3.3.** Coba sendiri: menyalakan kolom, dan menggabung dua syarat.
