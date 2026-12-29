@@ -1,16 +1,34 @@
 # Pelajaran 3.2, WHERE
 
-Ditunda setelah bagian 2, sampai desain di tahap 4 disetujui.
-
-Soal 1 dikerjakan sampai tuntas dulu, karena layarnya dipakai semua soal.
+Desain disetujui 29 Des 2026. Bagian 3 dan seterusnya disusun ulang mengikuti desain
+itu, dan **menunggu persetujuan pemilik proyek**.
 
 - [x] **1. Penilai dan isi Soal 1.** Format pelajaran (Zod), data tersembunyi,
   `engine/grade.ts`, dan pesan `check` di worker.
-- [x] **2. Layar kerja.** Gaya baru, soal, tabel data, editor CodeMirror,
-  perbandingan hasil.
-- [ ] **3. Lihat penyebabnya.** Adegan WHERE, baris yang salah ditandai.
-- [ ] **4. Materi dan sisa soal.** Materi beranimasi, Soal 2 sampai 4, layar selesai.
-- [ ] **5. Pemeriksaan.** 390 px, keyboard, build produksi, semua tes.
+- [x] **2. Layar kerja, tampilan lama.** Soal, tabel data, editor CodeMirror,
+  perbandingan hasil. Alurnya dipakai terus, tampilannya diganti di bagian 3.
+- [ ] **3. Tampilan baru layar soal.** Huruf, warna, dan tokoh baris sebagai komponen.
+  Soal dan query di kiri, data di kanan, dua tab di ponsel, kotak penilaian
+  dengan tokoh yang berbicara.
+- [ ] **4. Hasilmu dan Lihat penyebabnya.** Gerbang WHERE, kolam, dan baris yang
+  salah ditandai, semuanya dibaca dari Trace query user.
+- [ ] **5. Materi.** Penjelasan dengan tabel yang bergerak, dan bagian
+  “Ganti tandanya”.
+- [ ] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
+  sudah benar dan query terakhir disimpan di browser.
+- [ ] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
+  build produksi, semua tes. Setelah itu dicoba orang lain.
+
+Peta belajar dibuat saat pelajaran kedua ada. Landing page dibuat di tahap 6.
+
+## Cara membuat panggungnya
+
+- Posisi baris untuk FROM, WHERE, dan SELECT dihitung fungsi murni di `stage/`
+  dari Trace, dan dites tanpa browser. Tidak ada hasil WHERE yang dihitung
+  ulang di tampilan.
+- `Stage.tsx` yang lama tetap dipakai `/contoh/total-dobel` sampai adegan JOIN dan
+  GROUP BY digambar ulang untuk pelajaran 5.2 dan 6.2.
+- Query dengan coverage `"result_only"` hanya menampilkan tabel hasilnya.
 
 ## Keputusan penilaian
 
@@ -23,4 +41,4 @@ Soal 1 dikerjakan sampai tuntas dulu, karena layarnya dipakai semua soal.
 - Soal SELECT hanya menjalankan satu SELECT dan tidak bisa mengubah data.
   Penilaian CREATE TABLE menyusul bersama pelajaran 1.2.
 - `IS NULL` tidak dipakai di 3.2, karena baru diajarkan di 4.1.
-- Progres belum disimpan (dikerjakan di tahap 5).
+- Progres disimpan di browser mulai bagian 6.

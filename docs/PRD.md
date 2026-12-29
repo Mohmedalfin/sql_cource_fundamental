@@ -352,16 +352,43 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 - **Di ponsel:** dua tab, yaitu Soal dan query, dan Data.
 
+### Susunan layar Materi
+
+- **Kiri:** judul, query contoh dengan nomor urutan kerjanya, dan tiga
+  langkah yang bisa ditekan. Di bawahnya satu tokoh yang terbuang bilang
+  bahwa ia masih ada di tabelnya.
+
+- **Kanan:** tabel yang bergerak. Gerbang WHERE menguji baris satu per satu,
+  dan yang tidak cocok masuk kolam.
+
+- **Di bawahnya:** bagian “Ganti tandanya, lihat siapa yang ikut”, contoh
+  menulis teks dan angka, lalu tombol ke Soal 1.
+
+### Ukuran layar
+
+- Setiap bagian harus muat utuh di laptop 1366 × 768, yaitu ruang terlihat
+  sekitar 1366 × 650. Gulir tetap bebas.
+
+- Di layar soal, aturan itu berlaku juga saat jawaban salah, benar, error,
+  dan saat semua petunjuk terbuka. Query yang jauh lebih dari tiga baris
+  boleh membuat layarnya bisa digulir.
+
+- Di layar yang lebih pendek, misalnya 1280 × 720, jaraknya dirapatkan lagi.
+  Di layar tinggi, baris tabelnya dibuat lebih lega. Dua hal ini belum ada di
+  desain dan dikerjakan saat coding.
+
+- Tulisan yang dibaca paling kecil 16 px. Label dan keterangan boleh lebih
+  kecil.
+
 ### Gaya
 
 - Setiap baris data adalah tokoh: balok berwarna dengan mata dan kaki.
   Di landing page, peta, dan layar selesai tokohnya isometrik. Di Materi
-  tokohnya menjadi baris tabel yang masih bisa dibaca.
+  dan layar soal tokohnya menjadi baris tabel yang masih bisa dibaca.
 
 - Baris yang tidak lolos masuk ke kolam dan memakai kacamata hitam.
 
-- Di layar soal tabelnya polos, supaya datanya mudah dibaca. Tokohnya hanya
-  muncul kecil di kotak penilaian.
+- Di kotak penilaian, tokoh yang berbicara adalah baris yang bermasalah.
 
 - Merah berarti bermasalah, hijau berarti benar, biru berarti sedang
   dilihat. Artinya selalu ditulis juga dengan kata.
@@ -531,8 +558,9 @@ dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
 - [x] **3. Isi belajar.** Garis besar enam pelajaran, lalu satu pelajaran
   ditulis lengkap. Garis besarnya di `docs/plans/isi-belajar.md`.
 
-- [ ] **4. Desain UI.** Gayanya sudah disetujui: baris data sebagai tokoh.
-  Kelima layar sudah digambar dan menunggu persetujuan akhir.
+- [x] **4. Desain UI.** Kelima layar disetujui, untuk laptop dan ponsel,
+  dengan baris data sebagai tokoh. Aturannya di bagian Gaya dan Ukuran
+  layar.
 
 - [ ] **5. Coding.** Satu pelajaran utuh dicoba orang lain, baru lima
   sisanya. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
@@ -569,7 +597,7 @@ perbedaannya.
 
 - [ ] Nama produk final dan ketersediaan domainnya
 
-- [ ] Gaya visual: warna, ilustrasi kedai, dan karakter
+- [x] Gaya visual: warna, ilustrasi kedai, dan karakter
 
 - [ ] Saweria atau Trakteer, diputuskan di tahap 6
 
