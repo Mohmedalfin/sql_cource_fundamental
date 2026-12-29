@@ -39,15 +39,16 @@ user, dan dialek selain PostgreSQL.
 
 ## Cara belajar
 
-Setiap pelajaran berjalan 8–12 menit dan selalu memakai susunan yang
-sama:
+Setiap pelajaran selalu memakai susunan yang sama. Lamanya diukur saat
+uji coba:
 
-1.  **Materi.** Satu gagasan dijelaskan singkat, lalu query contoh
-    berjalan langkah demi langkah. User menekan Maju atau Mundur.
+1.  **Materi.** Satu gagasan dalam enam bagian: permintaan pemilik kedai,
+    contoh yang bergerak, aturan menulisnya, bagian yang bisa dicoba, query
+    yang kelihatannya benar tapi salah, dan catatan ringkas.
 
-2.  **Soal 1 sampai 4.** Setiap soal berisi pertanyaan dari kedai, isi
-    tabelnya, editor, dan hasil yang diminta. Bantuannya makin sedikit,
-    dan soal terakhir adalah tantangan tanpa contoh.
+2.  **Soal 1 sampai 6.** Setiap soal berisi pertanyaan dari kedai, isi
+    tabelnya, editor, dan hasil yang diminta. Dua melengkapi, dua menulis
+    dari kosong, satu memperbaiki query yang salah, dan satu tantangan.
 
 3.  **Lihat penyebabnya.** Query user sendiri dianimasikan. Kalau
     hasilnya salah, animasi berhenti di langkah yang menyebabkannya.
@@ -84,21 +85,23 @@ isometrik, karena isi sel harus terbaca.
 
 ## Peta modul
 
-Versi pertama berisi enam pelajaran yang menjadi satu cerita: dari tabel
-kosong sampai menemukan dan memperbaiki laporan yang salah.
+Beranda berisi enam bab yang menjadi satu cerita: dari tabel kosong sampai
+menemukan dan memperbaiki laporan yang salah. Satu bab bisa berisi beberapa
+pelajaran. Yang dibuat lebih dulu sampai utuh adalah bab "Menyaring baris",
+isinya tujuh pelajaran. Lima bab lain bertanda Segera.
 
-| Pelajaran                           | Yang dilakukan user                        |
+| Bab                                 | Yang dilakukan user                        |
 |-------------------------------------|--------------------------------------------|
 | 1.2 CREATE TABLE                    | Membuat tabel kedai sendiri                |
-| 3.2 WHERE                           | Menyaring baris                            |
+| 3 Menyaring baris                   | Menjawab pertanyaan dari satu tabel        |
 | 5.2 GROUP BY                        | Meringkas penjualan                        |
 | 6.2 INNER JOIN                      | Menggabungkan tabel                        |
 | 6.5 Kenapa totalnya dobel?          | Menemukan laporan yang salah dan sebabnya  |
 | 8.3 Memperbaiki total dobel dengan CTE | Memperbaiki laporan itu                 |
 
-Peta lengkap di bawah berisi 13 modul dan 48 pelajaran. Selain enam
-pelajaran di atas, semuanya masih rencana dan baru dibuat kalau
-aplikasinya sudah dipakai orang.
+Peta lengkap di bawah berisi 13 modul dan 51 pelajaran. Selain yang ada di
+enam bab di atas, semuanya masih rencana dan baru dibuat kalau aplikasinya
+sudah dipakai orang.
 
 ### Level 1: Fondasi (modul 1–4)
 
@@ -106,8 +109,8 @@ aplikasinya sudah dipakai orang.
 |-------------------------------|-----------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
 | 1\. Membuat tabel             | 1.1 Tabel, baris, kolom · 1.2 CREATE TABLE dan tipe data · 1.3 PRIMARY KEY, NOT NULL, UNIQUE, CHECK, DEFAULT · 1.4 ALTER dan DROP | Tabel menu dan pelanggan buatan sendiri |
 | 2\. Mengisi dan mengubah data | 2.1 INSERT · 2.2 INSERT yang ditolak aturan tabel · 2.3 UPDATE dan bahaya lupa WHERE · 2.4 DELETE dan ROLLBACK                    | Kedai punya data awal                   |
-| 3\. Mengambil data            | 3.1 SELECT dan alias · 3.2 WHERE · 3.3 AND, OR, IN, BETWEEN, LIKE · 3.4 ORDER BY dan LIMIT · 3.5 DISTINCT                         | Menjawab pertanyaan dari satu tabel     |
-| 4\. Membersihkan data         | 4.1 NULL · 4.2 CASE · 4.3 Fungsi teks dan tanggal                                                                                 | Data siap dianalisis                    |
+| 3\. Menyaring baris          | 3.1 SELECT dan FROM · 3.2 WHERE dan pembanding · 3.3 AND, OR, NOT · 3.4 BETWEEN dan IN · 3.5 LIKE · 3.6 NULL · 3.7 Tantangan akhir | Menjawab pertanyaan dari satu tabel     |
+| 4\. Merapikan hasil           | 4.1 ORDER BY dan LIMIT · 4.2 DISTINCT · 4.3 CASE · 4.4 Fungsi teks dan tanggal                                                    | Data siap dianalisis                    |
 
 ### Level 2: Data analyst (modul 5–10)
 
@@ -128,7 +131,7 @@ aplikasinya sudah dipakai orang.
 | 12\. Merancang data | 12.1 Normalisasi · 12.2 Transaksi · 12.3 Tabel fakta dan dimensi                                      | Skema laporan untuk kedai               |
 | 13\. Alur data      | 13.1 Tabel staging · 13.2 Membuang duplikat · 13.3 Upsert dengan ON CONFLICT · 13.4 Cek kualitas data | Alur harian dari data mentah ke laporan |
 
-Semua pelajaran terbuka sejak awal. Peta belajar menyarankan urutannya
+Semua pelajaran terbuka sejak awal. Halaman bab menyarankan urutannya
 dan menandai pelajaran pertama dengan “Mulai dari sini”. Tiap pelajaran
 punya data awal yang lengkap, jadi user bisa melompat ke mana saja.
 
@@ -278,7 +281,7 @@ unsupported?: string;
 
 | Cakupan                       | Isi                                                                              |
 |-------------------------------|----------------------------------------------------------------------------------|
-| Dianimasikan di versi pertama | Semua perintah di enam pelajaran, sampai 4 tabel, dan paling banyak 50 baris per langkah |
+| Dianimasikan di versi pertama | Semua perintah di enam bab, sampai 4 tabel, dan paling banyak 50 baris per langkah |
 | Dianimasikan nanti            | Perintah lain di peta lengkap, termasuk window function dan EXPLAIN              |
 | Hasil saja                    | WITH RECURSIVE, LATERAL, GROUPING SETS, fungsi buatan sendiri                    |
 
@@ -327,10 +330,10 @@ layar lain mengantar user ke sana.
 
 | Urutan | Layar         | Isi                                                                              |
 |--------|---------------|----------------------------------------------------------------------------------|
-| 1      | Landing page  | Baris data berjalan melewati WHERE yang syaratnya bisa diubah, tombol Mulai Belajar. Di bawahnya enam pelajaran dan animasi “Kenapa totalnya dobel?” |
-| 2      | Peta belajar  | Enam pelajaran sebagai satu cerita, semua terbuka, dengan tanda yang selesai     |
-| 3      | Materi        | Satu gagasan singkat dengan contoh yang bergerak                                 |
-| 4      | Soal 1 sampai 4 | Soal, data, editor, hasil, dan animasi penyebab salah                          |
+| 1      | Landing page  | Baris data berjalan melewati WHERE yang syaratnya bisa diubah, tombol Mulai Belajar. Di bawahnya enam bab dan animasi “Kenapa totalnya dobel?” |
+| 2      | Halaman bab   | Daftar pelajaran di satu bab, semua terbuka, dengan tanda yang selesai           |
+| 3      | Materi        | Satu gagasan dalam enam bagian, dari permintaan pemilik kedai sampai catatan ringkas |
+| 4      | Soal 1 sampai 6 | Soal, data, editor, hasil, dan animasi penyebab salah                          |
 | 5      | Selesai       | Ringkasan, tombol ke pelajaran berikutnya, dan “Traktir kopi”                    |
 
 Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
@@ -361,13 +364,14 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 - **Kanan:** tabel yang bergerak. Gerbang WHERE menguji baris satu per satu,
   dan yang tidak cocok masuk kolam.
 
-- **Di bawahnya:** bagian “Ganti tandanya, lihat siapa yang ikut”, contoh
-  menulis teks dan angka, lalu tombol ke Soal 1.
+- **Di bawahnya:** aturan menulisnya dengan contoh pendek, bagian yang bisa
+  dicoba, query yang kelihatannya benar tapi salah, catatan ringkas, lalu
+  tombol ke Soal 1.
 
 ### Ukuran layar
 
 - Setiap bagian harus muat utuh di laptop 1366 × 768, yaitu ruang terlihat
-  sekitar 1366 × 650. Gulir tetap bebas. Kecuali daftar enam pelajaran di
+  sekitar 1366 × 650. Gulir tetap bebas. Kecuali daftar enam bab di
   landing page: gambarnya tidak boleh dipipihkan supaya muat.
 
 - Bagian atas landing page selalu setinggi layar, dan bagian di bawahnya tidak
@@ -567,8 +571,8 @@ dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
   layar.
 
 - [ ] **5. Coding.** Landing page dibuat lebih dulu dan sudah jadi. Lalu
-  satu pelajaran utuh dicoba orang lain, baru lima
-  sisanya. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
+  bab "Menyaring baris" sampai utuh dan dicoba orang lain, baru lima bab
+  sisanya. Rencananya di `docs/plans/bab-menyaring-baris.md`. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
   dan semua solusi dinilai benar oleh tes otomatis.
 
 - [ ] **6. Rilis.** Nama, domain, dan tombol donasi.
@@ -586,7 +590,7 @@ dipakai kalau pemilik proyek mengadakan siaran langsung.
 | Animasi menarik tetapi tidak menambah pemahaman                                                        | Minta penguji menjelaskan ulang dengan kata sendiri                        |
 | Animasi menampilkan proses yang keliru                                                                 | Bandingkan dengan query asli, dan tampilkan hasil saja kalau berbeda      |
 | Unduhan berat di ponsel                                                                                | Tahap Lihat memakai Trace tersimpan, database dimuat belakangan           |
-| Membuat 48 pelajaran terlalu lama                                                                      | Mulai dari enam pelajaran dan pakai satu format isi                                 |
+| Membuat 51 pelajaran terlalu lama                                                                      | Mulai dari satu bab utuh dan pakai satu format isi                                   |
 
 Satu penelitian tentang
 [viSQLizer](https://www.academia.edu/73242723/viSQLizer_Using_visualization_for_learning_SQL)

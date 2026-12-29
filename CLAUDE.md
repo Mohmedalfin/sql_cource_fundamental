@@ -3,12 +3,14 @@
 Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya bergerak
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
-Proyek portofolio, gratis, enam pelajaran di versi pertama.
+Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pelajaran)
+dibuat sampai utuh dulu, lima bab lain bertanda Segera.
 
-Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD), mulai dari pelajaran 3.2.
-Landing page sudah jadi. Rencananya di `docs/plans/pelajaran-3.2.md`; tiap bagian dimulai setelah pemilik proyek
-setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
-dan aturannya di bagian Layar PRD. Isi pelajaran di `docs/plans/isi-belajar.md`. Hasil
+Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Landing page dan versi pertama
+pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku ada di
+`docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
+dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
+dan aturannya di bagian Layar PRD. Garis besar bab lain di `docs/plans/isi-belajar.md`. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
@@ -55,7 +57,7 @@ stage/
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
   paths.ts        alamat layar pelajaran
-  outline.ts      enam pelajaran; yang belum ada di modules/ bertanda Segera
+  outline.ts      enam bab; yang belum ada di modules/ bertanda Segera
   saved.ts        isi tabel, hasil yang diminta, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/

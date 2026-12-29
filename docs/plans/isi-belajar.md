@@ -6,9 +6,9 @@ memperbaikinya.
 
 Aturan isi:
 
-- Satu pelajaran satu gagasan. Materi paling banyak dua paragraf pendek dan
-  satu contoh yang bergerak.
-- Hanya memakai perintah yang sudah muncul di enam pelajaran ini.
+- Satu pelajaran satu gagasan. Susunan Materi dan enam jenis soalnya mengikuti
+  `isi-menyaring-data.md`.
+- Hanya memakai perintah yang sudah muncul di pelajaran sebelumnya.
 - Setiap soal memancing satu kesalahan yang wajar. Animasinya harus bisa
   menunjukkan di mana kesalahan itu terjadi.
 - Soal 1 dan 2 sudah diisi sebagian, Soal 3 dan 4 ditulis dari kosong. Kecuali 6.5, lihat di
@@ -30,7 +30,8 @@ melanggar tipe kolom terpental.
 
 ## 3.2 WHERE: menyaring baris
 
-Teks lengkapnya sudah ditulis di `content/modules/03-select/02-where.ts`.
+Diganti bab tujuh pelajaran di `isi-menyaring-data.md`. Yang di bawah ini versi pertamanya,
+di `content/modules/03-select/02-where.ts`.
 
 **Gagasan:** setiap baris diuji satu per satu. Yang tidak lolos terbuang.
 

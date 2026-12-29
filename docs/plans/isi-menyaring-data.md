@@ -1,6 +1,6 @@
 # Isi bab "Menyaring baris"
 
-Draf untuk direview, 29 Des 2026. Belum ada yang masuk ke aplikasi.
+Disetujui 29 Des 2026. Rencana coding-nya di `bab-menyaring-baris.md`.
 
 Bab ini satu kartu di beranda, dan di dalamnya ada tujuh pelajaran. Pelajaran 3.1 sampai
 3.6 masing-masing punya materi enam bagian dan enam soal. Pelajaran 3.7 hanya berisi
@@ -1743,6 +1743,6 @@ dan semua kesalahan yang dipancing ditolak. Yang belum ada:
 - **Tampilan sepuluh baris** di laptop kecil dan ponsel.
 
 Aturan di `isi-belajar.md`, “Materi paling banyak dua paragraf pendek dan satu contoh yang
-bergerak”, diganti dengan susunan enam bagian di atas. Peta modul di PRD juga ikut
-disesuaikan setelah draf ini disetujui, karena `NULL` pindah ke bab ini, sedangkan
+bergerak”, diganti dengan susunan enam bagian di atas. Peta modul di PRD sudah
+disesuaikan: `NULL` pindah ke bab ini, sedangkan
 `ORDER BY`, `LIMIT`, dan `DISTINCT` keluar.

@@ -20,8 +20,7 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
   sudah benar dan query terakhir disimpan di browser. Selesai di `/belajar/3/2/selesai`.
 - [x] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
   internet pelan dan putus, build produksi, semua tes. Hasilnya di bawah.
-- [ ] **8. Dicoba orang lain.** Caranya di `uji-coba.md`. Butuh alamat yang bisa dibuka
-  dari ponsel penguji.
+- **Dicoba orang lain** menunggu bab lengkapnya, lihat `bab-menyaring-baris.md` bagian 8.
 
 Peta belajar dibuat saat pelajaran kedua ada. Landing page sudah dibuat lebih dulu atas
 permintaan pemilik proyek; tokoh barisnya di `app/_iso/` dipakai lagi di sini. Sampai
