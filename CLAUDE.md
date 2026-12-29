@@ -6,8 +6,8 @@ langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 Proyek portofolio, gratis, enam pelajaran di versi pertama.
 
 Tahap sekarang: **4, desain UI** (lihat Tahap kerja di PRD). Desainnya di
-https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6 gayanya sudah disetujui, layarnya belum semua. Isi pelajaran
-di `docs/plans/isi-belajar.md`. Coding pelajaran 3.2
+https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6. Gayanya sudah disetujui, dan
+kelima layarnya menunggu persetujuan akhir. Isi pelajaran di `docs/plans/isi-belajar.md`. Coding pelajaran 3.2
 berhenti setelah bagian 2 sampai desainnya disetujui; rencananya di
 `docs/plans/pelajaran-3.2.md`. Hasil pembuatan mesin di `docs/plans/fase-0.md`.
 
