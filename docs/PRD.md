@@ -327,7 +327,7 @@ layar lain mengantar user ke sana.
 
 | Urutan | Layar         | Isi                                                                              |
 |--------|---------------|----------------------------------------------------------------------------------|
-| 1      | Landing page  | Animasi “Kenapa totalnya dobel?” langsung bisa dimainkan, tombol Mulai Belajar   |
+| 1      | Landing page  | Baris data berjalan melewati WHERE yang syaratnya bisa diubah, tombol Mulai Belajar. Di bawahnya enam pelajaran dan animasi “Kenapa totalnya dobel?” |
 | 2      | Peta belajar  | Enam pelajaran sebagai satu cerita, semua terbuka, dengan tanda yang selesai     |
 | 3      | Materi        | Satu gagasan singkat dengan contoh yang bergerak                                 |
 | 4      | Soal 1 sampai 4 | Soal, data, editor, hasil, dan animasi penyebab salah                          |
@@ -337,22 +337,37 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 ### Susunan layar pelajaran
 
-- **Kiri:** soal, petunjuk, dan isi tabel kedai. Tabel lain dibuka
-  dengan satu klik.
+- **Kiri:** soal, editor SQL, tombol Jalankan, hasil penilaian, dan
+  petunjuk.
 
-- **Kanan:** editor SQL di atas. Di bawahnya tiga tab: hasil yang
-  diminta, hasil user, dan prosesnya (panggung animasi).
+- **Kanan:** satu panel dengan tiga tampilan: data kedai, tabel yang
+  diminta, dan hasil user. Hasil user tampil sebagai prosesnya, langkah
+  demi langkah. Tabel lain dibuka dengan satu klik.
 
-- **Hasil salah:** hasil user dan hasil yang diminta tampil
-  bersebelahan, baris yang berbeda diberi warna, dan ada tombol ke
-  langkah penyebabnya.
+- **Hasil salah:** baris yang hilang atau berlebih tetap terlihat di hasil
+  user, diberi warna dan keterangan, dan ada tombol ke langkah penyebabnya.
 
 - **Sorotan dua arah:** langkah WHERE di panggung menyalakan teks WHERE
   di editor. Klik bagian query membawa panggung ke langkahnya.
 
-- **Di ponsel:** tiga tab, yaitu Soal dan data, Query, dan Hasil.
+- **Di ponsel:** dua tab, yaitu Soal dan query, dan Data.
 
-Mockup-nya bernama “Mockup BarisSQL” di claude.ai.
+### Gaya
+
+- Setiap baris data adalah tokoh: balok berwarna dengan mata dan kaki.
+  Di landing page, peta, dan layar selesai tokohnya isometrik. Di Materi
+  tokohnya menjadi baris tabel yang masih bisa dibaca.
+
+- Baris yang tidak lolos masuk ke kolam dan memakai kacamata hitam.
+
+- Di layar soal tabelnya polos, supaya datanya mudah dibaca. Tokohnya hanya
+  muncul kecil di kotak penilaian.
+
+- Merah berarti bermasalah, hijau berarti benar, biru berarti sedang
+  dilihat. Artinya selalu ditulis juga dengan kata.
+
+Desainnya bernama “Desain BarisSQL” di claude.ai:
+https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6
 
 ### Perilaku wajib
 
@@ -516,9 +531,8 @@ dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
 - [x] **3. Isi belajar.** Garis besar enam pelajaran, lalu satu pelajaran
   ditulis lengkap. Garis besarnya di `docs/plans/isi-belajar.md`.
 
-- [ ] **4. Desain UI.** Arahnya sudah dipilih: layar belajar tenang dan
-  terang, gambar kedai di landing page, peta belajar, dan layar selesai.
-  Berikutnya layar belajar, lalu landing page.
+- [ ] **4. Desain UI.** Gayanya sudah disetujui: baris data sebagai tokoh.
+  Kelima layar sudah digambar dan menunggu persetujuan akhir.
 
 - [ ] **5. Coding.** Satu pelajaran utuh dicoba orang lain, baru lima
   sisanya. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
