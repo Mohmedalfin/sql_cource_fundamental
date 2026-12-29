@@ -109,10 +109,12 @@ export function Workbench({ lesson, exercise, position, expected, tables, data, 
             onReset={reset}
             onFocus={prepare}
           />
-          <div ref={verdict} role="status">
-            {message && <SpokenVerdict message={message} check={check} source={tables.find((table) => table.name === exercise.table)!} />}
+          <div className={styles.spot}>
+            <div ref={verdict} role="status">
+              {message && <SpokenVerdict message={message} check={check} source={tables.find((table) => table.name === exercise.table)!} />}
+            </div>
+            {!message && <CafeCat className={styles.cat} viewBox="20 24 340 164" />}
           </div>
-          {!message && <CafeCat className={styles.cat} viewBox="20 24 340 164" />}
         </section>
         <section aria-label="Data" className={styles.right}>
           <div role="status" className={styles.phoneVerdict}>{check?.trace && message && <Verdict message={message} />}</div>

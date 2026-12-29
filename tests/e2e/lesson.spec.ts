@@ -51,6 +51,9 @@ test("jawaban salah menunjuk baris yang hilang, lalu diperbaiki sampai benar", a
   await answer(page, "SELECT nama, harga FROM menu");
   await expect(verdict(page)).toContainText("1 baris tidak diminta: Teh Melati.");
   await expect(rows(page, "Hasilmu").last()).toContainText("tidak diminta");
+  const tag = (await page.getByText("tidak diminta", { exact: true }).boundingBox())!;
+  const price = (await page.getByText("12.000", { exact: true }).boundingBox())!;
+  expect(tag.y + tag.height).toBeLessThanOrEqual(price.y + 2);
 
   await answer(page, `${base}harga > 12000`);
   await expect(verdict(page)).toContainText("Kebetulan cocok");
@@ -134,3 +137,56 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950
     }
   });
 }
+
+const longQuery = `SELECT nama, harga\nFROM menu\nWHERE harga >= 15000${"\n  AND harga >= 0".repeat(27)}`;
+
+for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]] as const) {
+  test(`query panjang digulir di dalam editor, layarnya diam: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    await expect(editor(page)).toBeVisible();
+    const places = () => page.evaluate(() =>
+      ["[class*=cat]", "[class*=hills]", "[class*=task]", "[class*=actions]"].map((name) => {
+        const box = document.querySelector(name)!.getBoundingClientRect();
+        return [Math.round(box.top), Math.round(box.height)];
+      }).concat([[document.documentElement.scrollHeight]]));
+    const before = await places();
+
+    await editor(page).fill(longQuery);
+    await editor(page).press("Control+End");
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("  AND 1 = 1");
+    await expect(page.locator(".cm-line").last()).toBeInViewport();
+    await expect(page.locator(".cm-lineNumbers")).toContainText("31");
+    await page.evaluate(() => scrollTo(0, 0));
+    expect(await places()).toEqual(before);
+  });
+}
+
+for (const [width, height] of [[1024, 700], [1280, 600], [1366, 650], [1920, 950]] as const) {
+  test(`hasil yang benar mengisi panel, benderanya di bawah tabel: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    const box = async (name: string) => (await table(page, name).boundingBox())!;
+    const data = await box("Isi tabel menu");
+    await answer(page, `${base}harga >= 15000`);
+    await expect(verdict(page)).toContainText("Benar");
+    const result = await box("Hasilmu");
+    expect([result.x, result.width]).toEqual([data.x, data.width]);
+
+    const flag = page.locator("[class*=flag]");
+    await expect(flag).toBeInViewport({ ratio: 1 });
+    expect((await flag.boundingBox())!.y).toBeGreaterThanOrEqual(result.y + result.height);
+  });
+}
+
+test("hasil yang barisnya banyak digulir di dalam panelnya", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await page.goto(url);
+  await answer(page, "SELECT a.nama, b.harga FROM menu a CROSS JOIN menu b");
+  await expect(verdict(page)).toContainText("Belum cocok");
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(650);
+  await rows(page, "Hasilmu").last().scrollIntoViewIfNeeded();
+  await expect(rows(page, "Hasilmu").last()).toBeInViewport();
+  await expect(table(page, "Hasilmu").getByRole("columnheader", { name: "nama" })).toBeInViewport();
+});

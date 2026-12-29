@@ -6,7 +6,7 @@ import type { QueryResult } from "../../../../engine/database";
 import type { AnswerCheck, Difference } from "../../../../engine/grade";
 import { LivingTable } from "../../../_ui/living-table";
 import { resultRows, tableRows } from "../../../_ui/table-rows";
-import { Confetti, Flag } from "./celebration";
+import { Finish } from "./finish";
 import styles from "./lesson.module.css";
 
 export type DataView = "tables" | "wanted" | "yours";
@@ -29,6 +29,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView }: P
   const yours = check?.trace ? (check.trace.result as QueryResult) : null;
   const solved = check?.verdict.status === "correct";
   const difference = check?.verdict.status === "wrong" ? check.verdict.difference : null;
+  const yourRows = yours ? resultRows(yours, expected, difference, source) : [];
 
   return (
     <>
@@ -58,20 +59,15 @@ export function DataPanel({ exercise, expected, tables, check, view, onView }: P
       {view === "wanted" && (
         <>
           <p className={styles.note}>Query-mu benar kalau hasilnya sama dengan tabel ini.</p>
-          <div className={styles.resultTable}>
-            <LivingTable label="Hasil yang diminta" columns={named(expected.columns)} rows={resultRows(expected, expected, null, source)} />
-            {expected.columns.length < 3 && <Flag />}
-          </div>
+          <LivingTable label="Hasil yang diminta" columns={named(expected.columns)} rows={resultRows(expected, expected, null, source)} />
+          <Finish arrived={[]} />
         </>
       )}
       {view === "yours" && yours && (
         <>
           <p className={styles.note}>{describe(yours, difference, solved)}</p>
-          <div className={styles.resultTable}>
-            <LivingTable label="Hasilmu" columns={named(yours.columns)} rows={resultRows(yours, expected, difference, source)} cheering={solved} />
-            {solved && yours.columns.length < 3 && <Flag />}
-            {solved && <Confetti />}
-          </div>
+          <LivingTable label="Hasilmu" columns={named(yours.columns)} rows={yourRows} cheering={solved} />
+          {solved && <Finish arrived={yourRows.map((row) => row.color)} />}
         </>
       )}
     </>

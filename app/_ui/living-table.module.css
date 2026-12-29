@@ -1,18 +1,20 @@
-/* Tinggi baris mengikuti tinggi layar: rapat di laptop pendek, lega di layar besar. */
+/* Tinggi baris mengikuti tinggi layar: rapat di laptop pendek, lega di layar besar.
+   Baris yang tidak muat digulir di dalam tabel, judul kolomnya tetap di atas. */
 .scroller {
-  --height: clamp(36px, 5.4svh, 50px);
+  --height: clamp(36px, 5.4svh, 54px);
   --space: clamp(10px, 1.6svh, 18px);
   --gap: 14px; --start: 76px; --end: 18px; --font: clamp(16px, 2svh, 18px);
   /* Ruang untuk mata, kaki, dan garis tepi baris, yang keluar dari kotaknya. */
-  margin: 0 -8px; padding: 0 8px 12px; overflow-x: auto;
+  margin: 0 -8px; min-height: 0; padding: 0 8px 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: #6687de transparent;
 }
 .table { min-width: calc(var(--minimum) + var(--start) + var(--end)); font-family: var(--brand-code); font-size: var(--font); font-variant-ligatures: none; }
-.compact { width: min(100%, 460px); }
 
 .cells { display: grid; grid-template-columns: var(--tracks); align-items: center; gap: var(--gap); padding: 0 var(--end) 0 var(--start); }
 .cells > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .number { text-align: right; }
-.header { align-items: start; padding-bottom: 12px; font-weight: 600; }
+.header { position: sticky; top: 0; z-index: 1; align-items: start; background: var(--brand-sky); box-shadow: -8px 0 var(--brand-sky), 8px 0 var(--brand-sky); font-weight: 600; }
+/* Ruang untuk mata dan label baris pertama. */
+.header + * { margin-top: 12px; }
 .hint { display: block; font: 400 14px/1.2 var(--brand-body); color: #454b63; }
 
 .row { position: relative; height: var(--height); margin-bottom: var(--space); isolation: isolate; }
@@ -28,9 +30,11 @@
 .row:nth-child(3n) .blinking { animation-delay: -1.7s; }
 .row:nth-child(3n + 1) .blinking { animation-delay: -3.1s; }
 
+/* Labelnya butuh ruang di atas baris, supaya tidak menutupi isinya. */
+.extra { margin-top: calc(var(--space) + 9px); }
 .extra .block { outline: 3px solid var(--brand-bad); outline-offset: 1px; }
 .tag {
-  position: absolute; right: 12px; top: -13px; padding: 0 8px; border-radius: 9px; background: var(--brand-bad); color: #fff;
+  position: absolute; right: 12px; top: -17px; padding: 0 8px; border-radius: 9px; background: var(--brand-bad); color: #fff;
   font: 600 14px/22px var(--brand-body); white-space: nowrap;
 }
 .missing {
@@ -45,13 +49,10 @@
 .cheering { animation: hop 0.55s ease-in-out 8; }
 .cheering:nth-child(even) { animation-delay: 0.18s; }
 
-@media (min-width: 901px) {
-  .compact .tag { right: auto; left: calc(100% + 12px); top: 50%; margin-top: -11px; }
-}
 @media (max-width: 900px) {
   .scroller { --height: 42px; --space: 14px; --gap: 7px; --start: 11px; --end: 11px; --font: 14px; }
   .eyes { left: 10px; top: -15px; }
-  .header { padding-bottom: 18px; }
+  .header + * { margin-top: 18px; }
   .hint { font-size: 13px; }
   .keyHint { display: none; }
 }

@@ -374,8 +374,8 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
   mengintip.
 
 - Di layar soal, aturan itu berlaku juga saat jawaban salah, benar, error,
-  dan saat semua petunjuk terbuka. Query yang jauh lebih dari tiga baris
-  boleh membuat layarnya bisa digulir.
+  dan saat semua petunjuk terbuka. Kerangka layarnya diam: query dan tabel yang
+  panjang digulir di dalam tempatnya sendiri.
 
 - Di layar yang lebih pendek, misalnya 1280 × 720, jaraknya dirapatkan lagi.
   Di layar tinggi, baris tabelnya dibuat lebih lega.

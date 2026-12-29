@@ -1,20 +1,22 @@
 "use client";
 
-/** Editor SQL. Tab tidak ditangkap, supaya pengguna keyboard bisa keluar. */
+/** Editor SQL. Tingginya tetap dan query panjang digulir di dalamnya. Tab tidak ditangkap, supaya pengguna keyboard bisa keluar. */
 import { defaultKeymap, history, historyKeymap, isolateHistory } from "@codemirror/commands";
 import { PostgreSQL, sql } from "@codemirror/lang-sql";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { Prec } from "@codemirror/state";
-import { drawSelection, EditorView, keymap } from "@codemirror/view";
+import { drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { useEffect, useRef, useState } from "react";
 
 const theme = EditorView.theme({
-  "&": { color: "var(--brand-ink)", fontSize: "17px" },
+  "&": { color: "var(--brand-ink)", fontSize: "17px", height: "100%" },
   "&.cm-focused": { outline: "none" },
-  ".cm-scroller": { fontFamily: "var(--brand-code)", fontVariantLigatures: "none", lineHeight: "1.6", minHeight: "var(--editor-height, 122px)" },
+  ".cm-scroller": { fontFamily: "var(--brand-code)", fontVariantLigatures: "none", lineHeight: "1.6", overflow: "auto", scrollbarWidth: "thin", scrollbarColor: "#8fa3dc transparent" },
   ".cm-content": { padding: "11px 0", caretColor: "var(--brand-blue)" },
-  ".cm-line": { padding: "0 16px" },
+  ".cm-line": { padding: "0 16px 0 10px" },
+  ".cm-gutters": { background: "transparent", border: "none", paddingLeft: "8px", color: "#666b7e" },
+  ".cm-lineNumbers .cm-gutterElement": { minWidth: "24px", padding: "0 4px 0 0", fontSize: "14px", lineHeight: "27.2px" },
   ".cm-cursor": { borderLeft: "2px solid var(--brand-blue)" },
   ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "#cbd9ff" },
 });
@@ -52,6 +54,7 @@ export function SqlEditor({ value, onChange, onRun, onFocus }: Props) {
         keymap.of([...defaultKeymap, ...historyKeymap]),
         sql({ dialect: PostgreSQL }),
         drawSelection(),
+        lineNumbers(),
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({ "aria-label": "Tulis query SQL", spellcheck: "false", autocapitalize: "off" }),
         EditorView.updateListener.of((update) => {
@@ -79,14 +82,14 @@ export function SqlEditor({ value, onChange, onRun, onFocus }: Props) {
   }, [value]);
 
   return (
-    <div className="grid overflow-hidden rounded-2xl border-2 border-(--brand-ink) bg-[#f3f6ff] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[#ffb81c]">
+    <div className="grid min-h-0 flex-[1_1_var(--editor-height)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border-2 border-(--brand-ink) bg-[#f3f6ff] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[#ffb81c]">
       {/* Satu petak dengan editor, supaya halaman tidak melonjak saat keduanya bertukar. */}
       {!mounted && (
-        <pre className="[grid-area:1/1] min-h-(--editor-height) px-4 py-[11px] font-(family-name:--brand-code) text-[17px] leading-[1.6] whitespace-pre-wrap">
+        <pre className="overflow-hidden py-[11px] pr-4 pl-[42px] [grid-area:1/1] font-(family-name:--brand-code) text-[17px] leading-[1.6] whitespace-pre-wrap">
           {value}
         </pre>
       )}
-      <div ref={host} className="min-w-0 [grid-area:1/1]" />
+      <div ref={host} className="min-h-0 min-w-0 [grid-area:1/1]" />
     </div>
   );
 }

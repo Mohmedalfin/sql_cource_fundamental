@@ -23,7 +23,6 @@ type Props = {
 
 export function LivingTable({ label, columns, rows, cheering = false }: Props) {
   const { template, minimum, numeric } = columnTracks(columns, rows.map((row) => row.cells));
-  const compact = columns.length < 3;
   const size = {
     "--tracks": template,
     "--minimum": `calc(${minimum}ch + ${columns.length - 1} * var(--gap))`,
@@ -31,7 +30,7 @@ export function LivingTable({ label, columns, rows, cheering = false }: Props) {
 
   return (
     <div className={styles.scroller}>
-      <div role="table" aria-label={label} aria-rowcount={rows.length + 1} className={`${styles.table} ${compact ? styles.compact : ""}`} style={size}>
+      <div role="table" aria-label={label} aria-rowcount={rows.length + 1} className={styles.table} style={size}>
         <div role="row" className={`${styles.cells} ${styles.header}`}>
           {columns.map(({ name, hint }, i) => (
             <span key={i} role="columnheader" className={numeric[i] ? styles.number : undefined}>
