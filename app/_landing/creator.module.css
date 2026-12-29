@@ -1,0 +1,22 @@
+/* Kakinya tidak ikut dihitung sebagai tinggi kepala halaman. */
+.tag { position: relative; display: block; margin-bottom: -7px; padding-bottom: 7px; color: var(--brand-ink); }
+.body {
+  position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 13px 0 11px;
+  background: var(--brand-sun); border: 2px solid var(--brand-ink); border-radius: 15px;
+  font-size: 16px; font-weight: 700; transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.body svg { flex: none; }
+.legs { position: absolute; inset: auto 20px 0; display: flex; justify-content: space-between; }
+.legs i { width: 5px; height: 14px; border-radius: 3px; background: var(--brand-ink); }
+.eyes { transform-box: fill-box; transform-origin: 50% 60%; animation: blink 4.6s infinite; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.tag:hover .body { transform: translateY(-4px) rotate(-1.5deg); }
+.tag:hover .legs i { animation: step 0.32s infinite; }
+.tag:hover .legs i:nth-child(even) { animation-delay: 0.16s; }
+
+/* Di ponsel cukup wajah dan lambangnya. Namanya lengkap di kaki halaman. */
+@media (max-width: 559px) { .tag .handle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
+@keyframes step { 50% { transform: translateY(-4px); } }

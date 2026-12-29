@@ -87,3 +87,16 @@ test("halaman tidak melebar dan tidak error, dari ponsel sampai laptop", async (
   }
   expect(errors).toEqual([]);
 });
+
+test("pembuatnya ada di kepala dan kaki halaman, menuju Instagram", async ({ page }) => {
+  for (const width of [360, 1366]) {
+    await page.setViewportSize({ width, height: 650 });
+    await page.goto("/");
+    const links = page.getByRole("link", { name: /@mohmedalfin_/ });
+    await expect(links).toHaveCount(2);
+    for (const link of await links.all()) await expect(link).toHaveAttribute("href", "https://www.instagram.com/mohmedalfin_/");
+    await expect(page.getByRole("banner").getByRole("link", { name: /@mohmedalfin_/ })).toBeInViewport({ ratio: 1 });
+  }
+  await page.getByRole("contentinfo").getByRole("link", { name: "Menyaring baris" }).click();
+  await expect(page).toHaveURL("/belajar/3");
+});

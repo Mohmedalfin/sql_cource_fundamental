@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { chapterPath, outline, startPath, type Chapter } from "../content/outline";
 import { ChapterBadge } from "./_landing/chapter-badge";
+import { CreatorTag } from "./_landing/creator";
 import { doubleTotal, landingMenu } from "./_landing/data";
 import { DoubleTotalSection } from "./_landing/double-total-section";
 import { FilterPlayground } from "./_landing/filter-playground";
+import { Footer } from "./_landing/footer";
 import styles from "./_landing/landing.module.css";
 import { LessonArt } from "./_landing/lesson-art";
 import { Sky, WaitingRows } from "./_landing/scenery";
@@ -23,7 +25,12 @@ export default function Home() {
         <Sky />
         <header className={styles.header}>
           <Logo className={styles.logo} />
-          <a href="#bab" className={styles.navLink}>Lihat semua bab</a>
+          <div className={styles.headerEnd}>
+            <a href="#bab" className={styles.navLink}>
+              <span className={styles.longLabel}>Lihat semua bab</span><span className={styles.shortLabel}>Semua bab</span>
+            </a>
+            <CreatorTag />
+          </div>
         </header>
         <main className={styles.heroInner}>
           <section className={styles.words}>
@@ -50,12 +57,7 @@ export default function Home() {
         <Link href={startPath} className={`${styles.primary} ${styles.sunny}`}>Mulai Belajar</Link>
         <WaitingRows />
       </section>
-      <footer className={styles.footer}>
-        <div>
-          <Logo className={styles.logo} />
-          <span>Gratis untuk dipakai siapa saja.</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

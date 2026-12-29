@@ -330,7 +330,7 @@ layar lain mengantar user ke sana.
 
 | Urutan | Layar         | Isi                                                                              |
 |--------|---------------|----------------------------------------------------------------------------------|
-| 1      | Landing page  | Baris data berjalan melewati WHERE yang syaratnya bisa diubah, tombol Mulai Belajar. Di bawahnya enam bab dan animasi “Kenapa totalnya dobel?” |
+| 1      | Landing page  | Baris data berjalan melewati WHERE yang syaratnya bisa diubah, tombol Mulai Belajar. Di bawahnya enam bab, animasi “Kenapa totalnya dobel?”, dan kaki halaman dengan nama pembuatnya |
 | 2      | Halaman bab   | Daftar pelajaran di satu bab, semua terbuka, dengan tanda yang selesai           |
 | 3      | Materi        | Satu gagasan dalam enam bagian, dari permintaan pemilik kedai sampai catatan ringkas |
 | 4      | Soal 1 sampai 6 | Soal, data, editor, hasil, dan animasi penyebab salah                          |

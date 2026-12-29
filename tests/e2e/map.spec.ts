@@ -40,13 +40,13 @@ test("pelajaran yang selesai terhitung di peta dan di kartu beranda", async ({ p
   await expect(lesson(page)).toContainText("Selesai");
   await expect(page.getByText("1 dari 7 pelajaran selesai")).toBeVisible();
   await page.getByRole("link", { name: "Semua bab" }).click();
-  await expect(page.getByRole("link", { name: /Menyaring baris/ })).toContainText("1 dari 7 selesai");
+  await expect(page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Menyaring baris/ })).toContainText("1 dari 7 selesai");
 });
 
 test("kartu beranda mengajak melanjutkan sebelum ada pelajaran yang selesai", async ({ page }) => {
   await remember(page, solved(1));
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /Menyaring baris/ })).toContainText("Lanjutkan");
+  await expect(page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Menyaring baris/ })).toContainText("Lanjutkan");
 });
 
 for (const [width, height] of [[1000, 700], [1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
