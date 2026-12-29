@@ -2,10 +2,10 @@
 
 /** Editor SQL. Tingginya tetap dan query panjang digulir di dalamnya. Tab tidak ditangkap, supaya pengguna keyboard bisa keluar. */
 import { defaultKeymap, history, historyKeymap, isolateHistory } from "@codemirror/commands";
-import { PostgreSQL, sql } from "@codemirror/lang-sql";
+import { PostgreSQL, sql, SQLDialect } from "@codemirror/lang-sql";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { Prec, StateEffect, StateField } from "@codemirror/state";
-import { Decoration, type DecorationSet, drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
+import { Decoration, type DecorationSet, drawSelection, EditorView, keymap, lineNumbers, placeholder } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { useEffect, useRef, useState } from "react";
 
@@ -18,6 +18,7 @@ const theme = EditorView.theme({
   ".cm-gutters": { background: "transparent", border: "none", paddingLeft: "8px", color: "#666b7e" },
   ".cm-lineNumbers .cm-gutterElement": { minWidth: "24px", padding: "0 4px 0 0", fontSize: "14px", lineHeight: "27.2px" },
   ".cm-lit": { background: "#cbd9ff", borderRadius: "4px", boxShadow: "0 0 0 2px #cbd9ff" },
+  ".cm-placeholder": { color: "#666b7e" },
   ".cm-cursor": { borderLeft: "2px solid var(--brand-blue)" },
   ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "#cbd9ff" },
 });
@@ -28,6 +29,9 @@ const colors = syntaxHighlighting(HighlightStyle.define([
   { tag: tags.string, color: "#0d6238" },
   { tag: tags.comment, color: "var(--brand-muted)", fontStyle: "italic" },
 ]));
+
+/** Bagi CodeMirror, id dan name adalah kata kunci. Di pelajaran keduanya selalu nama kolom. */
+const dialect = SQLDialect.define({ ...PostgreSQL.spec, keywords: PostgreSQL.spec.keywords?.replace(/\b(?:id|name)\b/g, "") });
 
 type Span = readonly [number, number];
 const setLit = StateEffect.define<Span | null>();
@@ -76,10 +80,11 @@ export function SqlEditor({ value, onChange, onRun, onFocus, lit = null, onPick 
         Prec.highest(keymap.of([{ key: "Mod-Enter", run }, { key: "Ctrl-Enter", run }])),
         history(),
         keymap.of([...defaultKeymap, ...historyKeymap]),
-        sql({ dialect: PostgreSQL }),
+        sql({ dialect }),
         drawSelection(),
         lineNumbers(),
         litField,
+        placeholder("Tulis query-mu di sini"),
         EditorView.domEventHandlers({
           click: (event, editorView) => {
             const position = editorView.posAtCoords({ x: event.clientX, y: event.clientY });

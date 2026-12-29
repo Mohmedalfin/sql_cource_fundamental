@@ -123,6 +123,8 @@ const art: Record<string, { background: string; viewBox: string; drawing: ReactN
   "8.3": { background: "#DDD3FF", viewBox: "-3.7 25.3 363.5 236.3", drawing: <Cte /> },
 };
 
+export const artBackground = (id: string) => art[id]!.background;
+
 export function LessonArt({ id, children }: { id: string; children?: ReactNode }) {
   const { background, viewBox, drawing } = art[id]!;
   return (

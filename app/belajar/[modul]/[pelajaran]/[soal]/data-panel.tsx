@@ -10,7 +10,7 @@ import { LivingStage } from "../../../../_ui/living-stage";
 import { LivingTable } from "../../../../_ui/living-table";
 import { captionOf, describeResult } from "../../../../_ui/process-text";
 import { StepBar } from "../../../../_ui/step-bar";
-import { formatCell, resultRows, tableRows, type TableRow } from "../../../../_ui/table-rows";
+import { resultRows, rowName, tableRows, type TableRow } from "../../../../_ui/table-rows";
 import { Finish } from "./finish";
 import styles from "./exercise.module.css";
 
@@ -77,7 +77,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
           <Finish arrived={[]} />
         </>
       )}
-      {view === "yours" && check && staged && <Process check={check} moment={moment} results={yourRows} />}
+      {view === "yours" && check && staged && <Process check={check} table={exercise.table} moment={moment} results={yourRows} />}
       {view === "yours" && check && yours && !staged && (
         <>
           <p className={styles.note}>{describeResult(check)} Prosesnya belum bisa digambar untuk query ini.</p>
@@ -92,7 +92,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
 const named = (columns: string[]) => columns.map((name) => ({ name }));
 
 /** Query user langkah demi langkah. Di langkah terakhir, baris yang hilang ikut ditandai. */
-function Process({ check, moment, results }: { check: AnswerCheck; moment: Moment; results: TableRow[] }) {
+function Process({ check, table, moment, results }: { check: AnswerCheck; table: string; moment: Moment; results: TableRow[] }) {
   const trace = check.trace!;
   const caption = captionOf(check, moment);
   const ended = moment.step === trace.steps.length - 1;
@@ -106,7 +106,7 @@ function Process({ check, moment, results }: { check: AnswerCheck; moment: Momen
         label="Hasilmu"
         view={stageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") })}
         counting={moment.step > 0}
-        ghosts={gaps.map((slot) => ({ slot, name: formatCell(results[slot]!.cells[0] ?? null, false) }))}
+        ghosts={gaps.map((slot) => ({ slot, name: rowName(trace.result.columns, results[slot]!.cells, table) }))}
         celebrates={solved}
         finish={solved && ended ? <Finish arrived={results.map((row) => row.color)} /> : undefined}
       />

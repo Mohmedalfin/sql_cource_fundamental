@@ -35,6 +35,15 @@ describe("keterangan tiap langkah", () => {
       "Kopi Susu harganya tepat 20.000. Tanda <= ikut menghitung angka yang sama, jadi barisnya lolos, padahal tidak diminta.");
   });
 
+  it("baris tanpa nama ditulis dengan huruf besar di awal kalimat", async () => {
+    const kecil = "SELECT id, total FROM pesanan WHERE total <= 40000";
+    expect(await say(kecil.replace("<=", "<"), 1, undefined, kecil)).toBe(
+      "Pesanan 2 totalnya tepat 40.000. Tanda < tidak menghitung angka yang sama, jadi barisnya terbuang.");
+    expect(await say(kecil.replace("<= 40000", "< 1000"), 1, undefined, kecil)).toBe(
+      "Pesanan 2 dan pesanan 3 terbuang di sini, padahal diminta soal.");
+    expect(await say(kecil, 1, 0)).toContain("menguji pesanan 1.");
+  });
+
   it("kesalahan lain menyebut barisnya", async () => {
     expect(await say(`${from}harga > 24000`, 1)).toBe(
       "Kopi Susu, Americano, dan Kopi Susu Gula Aren terbuang di sini, padahal diminta soal.");

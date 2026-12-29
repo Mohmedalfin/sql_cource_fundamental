@@ -2,6 +2,7 @@
 import type { SqlValue } from "../../engine/database";
 import type { AnswerCheck } from "../../engine/grade";
 import type { QueryError } from "../../engine/protocol";
+import { rowName, type Cells } from "./table-rows";
 
 export type Message = {
   tone: "pass" | "problem" | "note";
@@ -13,7 +14,7 @@ export type Message = {
   original?: string;
 };
 
-export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: string, takeaway: string): Message {
+export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: string, { takeaway, table }: { takeaway: string; table: string }): Message {
   if (verdict.status === "correct") return { tone: "pass", title: "Benar, semua baris cocok", detail: takeaway };
   if (verdict.status === "not_graded") return { tone: "note", title: "Belum dinilai", detail: verdict.message };
   if (verdict.status === "wrong_on_other_data") {
@@ -26,10 +27,13 @@ export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: str
 
   const { columns, missing, extra, order } = verdict.difference;
   const rows = (trace?.result.rows ?? []) as SqlValue[][];
+  const read = trace?.steps[0]?.rowsOut[0]?.sources[0]?.table ?? table;
+  const lost = names(missing, expected, table);
+  const unwanted = names(extra, { columns: trace?.result.columns ?? [], rows }, read);
   const parts = [
     columns !== "same" && `Kolomnya harus ${expected.columns.join(", lalu ")}.`,
-    missing.length > 0 && `${missing.length} baris hilang: ${nameRows(missing, expected.rows)}.`,
-    extra.length > 0 && `${extra.length} baris tidak diminta: ${nameRows(extra, rows)}.`,
+    missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
+    extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
     order === "different" && "Isinya sudah sama, urutan barisnya belum.",
     dottedNumber(sql),
   ];
@@ -37,19 +41,17 @@ export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: str
     tone: "problem",
     title: "Belum cocok",
     detail: parts.filter(Boolean).join(" "),
-    names: [...firstNames(missing, expected.rows), ...firstNames(extra, rows)],
+    names: [...lost, ...unwanted],
   };
 }
 
 const MOST_NAMED = 3;
 
-/** Baris disebut dengan nilai kolom pertamanya. */
-const firstNames = (indexes: number[], rows: SqlValue[][]) =>
-  indexes.slice(0, MOST_NAMED).map((index) => rows[index]?.[0] ?? "NULL");
+const names = (indexes: number[], { columns, rows }: Cells, table: string) =>
+  indexes.slice(0, MOST_NAMED).map((index) => rowName(columns, rows[index] ?? [], table));
 
-function nameRows(indexes: number[], rows: SqlValue[][]): string {
-  const names = firstNames(indexes, rows);
-  const rest = indexes.length - names.length;
+function listRows(names: string[], total: number): string {
+  const rest = total - names.length;
   return rest > 0 ? `${names.join(", ")}, dan ${rest} lainnya` : names.join(", ");
 }
 

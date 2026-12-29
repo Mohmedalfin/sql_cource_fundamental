@@ -47,6 +47,12 @@ function colorOf(columns: string[], cells: SqlValue[], source: Cells): number | 
   return index === -1 ? null : index;
 }
 
+/** Sebutan baris: nilai kolom pertamanya. Nomor saja tidak cukup jelas, jadi ditulis "pesanan 2". */
+export function rowName(columns: string[], cells: SqlValue[], table: string): string {
+  const first = cells[0] ?? "NULL";
+  return isId(columns[0] ?? "") ? `${table} ${first}` : first;
+}
+
 const isId = (name: string) => /(^|_)id$/i.test(name);
 const isNumeric = (name: string, values: SqlValue[]) => {
   const known = values.filter((value) => value !== null);

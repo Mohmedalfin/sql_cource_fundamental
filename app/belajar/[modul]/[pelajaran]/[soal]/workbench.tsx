@@ -2,32 +2,33 @@
 
 /** Layar soal: soal dan query di kiri, data di kanan. Di ponsel menjadi dua tab. */
 import { useEffect, useRef, useState } from "react";
+import { lessonPath } from "../../../../../content/paths";
 import type { SavedTable } from "../../../../../content/saved";
 import type { Exercise } from "../../../../../content/schema";
-import { createEngineClient, type CheckResult, type EngineClient } from "../../../../../engine/client";
+import type { CheckResult } from "../../../../../engine/client";
 import type { QueryResult } from "../../../../../engine/database";
 import { canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
 import { explainCheck, explainError } from "../../../../_ui/messages";
+import { nextStep, progress, solvedOf, useLessonProgress } from "../../../../_ui/progress";
 import { usePlayback } from "../../../../_ui/use-playback";
 import { CafeCat } from "../../../../_ui/scenery";
 import { DataPanel, type DataView } from "./data-panel";
+import { useEngine } from "../engine-provider";
 import frame from "../lesson-frame.module.css";
-import { LessonHeader, type LessonLink } from "../lesson-header";
+import { LessonHeader } from "../lesson-header";
+import type { LessonInfo } from "../lesson-info";
 import { LessonSky } from "../lesson-sky";
 import styles from "./exercise.module.css";
 import { TaskCard } from "./task-card";
 import { SpokenVerdict, Verdict } from "./verdict";
 
 type Props = {
-  title: string;
-  links: LessonLink[];
+  lesson: LessonInfo;
+  number: number;
   exercise: Exercise;
-  /** Nomor soal dan jumlahnya. */
-  position: [number, number];
   /** Hasil yang diminta, dari berkas tersimpan. */
   expected: QueryResult;
   tables: (SavedTable & { note: string })[];
-  data: string;
   hiddenData: string;
 };
 
@@ -36,10 +37,12 @@ type Panel = keyof typeof panels;
 
 const start: Moment & { hold: number } = { step: 0, tested: 0, hold: 0 };
 
-export function Workbench({ title, links, exercise, position, expected, tables, data, hiddenData }: Props) {
-  const engine = useRef<EngineClient | null>(null);
+export function Workbench({ lesson, number, exercise, expected, tables, hiddenData }: Props) {
+  const engine = useEngine();
   const verdict = useRef<HTMLDivElement>(null);
-  const [sql, setSql] = useState(exercise.starter);
+  const saved = useLessonProgress(lesson.id);
+  const sql = saved[number]?.sql ?? exercise.starter;
+  const setSql = (text: string) => progress.saveQuery(lesson.id, number, text === exercise.starter ? null : text);
   const [attempt, setAttempt] = useState<{ sql: string; result: CheckResult } | null>(null);
   const [busy, setBusy] = useState<"loading" | "running" | null>(null);
   const [view, setView] = useState<DataView>("tables");
@@ -48,28 +51,21 @@ export function Workbench({ title, links, exercise, position, expected, tables, 
   /** Penilaian menunggu prosesnya selesai diputar, atau user mulai melangkah sendiri. */
   const [told, setTold] = useState(false);
 
-  useEffect(() => {
-    const client = createEngineClient({ seed: data });
-    engine.current = client;
-    return () => client.dispose();
-  }, [data]);
-
   // Di ponsel, penilaian yang muncul di bawah editor bisa berada di luar layar.
   useEffect(() => {
     if (attempt && told) verdict.current?.scrollIntoView({ block: "nearest" });
   }, [attempt, told]);
 
   // Database baru diunduh saat user mulai menulis. Kegagalannya muncul saat Jalankan.
-  const prepare = () => void engine.current?.ready().catch(() => {});
+  const prepare = () => void engine().ready().catch(() => {});
 
   const run = async () => {
-    const client = engine.current;
-    if (!client || busy) return;
+    if (busy) return;
+    const client = engine();
     setBusy("loading");
     void client.ready().then(() => setBusy((now) => now && "running"), () => {});
     const { solution, ordered } = exercise;
     const result: CheckResult = await client.check(sql, { solution, ordered, hiddenData });
-    if (engine.current !== client) return;
     const hasRows = result.ok && result.check.trace !== null;
     setBusy(null);
     setAttempt({ sql, result });
@@ -100,6 +96,20 @@ export function Workbench({ title, links, exercise, position, expected, tables, 
     if (staged) play(momentsOf(staged), 0, () => setTold(true));
   };
 
+  // Ditandai setelah prosesnya selesai diputar, atau saat user pergi sebelum itu.
+  const solved = check?.verdict.status === "correct";
+  useEffect(() => {
+    if (!solved) return;
+    const mark = () => progress.markSolved(lesson.id, number);
+    if (!told) return mark;
+    mark();
+  }, [solved, told, lesson.id, number]);
+  const next = nextStep(number, [...solvedOf(saved), number], lesson.exercises);
+  const onward = solved ? {
+    href: lessonPath(lesson.id, next),
+    label: next === "selesai" ? "Lihat ringkasan" : next > number ? "Soal berikutnya" : `Kerjakan Soal ${next}`,
+  } : undefined;
+
   const cause = check?.cause;
   const showCause = staged && cause ? () => {
     setView("yours");
@@ -117,7 +127,7 @@ export function Workbench({ title, links, exercise, position, expected, tables, 
   };
 
   const message = attempt && told && (attempt.result.ok
-    ? explainCheck(attempt.result.check, attempt.sql, exercise.takeaway)
+    ? explainCheck(attempt.result.check, attempt.sql, exercise)
     : explainError(attempt.result.error));
 
   // Di ponsel, penilaiannya memberi tempat ke panggung selama user melihat langkah lain.
@@ -126,7 +136,7 @@ export function Workbench({ title, links, exercise, position, expected, tables, 
   return (
     <div className={`${frame.base} ${frame.sky} ${styles.screen}`} data-panel={panel}>
       <LessonSky />
-      <LessonHeader title={title} links={links} current={position[0]} />
+      <LessonHeader lesson={lesson} current={number} />
 
       <nav aria-label="Bagian layar" className={styles.panels}>
         {(Object.keys(panels) as Panel[]).map((name) => (
@@ -140,11 +150,11 @@ export function Workbench({ title, links, exercise, position, expected, tables, 
         <section aria-label="Soal dan query" className={styles.left}>
           <TaskCard
             exercise={exercise}
-            position={position}
+            position={[number, lesson.exercises]}
             columns={expected.columns}
             sql={sql}
             busy={busy}
-            solved={told && check?.verdict.status === "correct"}
+            solved={told && solved}
             lit={lit}
             onPick={pick}
             onChange={setSql}
@@ -154,13 +164,13 @@ export function Workbench({ title, links, exercise, position, expected, tables, 
           />
           <div className={styles.spot}>
             <div ref={verdict} role="status">
-              {message && <SpokenVerdict message={message} onCause={showCause} check={check} source={tables.find((table) => table.name === exercise.table)!} />}
+              {message && <SpokenVerdict message={message} onCause={showCause} onward={onward} check={check} source={tables.find((table) => table.name === exercise.table)!} />}
             </div>
             {!message && <CafeCat className={styles.cat} viewBox="20 24 340 164" />}
           </div>
         </section>
         <section aria-label="Data" className={styles.right}>
-          <div role="status" className={styles.phoneVerdict}>{message && ended && <Verdict message={message} onCause={showCause} />}</div>
+          <div role="status" className={styles.phoneVerdict}>{message && ended && <Verdict message={message} onCause={showCause} onward={onward} />}</div>
           <DataPanel exercise={exercise} expected={expected} tables={tables} check={check} view={view} onView={setView} moment={moment} onStep={goTo} onReplay={replay} />
         </section>
       </main>

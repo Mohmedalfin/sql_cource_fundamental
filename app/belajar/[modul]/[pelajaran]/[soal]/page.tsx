@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { lessons } from "../../../../../content/modules";
 import { savedResults, savedTables } from "../../../../../content/saved";
 import { seeds } from "../../../../../content/seeds";
-import { linksOf, openExercises } from "../lesson-header";
+import { infoOf } from "../lesson-info";
 import { Workbench } from "./workbench";
 
 type Props = { params: Promise<{ modul: string; pelajaran: string; soal: string }> };
@@ -11,7 +11,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () =>
   lessons.flatMap((lesson) => {
     const [modul, pelajaran] = lesson.id.split(".");
-    return openExercises(lesson).map((_, index) => ({ modul: modul!, pelajaran: pelajaran!, soal: String(index + 1) }));
+    return lesson.exercises.map((_, index) => ({ modul: modul!, pelajaran: pelajaran!, soal: String(index + 1) }));
   });
 
 async function exerciseOf({ params }: Props) {
@@ -28,16 +28,15 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 export default async function Page(props: Props) {
   const { lesson, number, exercise } = await exerciseOf(props);
-  const { data, hiddenData } = seeds[lesson.seed];
+  const { hiddenData } = seeds[lesson.seed];
   return (
     <Workbench
-      title={lesson.title}
-      links={linksOf(lesson)}
+      key={number}
+      lesson={infoOf(lesson)}
       exercise={exercise}
-      position={[number, lesson.exercises.length]}
+      number={number}
       expected={savedResults(lesson)[number - 1]!}
       tables={savedTables(lesson.seed)}
-      data={data}
       hiddenData={hiddenData}
     />
   );

@@ -1,3 +1,3 @@
 .name, .sign { padding: 1px 7px; border-radius: 7px; font-weight: 600; }
 .name { background: var(--brand-bad-soft); color: var(--brand-bad); }
-.sign { background: #fff; color: var(--sign, #1b3fb5); font-family: var(--brand-code); font-variant-ligatures: none; font-size: 0.94em; }
+.sign { background: var(--sign-back, #fff); color: var(--sign, #1b3fb5); font-family: var(--brand-code); font-variant-ligatures: none; font-size: 0.94em; }

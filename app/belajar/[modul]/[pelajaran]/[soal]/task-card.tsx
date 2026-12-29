@@ -7,6 +7,7 @@ import styles from "./exercise.module.css";
 
 type Props = {
   exercise: Exercise;
+  /** Nomor soal dan jumlahnya. */
   position: [number, number];
   columns: string[];
   sql: string;

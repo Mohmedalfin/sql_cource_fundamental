@@ -3,13 +3,15 @@ import { Mountain, sceneryStyles } from "../../../_ui/scenery";
 import styles from "./lesson-frame.module.css";
 
 /** Latar layar pelajaran. Bukit menempel di bawah; awan di atas, di luar daerah tabel. */
-export const LessonSky = () => (
+export const LessonSky = ({ peak = true }: { peak?: boolean }) => (
   <>
     <svg className={styles.hills} viewBox="0 0 1440 1000" width="1440" height="1000" aria-hidden="true">
-      <g className={styles.peak}>
-        <circle cx="636" cy="838" r="62" fill="#FFB81C" />
-        <Mountain x={330} y={700} />
-      </g>
+      {peak && (
+        <g className={styles.peak}>
+          <circle cx="636" cy="838" r="62" fill="#FFB81C" />
+          <Mountain x={330} y={700} />
+        </g>
+      )}
       <path d="M-900 920V880C-500 830-200 840 60 852S420 890 700 868s560 20 800 4 600-30 900 10v60z" fill="#93B1F8" />
       <rect x="-900" y="903" width="3300" height="97" fill="#7F9FF0" />
     </svg>

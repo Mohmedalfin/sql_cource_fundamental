@@ -1,0 +1,80 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createProgress, nextStep, readProgress, solvedOf } from "../../app/_ui/progress";
+
+/** Penyimpanan tiruan seperti localStorage. */
+function fakeStorage(text: string | null = null) {
+  let saved = text;
+  return { getItem: () => saved, setItem: (_: string, value: string) => { saved = value; }, read: () => JSON.parse(saved ?? "null") };
+}
+
+describe("menyimpan kemajuan", () => {
+  let storage = fakeStorage();
+  beforeEach(() => { storage = fakeStorage(); });
+
+  it("query terakhir dan soal yang benar kembali saat halaman dibuka lagi", () => {
+    const first = createProgress(() => storage);
+    first.saveQuery("3.2", 1, "SELECT 1");
+    first.markSolved("3.2", 1);
+    first.saveQuery("3.2", 2, "SELECT 2");
+
+    const later = createProgress(() => storage).lesson("3.2");
+    expect(later).toEqual({ 1: { sql: "SELECT 1", solved: true }, 2: { sql: "SELECT 2" } });
+    expect(solvedOf(later)).toEqual([1]);
+  });
+
+  it("Ulang dari awal menghapus query-nya, bukan tanda benarnya", () => {
+    const progress = createProgress(() => storage);
+    progress.saveQuery("3.2", 1, "SELECT 1");
+    progress.markSolved("3.2", 1);
+    progress.saveQuery("3.2", 1, null);
+    expect(progress.lesson("3.2")).toEqual({ 1: { solved: true } });
+  });
+
+  it("tidak menimpa kemajuan dari tab lain", () => {
+    const [here, there] = [createProgress(() => storage), createProgress(() => storage)];
+    here.lesson("3.2");
+    there.markSolved("3.2", 2);
+    here.saveQuery("3.2", 1, "SELECT 1");
+    expect(storage.read()).toEqual({ "3.2": { 1: { sql: "SELECT 1" }, 2: { solved: true } } });
+  });
+
+  it("memberi tahu pendengarnya, dan isinya sama selama tidak berubah", () => {
+    const progress = createProgress(() => storage);
+    const listener = vi.fn();
+    const stop = progress.subscribe(listener);
+    const before = progress.lesson("3.2");
+    expect(progress.lesson("3.2")).toBe(before);
+    progress.markSolved("3.2", 1);
+    progress.markSolved("3.2", 1);
+    expect(listener).toHaveBeenCalledTimes(1);
+    stop();
+    progress.markSolved("3.2", 2);
+    expect(listener).toHaveBeenCalledTimes(1);
+  });
+
+  it("tetap jalan saat browser menolak menyimpan", () => {
+    const progress = createProgress(() => { throw new Error("SecurityError"); });
+    progress.markSolved("3.2", 1);
+    expect(solvedOf(progress.lesson("3.2"))).toEqual([1]);
+  });
+});
+
+it.each([
+  ["kosong", null, {}],
+  ["rusak", "{", {}],
+  ["bentuk lain", "[1]", {}],
+  ["sebagian salah", '{"3.2":{"1":{"sql":5,"solved":true},"2":7,"x":{"solved":true}},"5.2":null}', { "3.2": { 1: { solved: true } } }],
+])("isi penyimpanan %s", (_, text, expected) => {
+  expect(readProgress(text)).toEqual(expected);
+});
+
+it.each([
+  [1, [1], 2],
+  [2, [2], 3],
+  [4, [1, 2, 3, 4], "selesai"],
+  [4, [1, 4], 2],
+  [4, [2, 3, 4], 1],
+  [2, [1, 2, 3, 4], 3],
+] as const)("setelah soal %s benar, dengan %j sudah benar, lanjut ke %s", (current, solved, expected) => {
+  expect(nextStep(current, [...solved], 4)).toBe(expected);
+});

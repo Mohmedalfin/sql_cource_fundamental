@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lessons } from "../../../../content/modules";
+import { lessonPath } from "../../../../content/paths";
 import { savedDemo, savedTables } from "../../../../content/saved";
 import type { Lesson } from "../../../../content/schema";
 import { RowCharacter } from "../../../_iso/row-character";
 import { Eyes, paletteColor, rowColor } from "../../../_ui/living-table";
 import { Explainer } from "./explainer";
 import frame from "./lesson-frame.module.css";
-import { LessonHeader, linksOf } from "./lesson-header";
+import { LessonHeader } from "./lesson-header";
+import { infoOf } from "./lesson-info";
 import { LessonSky } from "./lesson-sky";
 import styles from "./material.module.css";
 import { SignPlayground, type Player } from "./sign-playground";
@@ -34,14 +36,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /** Materi: satu gagasan, contoh yang bergerak, lalu ajakan ke Soal 1. */
 export default async function Page(props: Props) {
   const lesson = await lessonOf(props);
-  const links = linksOf(lesson);
   const trace = savedDemo(lesson);
   const speaker = trace.steps[0]!.rowsOut.findIndex((row) => Object.values(row.cells).includes(lesson.aside.row));
   return (
     <div className={frame.base}>
       <div className={frame.sky}>
         <LessonSky />
-        <LessonHeader title={lesson.title} links={links} current={0} />
+        <LessonHeader lesson={infoOf(lesson)} current={0} />
         <Explainer
           heading={lesson.heading}
           trace={trace}
@@ -64,7 +65,7 @@ export default async function Page(props: Props) {
       )}
       <section className={styles.closing}>
         <h2>{lesson.closing}</h2>
-        <Link href={links[1]!.href} className={styles.start}>Kerjakan Soal 1</Link>
+        <Link href={lessonPath(lesson.id, 1)} className={styles.start}>Kerjakan Soal 1</Link>
         <div className={styles.crowd} aria-hidden="true">
           {[3, 0, 2, 1].map((color) => (
             <svg key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={paletteColor(color)} legs /></svg>

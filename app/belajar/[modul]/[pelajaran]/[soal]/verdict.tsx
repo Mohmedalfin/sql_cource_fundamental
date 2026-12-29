@@ -1,4 +1,5 @@
 /** Hasil penilaian, diucapkan oleh baris yang bermasalah. */
+import Link from "next/link";
 import type { SavedTable } from "../../../../../content/saved";
 import type { QueryResult } from "../../../../../engine/database";
 import type { AnswerCheck } from "../../../../../engine/grade";
@@ -7,6 +8,7 @@ import { paletteColor } from "../../../../_ui/living-table";
 import type { Message } from "../../../../_ui/messages";
 import { resultRows } from "../../../../_ui/table-rows";
 import { Bubble, Speech } from "../speech";
+import frame from "../lesson-frame.module.css";
 import styles from "./exercise.module.css";
 
 const moods = { pass: "happy", problem: "sad", note: "asleep" } as const;
@@ -18,11 +20,13 @@ type Props = {
   message: Message;
   /** Membawa panggung ke langkah yang salah. */
   onCause?: () => void;
+  /** Tujuan setelah jawabannya benar. */
+  onward?: { href: string; label: string };
 };
 
-export const SpokenVerdict = ({ message, onCause, check, source }: Props & { check: AnswerCheck | null; source: SavedTable }) => (
+export const SpokenVerdict = ({ message, onCause, onward, check, source }: Props & { check: AnswerCheck | null; source: SavedTable }) => (
   <Speech tone={message.tone} color={paletteColor(speakerColor(check, source))} mood={moods[message.tone]} cheering={message.tone === "pass"}>
-    <Content message={message} onCause={onCause} />
+    <Content message={message} onCause={onCause} onward={onward} />
   </Speech>
 );
 
@@ -35,11 +39,11 @@ function speakerColor(check: AnswerCheck | null, source: SavedTable): number {
 }
 
 /** Tanpa tokohnya, untuk tab Data di ponsel. */
-export const Verdict = ({ message, onCause }: Props) => (
-  <Bubble tone={message.tone}><Content message={message} onCause={onCause} /></Bubble>
+export const Verdict = ({ message, onCause, onward }: Props) => (
+  <Bubble tone={message.tone}><Content message={message} onCause={onCause} onward={onward} /></Bubble>
 );
 
-const Content = ({ message, onCause }: Props) => (
+const Content = ({ message, onCause, onward }: Props) => (
   <>
     <div className={styles.verdictHead}>
       <h2>{message.title}</h2>
@@ -47,5 +51,6 @@ const Content = ({ message, onCause }: Props) => (
     </div>
     <p><Highlighted text={message.detail} names={message.names} /></p>
     {message.original && <p className={styles.original}>{message.original}</p>}
+    {onward && <Link href={onward.href} className={`${frame.primary} ${styles.onward}`}>{onward.label}</Link>}
   </>
 );

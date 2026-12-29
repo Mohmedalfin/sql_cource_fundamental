@@ -13,7 +13,7 @@ const wrong = (difference: Partial<Difference>): Verdict => ({
   status: "wrong",
   difference: { columns: "same", missing: [], extra: [], order: "same", ...difference },
 });
-const explain = (result: AnswerCheck, sql = "SELECT 1") => explainCheck(result, sql, "Tanda >= ikut menghitung 15.000.");
+const explain = (result: AnswerCheck, sql = "SELECT 1") => explainCheck(result, sql, { takeaway: "Tanda >= ikut menghitung 15.000.", table: "menu" });
 
 describe("explainCheck", () => {
   it("jawaban benar ditutup dengan catatan soal", () => {
@@ -29,6 +29,14 @@ describe("explainCheck", () => {
     expect(explain(check(wrong({ missing: [0, 1], extra: [0] }), [["Teh", "1"]])).detail).toBe(
       "2 baris hilang: Matcha, Americano. 1 baris tidak diminta: Teh.",
     );
+  });
+
+  it("baris yang hanya punya nomor disebut dengan nama tabelnya", () => {
+    const orders = { columns: ["id", "total"], rows: [["2", "40000"], ["3", "30000"]] };
+    const result: AnswerCheck = { ...check(wrong({ missing: [0] })), expected: orders };
+    result.trace!.result = { columns: ["id", "total"], rows: [["3", "30000"]] };
+    const message = explainCheck(result, "SELECT 1", { takeaway: "", table: "pesanan" });
+    expect(message).toMatchObject({ detail: "1 baris hilang: pesanan 2.", names: ["pesanan 2"] });
   });
 
   it("paling banyak menyebut tiga baris", () => {

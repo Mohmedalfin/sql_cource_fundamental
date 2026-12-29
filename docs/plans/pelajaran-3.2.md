@@ -16,8 +16,8 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
 - [x] **5. Materi.** Penjelasan dengan tabel yang bergerak, dan bagian
   “Ganti tandanya”. Pelajaran sekarang dibuka di Materi, `/belajar/3/2`, dan Soal 1
   di `/belajar/3/2/1`.
-- [ ] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
-  sudah benar dan query terakhir disimpan di browser.
+- [x] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
+  sudah benar dan query terakhir disimpan di browser. Selesai di `/belajar/3/2/selesai`.
 - [ ] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
   build produksi, semua tes. Setelah itu dicoba orang lain.
 
@@ -45,8 +45,16 @@ dipasang setelah alamat donasinya ada.
 - Panah kiri dan kanan mengganti langkah, R mengulang, di Materi dan di Hasilmu.
 - Siapa yang ikut di “Ganti tandanya” dihitung `app/_ui/signs.ts`, dan tesnya
   mencocokkan keenam tanda dengan PostgreSQL.
-- `openExercises` di `lesson-header.tsx` menentukan soal yang sudah bisa dibuka. Bagian 6
-  melonggarkannya sampai Soal 4.
+- Kemajuan disimpan `app/_ui/progress.ts` di `localStorage`, kunci `barissql:kemajuan`:
+  query terakhir dan tanda benar per nomor soal. Kalau browser menolak menyimpan,
+  kemajuannya bertahan sampai halaman ditutup.
+- Semua soal terbuka. Setelah soal terakhir, tombolnya menuju soal yang belum benar,
+  atau ke Selesai. Tombol ke Selesai di kepala halaman muncul setelah semuanya benar.
+- Satu database dipakai seluruh pelajaran (`engine-provider.tsx` di `layout.tsx`), jadi
+  tidak dimuat ulang di tiap soal.
+- Selama pelajaran berikutnya belum ada, kartunya di Selesai bertanda Segera dan
+  tombolnya kembali ke beranda. Kartu “Mau mengulang?” menempati tempat “Traktir kopi”
+  sampai alamat donasinya ada.
 - Penilaian muncul setelah prosesnya selesai diputar. Dengan gerak dikurangi, atau
   tabel lebih dari 12 baris, baris tidak diuji satu per satu.
 - `Stage.tsx` yang lama tetap dipakai `/contoh/total-dobel` sampai adegan JOIN dan
@@ -64,4 +72,4 @@ dipasang setelah alamat donasinya ada.
 - Soal SELECT hanya menjalankan satu SELECT dan tidak bisa mengubah data.
   Penilaian CREATE TABLE menyusul bersama pelajaran 1.2.
 - `IS NULL` tidak dipakai di 3.2, karena baru diajarkan di 4.1.
-- Progres disimpan di browser mulai bagian 6.
+- Baris yang hanya punya nomor disebut dengan nama tabelnya, misalnya “pesanan 2”.

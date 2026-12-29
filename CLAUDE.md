@@ -32,10 +32,12 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 app/              halaman Next.js: landing page, belajar/, coba/, contoh/
   _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
+    progress.ts   kemajuan user di localStorage
     brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama
   _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
-  belajar/        page.tsx: Materi. [soal]/: layar soal. Kerangka yang sama di lesson-frame.module.css
+  belajar/        page.tsx: Materi. [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
+                  lesson-frame.module.css, satu database untuk semua soal di engine-provider.tsx
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -52,6 +54,7 @@ stage/
   read.ts         pembacaan Trace untuk tampilan
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
+  paths.ts        alamat layar pelajaran
   outline.ts      enam pelajaran; yang belum ada di modules/ bertanda Segera
   saved.ts        isi tabel, hasil yang diminta, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/

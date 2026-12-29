@@ -8,6 +8,6 @@ export const Logo = ({ className }: { className?: string }) => (
       <rect x="8" y="9" width="22" height="6" rx="3" fill="#FFB81C" />
       <rect y="18" width="22" height="6" rx="3" fill="currentColor" />
     </svg>
-    BarisSQL
+    <span>BarisSQL</span>
   </Link>
 );

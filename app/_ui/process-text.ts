@@ -55,10 +55,11 @@ const ownedBy = (column: string) => (/^[a-z]+$/.test(column) ? `${column}nya` : 
 function explainGate(gate: Gate, rows: StagedRow[]): Caption {
   const compare = gate.test?.compare;
   const lost = gate.verdict !== "true";
-  const names = [gate.name];
+  const name = sentenceStart(gate.name);
+  const names = [name];
   const owned = compare && ownedBy(compare.column);
   if (compare && gate.verdict === "unknown" && compare.left === "NULL") {
-    const text = `${gate.name} terbuang karena ${owned} belum diisi (NULL). NULL tidak bisa dibandingkan, jadi syaratnya tidak pernah benar.`;
+    const text = `${name} terbuang karena ${owned} belum diisi (NULL). NULL tidak bisa dibandingkan, jadi syaratnya tidak pernah benar.`;
     return { text, names };
   }
   if (compare && compare.left === compare.right) {
@@ -67,16 +68,18 @@ function explainGate(gate: Gate, rows: StagedRow[]): Caption {
     const effect = lost
       ? `tidak menghitung ${same}, jadi barisnya terbuang.`
       : `ikut menghitung ${same}, jadi barisnya lolos, padahal tidak diminta.`;
-    return { text: `${gate.name} ${owned} tepat ${prettyTest(compare.left)}. Tanda ${compare.operator} ${effect}`, names };
+    return { text: `${name} ${owned} tepat ${prettyTest(compare.left)}. Tanda ${compare.operator} ${effect}`, names };
   }
   return lost
     ? listed(rows, "missing", "terbuang di sini, padahal diminta soal.")
     : listed(rows, "extra", "lolos di sini, padahal tidak diminta soal.");
 }
 
+const sentenceStart = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 function listed(rows: StagedRow[], problem: "missing" | "extra", ending: string): Caption {
   const all = rows.filter((row) => row.problem === problem).map((row) => row.name);
-  const names = all.slice(0, MOST_NAMED);
+  const names = all.slice(0, MOST_NAMED).map((name, index) => (index === 0 ? sentenceStart(name) : name));
   const rest = all.length - names.length;
   const list = new Intl.ListFormat("id").format(rest > 0 ? [...names, `${rest} lainnya`] : names);
   return { text: `${list} ${ending}`, names };

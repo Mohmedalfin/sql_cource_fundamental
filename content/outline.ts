@@ -1,5 +1,6 @@
 /** Enam pelajaran versi pertama, berurutan. Yang isinya sudah ada di modules/ bisa dibuka. */
 import { lessons } from "./modules";
+import { lessonPath } from "./paths";
 
 export type OutlineItem = { id: string; title: string; command: string; summary: string; href: string | null };
 
@@ -14,7 +15,7 @@ const items = [
 
 export const outline: OutlineItem[] = items.map((item) => ({
   ...item,
-  href: lessons.some((lesson) => lesson.id === item.id) ? `/belajar/${item.id.replace(".", "/")}` : null,
+  href: lessons.some((lesson) => lesson.id === item.id) ? lessonPath(item.id) : null,
 }));
 
 /** Tujuan tombol Mulai Belajar. */

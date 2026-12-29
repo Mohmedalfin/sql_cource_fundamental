@@ -101,6 +101,7 @@ export default defineLesson({
       takeaway: "Query ini kamu tulis dari kosong. Kata “ke bawah” mengikutkan angka batasnya, sama seperti “ke atas” di Soal 1.",
     },
   ],
+  achievement: "Sekarang kamu bisa menyaring baris",
   recap: [
     "WHERE menguji setiap baris. Yang tidak cocok terbuang dari hasil, tetapi tetap ada di tabelnya.",
     "Tanda >= dan <= mengikutkan angka batasnya. Tanda > dan < tidak.",

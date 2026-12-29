@@ -1,0 +1,119 @@
+import { expect, test, type Page } from "@playwright/test";
+
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+const lesson = "/belajar/3/2";
+const editor = (page: Page) => page.getByRole("textbox", { name: "Tulis query SQL" });
+const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });
+const steps = (page: Page) => page.getByRole("navigation", { name: "Langkah pelajaran" });
+const follow = (page: Page, name: string) => page.getByRole("link", { name, exact: true }).filter({ visible: true }).click();
+
+async function answer(page: Page, sql: string) {
+  const tab = page.getByRole("button", { name: "Soal dan query" });
+  if (await tab.isVisible()) await tab.click();
+  await editor(page).fill(sql);
+  await page.getByRole("button", { name: "Jalankan" }).click();
+}
+
+const exercises = [
+  { title: "Menu untuk promo", wrong: null, right: "SELECT nama, harga\nFROM menu\nWHERE harga >= 15000" },
+  {
+    title: "Menu hemat", right: "SELECT nama, harga\nFROM menu\nWHERE harga < 20000",
+    wrong: { sql: "SELECT nama, harga\nFROM menu\nWHERE harga <= 20000", says: "1 baris tidak diminta: Kopi Susu.", because: "Kopi Susu harganya tepat 20.000." },
+  },
+  {
+    title: "Selain kopi", right: "SELECT nama, kategori\nFROM menu\nWHERE kategori <> 'kopi'",
+    wrong: { sql: "SELECT nama, kategori\nFROM menu\nWHERE kategori = 'non-kopi'", says: "1 baris hilang: Croissant.", because: "Croissant terbuang di sini, padahal diminta soal." },
+  },
+  {
+    title: "Pesanan kecil", right: "SELECT id, total\nFROM pesanan\nWHERE total <= 40000",
+    wrong: { sql: "SELECT id, total\nFROM pesanan\nWHERE total < 40000", says: "1 baris hilang: pesanan 2.", because: "Pesanan 2 totalnya tepat 40.000." },
+  },
+];
+
+/** Kemajuan yang sudah tersimpan sebelum halamannya dibuka. */
+const remember = (page: Page, solved: number[]) =>
+  page.addInitScript((numbers) => {
+    localStorage.setItem("barissql:kemajuan", JSON.stringify({ "3.2": Object.fromEntries(numbers.map((number) => [number, { solved: true }])) }));
+  }, solved);
+
+for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]] as const) {
+  test(`keempat soal sampai Selesai, dengan satu database: ${width} × ${height}`, async ({ page }) => {
+    const downloads: string[] = [];
+    page.on("request", (request) => { if (/\.data$/.test(new URL(request.url()).pathname)) downloads.push(request.url()); });
+    await page.setViewportSize({ width, height });
+    await page.goto(`${lesson}/1`);
+    const fits = async (state: string) => {
+      const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight] as const);
+      expect.soft(size[0], state).toBeLessThanOrEqual(width);
+      if (width > 900) expect.soft(size[1], state).toBe(height);
+    };
+
+    for (const [index, { title, wrong, right }] of exercises.entries()) {
+      await expect(page.getByRole("heading", { name: title })).toBeVisible();
+      await expect(steps(page).locator("[aria-current]")).toHaveText(String(index + 1));
+      if (wrong) {
+        await answer(page, wrong.sql);
+        await expect(verdict(page)).toContainText(wrong.says);
+        await fits(`${title}, salah`);
+        await page.getByRole("button", { name: "Lihat penyebabnya" }).filter({ visible: true }).click();
+        await expect(page.getByText(wrong.because)).toBeVisible();
+        await fits(`${title}, penyebab`);
+      }
+      await answer(page, right);
+      await expect(verdict(page)).toContainText("Benar, semua baris cocok");
+      await expect(steps(page).getByRole("link", { name: `Soal ${index + 1}, sudah benar` })).toBeVisible();
+      await fits(`${title}, benar`);
+      await follow(page, index < 3 ? "Soal berikutnya" : "Lihat ringkasan");
+    }
+
+    await expect(page).toHaveURL(`${lesson}/selesai`);
+    await expect(page.getByRole("heading", { name: "Sekarang kamu bisa menyaring baris" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Pelajaran berikutnya" })).toContainText("Segera");
+    await fits("Selesai");
+    expect(downloads).toHaveLength(1);
+  });
+}
+
+test("query terakhir dan soal yang benar masih ada setelah halaman dimuat ulang", async ({ page }) => {
+  await page.goto(`${lesson}/1`);
+  await answer(page, exercises[0]!.right);
+  await expect(verdict(page)).toContainText("Benar");
+  await editor(page).fill("SELECT nama");
+  await page.reload();
+  await expect(editor(page)).toHaveText("SELECT nama");
+  await expect(steps(page).getByRole("link", { name: "Soal 1, sudah benar" })).toBeVisible();
+
+  await page.getByRole("button", { name: "Ulang dari awal" }).click();
+  await page.reload();
+  await expect(editor(page)).toContainText("FROM menu");
+  await expect(steps(page).getByRole("link", { name: "Soal 1, sudah benar" })).toBeVisible();
+  await steps(page).getByRole("link", { name: "Soal 3" }).click();
+  await expect(editor(page)).toContainText("Tulis query-mu di sini");
+});
+
+test("setelah soal terakhir, kembali ke soal yang dilewati", async ({ page }) => {
+  await remember(page, [1, 3]);
+  await page.goto(`${lesson}/4`);
+  await answer(page, exercises[3]!.right);
+  await follow(page, "Kerjakan Soal 2");
+  await expect(page.getByRole("heading", { name: "Menu hemat" })).toBeVisible();
+});
+
+test("pergi sebelum prosesnya selesai diputar, jawabannya tetap tercatat", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(`${lesson}/1`);
+  await answer(page, exercises[0]!.right);
+  await expect(page.getByText("Semua baris di tabel menu diambil dulu.")).toBeVisible({ timeout: 20_000 });
+  await expect(steps(page).getByRole("link", { name: "Soal 1", exact: true })).toBeVisible();
+  await steps(page).getByRole("link", { name: "Soal 2" }).click();
+  await expect(steps(page).getByRole("link", { name: "Soal 1, sudah benar" })).toBeVisible();
+});
+
+test("ringkasan sebelum semua soal benar menunjuk soal yang tersisa", async ({ page }) => {
+  await remember(page, [1, 2]);
+  await page.goto(`${lesson}/selesai`);
+  await expect(page.getByRole("heading", { name: "Tinggal Soal 3 dan 4" })).toBeVisible();
+  await follow(page, "Kerjakan Soal 3");
+  await expect(page).toHaveURL(`${lesson}/3`);
+});

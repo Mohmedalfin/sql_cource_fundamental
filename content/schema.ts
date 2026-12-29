@@ -63,6 +63,8 @@ const lesson = z.strictObject({
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
   exercises: z.array(exercise).min(1),
+  /** Judul layar selesai: apa yang sekarang bisa dilakukan user. */
+  achievement: text,
   /** Catatan untuk diingat di layar selesai. */
   recap: z.array(text).min(1).max(4),
 });
