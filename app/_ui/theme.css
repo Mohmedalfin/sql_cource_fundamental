@@ -1,0 +1,102 @@
+/* Pergantian siang dan malam. Nilainya ada di brand.css. */
+:root { background: var(--brand-page); }
+:root[data-theme="night"] { color-scheme: dark; }
+
+/* data-turning hanya terpasang selama berganti, jadi halaman yang baru dibuka langsung berwarna benar. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Namanya harus disebut satu per satu: Chrome tidak memasukkannya ke `all`. Tesnya menjaga daftarnya.
+     --brand-sky tidak ada di sini karena langitnya lewat senja atau fajar. */
+  :root[data-turning] {
+    transition-duration: 0.9s;
+    transition-property:
+      --brand-ink, --brand-label, --brand-muted, --brand-faint, --brand-off, --brand-calm,
+      --brand-calm-soft, --brand-blue-ink, --brand-sign, --brand-number, --brand-good, --brand-bad,
+      --brand-page, --brand-surface, --brand-field, --brand-blue-soft, --brand-blue-faint,
+      --brand-blue-touched, --brand-hover, --brand-picked, --brand-mark, --brand-lit, --brand-good-soft,
+      --brand-good-faint, --brand-bad-soft, --brand-bad-faint, --brand-bad-stripe, --brand-ghost,
+      --brand-trap, --brand-veil, --brand-line, --brand-line-soft, --brand-dash, --brand-scroll,
+      --brand-solid, --brand-on-solid, --brand-blue, --brand-blue-deep, --brand-blue-hover,
+      --brand-blue-off, --brand-idle, --brand-idle-shade, --brand-idle-post, --brand-limit,
+      --brand-tile-blue, --brand-tile-peach, --brand-tile-yellow, --brand-tile-pink, --brand-tile-green,
+      --brand-tile-violet, --brand-closing, --brand-footer, --sky-cloud, --sky-cloud-soft, --sky-mountain,
+      --sky-snow, --sky-hill, --sky-ground, --sky-shadow, --sky-island-shadow, --sky-road,
+      --sky-furniture;
+  }
+  :root[data-turning="night"] { animation: dusk 0.9s linear; }
+  :root[data-turning="day"] { animation: dawn 0.9s linear; }
+}
+@keyframes dusk {
+  0% { --brand-sky: var(--sky-noon); }
+  40% { --brand-sky: var(--sky-dusk); }
+  70% { --brand-sky: var(--sky-late-dusk); }
+}
+@keyframes dawn {
+  0% { --brand-sky: var(--sky-midnight); }
+  35% { --brand-sky: var(--sky-first-light); }
+  65% { --brand-sky: var(--sky-dawn); }
+}
+
+/* Warna yang didaftarkan sebagai <color> bisa berubah perlahan, serentak di seluruh halaman. */
+@property --brand-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-label { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-muted { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-off { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-calm { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-calm-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-sign { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-number { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-good { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-bad { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-page { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-field { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-touched { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-picked { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-mark { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-lit { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-good-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-good-faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-bad-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-bad-faint { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-bad-stripe { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-ghost { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-trap { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-veil { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-line-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-dash { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-scroll { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-solid { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-on-solid { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-deep { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-hover { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-blue-off { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-idle { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-idle-shade { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-idle-post { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-limit { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-tile-blue { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-tile-peach { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-tile-yellow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-tile-pink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-tile-green { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-tile-violet { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-closing { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-footer { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --brand-sky { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-cloud { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-cloud-soft { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-mountain { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-snow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-hill { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-ground { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-shadow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-island-shadow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-furniture { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-road { syntax: "<color>"; inherits: true; initial-value: transparent; }

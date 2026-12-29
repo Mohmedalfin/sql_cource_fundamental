@@ -48,7 +48,7 @@
 .views button { min-height: 44px; border-radius: 11px; font-size: 16px; font-weight: 600; }
 .views button:hover:not(:disabled, [aria-pressed="true"]) { background: var(--brand-picked); }
 .views button:disabled { color: var(--brand-faint); }
-.views button[aria-pressed="true"], .tables button[aria-pressed="true"] { background: var(--brand-sun); }
+.views button[aria-pressed="true"], .tables button[aria-pressed="true"] { background: var(--brand-sun); color: var(--brand-on-bright); }
 .tables { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
 .tables button { min-height: 44px; padding: 0 13px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-line); font: 500 15px var(--brand-code); }
 .tables button:hover:not([aria-pressed="true"]) { background: var(--brand-picked); }

@@ -12,6 +12,7 @@ import { LessonArt } from "./_landing/lesson-art";
 import { Sky, WaitingRows } from "./_landing/scenery";
 import { Logo } from "./_ui/logo";
 import { CafeCat } from "./_ui/scenery";
+import { ThemeToggle } from "./_ui/theme-toggle";
 
 export const metadata: Metadata = {
   title: "BarisSQL | Belajar SQL sambil melihat datanya bergerak",
@@ -30,6 +31,7 @@ export default function Home() {
               <span className={styles.longLabel}>Lihat semua bab</span><span className={styles.shortLabel}>Semua bab</span>
             </a>
             <CreatorLink />
+            <ThemeToggle />
           </div>
         </header>
         <main className={styles.heroInner}>

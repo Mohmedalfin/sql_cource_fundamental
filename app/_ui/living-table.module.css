@@ -23,7 +23,7 @@
 }
 .row::before { left: 30px; }
 .row::after { right: 30px; }
-.block { position: relative; height: 100%; border-radius: 13px; background: var(--row); box-shadow: inset 0 -6px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); }
+.block { position: relative; height: 100%; border-radius: 13px; background: var(--row); color: var(--brand-on-bright); box-shadow: inset 0 -6px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); }
 .block > .cells { height: 100%; padding-top: 2px; padding-bottom: 4px; }
 .eyes { position: absolute; left: 16px; top: -8px; }
 .blinking { transform-origin: 50% 50%; animation: blink 4.6s infinite; }

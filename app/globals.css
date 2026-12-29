@@ -34,7 +34,7 @@
 }
 
 @layer base {
-  body { background: var(--color-page); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  body { min-height: 100dvh; background: var(--color-page); color: var(--color-ink); font-variant-numeric: tabular-nums; }
   :focus-visible { outline: 3px solid var(--color-senja); outline-offset: 2px; }
   button:not(:disabled), summary { cursor: pointer; }
   ::selection { background: var(--color-senja); color: var(--color-ink); }

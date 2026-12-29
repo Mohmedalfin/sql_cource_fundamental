@@ -15,7 +15,7 @@ div > button.swap { grid-column: 1 / -1; justify-content: center; min-height: 50
 .stage ul li { position: absolute; left: calc(var(--at) * 100%); bottom: calc(var(--level) * var(--tier) + 14px); }
 .stage ul li::before { content: ""; position: absolute; left: -2px; top: 40px; width: 4px; height: calc(var(--level) * var(--tier) + 24px); border-radius: 2px; background: var(--row-shade); }
 .stage ul li[data-joins="false"]::before { background: var(--brand-idle-post); }
-.menu { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 46px; padding: 3px 11px 6px; background: var(--row); border-radius: 12px; box-shadow: inset 0 -5px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); line-height: 18px; text-align: center; white-space: nowrap; transform: translateX(-50%); transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.menu { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 46px; padding: 3px 11px 6px; background: var(--row); color: var(--brand-on-bright); border-radius: 12px; box-shadow: inset 0 -5px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); line-height: 18px; text-align: center; white-space: nowrap; transform: translateX(-50%); transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .menu > svg { position: absolute; left: 50%; top: -13px; width: 36px; height: 20px; margin-left: -18px; }
 .menu span { font-size: 15px; font-weight: 600; }
 .menu small { font: 500 14px/16px var(--brand-code); }

@@ -100,6 +100,20 @@
   --sky-shadow: #6687de;
   --sky-island-shadow: #a9bcf0;
   --sky-road: #fff;
+  --sky-furniture: #1d2033;
+  /* Dilewati saat berganti; siang ke malam, lalu malam ke siang. */
+  --sky-noon: #c9daff;
+  --sky-dusk: #a48bdc;
+  --sky-late-dusk: #4a3f8f;
+  --sky-midnight: #161c42;
+  --sky-first-light: #5a4a9c;
+  --sky-dawn: #ffc9b0;
+  --sky-moon: #ffe9a8;
+  --sky-crater: #f1d283;
+  --sky-star: #dce6ff;
+  --sky-flame: #ffd35c;
+  --sky-flame-heart: #fff6da;
+  --sky-lamp: #eef2ff;
 
   /* Benda yang warnanya tetap: kolam, meja kasir, kilap di punggung baris */
   --world-water: #66cdeb;
@@ -114,4 +128,77 @@
   --world-wood-shade: #a86f36;
   --world-shine: rgb(255 255 255 / 0.4);
   --world-shine-strong: rgb(255 255 255 / 0.5);
+}
+
+/* Malam. Yang tidak ditulis di sini warnanya tetap. Tiap nama didaftarkan di theme.css supaya bergantinya halus. */
+:root[data-theme="night"] {
+  --brand-ink: #f1f3ff;
+  --brand-label: #b9c1e6;
+  --brand-muted: #b9c1e6;
+  --brand-faint: #a9b2dc;
+  --brand-off: #7f8bc0;
+  --brand-calm: #c4cbec;
+  --brand-calm-soft: #b9c1e6;
+  --brand-blue-ink: #a3baff;
+  --brand-sign: #a3baff;
+  --brand-number: #ffc07a;
+  --brand-good: #8fe3b0;
+  --brand-bad: #ffb0a8;
+
+  --brand-page: #1b2149;
+  --brand-surface: #272f60;
+  --brand-field: #1b2149;
+  --brand-blue-soft: #414c90;
+  --brand-blue-faint: #323b73;
+  --brand-blue-touched: #4f5ba8;
+  --brand-hover: #38427e;
+  --brand-picked: #4d4568;
+  --brand-mark: #4f4669;
+  --brand-lit: #34418a;
+  --brand-good-soft: #1f4b4c;
+  --brand-good-faint: #263f5c;
+  --brand-bad-soft: #74304a;
+  --brand-bad-faint: #4a2949;
+  --brand-bad-stripe: #a5485f;
+  --brand-ghost: rgb(255 255 255 / 0.09);
+  --brand-trap: #37294f;
+  --brand-veil: rgb(6 8 22 / 0.6);
+
+  --brand-line: #8496e6;
+  --brand-line-soft: #46518f;
+  --brand-dash: #7186dc;
+  --brand-scroll: #5f72c4;
+
+  --brand-solid: #f1f3ff;
+  --brand-on-solid: #1d2033;
+  --brand-blue: #3b63ea;
+  --brand-blue-deep: #2747b8;
+  --brand-blue-hover: #3157d8;
+  --brand-blue-off: #4a5590;
+
+  --brand-idle: #38427e;
+  --brand-idle-shade: #2c3566;
+  --brand-idle-post: #4c5896;
+  --brand-limit: #ff7a45;
+
+  --brand-tile-blue: #2f3f86;
+  --brand-tile-peach: #7d4248;
+  --brand-tile-yellow: #574726;
+  --brand-tile-pink: #663767;
+  --brand-tile-green: #23565c;
+  --brand-tile-violet: #4a3f8f;
+  --brand-closing: #2540ad;
+  --brand-footer: #0e1230;
+
+  --brand-sky: #161c42;
+  --sky-cloud: #36427f;
+  --sky-cloud-soft: #2d376f;
+  --sky-mountain: #39478a;
+  --sky-snow: #c3cfff;
+  --sky-hill: #2c3976;
+  --sky-ground: #212b60;
+  --sky-shadow: #171f49;
+  --sky-island-shadow: #111638;
+  --sky-road: #6474c4;
+  --sky-furniture: #6272ba;
 }

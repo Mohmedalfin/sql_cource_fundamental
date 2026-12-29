@@ -1,6 +1,6 @@
 .spoken { display: flex; align-items: flex-end; gap: 20px; }
 .speaker { flex: none; width: 119px; height: 120px; overflow: visible; }
-.cat { flex: none; width: 54px; margin: 0 14px 0 4px; }
+.cat { flex: none; width: 54px; overflow: hidden; margin: 0 14px 0 4px; }
 .bubble { --tone: var(--brand-bad-faint); position: relative; flex: 1; min-width: 0; padding: 12px 18px 15px; background: var(--tone); border: 2px solid var(--brand-line); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-line); }
 .bubble[data-tone="pass"] { --tone: var(--brand-good-soft); }
 .bubble[data-tone="note"] { --tone: var(--brand-surface); }

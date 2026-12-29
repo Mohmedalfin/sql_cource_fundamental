@@ -4,6 +4,7 @@ import { outline } from "../../../content/outline";
 import { ChapterMap } from "../../_map/chapter-map";
 import map from "../../_map/map.module.css";
 import { Logo } from "../../_ui/logo";
+import { ThemeToggle } from "../../_ui/theme-toggle";
 import frame from "./[pelajaran]/lesson-frame.module.css";
 import { LessonSky } from "./[pelajaran]/lesson-sky";
 
@@ -30,6 +31,7 @@ export default async function Page(props: Props) {
       <header className={`${frame.header} ${map.header}`}>
         <Logo className={frame.logo} />
         <Link href="/#bab" className={frame.away}>Semua bab</Link>
+        <ThemeToggle />
       </header>
       <ChapterMap title={title} summary="Belajar memilih baris dari satu tabel." lessons={lessons} />
     </div>

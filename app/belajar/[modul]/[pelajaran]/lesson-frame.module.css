@@ -1,19 +1,19 @@
 /* Kerangka yang sama untuk Materi dan soal: huruf, langit, kepala halaman, dan tombol. */
-.base { color: var(--brand-ink); font: 17px/1.5 var(--brand-body); font-variant-numeric: tabular-nums; }
+.base { color: var(--brand-ink); background: var(--brand-page); font: 17px/1.5 var(--brand-body); font-variant-numeric: tabular-nums; }
 .base :focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 3px; }
 .base p { text-wrap: pretty; }
 .base h1, .base h2 { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
 
 .sky { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: var(--brand-sky); }
 .hills { position: absolute; left: calc(50% - 720px); bottom: var(--hills, 0px); max-width: none; overflow: visible; }
-.clouds { position: absolute; right: 27%; top: 8px; overflow: visible; }
+.clouds { position: absolute; right: 30%; top: 8px; overflow: visible; }
 
 .header { position: relative; z-index: 20; display: flex; align-items: center; gap: 28px; width: 100%; max-width: 1680px; margin: 0 auto; padding: 6px clamp(16px, 2.6vw, 38px); }
 .header p { color: var(--brand-calm); }
 .header p a { display: inline-flex; align-items: center; min-height: 38px; text-decoration: underline; text-underline-offset: 4px; }
 .header p a:hover { color: var(--brand-ink); }
 .logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
-.header nav { margin-left: auto; }
+.header nav { margin: 0 -14px 0 auto; }
 .away { display: flex; align-items: center; min-height: 44px; margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .opener { display: none; }
 .links { display: flex; gap: 6px; }
@@ -45,12 +45,13 @@
 @media (min-width: 901px) and (max-height: 645px) { .primary, .secondary { min-height: 44px; } }
 
 /* Di sini awannya menabrak judul pelajaran. */
-@media (max-width: 1180px) { .clouds { display: none; } }
+@media (max-width: 1260px) { .clouds { display: none; } }
 
 @media (max-width: 900px) {
   .hills { left: -440px; }
   .header p { display: none; }
-  .header { padding-block: 12px; }
+  .header { gap: 12px; padding-block: 12px; }
+  .header nav { margin-right: 0; }
   .opener { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 22px; font-size: 16px; font-weight: 600; }
   .opener svg { transition: transform 0.2s; }
   .opener[aria-expanded="true"] { background: var(--brand-picked); }

@@ -47,7 +47,7 @@
   content: "'"; height: 44px; color: var(--brand-blue-ink); font: 700 56px/56px var(--brand-title); animation: hop 1.6s ease-in-out infinite;
 }
 .written[data-quoted="true"]::after { animation-delay: -0.8s; }
-.token { position: relative; height: 50px; padding: 7px 16px 0 66px; background: var(--row); border-radius: 14px; box-shadow: inset 0 -7px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); font: 600 20px/1.5 var(--brand-code); }
+.token { position: relative; height: 50px; padding: 7px 16px 0 66px; background: var(--row); color: var(--brand-on-bright); border-radius: 14px; box-shadow: inset 0 -7px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); font: 600 20px/1.5 var(--brand-code); }
 .token svg { left: 13px; top: -10px; }
 
 @media (min-width: 901px) and (max-height: 645px) {

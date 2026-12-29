@@ -2,12 +2,20 @@
 import { RowCharacter, rowStyles } from "../_iso/row-character";
 import { rowColors } from "../_iso/colors";
 import { Cloud } from "../_iso/shapes";
-import { Mountain, sceneryStyles } from "../_ui/scenery";
+import { Moon, Mountain, sceneryStyles, Stars, Sun } from "../_ui/scenery";
 import styles from "./landing.module.css";
+
+/** Letaknya di sela tulisan dan benda, bukan di belakangnya. */
+const stars: [number, number, number][] = [
+  [420, 262, 0.8], [690, 268, 0.9], [330, 232, 0.4], [700, 350, 0.4], [570, 330, 0.5], [690, 560, 0.8],
+  [655, 232, 0.5], [1345, 440, 0.9], [1385, 560, 0.5], [1150, 385, 0.4], [1392, 330, 0.4], [560, 520, 0.5],
+];
 
 export const Sky = () => (
   <svg className={styles.sky} viewBox="0 0 1440 860" width="1440" height="860" aria-hidden="true">
-    <circle cx="566" cy="630" r="78" fill="var(--sky-sun)" />
+    <Stars at={stars} />
+    <Sun x={566} y={630} r={78} />
+    <g className={styles.moon}><Moon x={630} y={432} r={46} /></g>
     <Mountain x={168} y={524} />
     <path d="M-900 780V740C-500 690-200 700 60 712S420 750 700 728s560 20 800 4 600-30 900 10v60z" fill="var(--sky-hill)" />
     <rect x="-900" y="763" width="3300" height="600" fill="var(--sky-ground)" />

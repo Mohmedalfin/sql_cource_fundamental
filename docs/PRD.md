@@ -338,6 +338,13 @@ layar lain mengantar user ke sana.
 
 Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
+### Siang dan malam
+
+Tombol matahari dan bulan ada di kanan atas setiap layar. Saat ditekan, dalam
+sekitar satu detik matahari berganti bulan, langit melewati senja, dan lentera
+di meja kucing menyala. Kunjungan pertama selalu siang, dan pilihan user
+diingat di browser. Rinciannya di docs/plans/mode-malam.md.
+
 ### Susunan peta bab
 
 - **Jalur:** satu pulau untuk tiap pelajaran, disambung jalur putus-putus yang

@@ -6,7 +6,7 @@ import styles from "./celebration.module.css";
 /** Tiangnya berdiri di x = 10, dari y = 4 sampai 195. */
 export const Flag = () => (
   <>
-    <rect x="6" y="4" width="8" height="191" rx="4" fill={INK} />
+    <rect x="6" y="4" width="8" height="191" rx="4" fill="var(--brand-line)" />
     <path d="M14 10q32-14 60 0t60 0v62q-32 14-60 0t-60 0z" fill={BLUE} />
     <path d="m58 42 12 13 24-27" fill="none" stroke={WHITE} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
   </>

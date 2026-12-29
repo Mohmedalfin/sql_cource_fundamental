@@ -38,7 +38,8 @@ app/              halaman Next.js: landing page, belajar/, coba/, contoh/
     signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
     progress.ts   kemajuan user di localStorage
-    brand.css     huruf dan semua warna desain baru, dinamai menurut perannya; /contoh dan /coba masih gaya lama
+    brand.css     huruf dan semua warna desain baru, dinamai menurut perannya; nilai malam di bagian bawah. /contoh dan /coba masih gaya lama
+    theme.ts, theme.css, theme-toggle.tsx  siang dan malam: pilihan user, pergantian warnanya, tombolnya
   _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
   _map/           peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
@@ -78,7 +79,8 @@ docs/             PRD.md, plans/
 - Jangan memasang akun, pembayaran, atau database server.
 - Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.
 - Kode warna hanya ditulis di `app/_ui/brand.css` dan `app/_iso/colors.ts`. Pilih nama menurut
-  perannya, bukan warnanya, karena tiap peran bisa berbeda di mode malam.
+  perannya, bukan warnanya, karena tiap peran bisa berbeda di mode malam. Nama yang punya nilai malam
+  juga didaftarkan di `app/_ui/theme.css`.
 - Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web contoh.
 
 ## Susunan worker (wajib)

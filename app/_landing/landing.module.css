@@ -71,6 +71,8 @@
   font-size: 14px; font-weight: 600;
 }
 
+/* Di ponsel bulannya di sebelah tombol, karena di bawahnya sudah ada pulau. */
+@media (max-width: 559px) { .moon { transform: translate(-6px, -176px) scale(0.78); transform-box: fill-box; transform-origin: center; } }
 @media (max-width: 1240px) {
   .hero .cloud, .double .cloud { display: none; }
   .sky { left: -330px; }
