@@ -2,19 +2,24 @@
 
 28 Des 2026 · @Januar Agung Samapta
 
-BarisSQL (nama kerja) mengajarkan SQL dari membuat tabel sampai CTE dan
-window function. User menulis query sendiri, lalu melihat baris datanya
-bergerak langkah demi langkah sesuai query itu.
+BarisSQL (nama kerja) mengajarkan SQL dari membuat tabel sampai CTE.
+User menulis query sendiri, lalu melihat baris datanya bergerak langkah
+demi langkah sesuai query itu.
 
 ## Tujuan
 
-User yang belum pernah menulis SQL harus bisa membuat tabel, menjawab
-pertanyaan bisnis, dan menjelaskan kenapa hasil query-nya benar atau
-salah.
+Pemula bisa menjawab pertanyaan bisnis dengan query buatannya sendiri,
+dan tahu kenapa angkanya salah saat hasilnya salah.
 
-**Pengguna utama:** mahasiswa dan pemula yang mengejar peran data
-analyst. Calon data engineer dilayani di modul lanjutan. Dosen dan
-asisten praktikum adalah pengguna kedua.
+BarisSQL adalah proyek portofolio. Semua isinya gratis, tanpa daftar.
+Kualitas lebih penting daripada jumlah pelajaran.
+
+**Dua orang yang harus puas:**
+
+- **Mahasiswa yang baru belajar SQL**, yang memakai aplikasinya.
+
+- **Perekrut atau calon klien**, yang mungkin hanya membuka sebentar.
+  Animasinya harus terlihat di layar pertama.
 
 **Yang membedakan produk ini:**
 
@@ -25,19 +30,12 @@ asisten praktikum adalah pengguna kedua.
 
 - Penjelasan dan kasusnya berbahasa Indonesia.
 
-**Ukuran berhasil untuk uji pertama ke 10 mahasiswa** (target awal,
-boleh diubah):
+**Tanda berhasil:** lima orang menyelesaikan pelajaran JOIN tanpa bantuan
+dan bisa menjelaskan dengan kata sendiri kenapa total bisa dobel.
 
-- 7 dari 10 menyelesaikan pelajaran JOIN tanpa bantuan.
-
-- 7 dari 10 bisa menjelaskan dengan kata sendiri kenapa total bisa
-  dobel.
-
-- 3 dari 10 mau membayar atau meninggalkan kontak untuk versi penuh.
-
-**Tidak dibuat di versi pertama:** aplikasi mobile, tutor AI, forum,
-sertifikat, koneksi ke database milik user, dan dialek selain
-PostgreSQL.
+**Tidak dibuat:** akun, pembayaran, paket harga, kelas untuk dosen,
+aplikasi mobile, tutor AI, forum, sertifikat, koneksi ke database milik
+user, dan dialek selain PostgreSQL.
 
 ## Cara belajar
 
@@ -86,8 +84,21 @@ isometrik, karena isi sel harus terbaca.
 
 ## Peta modul
 
-Ada 13 modul dan 48 pelajaran dalam tiga level. Rilis pertama berisi
-modul 1–8, yaitu 31 pelajaran dari CREATE TABLE sampai CTE.
+Versi pertama berisi enam pelajaran yang menjadi satu cerita: dari tabel
+kosong sampai menemukan dan memperbaiki laporan yang salah.
+
+| Pelajaran                           | Yang dilakukan user                        |
+|-------------------------------------|--------------------------------------------|
+| 1.2 CREATE TABLE                    | Membuat tabel kedai sendiri                |
+| 3.2 WHERE                           | Menyaring baris                            |
+| 5.2 GROUP BY                        | Meringkas penjualan                        |
+| 6.2 INNER JOIN                      | Menggabungkan tabel                        |
+| 6.5 Kenapa totalnya dobel?          | Menemukan laporan yang salah dan sebabnya  |
+| 8.3 Memperbaiki total dobel dengan CTE | Memperbaiki laporan itu                 |
+
+Peta lengkap di bawah berisi 13 modul dan 48 pelajaran. Selain enam
+pelajaran di atas, semuanya masih rencana dan baru dibuat kalau
+aplikasinya sudah dipakai orang.
 
 ### Level 1: Fondasi (modul 1–4)
 
@@ -266,8 +277,8 @@ unsupported?: string;
 
 | Cakupan                       | Isi                                                                              |
 |-------------------------------|----------------------------------------------------------------------------------|
-| Dianimasikan di rilis pertama | Semua perintah modul 1–8, sampai 4 tabel, dan paling banyak 50 baris per langkah |
-| Dianimasikan nanti            | Window function dan EXPLAIN                                                      |
+| Dianimasikan di versi pertama | Semua perintah di enam pelajaran, sampai 4 tabel, dan paling banyak 50 baris per langkah |
+| Dianimasikan nanti            | Perintah lain di peta lengkap, termasuk window function dan EXPLAIN              |
 | Hasil saja                    | WITH RECURSIVE, LATERAL, GROUPING SETS, fungsi buatan sendiri                    |
 
 Database berjalan di Web Worker. Query yang lebih dari 3 detik
@@ -357,13 +368,13 @@ Mockup-nya bernama “Mockup BarisSQL” di claude.ai.
 
 ## Tech stack
 
-Semua SQL berjalan di browser user, jadi rilis pertama tidak butuh
+Semua SQL berjalan di browser user, jadi aplikasi ini tidak butuh
 server database. Versi di bawah adalah versi terbaru di npm pada 28
 Desember 2026.
 
 | Bagian                   | Pilihan                                  | Alasan                                                                                 |
 |--------------------------|------------------------------------------|----------------------------------------------------------------------------------------|
-| Kerangka web             | Next.js 16.5 dan TypeScript              | Halaman pelajaran bisa ditemukan Google, dan akun serta pembayaran bisa ditambah nanti |
+| Kerangka web             | Next.js 16.5 dan TypeScript              | Halaman pelajaran bisa ditemukan Google |
 | Database latihan         | PGlite 0.6 (PostgreSQL di browser)       | SQL yang dipelajari sama dengan PostgreSQL di dunia kerja                              |
 | Parser                   | libpg-query 18.3 dan pgsql-deparser 18.5 | Memakai parser asli PostgreSQL                                                         |
 | Animasi                  | Motion 15                                | Mendukung perpindahan benda antar-posisi dan pengaturan gerak dikurangi                |
@@ -372,7 +383,6 @@ Desember 2026.
 | State                    | Zustand 5                                | Cukup untuk langkah, query, dan progres                                                |
 | Validasi isi             | Zod 4                                    | Pelajaran yang formatnya salah gagal saat build                                        |
 | Tes                      | Vitest 5 dan Playwright 1.66             | Vitest untuk mesin, Playwright untuk alur belajar                                      |
-| Akun dan progres, fase 4 | PostgreSQL, Prisma 8, Better Auth        | Belum dipasang sebelum fase 4                                                          |
 
 **Kenapa PostgreSQL, bukan SQLite:** PGlite lebih besar, tetapi tipe
 data, error, EXPLAIN, dan ON CONFLICT-nya langsung sesuai dengan materi
@@ -486,87 +496,46 @@ Pelajaran 6.5 muncul sebelum materi CTE. Di sana kerangka WITH sudah
 disediakan dan user hanya mengisi bagian ringkasannya. Modul 8
 mengajarkannya dari kosong.
 
-Progres rilis pertama disimpan di browser: pelajaran selesai, query
+Progres disimpan di browser: pelajaran selesai, query
 terakhir, dan kode kesalahan yang pernah muncul.
 
-## Tahap bangun
+## Tahap kerja
 
-Kerjakan berurutan. Fase 2 baru dimulai setelah tiga pelajaran di fase 1
-dicoba orang lain.
+Kerjakan berurutan. Tahap berikutnya dimulai setelah pemilik proyek
+setuju. Mesin animasi, penilai jawaban, dan isi Soal 1 pelajaran 3.2 sudah
+dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
 
-### Fase 0: Mesin
+- [x] **1. Tujuan.** Untuk siapa, apa yang dibuat, dan apa yang tidak.
 
-- [ ] Worker berjalan pada build produksi Next.js.
+- [ ] **2. Alur user.** Dari pertama membuka web sampai selesai satu
+  pelajaran. Hasilnya daftar layar dan urutannya.
 
-- [ ] Trace untuk SELECT, WHERE, JOIN, GROUP BY, ORDER BY, dan LIMIT
-  lulus tes.
+- [ ] **3. Isi belajar.** Garis besar enam pelajaran, lalu satu pelajaran
+  ditulis lengkap.
 
-- [ ] Langkah terakhir selalu sama dengan hasil query asli pada minimal
-  50 query uji.
+- [ ] **4. Desain UI.** Tiga arah gaya untuk layar yang sama, dipilih satu,
+  lalu layar belajar, lalu landing page.
 
-- [ ] Query tanpa akhir dihentikan dan database pulih.
+- [ ] **5. Coding.** Satu pelajaran utuh dicoba orang lain, baru lima
+  sisanya. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
+  dan semua solusi dinilai benar oleh tes otomatis.
 
-### Fase 1: Tiga pelajaran lengkap
+- [ ] **6. Rilis.** Landing page, nama, domain, dan tombol donasi.
 
-- [ ] 1.2 CREATE TABLE, 3.2 WHERE, dan 6.5 total dobel punya materi dan
-  empat soal.
+## Donasi dan risiko
 
-- [ ] Query salah buatan user ikut dianimasikan, dan FANOUT_SUM muncul
-  di 6.5.
-
-- [ ] Bisa dipakai dengan keyboard dan di layar ponsel 390 px.
-
-- [ ] Diuji ke 10 mahasiswa. Hasilnya dibandingkan dengan target di
-  bagian Tujuan.
-
-### Fase 2: Fondasi
-
-- [ ] Modul 1–4 selesai, 16 pelajaran.
-
-- [ ] Peta belajar, progres, dan titik simpan berjalan.
-
-### Fase 3: Rilis pertama
-
-- [ ] Modul 5–8 selesai, total 31 pelajaran.
-
-- [ ] Semua solusi pelajaran dijalankan dan dinilai benar oleh tes
-  otomatis.
-
-- [ ] Beranda, tempat coba, dan judul halaman untuk Google siap.
-
-### Fase 4: Mulai berbayar
-
-- [ ] Akun, progres antarperangkat, dan pembayaran.
-
-- [ ] Modul 9 dan 10, termasuk animasi window function.
-
-### Fase 5: Data engineer dan kelas
-
-- [ ] Modul 11–13.
-
-- [ ] Kelas untuk dosen: undang mahasiswa, beri tugas, lihat kesalahan
-  yang paling sering.
-
-## Model bisnis dan risiko
-
-Modul 1–8 gratis supaya produknya mudah menyebar. Pendapatan datang dari
-modul lanjutan, studi kasus, dan kelas.
-
-| Paket  | Isi                                          | Harga awal untuk diuji           |
-|--------|----------------------------------------------|----------------------------------|
-| Gratis | Modul 1–8 dan tempat coba                    | Rp0                              |
-| Penuh  | Modul 9–13, studi kasus, latihan interview   | Rp99.000 sekali bayar            |
-| Kelas  | Undangan mahasiswa, tugas, laporan kesalahan | Rp300.000 per kelas per semester |
-
-Harga berbayar adalah dugaan dan harus diuji di fase 1.
+Donasi adalah bonus, bukan target. Tombol “Traktir kopi” membuka halaman
+Saweria atau Trakteer. Letaknya di layar selesai dan bagian bawah halaman,
+tidak pernah di tengah soal. Mediashare tidak dipasang di web, dan hanya
+dipakai kalau pemilik proyek mengadakan siaran langsung.
 
 | Risiko                                                                                                 | Cara menguranginya                                                        |
 |--------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------|
 | Sudah ada visualizer SQL lain, misalnya [Let’s Data Science](https://letsdatascience.com/problems/sql) | Fokus pada query yang salah, bahasa Indonesia, dan alur dari CREATE TABLE |
-| Animasi menarik tetapi tidak menambah pemahaman                                                        | Tes singkat sebelum dan sesudah pelajaran di fase 1                       |
+| Animasi menarik tetapi tidak menambah pemahaman                                                        | Minta penguji menjelaskan ulang dengan kata sendiri                        |
 | Animasi menampilkan proses yang keliru                                                                 | Bandingkan dengan query asli, dan tampilkan hasil saja kalau berbeda      |
 | Unduhan berat di ponsel                                                                                | Tahap Lihat memakai Trace tersimpan, database dimuat belakangan           |
-| Membuat 48 pelajaran terlalu lama                                                                      | Rilis per modul dan pakai satu format isi                                 |
+| Membuat 48 pelajaran terlalu lama                                                                      | Mulai dari enam pelajaran dan pakai satu format isi                                 |
 
 Satu penelitian tentang
 [viSQLizer](https://www.academia.edu/73242723/viSQLizer_Using_visualization_for_learning_SQL)
@@ -584,11 +553,17 @@ perbedaannya.
 
 - [ ] Gaya visual: warna, ilustrasi kedai, dan karakter
 
-- [ ] Layanan pembayaran, diputuskan sebelum fase 4
+- [ ] Apakah pelajaran dikunci berurutan. Kalau dikunci, perekrut tidak
+  bisa langsung membuka pelajaran JOIN. Diputuskan di tahap 2
 
-- [ ] Siapa 10 mahasiswa untuk uji fase 1
+- [ ] Saweria atau Trakteer, diputuskan di tahap 6
 
-## Prompt untuk Claude Code
+- [ ] Siapa lima orang untuk uji coba di tahap 5
+
+## Prompt awal untuk Claude Code
+
+Catatan: prompt ini dipakai untuk membangun mesin dan sudah selesai. Tahap
+yang berlaku sekarang ada di bagian Tahap kerja.
 
 Simpan dokumen ini sebagai docs/PRD.md di repo kosong, lalu mulai dari
 fase 0 saja.

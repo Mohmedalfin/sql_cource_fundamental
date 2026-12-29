@@ -3,8 +3,11 @@
 Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya bergerak
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
-Tahap sekarang: **Fase 1, pelajaran 3.2**. Rencana di `docs/plans/pelajaran-3.2.md`.
-Hasil Fase 0 (mesin) di `docs/plans/fase-0.md`.
+Proyek portofolio, gratis, enam pelajaran di versi pertama.
+
+Tahap sekarang: **2, alur user** (lihat Tahap kerja di PRD). Coding pelajaran 3.2
+berhenti setelah bagian 2 sampai desainnya disetujui; rencananya di
+`docs/plans/pelajaran-3.2.md`. Hasil pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
 
@@ -53,7 +56,7 @@ docs/             PRD.md, plans/
 - Tulis tes sebelum menambah jenis langkah baru.
 - Langkah terakhir Trace harus sama dengan hasil query asli. Kalau berbeda,
   kembalikan coverage `"result_only"`.
-- Jangan memasang akun, pembayaran, atau database server sebelum Fase 4.
+- Jangan memasang akun, pembayaran, atau database server.
 - Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.
 - Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web contoh.
 

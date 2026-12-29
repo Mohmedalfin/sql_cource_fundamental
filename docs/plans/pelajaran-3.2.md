@@ -1,5 +1,7 @@
 # Pelajaran 3.2, WHERE
 
+Ditunda setelah bagian 2, sampai desain di tahap 4 disetujui.
+
 Soal 1 dikerjakan sampai tuntas dulu, karena layarnya dipakai semua soal.
 
 - [x] **1. Penilai dan isi Soal 1.** Format pelajaran (Zod), data tersembunyi,
@@ -21,4 +23,4 @@ Soal 1 dikerjakan sampai tuntas dulu, karena layarnya dipakai semua soal.
 - Soal SELECT hanya menjalankan satu SELECT dan tidak bisa mengubah data.
   Penilaian CREATE TABLE menyusul bersama pelajaran 1.2.
 - `IS NULL` tidak dipakai di 3.2, karena baru diajarkan di 4.1.
-- Progres belum disimpan (Fase 2).
+- Progres belum disimpan (dikerjakan di tahap 5).
