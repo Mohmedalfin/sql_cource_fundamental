@@ -322,16 +322,18 @@ FANOUT_SUM tidak ditampilkan.
 
 ## Layar
 
-Layar pelajaran adalah layar utama. Empat layar lain hanya mengantar
-user ke sana.
+Alur user terdiri dari lima layar. Layar soal adalah layar utama, dan
+layar lain mengantar user ke sana.
 
-| Layar           | Isi                                                                          |
-|-----------------|------------------------------------------------------------------------------|
-| Beranda         | Satu animasi yang langsung bisa dicoba, daftar level, tombol mulai           |
-| Peta belajar    | Enam pelajaran, urutan yang disarankan, dan progres                          |
-| Pelajaran       | Panggung, editor, penjelasan, dan panel angka                                |
-| Tempat coba     | Editor bebas dengan data kedai dan animasi                                   |
-| Rangkuman modul | Perintah yang dipelajari, kesalahan yang pernah dibuat, tantangan berikutnya |
+| Urutan | Layar         | Isi                                                                              |
+|--------|---------------|----------------------------------------------------------------------------------|
+| 1      | Landing page  | Animasi “Kenapa totalnya dobel?” langsung bisa dimainkan, tombol Mulai Belajar   |
+| 2      | Peta belajar  | Enam pelajaran sebagai satu cerita, semua terbuka, dengan tanda yang selesai     |
+| 3      | Materi        | Satu gagasan singkat dengan contoh yang bergerak                                 |
+| 4      | Soal 1 sampai 4 | Soal, data, editor, hasil, dan animasi penyebab salah                          |
+| 5      | Selesai       | Ringkasan, tombol ke pelajaran berikutnya, dan “Traktir kopi”                    |
+
+Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 ### Susunan layar pelajaran
 
@@ -508,11 +510,11 @@ dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
 
 - [x] **1. Tujuan.** Untuk siapa, apa yang dibuat, dan apa yang tidak.
 
-- [ ] **2. Alur user.** Dari pertama membuka web sampai selesai satu
-  pelajaran. Hasilnya daftar layar dan urutannya.
+- [x] **2. Alur user.** Dari pertama membuka web sampai selesai satu
+  pelajaran. Hasilnya lima layar di bagian Layar.
 
 - [ ] **3. Isi belajar.** Garis besar enam pelajaran, lalu satu pelajaran
-  ditulis lengkap.
+  ditulis lengkap. Garis besarnya di `docs/plans/isi-belajar.md`.
 
 - [ ] **4. Desain UI.** Tiga arah gaya untuk layar yang sama, dipilih satu,
   lalu layar belajar, lalu landing page.

@@ -5,7 +5,8 @@ langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
 Proyek portofolio, gratis, enam pelajaran di versi pertama.
 
-Tahap sekarang: **2, alur user** (lihat Tahap kerja di PRD). Coding pelajaran 3.2
+Tahap sekarang: **3, isi belajar** (lihat Tahap kerja di PRD). Garis besarnya di
+`docs/plans/isi-belajar.md`. Coding pelajaran 3.2
 berhenti setelah bagian 2 sampai desainnya disetujui; rencananya di
 `docs/plans/pelajaran-3.2.md`. Hasil pembuatan mesin di `docs/plans/fase-0.md`.
 
