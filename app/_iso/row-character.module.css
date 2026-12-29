@@ -1,0 +1,18 @@
+/* Gerak tokoh. Kelas .walking dan .swimming dipasang di pembungkus barisnya. */
+.leg { transition: opacity 0.3s; }
+.eyes { transform-box: fill-box; transform-origin: 50% 60%; animation: blink 4.6s infinite; }
+.glasses { opacity: 0; transform: translateY(-14px); transition: 0.4s 0.7s; }
+.glassesOn, .swimming .glasses { opacity: 1; transform: none; }
+
+.walking .body { animation: hop 0.32s ease-in-out infinite; }
+.walking .leg { animation: step 0.32s infinite; }
+.walking .legOdd { animation-delay: 0.16s; }
+.trotting .body { animation: hop 0.5s ease-in-out infinite; }
+.swimming { animation: float 3s ease-in-out infinite; }
+.swimming .leg { opacity: 0; }
+.idle { animation: float 2.4s ease-in-out infinite; }
+
+@keyframes hop { 50% { transform: translateY(-6px); } }
+@keyframes step { 50% { transform: translateY(-6px); } }
+@keyframes float { 50% { transform: translateY(5px); } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }

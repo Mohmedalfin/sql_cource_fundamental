@@ -6,7 +6,7 @@ langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 Proyek portofolio, gratis, enam pelajaran di versi pertama.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD), mulai dari pelajaran 3.2.
-Rencananya di `docs/plans/pelajaran-3.2.md`; tiap bagian dimulai setelah pemilik proyek
+Landing page sudah jadi. Rencananya di `docs/plans/pelajaran-3.2.md`; tiap bagian dimulai setelah pemilik proyek
 setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
 dan aturannya di bagian Layar PRD. Isi pelajaran di `docs/plans/isi-belajar.md`. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
@@ -29,8 +29,11 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 ## Struktur folder
 
 ```
-app/              halaman Next.js: beranda, belajar/, coba/, contoh/
-  _ui/            editor SQL, tabel data, dan kalimat hasil penilaian
+app/              halaman Next.js: landing page, belajar/, coba/, contoh/
+  _ui/            editor SQL, tabel data, logo, dan kalimat hasil penilaian
+    brand.css     huruf dan warna desain baru, dipakai landing page dulu
+  _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
+  _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -46,6 +49,7 @@ stage/
   read.ts         pembacaan Trace untuk tampilan
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
+  outline.ts      enam pelajaran; yang belum ada di modules/ bertanda Segera
   saved.ts        isi tabel dan hasil yang diminta, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/
@@ -78,6 +82,7 @@ sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
 ## Menambah pelajaran
 
 Satu berkas di `content/modules/`, lalu daftarkan di `content/modules/index.ts`.
+Kartunya di landing page langsung bisa dibuka.
 `tests/content/lessons.test.ts` memeriksa semua pelajaran: solusinya benar dan bisa
 dianimasikan, isi awalnya belum benar. Untuk tiap soal, tambahkan jawaban yang hanya
 cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.

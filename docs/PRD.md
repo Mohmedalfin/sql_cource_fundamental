@@ -562,11 +562,12 @@ dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
   dengan baris data sebagai tokoh. Aturannya di bagian Gaya dan Ukuran
   layar.
 
-- [ ] **5. Coding.** Satu pelajaran utuh dicoba orang lain, baru lima
+- [ ] **5. Coding.** Landing page dibuat lebih dulu dan sudah jadi. Lalu
+  satu pelajaran utuh dicoba orang lain, baru lima
   sisanya. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
   dan semua solusi dinilai benar oleh tes otomatis.
 
-- [ ] **6. Rilis.** Landing page, nama, domain, dan tombol donasi.
+- [ ] **6. Rilis.** Nama, domain, dan tombol donasi.
 
 ## Donasi dan risiko
 

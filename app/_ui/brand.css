@@ -1,0 +1,22 @@
+/* Huruf dan warna desain "tokoh baris". Dipakai landing page dulu, layar lain menyusul. */
+@import "@fontsource-variable/figtree/wght.css";
+@import "@fontsource-variable/gabarito/wght.css";
+@import "@fontsource-variable/jetbrains-mono/wght.css";
+
+:root {
+  --brand-body: "Figtree Variable", "Helvetica Neue", Arial, sans-serif;
+  --brand-title: "Gabarito Variable", "Trebuchet MS", sans-serif;
+  --brand-code: "JetBrains Mono Variable", Menlo, monospace;
+
+  --brand-ink: #1d2033;
+  --brand-muted: #565b6e;
+  --brand-blue: #2450d8;
+  --brand-blue-deep: #173aa8;
+  --brand-blue-soft: #dce6ff;
+  --brand-blue-faint: #eef2ff;
+  --brand-sun: #ffc83d;
+  --brand-sun-deep: #db9722;
+  --brand-sky: #c9daff;
+  --brand-bad: #a8211a;
+  --brand-bad-soft: #ffd6d2;
+}

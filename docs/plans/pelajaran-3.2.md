@@ -19,7 +19,10 @@ itu, dan **menunggu persetujuan pemilik proyek**.
 - [ ] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
   build produksi, semua tes. Setelah itu dicoba orang lain.
 
-Peta belajar dibuat saat pelajaran kedua ada. Landing page dibuat di tahap 6.
+Peta belajar dibuat saat pelajaran kedua ada. Landing page sudah dibuat lebih dulu atas
+permintaan pemilik proyek; tokoh barisnya di `app/_iso/` dipakai lagi di sini. Sampai
+Peta ada, tombol Mulai Belajar langsung membuka pelajaran 3.2. Tombol “Traktir kopi”
+dipasang setelah alamat donasinya ada.
 
 ## Cara membuat panggungnya
 
