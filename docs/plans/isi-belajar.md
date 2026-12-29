@@ -6,12 +6,12 @@ memperbaikinya.
 
 Aturan isi:
 
-- Satu pelajaran satu gagasan. Materi paling banyak satu paragraf dan satu contoh
-  yang bergerak.
+- Satu pelajaran satu gagasan. Materi paling banyak dua paragraf pendek dan
+  satu contoh yang bergerak.
 - Hanya memakai perintah yang sudah muncul di enam pelajaran ini.
 - Setiap soal memancing satu kesalahan yang wajar. Animasinya harus bisa
   menunjukkan di mana kesalahan itu terjadi.
-- Soal 1 sudah diisi sebagian, Soal 4 ditulis dari kosong. Kecuali 6.5, lihat di
+- Soal 1 dan 2 sudah diisi sebagian, Soal 3 dan 4 ditulis dari kosong. Kecuali 6.5, lihat di
   bawah.
 
 ## 1.2 CREATE TABLE: menyiapkan buku kedai
@@ -29,6 +29,8 @@ Setelah Jalankan, aplikasi mencoba memasukkan beberapa baris contoh. Baris yang
 melanggar tipe kolom terpental.
 
 ## 3.2 WHERE: menyaring baris
+
+Teks lengkapnya sudah ditulis di `content/modules/03-select/02-where.ts`.
 
 **Gagasan:** setiap baris diuji satu per satu. Yang tidak lolos terbuang.
 

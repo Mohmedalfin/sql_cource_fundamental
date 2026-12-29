@@ -36,6 +36,8 @@ const lesson = z.strictObject({
     notes: z.partialRecord(z.enum(["scan", "join", "filter", "group", "project", "sort", "limit"]), text),
   }),
   exercises: z.array(exercise).min(1),
+  /** Catatan untuk diingat di layar selesai. */
+  recap: z.array(text).min(1).max(4),
 });
 
 export type Lesson = z.infer<typeof lesson>;

@@ -27,6 +27,58 @@
      "23000"
     ]
    ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Teh Melati",
+     "12000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "kategori"
+   ],
+   "rows": [
+    [
+     "Matcha",
+     "non-kopi"
+    ],
+    [
+     "Croissant",
+     "makanan"
+    ],
+    [
+     "Teh Melati",
+     "non-kopi"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "id",
+    "total"
+   ],
+   "rows": [
+    [
+     "2",
+     "40000"
+    ],
+    [
+     "3",
+     "30000"
+    ]
+   ]
   }
  ]
 }
