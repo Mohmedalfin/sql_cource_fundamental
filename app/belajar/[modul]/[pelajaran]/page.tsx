@@ -30,6 +30,7 @@ export default async function Page(props: Props) {
     <Workbench
       lesson={{ id: lesson.id, title: lesson.title }}
       exercise={lesson.exercises[0]!}
+      position={[1, lesson.exercises.length]}
       expected={savedResults(lesson)[0]!}
       tables={savedTables(lesson.seed)}
       data={data}

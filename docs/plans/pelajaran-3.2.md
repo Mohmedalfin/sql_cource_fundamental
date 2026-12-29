@@ -1,15 +1,15 @@
 # Pelajaran 3.2, WHERE
 
 Desain disetujui 29 Des 2026. Bagian 3 dan seterusnya disusun ulang mengikuti desain
-itu, dan **menunggu persetujuan pemilik proyek**.
+itu. Tiap bagian dimulai setelah pemilik proyek setuju.
 
 - [x] **1. Penilai dan isi Soal 1.** Format pelajaran (Zod), data tersembunyi,
   `engine/grade.ts`, dan pesan `check` di worker.
 - [x] **2. Layar kerja, tampilan lama.** Soal, tabel data, editor CodeMirror,
   perbandingan hasil. Alurnya dipakai terus, tampilannya diganti di bagian 3.
-- [ ] **3. Tampilan baru layar soal.** Huruf, warna, dan tokoh baris sebagai komponen.
+- [x] **3. Tampilan baru layar soal.** Huruf, warna, dan tokoh baris sebagai komponen.
   Soal dan query di kiri, data di kanan, dua tab di ponsel, kotak penilaian
-  dengan tokoh yang berbicara.
+  dengan tokoh yang berbicara. Hasilmu masih menampilkan hasil akhirnya saja.
 - [ ] **4. Hasilmu dan Lihat penyebabnya.** Gerbang WHERE, kolam, dan baris yang
   salah ditandai, semuanya dibaca dari Trace query user.
 - [ ] **5. Materi.** Penjelasan dengan tabel yang bergerak, dan bagian

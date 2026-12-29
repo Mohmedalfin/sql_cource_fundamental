@@ -1,0 +1,62 @@
+/** Soal, editor, tombol, dan petunjuk dalam satu kartu. */
+import { useState } from "react";
+import type { Exercise } from "../../../../content/schema";
+import { SqlEditor } from "../../../_ui/sql-editor";
+import styles from "./lesson.module.css";
+
+type Props = {
+  exercise: Exercise;
+  position: [number, number];
+  columns: string[];
+  sql: string;
+  busy: "loading" | "running" | null;
+  solved: boolean;
+  onChange: (sql: string) => void;
+  onRun: () => void;
+  onReset: () => void;
+  onFocus: () => void;
+};
+
+const list = new Intl.ListFormat("id");
+
+export function TaskCard({ exercise, position: [number, total], columns, sql, busy, solved, onChange, onRun, onReset, onFocus }: Props) {
+  return (
+    <div className={styles.task}>
+      <div className={styles.question}>
+        <p className={styles.position}>Soal {number} dari {total}</p>
+        <h1>{exercise.title}</h1>
+        <p className={styles.prompt}>{exercise.prompt}</p>
+        <p className={styles.columns}>Tampilkan kolom {list.format(columns)}.</p>
+      </div>
+      <div className={styles.answer}>
+        <p className={styles.editorLabel} aria-hidden="true">Query-mu</p>
+        <SqlEditor value={sql} onChange={onChange} onRun={onRun} onFocus={onFocus} />
+        <div className={styles.actions}>
+          <button type="button" onClick={onRun} aria-disabled={busy !== null} className={styles.primary}>
+            {busy === "loading" ? "Memuat…" : busy ? "Menjalankan…" : "Jalankan"}
+          </button>
+          <button type="button" onClick={onReset} className={styles.secondary}>Ulang dari awal</button>
+          <span className={styles.shortcut}>Ctrl + Enter</span>
+        </div>
+        {!solved && <Hints hints={exercise.hints} />}
+      </div>
+    </div>
+  );
+}
+
+/** Petunjuk dibuka satu per satu. */
+function Hints({ hints }: { hints: string[] }) {
+  const [shown, setShown] = useState(0);
+  return (
+    <div className={styles.hints}>
+      {shown > 0 && (
+        <ol aria-live="polite">{hints.slice(0, shown).map((hint) => <li key={hint}>{hint}</li>)}</ol>
+      )}
+      {shown < hints.length && (
+        <button type="button" onClick={() => setShown(shown + 1)}>
+          {shown === 0 ? "Butuh petunjuk?" : "Petunjuk berikutnya"}
+        </button>
+      )}
+    </div>
+  );
+}

@@ -8,6 +8,7 @@
 .walking .leg { animation: step 0.32s infinite; }
 .walking .legOdd { animation-delay: 0.16s; }
 .trotting .body { animation: hop 0.5s ease-in-out infinite; }
+.cheering .body { animation: hop 0.5s ease-in-out 8; }
 .swimming { animation: float 3s ease-in-out infinite; }
 .swimming .leg { opacity: 0; }
 .idle { animation: float 2.4s ease-in-out infinite; }

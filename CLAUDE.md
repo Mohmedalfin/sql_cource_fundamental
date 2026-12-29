@@ -30,8 +30,8 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 
 ```
 app/              halaman Next.js: landing page, belajar/, coba/, contoh/
-  _ui/            editor SQL, tabel data, logo, dan kalimat hasil penilaian
-    brand.css     huruf dan warna desain baru, dipakai landing page dulu
+  _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
+    brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama
   _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
 engine/

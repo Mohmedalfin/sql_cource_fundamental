@@ -1,0 +1,19 @@
+import { Cloud } from "../../../_iso/shapes";
+import { Mountain, sceneryStyles } from "../../../_ui/scenery";
+import styles from "./lesson.module.css";
+
+/** Latar layar soal. Bukit menempel di bawah; awan di atas, di luar daerah tabel. */
+export const LessonSky = () => (
+  <>
+    <svg className={styles.hills} viewBox="0 0 1440 1000" width="1440" height="1000" aria-hidden="true">
+      <circle cx="636" cy="838" r="62" fill="#FFB81C" />
+      <Mountain x={330} y={700} />
+      <path d="M-900 920V880C-500 830-200 840 60 852S420 890 700 868s560 20 800 4 600-30 900 10v60z" fill="#93B1F8" />
+      <rect x="-900" y="903" width="3300" height="97" fill="#7F9FF0" />
+    </svg>
+    <svg className={styles.clouds} width="420" height="44" aria-hidden="true">
+      <Cloud className={sceneryStyles.cloud} x={20} y={18} scale={0.5} />
+      <Cloud className={`${sceneryStyles.cloud} ${sceneryStyles.slowCloud}`} x={310} y={14} scale={0.42} fill="#E6EEFF" />
+    </svg>
+  </>
+);

@@ -7,6 +7,7 @@ import { Box, Cloud, Island, land, Slot } from "../_iso/shapes";
 import { COS, createSpace, INK, rowColors, SIN } from "../_iso/space";
 import type { DoubleTotalData, JoinedRow } from "./data";
 import type { DoubleTotalFrame } from "./double-total";
+import { sceneryStyles } from "../_ui/scenery";
 import styles from "./landing.module.css";
 
 const U = 48;
@@ -42,9 +43,9 @@ export function DoubleTotalScene({ data: { rows, sums, actual }, frame }: { data
       role="img"
       aria-label="Baris pesanan digabungkan dengan isinya, lalu dijumlahkan"
     >
-      <Cloud className={styles.cloud} x={60} y={120} scale={1} />
-      <Cloud className={styles.cloud} x={560} y={60} scale={0.8} />
-      <Cloud className={styles.cloud} x={20} y={430} scale={1.25} />
+      <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={60} y={120} scale={1} />
+      <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={560} y={60} scale={0.8} />
+      <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={20} y={430} scale={1.25} />
       <Island space={space} at={[5.2, 2.6]} size={[1.5, 2.2]} depth={0.5} colors={land.bridge} />
       <Island space={space} at={[-0.3, -0.35]} size={[5.35, ITEM + ORDER + 0.85]} depth={0.8} />
       {rows.map((_, index) => (

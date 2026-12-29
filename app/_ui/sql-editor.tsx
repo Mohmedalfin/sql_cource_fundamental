@@ -10,20 +10,20 @@ import { tags } from "@lezer/highlight";
 import { useEffect, useRef, useState } from "react";
 
 const theme = EditorView.theme({
-  "&": { color: "#ffffff", fontSize: "17px" },
-  "&.cm-focused": { outline: "3px solid var(--color-senja)", outlineOffset: "-3px" },
-  ".cm-scroller": { fontFamily: "var(--font-mono)", lineHeight: "1.75", minHeight: "10rem" },
-  ".cm-content": { padding: "16px 0", caretColor: "var(--color-senja)" },
-  ".cm-line": { padding: "0 22px" },
-  ".cm-cursor": { borderLeft: "2px solid var(--color-senja)" },
-  ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "#3a4799" },
-}, { dark: true });
+  "&": { color: "var(--brand-ink)", fontSize: "17px" },
+  "&.cm-focused": { outline: "none" },
+  ".cm-scroller": { fontFamily: "var(--brand-code)", fontVariantLigatures: "none", lineHeight: "1.6", minHeight: "var(--editor-height, 122px)" },
+  ".cm-content": { padding: "11px 0", caretColor: "var(--brand-blue)" },
+  ".cm-line": { padding: "0 16px" },
+  ".cm-cursor": { borderLeft: "2px solid var(--brand-blue)" },
+  ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "#cbd9ff" },
+});
 
 const colors = syntaxHighlighting(HighlightStyle.define([
-  { tag: tags.keyword, color: "var(--color-open)" },
-  { tag: [tags.number, tags.bool, tags.null], color: "var(--color-look-night)" },
-  { tag: tags.string, color: "var(--color-pass)" },
-  { tag: tags.comment, color: "var(--color-drop)", fontStyle: "italic" },
+  { tag: tags.keyword, color: "var(--brand-blue)", fontWeight: "600" },
+  { tag: [tags.number, tags.bool, tags.null], color: "#8a4300" },
+  { tag: tags.string, color: "#0d6238" },
+  { tag: tags.comment, color: "var(--brand-muted)", fontStyle: "italic" },
 ]));
 
 type Props = {
@@ -79,9 +79,14 @@ export function SqlEditor({ value, onChange, onRun, onFocus }: Props) {
   }, [value]);
 
   return (
-    <div className="min-h-40 bg-ink">
-      {!mounted && <pre className="whitespace-pre-wrap px-[22px] py-4 font-mono text-[17px] leading-[1.75] text-white">{value}</pre>}
-      <div ref={host} />
+    <div className="grid overflow-hidden rounded-2xl border-2 border-(--brand-ink) bg-[#f3f6ff] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[#ffb81c]">
+      {/* Satu petak dengan editor, supaya halaman tidak melonjak saat keduanya bertukar. */}
+      {!mounted && (
+        <pre className="[grid-area:1/1] min-h-(--editor-height) px-4 py-[11px] font-(family-name:--brand-code) text-[17px] leading-[1.6] whitespace-pre-wrap">
+          {value}
+        </pre>
+      )}
+      <div ref={host} className="min-w-0 [grid-area:1/1]" />
     </div>
   );
 }

@@ -8,6 +8,7 @@ import { Box, Cloud, Island, land, Pool, Slot, Tree } from "../_iso/shapes";
 import { COS, INK, SIN, type Point } from "../_iso/space";
 import type { MenuRow } from "./data";
 import { rowPosition, type ParadeFrame, type Place, type World } from "./filter";
+import { sceneryStyles } from "../_ui/scenery";
 import styles from "./landing.module.css";
 
 const lampColors = { wait: "#FFC02E", result: "#4FD08A", pool: "#FF7A5C" };
@@ -116,8 +117,8 @@ function Ground({ world }: { world: World }) {
   const bridge = { from: tableEnd + 0.15, width: result - tableEnd - 0.2 };
   return (
     <>
-      <Cloud className={styles.cloud} x={x0 - (L + 2) * COS * u} y={y0 + (L + 1) * SIN * u + u * 0.5} scale={u / 30} />
-      <Cloud className={styles.cloud} x={x0 + end * COS * u - u * 3.2} y={y0 + (end + L) * SIN * u + u * 0.6} scale={u / 26} />
+      <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={x0 - (L + 2) * COS * u} y={y0 + (L + 1) * SIN * u + u * 0.5} scale={u / 30} />
+      <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={x0 + end * COS * u - u * 3.2} y={y0 + (end + L) * SIN * u + u * 0.6} scale={u / 26} />
       <Island space={space} at={[-0.25, -0.45]} size={[tableEnd + 0.3, L + 0.9]} />
       <Box space={space} at={[bridge.from, 0.3, -0.6]} size={[bridge.width, L - 0.6, 0.5]} colors={land.bridge} radius={u * 0.2} />
       {[1, 2, 3, 4, 5, 6].map((plank) => {

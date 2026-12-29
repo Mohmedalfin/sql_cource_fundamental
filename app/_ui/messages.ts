@@ -7,6 +7,8 @@ export type Message = {
   tone: "pass" | "problem" | "note";
   title: string;
   detail: string;
+  /** Nama baris di dalam detail yang perlu ditonjolkan. */
+  names?: string[];
   /** Pesan asli PostgreSQL. */
   original?: string;
 };
@@ -31,14 +33,22 @@ export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: str
     order === "different" && "Isinya sudah sama, urutan barisnya belum.",
     dottedNumber(sql),
   ];
-  return { tone: "problem", title: "Belum cocok", detail: parts.filter(Boolean).join(" ") };
+  return {
+    tone: "problem",
+    title: "Belum cocok",
+    detail: parts.filter(Boolean).join(" "),
+    names: [...firstNames(missing, expected.rows), ...firstNames(extra, rows)],
+  };
 }
 
 const MOST_NAMED = 3;
 
 /** Baris disebut dengan nilai kolom pertamanya. */
+const firstNames = (indexes: number[], rows: SqlValue[][]) =>
+  indexes.slice(0, MOST_NAMED).map((index) => rows[index]?.[0] ?? "NULL");
+
 function nameRows(indexes: number[], rows: SqlValue[][]): string {
-  const names = indexes.slice(0, MOST_NAMED).map((index) => rows[index]?.[0] ?? "NULL");
+  const names = firstNames(indexes, rows);
   const rest = indexes.length - names.length;
   return rest > 0 ? `${names.join(", ")}, dan ${rest} lainnya` : names.join(", ");
 }

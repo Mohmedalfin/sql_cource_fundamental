@@ -6,9 +6,9 @@ import { DoubleTotalSection } from "./_landing/double-total-section";
 import { FilterPlayground } from "./_landing/filter-playground";
 import styles from "./_landing/landing.module.css";
 import { LessonArt } from "./_landing/lesson-art";
-import { CafeCat, Sky, WaitingRows } from "./_landing/scenery";
+import { Sky, WaitingRows } from "./_landing/scenery";
 import { Logo } from "./_ui/logo";
-import "./_ui/brand.css";
+import { CafeCat } from "./_ui/scenery";
 
 export const metadata: Metadata = {
   title: "BarisSQL | Belajar SQL sambil melihat datanya bergerak",
@@ -32,7 +32,7 @@ export default function Home() {
           </section>
           <FilterPlayground menu={landingMenu} />
         </main>
-        <CafeCat />
+        <CafeCat className={styles.cat} />
       </div>
 
       <section className={styles.lessons} aria-labelledby="pelajaran">

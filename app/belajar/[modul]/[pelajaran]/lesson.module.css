@@ -1,0 +1,127 @@
+/* Layar soal. Semua keadaannya muat di laptop 1280 × 720; ponsel (900 px ke bawah) bebas digulir. */
+.page {
+  position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden;
+  background: var(--brand-sky); color: var(--brand-ink);
+  font: 17px/1.5 var(--brand-body); font-variant-numeric: tabular-nums;
+}
+.page :focus-visible { outline: 3px solid #ffb81c; outline-offset: 3px; }
+.page p { text-wrap: pretty; }
+.page h1, .page h2 { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+.hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
+.clouds { position: absolute; right: 12%; top: 8px; overflow: visible; }
+
+.header { position: relative; display: flex; align-items: center; gap: 28px; width: 100%; max-width: 1680px; margin: 0 auto; padding: 6px clamp(16px, 2.6vw, 38px); }
+.header p { color: #3b4467; }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
+.panels { display: none; }
+.main {
+  position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 52px);
+  width: 100%; max-width: 1680px; margin: 0 auto; padding: clamp(4px, 1.2svh, 28px) clamp(16px, 2.6vw, 38px) 8px;
+}
+.left { display: flex; flex-direction: column; gap: 14px; }
+.right { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; font-weight: 600; }
+.primary { min-width: 116px; padding: 0 24px 3px; background: var(--brand-blue); color: #fff; box-shadow: inset 0 -4px 0 var(--brand-blue-deep); }
+.primary:hover { background: #1c45c2; }
+.primary[aria-disabled="true"] { background: #5d6ea6; box-shadow: none; cursor: default; }
+.secondary { padding: 0 20px; border: 2px solid var(--brand-ink); background: #fff; }
+.secondary:hover { background: #fff6da; }
+
+/* Kartu soal */
+.task { display: flex; flex-direction: column; gap: 10px; padding: 14px 22px 13px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
+.question { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; }
+.question h1 { order: -1; font-size: 30px; }
+.prompt, .columns { grid-column: 1 / -1; }
+.position, .columns, .shortcut { color: var(--brand-muted); }
+.answer { --editor-height: clamp(108px, 18svh, 190px); position: relative; display: flex; flex-direction: column; gap: 10px; }
+.editorLabel { margin-bottom: -6px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.shortcut { margin-left: auto; font-size: 15px; }
+.hints ol { padding-left: 22px; line-height: 1.4; list-style: decimal; }
+.hints button { position: absolute; right: 0; top: 0; min-height: 26px; color: var(--brand-blue); font-size: 16px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Penilaian */
+.spoken { display: flex; align-items: flex-end; gap: 20px; }
+.speaker { flex: none; width: 119px; height: 120px; overflow: visible; }
+.verdict { --tone: #ffecea; position: relative; flex: 1; min-width: 0; padding: 12px 18px 15px; background: var(--tone); border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
+.verdict[data-tone="pass"] { --tone: #cdefd8; }
+.verdict[data-tone="note"] { --tone: #fff; }
+.verdict h2 { margin-bottom: 4px; font-size: 24px; }
+.verdict mark, .verdict code { padding: 1px 7px; border-radius: 7px; font-weight: 600; }
+.verdict mark { background: var(--brand-bad-soft); color: var(--brand-bad); }
+.verdict code { background: #fff; color: #0d6238; font-family: var(--brand-code); font-variant-ligatures: none; font-size: 0.94em; }
+.original { margin-top: 4px; font: 14px/1.4 var(--brand-code); color: var(--brand-muted); overflow-wrap: anywhere; }
+/* Ekornya menutup garis tepi balon, jadi mulai 2 px di dalamnya. */
+.tail { position: absolute; left: calc(100% - 2px); bottom: 20px; width: 22px; height: 28px; fill: var(--tone); overflow: visible; }
+.phoneVerdict { display: none; }
+.cat { align-self: center; width: clamp(210px, 38svh, 300px); margin: auto 0 clamp(0px, 3svh, 40px); }
+
+/* Data */
+.views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(100%, 380px); padding: 3px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-ink); }
+.views button { min-height: 44px; border-radius: 11px; font-size: 16px; font-weight: 600; }
+.views button:hover:not(:disabled, [aria-pressed="true"]) { background: #fff1c4; }
+.views button:disabled { color: #6b7083; }
+.views button[aria-pressed="true"], .tables button[aria-pressed="true"] { background: var(--brand-sun); }
+.tables { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.tables button { min-height: 44px; padding: 0 13px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-ink); font: 500 15px var(--brand-code); }
+.tables button:hover:not([aria-pressed="true"]) { background: #fff1c4; }
+.note { min-height: 26px; }
+.resultTable { position: relative; }
+.flag { position: absolute; left: 500px; top: 0; width: 150px; height: 270px; }
+.confetti { position: absolute; left: 480px; top: -24px; width: 214px; height: 316px; overflow: visible; pointer-events: none; }
+.confetti rect { transform-box: fill-box; animation: flutter 3s ease-in-out infinite; }
+
+@keyframes flutter { 50% { transform: translateY(14px); } }
+
+@media (max-width: 1260px) { .flag, .confetti { display: none; } }
+
+/* Laptop pendek, misalnya 1280 × 720. */
+@media (min-width: 901px) and (max-height: 645px) {
+  .main { padding-bottom: 6px; }
+  .left { gap: 10px; }
+  .right { gap: 8px; }
+  .task { gap: 7px; padding: 11px 20px 11px; }
+  .question { gap: 2px 16px; line-height: 1.4; }
+  .question h1 { font-size: 27px; }
+  .answer { --editor-height: 104px; gap: 8px; }
+  .hints ol { font-size: 16px; line-height: 1.35; }
+  .primary, .secondary { min-height: 44px; }
+  .verdict { padding: 7px 16px 9px; line-height: 1.35; }
+  .verdict h2 { margin-bottom: 2px; font-size: 22px; }
+  .speaker { width: 100px; height: 101px; }
+}
+
+@media (max-width: 900px) {
+  .page { background: var(--brand-sky); }
+  .hills { left: -440px; }
+  .clouds, .header p, .shortcut { display: none; }
+  .header { padding-block: 12px; }
+  .panels { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; background: var(--brand-sky); border-bottom: 2px solid var(--brand-ink); }
+  .panels button { min-height: 48px; border-bottom: 4px solid transparent; font-size: 16px; font-weight: 600; color: #4a4f63; }
+  .panels button[aria-pressed="true"] { border-color: var(--brand-blue); color: #1b3fb5; }
+  .main { display: block; padding: 14px 16px 30px; }
+  .page[data-panel="task"] .right, .page[data-panel="data"] .left { display: none; }
+  .left { min-height: calc(100svh - 170px); gap: 20px; }
+
+  .task { gap: 14px; padding: 18px; }
+  .question { display: flex; flex-direction: column; align-items: stretch; gap: 7px; }
+  .question h1 { order: 0; font-size: 34px; }
+  .prompt { font-size: 18px; }
+  .answer { --editor-height: 122px; gap: 14px; }
+  .editorLabel { margin-bottom: -8px; }
+  .hints { margin-top: -6px; }
+  .hints button { position: static; min-height: 44px; font-size: 17px; }
+  .cat { width: 290px; max-width: 100%; }
+  .speaker { width: 88px; height: 89px; }
+  .spoken { gap: 16px; }
+  .phoneVerdict { display: block; margin-bottom: 4px; }
+  /* Wadahnya selalu ada supaya pembaca layar mendengar isinya muncul. */
+  .phoneVerdict:empty { position: absolute; }
+  .views { width: 100%; }
+  .tables button { padding: 0 11px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page { animation: none !important; transition: none !important; }
+}

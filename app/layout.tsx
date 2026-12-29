@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./_ui/brand.css";
 
 export const metadata: Metadata = {
   title: "BarisSQL — belajar SQL lewat animasi",

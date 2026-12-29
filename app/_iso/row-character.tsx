@@ -16,11 +16,12 @@ type Props = {
   name?: string;
   price?: string;
   legs?: boolean;
+  mood?: "happy" | "sad" | "asleep";
   /** Kacamata hitam. "ready" berarti baru dipakai saat baris masuk kolam. */
   glasses?: "ready" | "on";
 };
 
-export function RowCharacter({ unit: u, length, color, name, price, legs = false, glasses }: Props) {
+export function RowCharacter({ unit: u, length, color, name, price, legs = false, mood = "happy", glasses }: Props) {
   const space = createSpace(u);
   const base = legs ? LEG_HEIGHT : 0;
   const top = base + ROW_HEIGHT;
@@ -41,7 +42,7 @@ export function RowCharacter({ unit: u, length, color, name, price, legs = false
         <Box space={space} at={[0, 0, base]} size={[ROW_WIDTH, length, ROW_HEIGHT]} colors={[color]} radius={u * 0.14} />
         <Shine unit={u} length={length} z={top} />
         <g transform={`${space.onFront([ROW_WIDTH, length, top])} scale(${u})`}>
-          <path d="M.66 .34q.2 .26 .4 0" fill="none" stroke={INK} strokeWidth={0.075} strokeLinecap="round" />
+          <path d={mood === "sad" ? "M.66 .5q.2 -.26 .4 0" : "M.66 .34q.2 .26 .4 0"} fill="none" stroke={INK} strokeWidth={0.075} strokeLinecap="round" />
           <ellipse cx={0.24} cy={0.36} rx={0.15} ry={0.09} fill="#FFFFFF" opacity={0.55} />
           <ellipse cx={1.48} cy={0.36} rx={0.15} ry={0.09} fill="#FFFFFF" opacity={0.55} />
         </g>
@@ -52,7 +53,10 @@ export function RowCharacter({ unit: u, length, color, name, price, legs = false
           </TopText>
         )}
         <g className={styles.eyes}>
-          {eyes.map((at) => <Eye key={at.join()} at={at} radius={u * 0.27} />)}
+          {eyes.map((at) => (mood === "asleep"
+            ? <ClosedEye key={at.join()} at={at} radius={u * 0.27} />
+            : <Eye key={at.join()} at={at} radius={u * 0.27} />
+          ))}
         </g>
         {glasses && <Glasses eyes={eyes} radius={u * 0.27} on={glasses === "on"} />}
       </g>
@@ -90,6 +94,10 @@ export const Eye = ({ at: [x, y], radius: r, look = 1 }: { at: [number, number];
     <circle cx={look * 0.24} cy={-0.53} r={0.52} fill={INK} />
     <circle cx={look * 0.24 + 0.17} cy={-0.78} r={0.17} fill="#FFFFFF" />
   </g>
+);
+
+const ClosedEye = ({ at: [x, y], radius: r }: { at: [number, number]; radius: number }) => (
+  <path d={`M${x - r * 0.8} ${y - r * 0.7}q${r * 0.8} ${r * 0.8} ${r * 1.6} 0`} fill="none" stroke={INK} strokeWidth={r * 0.36} strokeLinecap="round" />
 );
 
 function Glasses({ eyes, radius: r, on }: { eyes: [number, number][]; radius: number; on: boolean }) {

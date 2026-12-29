@@ -378,8 +378,7 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
   boleh membuat layarnya bisa digulir.
 
 - Di layar yang lebih pendek, misalnya 1280 × 720, jaraknya dirapatkan lagi.
-  Di layar tinggi, baris tabelnya dibuat lebih lega. Dua hal ini belum ada di
-  desain dan dikerjakan saat coding.
+  Di layar tinggi, baris tabelnya dibuat lebih lega.
 
 - Tulisan yang dibaca paling kecil 16 px. Label dan keterangan boleh lebih
   kecil.
