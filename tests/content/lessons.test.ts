@@ -1,12 +1,12 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { lessons } from "../../content/modules";
-import { defineLesson } from "../../content/schema";
+import { lessons, taughtLessons } from "../../content/modules";
+import { defineLesson, isTaught } from "../../content/schema";
 import { seeds } from "../../content/seeds";
 import { checkAnswer, type Difference } from "../../engine/grade";
 import { canStage } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
-const where = lessons.find((lesson) => lesson.id === "3.2")!;
+const where = taughtLessons.find((lesson) => lesson.id === "3.2")!;
 
 describe("defineLesson", () => {
   it.each([
@@ -35,7 +35,8 @@ describe.each(lessons)("pelajaran $id", (lesson) => {
   beforeAll(async () => { engine = await createTestEngine(data); });
   afterAll(async () => { await engine.close(); });
 
-  it("contoh di materi bisa digambar, dan tiap langkahnya dijelaskan", async () => {
+  it.runIf(isTaught(lesson))("contoh di materi bisa digambar, dan tiap langkahnya dijelaskan", async () => {
+    if (!isTaught(lesson)) return;
     const trace = await engine.trace(lesson.demo.sql);
 
     expect(canStage(trace)).toBe(true);
@@ -287,10 +288,99 @@ const conditions: Record<string, Answers> = {
     ],
     lucky: ["nama LIKE '%Kopi%' AND kategori != 'makanan' AND harga < 23000", "nama LIKE '%Kopi%' AND harga BETWEEN 15000 AND 20000", "id IN (1, 7)"],
   },
+  "Kota yang kosong": {
+    right: ["NOT kota IS NOT NULL", "kota IS NOT DISTINCT FROM NULL"],
+    wrong: [
+      ["kota = NULL", { missing: [0, 1], extra: [] }],
+      ["kota = 'NULL'", { missing: [0, 1], extra: [] }],
+      ["kota = ''", { missing: [0, 1], extra: [] }],
+    ],
+    lucky: ["nama IN ('Dimas', 'Fitri')", "id IN (4, 8)", "kota IS NULL AND id < 9"],
+  },
+  "Siap dikirim": {
+    right: ["NOT kota IS NULL", "kota != ''", "kota LIKE '%'"],
+    wrong: [["kota != NULL", { missing: [0, 1, 2, 3, 4, 5], extra: [] }]],
+    lucky: ["kota IN ('Sleman', 'Bantul', 'Yogyakarta')", "nama NOT IN ('Dimas', 'Fitri')", "id != 4 AND id != 8"],
+  },
+  "Dimas yang mana": {
+    right: ["kota IS NULL AND nama LIKE 'Dima%'"],
+    wrong: [
+      ["nama LIKE 'Dima%'", { missing: [], extra: [1, 2] }],
+      ["nama LIKE 'Dima%' OR kota IS NULL", { missing: [], extra: [1, 2, 3] }],
+    ],
+    lucky: ["nama = 'Dimas'", "nama LIKE 'Dima_' AND kota IS NULL", "nama LIKE '%s' AND kota IS NULL"],
+  },
+  "Bantul atau belum diisi": {
+    right: ["kota IS NULL OR kota IN ('Bantul')"],
+    wrong: [
+      ["kota IN ('Bantul', NULL)", { missing: [1, 3], extra: [] }],
+      ["kota = 'Bantul' AND kota IS NULL", { missing: [0, 1, 2, 3], extra: [] }],
+    ],
+    lucky: ["kota LIKE 'B%' OR id IN (4, 8)", "nama IN ('Citra', 'Dimas', 'Dimaz', 'Fitri')", "id IN (3, 4, 6, 8)"],
+  },
+  "Dua orang hilang": {
+    right: ["kota IS NULL OR NOT kota = 'Bantul'", "kota IS DISTINCT FROM 'Bantul'"],
+    wrong: [["kota != 'Bantul' OR kota = NULL", { missing: [2, 5], extra: [] }]],
+    lucky: ["kota IN ('Sleman', 'Yogyakarta') OR kota IS NULL", "nama NOT IN ('Citra', 'Dimaz')", "kota != 'Bantul' OR nama IN ('Dimas', 'Fitri')"],
+  },
+  "Di luar dua kota": {
+    right: ["(kota != 'Sleman' AND kota != 'Bantul') OR kota IS NULL"],
+    wrong: [
+      ["kota NOT IN ('Sleman', 'Bantul')", { missing: [0, 2], extra: [] }],
+      ["kota NOT IN ('Sleman', 'Bantul', NULL)", { missing: [0, 1, 2], extra: [] }],
+    ],
+    lucky: ["kota = 'Yogyakarta' OR kota IS NULL", "nama IN ('Dimas', 'Eka', 'Fitri')", "id IN (4, 5, 8)"],
+  },
+  "Promo sore": {
+    right: ["kategori IN ('kopi', 'non-kopi') AND harga >= 15000 AND harga <= 20000", "NOT kategori = 'makanan' AND harga BETWEEN 15000 AND 20000"],
+    wrong: [
+      ["harga BETWEEN 15000 AND 20000", { missing: [], extra: [3] }],
+      ["kategori != 'makanan' AND harga > 15000 AND harga < 20000", { missing: [0, 1], extra: [] }],
+    ],
+    lucky: ["harga BETWEEN 15000 AND 20000 AND nama != 'Roti Bakar'", "kategori != 'makanan' AND harga BETWEEN 15000 AND 21000", "kategori != 'makanan' AND harga >= 14000 AND harga <= 20000"],
+  },
+  "Pesanan sepi": {
+    right: ["tanggal >= '2026-12-01' AND tanggal <= '2026-12-05' AND total < 40000", "total < 40000 AND tanggal BETWEEN '2026-12-01' AND '2026-12-05'"],
+    wrong: [
+      ["tanggal BETWEEN '2026-12-01' AND '2026-12-05' AND total <= 40000", { missing: [], extra: [0] }],
+      ["total < 40000", { missing: [], extra: [2] }],
+    ],
+    lucky: ["tanggal <= '2026-12-05' AND total < 40000", "tanggal BETWEEN '2026-12-01' AND '2026-12-06' AND total < 40000", "tanggal BETWEEN '2026-12-01' AND '2026-12-05' AND total <= 30000", "id IN (3, 4)"],
+  },
+  "Merapikan data": {
+    right: ["kota IS NULL OR nama LIKE 'Dima%'"],
+    wrong: [["nama LIKE 'Dima%' AND kota IS NULL", { missing: [1, 2, 3], extra: [] }]],
+    lucky: ["nama LIKE '%Dima%' OR nama = 'Fitri'", "nama LIKE 'Dimas%' OR nama = 'Dimaz' OR kota IS NULL", "nama LIKE 'Di%' OR nama LIKE 'F%'", "id IN (4, 6, 7, 8)"],
+  },
+  "Dua kesalahan": {
+    right: ["nama NOT LIKE '%Susu%' AND kategori IN ('kopi', 'non-kopi') AND harga <= 18000", "NOT (nama LIKE '%Susu%' OR kategori = 'makanan' OR harga > 18000)"],
+    wrong: [
+      ["nama NOT LIKE '%Susu%' AND kategori != 'makanan' AND harga < 18000", { missing: [2], extra: [] }],
+      ["nama NOT LIKE '%susu%' AND kategori != 'makanan' AND harga <= 18000", { missing: [], extra: [3] }],
+    ],
+    lucky: ["nama NOT LIKE '%Susu' AND kategori != 'makanan' AND harga < 20000", "nama != 'Teh Susu' AND kategori != 'makanan' AND harga <= 18000", "nama NOT LIKE '%Susu%' AND kategori != 'makanan' AND harga <= 19000"],
+  },
+  "Undangan": {
+    right: ["(kota IS NULL OR kota != 'Sleman') AND NOT nama = 'Citra'", "kota IS DISTINCT FROM 'Sleman' AND nama != 'Citra'"],
+    wrong: [
+      ["kota != 'Sleman' OR kota IS NULL AND nama != 'Citra'", { missing: [], extra: [0] }],
+      ["kota != 'Sleman' AND nama != 'Citra'", { missing: [0, 3], extra: [] }],
+    ],
+    lucky: ["(kota != 'Sleman' OR kota IS NULL) AND id != 3", "(kota != 'Sleman' AND nama != 'Citra') OR kota IS NULL", "nama IN ('Dimas', 'Eka', 'Dimaz', 'Fitri')", "(kota IN ('Bantul', 'Yogyakarta') OR kota IS NULL) AND nama != 'Citra'"],
+  },
+  "Harga mulai besok": {
+    right: ["kategori != 'makanan' AND harga > 18000", "kategori IN ('kopi', 'non-kopi') AND harga + 2000 > 20000"],
+    wrong: [
+      ["kategori != 'makanan' AND harga > 20000", { missing: [0], extra: [] }],
+      ["harga + 2000 > 20000", { missing: [], extra: [2] }],
+      ["kategori != 'makanan' AND harga + 2000 >= 20000", { missing: [], extra: [3] }],
+    ],
+    lucky: ["kategori != 'makanan' AND harga >= 20000", "kategori != 'makanan' AND harga >= 19000", "harga + 2000 > 20000 AND nama != 'Croissant'"],
+  },
 };
 
 const answered = lessons.map((lesson) => ({
-  id: lesson.id, seed: seeds[lesson.seed],
+  id: lesson.id, seed: seeds[lesson.seed], taught: isTaught(lesson),
   exercises: lesson.exercises.map((exercise) => {
     const queried = queries[exercise.title];
     const { right, wrong, lucky } = queried ?? conditions[exercise.title]!;
@@ -299,9 +389,11 @@ const answered = lessons.map((lesson) => ({
   }),
 }));
 
-describe.each(answered)("jawaban untuk soal pelajaran $id", ({ seed: { data, hiddenData }, exercises }) => {
-  it("dua melengkapi, dua menulis, satu memperbaiki, satu tantangan", () => {
-    expect(exercises.map(({ exercise }) => exercise.kind)).toEqual(["complete", "complete", "write", "write", "fix", "challenge"]);
+describe.each(answered)("jawaban untuk soal pelajaran $id", ({ seed: { data, hiddenData }, taught, exercises }) => {
+  it("susunan jenis soalnya tetap", () => {
+    expect(exercises.map(({ exercise }) => exercise.kind)).toEqual(taught
+      ? ["complete", "complete", "write", "write", "fix", "challenge"]
+      : ["write", "write", "write", "fix", "write", "write"]);
   });
 
   describe.each(exercises)("$title", ({ exercise, right, wrong, lucky, sqlOf }) => {

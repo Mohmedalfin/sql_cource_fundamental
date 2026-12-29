@@ -209,7 +209,55 @@ test.describe("dengan gerak dikurangi", () => {
     await expect(play.getByRole("listitem").filter({ hasText: "Teh Melati" })).toContainText("bukan di akhir");
   });
 
-  for (const lesson of [1, 2, 3, 4, 5]) {
+  test("3.6, tanya kotanya: yang NULL tidak bisa menjawab, kecuali ditanya dengan IS NULL", async ({ page }) => {
+    await page.goto("/belajar/3/6");
+    const play = page.getByRole("region", { name: "Tanya kotanya, lihat siapa yang bisa menjawab" });
+    const joining = play.locator("[data-joins=true]");
+    const unknown = play.getByRole("listitem").filter({ hasText: "tidak diketahui" });
+    await expect(joining).toHaveText([/^Citra/, /^Eka/, /^Dimaz/]);
+    await expect(unknown).toHaveText([/^Dimas NULL/, /^Fitri NULL/]);
+    await play.getByRole("button", { name: "= 'Sleman'", exact: true }).click();
+    await expect(joining).toHaveCount(3);
+    await expect(unknown).toHaveCount(2);
+    await play.getByRole("button", { name: "= NULL", exact: true }).click();
+    await expect(joining).toHaveCount(0);
+    await expect(unknown).toHaveCount(8);
+    await play.getByRole("button", { name: "IS NULL", exact: true }).click();
+    await expect(joining).toHaveText([/^Dimas NULL/, /^Fitri NULL/]);
+    await expect(unknown).toHaveCount(0);
+    await expect(play.getByRole("status")).toContainText("WHERE kota IS NULL");
+  });
+
+  for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [1920, 1080], [390, 844]] as const) {
+    test(`3.7, halaman pembuka dan catatan kata di ${width} × ${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto("/belajar/3/7");
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Enam pertanyaan dari pemilik kedai");
+      const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight] as const);
+      expect(size[0]).toBe(width);
+      if (width > 900) expect(size[1]).toBe(height);
+      const table = await page.getByRole("table").innerText();
+      await page.getByRole("link", { name: "Kerjakan Soal 1" }).click();
+
+      const opener = page.getByRole("button", { name: "Catatan kata" });
+      const note = page.getByRole("dialog", { name: "Catatan kata" });
+      await opener.click();
+      await expect(note).toBeInViewport({ ratio: 1 });
+      expect(await note.getByRole("table").innerText()).toBe(table);
+      expect(await note.evaluate((item) => [item.scrollWidth - item.clientWidth, item.scrollHeight - item.clientHeight])).toEqual([0, 0]);
+      await page.keyboard.press("Escape");
+      await expect(note).toBeHidden();
+      await expect(opener).toBeFocused();
+      await opener.press("Enter");
+      await note.getByRole("button", { name: "Tutup" }).click();
+      await expect(note).toBeHidden();
+      await opener.click();
+      await page.mouse.click(5, height - 5);
+      await expect(note).toBeHidden();
+    });
+  }
+
+  for (const lesson of [1, 2, 3, 4, 5, 6]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`3.${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });

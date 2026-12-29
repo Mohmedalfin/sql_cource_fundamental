@@ -59,7 +59,8 @@ INSERT INTO pesanan (id, pelanggan_id, tanggal, total) VALUES
   (8, 4, '2026-12-02', 74500),
   (9, 6, '2026-12-20', 60000),
   (10, 8, '2027-01-03', 60500),
-  (11, 12, '2025-12-04', 16000);
+  (11, 12, '2025-12-04', 16000),
+  (12, 9, '2026-12-03', 39500);
 INSERT INTO item_pesanan (id, pesanan_id, menu_id, jumlah) VALUES
   (1, 1, 20, 1),
   (2, 1, 15, 1),

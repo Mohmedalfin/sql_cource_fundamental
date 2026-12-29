@@ -35,14 +35,14 @@ app/              halaman Next.js: landing page, belajar/, coba/, contoh/
   _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
     condition-text.ts  kalimat ujian satu baris di gerbang, satu bentuk untuk tiap jenis syarat
-    signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
+    signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
     progress.ts   kemajuan user di localStorage
     brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama
   _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
   _map/           peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
-  belajar/[modul]/ page.tsx: peta bab. [pelajaran]/page.tsx: Materi. [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
+  belajar/[modul]/ page.tsx: peta bab. [pelajaran]/page.tsx: Materi, atau opening.tsx untuk tantangan akhir (`defineChallenge`). [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
                   lesson-frame.module.css, "coba sendiri" di playground.tsx dan satu *-playground.tsx per jenis (`play` di schema.ts), satu database untuk semua soal di engine-provider.tsx
 engine/
   worker.ts       PGlite dan parser

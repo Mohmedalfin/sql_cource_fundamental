@@ -198,10 +198,14 @@ function wholeTest(tests: Test[], verdict: Verdict): Test | null {
   return { text: tests.map((test) => test.text).join(" AND "), verdict, reason: { kind: "and", parts: tests } };
 }
 
-/** Syarat yang nilainya tepat di angka batas, tempat orang paling sering keliru. */
+/**
+ * Syarat yang nilainya tepat di angka batas, tempat orang paling sering keliru.
+ * Baris yang lolos di dua batas sekaligus tidak menunjuk salah satunya, karena yang keliru tidak bisa dipastikan.
+ */
 export function limitTest(tests: Test[]): Test | undefined {
   const failed = decisive(tests);
-  return (failed?.verdict === "true" ? tests : failed ? [failed] : []).find(({ reason }) => reason && touchesLimit(reason));
+  const touching = (failed?.verdict === "true" ? tests : failed ? [failed] : []).filter(({ reason }) => reason && touchesLimit(reason));
+  return touching.length === 1 ? touching[0] : undefined;
 }
 
 export function touchesLimit(reason: Reason): boolean {

@@ -86,6 +86,13 @@ describe("explainCheck", () => {
 });
 
 describe("explainError", () => {
+  it("kolom yang judulnya baru dibuat di SELECT", () => {
+    const error = { code: "42703", message: 'column "harga_baru" does not exist' };
+    expect(explainError(error, "SELECT harga + 2000 AS harga_baru FROM menu WHERE harga_baru > 20000").detail)
+      .toBe("harga_baru baru dibuat di SELECT, dan WHERE bekerja sebelum itu. Tulis hitungannya langsung di WHERE.");
+    expect(explainError(error, "SELECT harga AS harga_baruan FROM menu WHERE harga_baru > 20000").detail).toContain("Kolom harga_baru tidak ada.");
+  });
+
   it.each([
     ["42703", 'column "nma" does not exist', "Kolom nma tidak ada. Periksa ejaan dan tabelnya di Data kedai."],
     ["42703", 'column "Teh%" does not exist', "Petik dua dipakai untuk nama kolom. Teks ditulis dengan petik satu: 'Teh%'."],

@@ -68,7 +68,11 @@ function tellCombined(name: string, { kind, parts }: Of<"and" | "or">, verdict: 
     ? passed ? "Semuanya cocok" : "Harus cocok semua"
     : passed ? "Cukup satu yang cocok" : `Tidak ada yang ${verdict === "unknown" ? "pasti " : ""}cocok`;
   if (parts.length === 2) {
-    return { facts: `${name}: ${ask(parts[0]!)} ${sentenceStart(ask(parts[1]!))}`, judgement };
+    // AND di dalam OR boleh tanpa kurung, jadi kurungnya tidak disebut.
+    const [first, second] = parts.map((part) => (kind === "or" && part.reason?.kind === "and"
+      ? `semua syarat yang disambung AND cocok? ${answers[part.verdict]}.`
+      : ask(part)));
+    return { facts: `${name}: ${first} ${sentenceStart(second!)}`, judgement };
   }
   const deciding = parts.find((part) => part.verdict === (kind === "and" ? verdict : "true"));
   if (deciding && passed === (kind === "or")) return { facts: `${name}: ${ask(deciding)}`, judgement };
@@ -135,10 +139,14 @@ export const sentenceStart = (text: string) => text.charAt(0).toUpperCase() + te
 export function misreadText(reason: Reason): string | null {
   if (reason.kind === "compare" && reason.operator === "=" && reason.right.startsWith("'")) {
     const text = unquoted(reason.right);
+    if (text.toUpperCase() === "NULL") return "'NULL' dengan petik adalah teks biasa. Yang belum diisi dicari dengan IS NULL, tanpa petik.";
     if (/^[%_]|[%_]$/.test(text)) return `Tanda = tidak mengenal pola. Syarat ini hanya cocok dengan ${reason.column} yang persis tertulis “${text}”.`;
   }
   if (reason.kind === "like" && !reason.negated && reason.pattern.startsWith("'") && !/[%_]/.test(reason.pattern) && !onlyCaseDiffers(reason)) {
     return `Polanya tidak memakai % atau _, jadi hanya cocok dengan ${reason.column} yang persis “${unquoted(reason.pattern)}”.`;
+  }
+  if (reason.kind === "in" && reason.negated && reason.items.includes("NULL")) {
+    return "Ada NULL di dalam NOT IN, jadi jawabannya tidak pernah pasti cocok. Tidak ada baris yang lolos dari syarat ini.";
   }
   if (reason.kind === "in" && !reason.negated && reason.items.length === 1 && /^'.*,.*'$/s.test(reason.items[0]!)) {
     return `Daftarnya hanya berisi satu teks, yaitu “${unquoted(reason.items[0]!)}”. Tiap nilai butuh petiknya sendiri.`;

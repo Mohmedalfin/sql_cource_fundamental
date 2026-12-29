@@ -64,12 +64,22 @@ export function SortingStage({ players, joining, options, nameOf, children }: Pr
   );
 }
 
-/** Jawaban satu baris untuk satu syarat. */
-export const Answer = ({ yes, children }: { yes: boolean; children: ReactNode }) => (
-  <span data-yes={yes}>
-    <svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label={yes ? "cocok:" : "tidak cocok:"}>
-      <path d={yes ? "m1.5 6.5 3 3 6-7" : "m2 2 8 8M10 2l-8 8"} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-    {children}
-  </span>
-);
+const marks = {
+  yes: { name: "cocok", path: "m1.5 6.5 3 3 6-7" },
+  no: { name: "tidak cocok", path: "m2 2 8 8M10 2l-8 8" },
+  unknown: { name: "tidak diketahui", path: "M3 3.6a3 2.7 0 1 1 4.6 2.1C6.400 6.500 6 6.900 6 7.800M6 11h.01" },
+};
+
+/** Jawaban satu baris untuk satu syarat. `null` berarti tidak diketahui. Tanpa isi, jawabannya sendiri yang ditulis. */
+export function Answer({ yes, children }: { yes: boolean | null; children?: ReactNode }) {
+  const kind = yes === null ? "unknown" : yes ? "yes" : "no";
+  const { name, path } = marks[kind];
+  return (
+    <span data-answer={kind}>
+      <svg width="12" height="12" viewBox="0 0 12 12" {...(children ? { role: "img", "aria-label": `${name}:` } : { "aria-hidden": true })}>
+        <path d={path} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {children ?? name}
+    </span>
+  );
+}

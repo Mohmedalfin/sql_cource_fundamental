@@ -16,7 +16,7 @@ dicoba di browser.
   jadi bertanda Segera.
 - [x] **5. Pelajaran 3.1 dan 3.3.** Coba sendiri: menyalakan kolom, dan menggabung dua syarat.
 - [x] **6. Pelajaran 3.4 dan 3.5.** Coba sendiri: menggeser batas harga, dan menyusun pola.
-- [ ] **7. Pelajaran 3.6 dan 3.7.** Coba sendiri: menguji NULL. Lalu tantangan akhir dan
+- [x] **7. Pelajaran 3.6 dan 3.7.** Coba sendiri: menguji NULL. Lalu tantangan akhir dan
   catatan kata yang bisa dibuka dari setiap soal.
 - [ ] **8. Pemeriksaan.** 390 px, laptop 1280 × 600 sampai 1920 × 1080, keyboard, build
   produksi, semua tes. Setelah itu dipasang online dan dicoba orang lain, `uji-coba.md`.
@@ -52,6 +52,9 @@ kolam. Dengan keyboard: Tab ke baris, lalu panah atas dan bawah. Kecepatan prose
 `trap`, dan `recap`. `play` adalah salah satu dari enam jenis: kolom, tanda, gabungan,
 rentang, pola, atau NULL. Hasil tiap contoh disimpan mesin seperti Trace contoh, jadi database
 tetap baru dimuat saat Jalankan ditekan.
+
+Tantangan akhir (3.7) memakai `defineChallenge`: tanpa Materi, hanya halaman pembuka dengan
+`clues`, yaitu catatan kata yang juga dibuka dari setiap soalnya.
 
 **Coba sendiri.** Siapa yang ikut dihitung fungsi murni di `app/_ui/`, dan tesnya
 mencocokkan semua pilihannya dengan PostgreSQL, seperti `signs.ts` sekarang.

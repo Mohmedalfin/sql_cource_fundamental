@@ -2,7 +2,7 @@
 import type { QueryResult } from "../engine/database";
 import type { Difference } from "../engine/grade";
 import type { Trace } from "../engine/trace/types";
-import type { Lesson } from "./schema";
+import type { Lesson, TaughtLesson } from "./schema";
 import { seeds, type SeedName } from "./seeds";
 import kedaiDemos from "./seeds/kedai-senja.demos.json";
 import kedaiExamples from "./seeds/kedai-senja.examples.json";
@@ -55,6 +55,6 @@ export function savedTables(seed: SeedName): (SavedTable & { note: string })[] {
 export const savedResults = (lesson: Lesson): QueryResult[] => saved[lesson.seed].results[lesson.id] ?? [];
 
 /** Trace contoh di Materi. */
-export const savedDemo = (lesson: Lesson): Trace => saved[lesson.seed].demos[lesson.id]!;
+export const savedDemo = (lesson: TaughtLesson): Trace => saved[lesson.seed].demos[lesson.id]!;
 
-export const savedExamples = (lesson: Lesson): SavedExamples => saved[lesson.seed].examples[lesson.id]!;
+export const savedExamples = (lesson: TaughtLesson): SavedExamples => saved[lesson.seed].examples[lesson.id]!;

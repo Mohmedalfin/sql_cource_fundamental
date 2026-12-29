@@ -3,7 +3,7 @@ import Link from "next/link";
 import { lessons } from "../../../../content/modules";
 import { lessonPath } from "../../../../content/paths";
 import { savedDemo, savedExamples, savedTables } from "../../../../content/saved";
-import type { Lesson } from "../../../../content/schema";
+import { isTaught, type TaughtLesson } from "../../../../content/schema";
 import type { QueryResult } from "../../../../engine/database";
 import type { Difference } from "../../../../engine/grade";
 import { RowCharacter } from "../../../_iso/row-character";
@@ -17,6 +17,8 @@ import { LessonHeader } from "./lesson-header";
 import { infoOf } from "./lesson-info";
 import { LessonSky } from "./lesson-sky";
 import styles from "./material.module.css";
+import { NullPlayground, type Asked } from "./null-playground";
+import { Opening } from "./opening";
 import { PatternPlayground, type Named } from "./pattern-playground";
 import { RangePlayground, type Priced } from "./range-playground";
 import { RecapList } from "./recap-list";
@@ -44,9 +46,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return { title: `${lesson.title} | BarisSQL`, description: lesson.goals.join(". ") };
 }
 
-/** Materi: satu gagasan dalam enam bagian, dari permintaan di kedai sampai catatan ringkas. */
+/** Materi: satu gagasan dalam enam bagian, dari permintaan di kedai sampai catatan ringkas. Tantangan akhir hanya punya halaman pembuka. */
 export default async function Page(props: Props) {
   const lesson = await lessonOf(props);
+  if (!isTaught(lesson)) return <Opening lesson={lesson} />;
   const { rules, trap } = savedExamples(lesson);
   const trace = savedDemo(lesson);
   const speaker = trace.steps[0]!.rowsOut.findIndex((row) => Object.values(row.cells).includes(lesson.aside.row));
@@ -82,7 +85,7 @@ export default async function Page(props: Props) {
 }
 
 /** Hasil contoh sebagai tokoh baris, dengan warna yang sama seperti di tabel asalnya. */
-function shownIn(lesson: Lesson) {
+function shownIn(lesson: TaughtLesson) {
   const tables = savedTables(lesson.seed);
   return (sql: string, result: QueryResult, wanted?: { right: QueryResult; difference: Difference }) => {
     const table = tables.find((item) => item.name === /FROM (\w+)/.exec(sql)?.[1])!;
@@ -96,10 +99,11 @@ function shownIn(lesson: Lesson) {
 }
 
 /** Bagian "coba sendiri", dengan baris yang warnanya sama seperti di tabelnya. */
-function Play({ lesson: { seed, play } }: { lesson: Lesson }) {
+function Play({ lesson: { seed, play } }: { lesson: TaughtLesson }) {
   const table = savedTables(seed).find((item) => item.name === play.table)!;
   const columns = table.columns.map((column) => column.name);
-  const cell = (row: number, name: string) => table.rows[row]![columns.indexOf(name)]!;
+  const rawCell = (row: number, name: string) => table.rows[row]![columns.indexOf(name)] ?? null;
+  const cell = (row: number, name: string) => rawCell(row, name)!;
   switch (play.kind) {
     case "signs": {
       const players = play.rows.map((name) => {
@@ -121,6 +125,10 @@ function Play({ lesson: { seed, play } }: { lesson: Lesson }) {
     case "pattern": {
       const players = table.rows.map((_, row): Named => ({ name: cell(row, "nama"), text: cell(row, play.column), color: row }));
       return <PatternPlayground play={play} players={players} />;
+    }
+    case "nulls": {
+      const players = table.rows.map((_, row): Asked => ({ name: cell(row, "nama"), cell: rawCell(row, play.column), color: row }));
+      return <NullPlayground play={play} players={players} />;
     }
   }
 }

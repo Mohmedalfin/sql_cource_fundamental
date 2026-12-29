@@ -99,13 +99,17 @@ export const loadingMessage: Message = {
   detail: "Ukurannya sekitar 6 MB dan cukup diunduh sekali. Query-mu langsung dijalankan setelah siap.",
 };
 
-export function explainError({ code, message }: QueryError): Message {
+export function explainError({ code, message }: QueryError, sql = ""): Message {
   if (engineTitles[code]) return { tone: "note", title: engineTitles[code], detail: message };
 
   const name = /"([^"]+)"/.exec(message)?.[1] ?? /column (\S+) does not exist/.exec(message)?.[1];
+  // Judul kolom yang dibuat di SELECT belum ada saat WHERE bekerja.
+  const madeLater = name && new RegExp(`\\bAS\\s+"?${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\w)`, "i").test(sql);
   const details: Record<string, string> = {
     // Nama kolom tidak memuat spasi atau tanda persen, jadi ini teks yang memakai petik dua.
-    "42703": name && /[^\p{L}\p{N}_.]/u.test(name)
+    "42703": madeLater
+      ? `${name} baru dibuat di SELECT, dan WHERE bekerja sebelum itu. Tulis hitungannya langsung di WHERE.`
+      : name && /[^\p{L}\p{N}_.]/u.test(name)
       ? `Petik dua dipakai untuk nama kolom. Teks ditulis dengan petik satu: '${name}'.`
       : `Kolom ${name} tidak ada. Periksa ejaan dan tabelnya di Data kedai.`,
     ...(/type boolean/.test(message) && { "22P02": `'${name}' belum menjadi syarat. Di kedua sisi AND dan OR, tulis juga kolom dan tandanya.` }),

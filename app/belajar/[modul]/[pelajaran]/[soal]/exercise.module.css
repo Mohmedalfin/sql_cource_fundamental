@@ -24,7 +24,8 @@
 .columns, .shortcut { color: var(--brand-muted); }
 /* --editor-height adalah tinggi terkecil editor. */
 .answer { --editor-height: 92px; position: relative; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; }
-.editorLabel { margin-bottom: -6px; font-weight: 600; }
+.editorLabel { display: flex; align-items: center; gap: 18px; margin-bottom: -6px; }
+.editorLabel p { font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .shortcut { margin-left: auto; font-size: 15px; }
 .hints ol { padding-left: 22px; line-height: 1.4; list-style: decimal; }

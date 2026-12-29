@@ -98,15 +98,39 @@ const pattern = z.strictObject({
   words: z.array(z.string().regex(/^\p{L}+$/u)).min(2).max(3),
 });
 
+/** Coba sendiri: satu kolom yang sebagian isinya NULL ditanya dengan =, !=, = NULL, dan IS NULL. */
+const nulls = z.strictObject({
+  kind: z.literal("nulls"),
+  heading: text,
+  intro: text,
+  table: text,
+  column: text,
+  /** Nilai yang dibandingkan, salah satu isi kolomnya. */
+  value: text,
+});
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
-const lesson = z.strictObject({
+/** Kata di pertanyaan sehari-hari, dan perintah yang biasanya cocok. */
+const clue = z.strictObject({ words: z.array(text).min(1), commands: z.array(text).min(1) });
+
+/** Yang ada di setiap pelajaran. */
+const shared = {
   id: z.string().regex(/^\d+\.\d+$/),
   title: text,
   minutes: z.int().min(1).max(20),
   seed: z.enum(Object.keys(seeds) as [SeedName, ...SeedName[]]),
   goals: z.array(text).min(1),
+  exercises: z.array(exercise).min(1),
+  /** Judul layar selesai: apa yang sekarang bisa dilakukan user. */
+  achievement: text,
+  /** Catatan untuk diingat, di layar selesai dan di Materi atau halaman pembuka. */
+  recap: z.array(text).min(1).max(4),
+};
+
+const lesson = z.strictObject({
+  ...shared,
   /** Materi: satu gagasan. Kata SQL di awal judulnya ditonjolkan. */
   heading: text,
   /** Kebutuhan di kedai yang membuat gagasannya diperlukan. */
@@ -126,29 +150,42 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
-  exercises: z.array(exercise).min(1),
-  /** Judul layar selesai: apa yang sekarang bisa dilakukan user. */
-  achievement: text,
-  /** Catatan untuk diingat, di akhir Materi dan di layar selesai. */
-  recap: z.array(text).min(1).max(4),
 });
 
-export type Lesson = z.infer<typeof lesson>;
+/** Tantangan akhir sebuah bab: tanpa Materi, hanya halaman pembuka dan catatan kata. */
+const challenge = z.strictObject({
+  ...shared,
+  heading: text,
+  request: text,
+  clues: z.array(clue).min(1).max(9),
+});
+
+/** Pelajaran dengan Materi. */
+export type TaughtLesson = z.infer<typeof lesson>;
+export type Challenge = z.infer<typeof challenge>;
+export type Lesson = TaughtLesson | Challenge;
+export type Clue = z.infer<typeof clue>;
 export type Rule = z.infer<typeof rule>;
 export type SignPlay = z.infer<typeof signs>;
 export type ColumnPlay = z.infer<typeof columns>;
 export type CombinePlay = z.infer<typeof combine>;
 export type RangePlay = z.infer<typeof range>;
 export type PatternPlay = z.infer<typeof pattern>;
+export type NullPlay = z.infer<typeof nulls>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 
-export function defineLesson(input: z.input<typeof lesson>): Lesson {
-  const result = lesson.safeParse(input);
+export const isTaught = (item: Lesson): item is TaughtLesson => "demo" in item;
+
+export const defineLesson = (input: z.input<typeof lesson>): TaughtLesson => read(lesson, input);
+export const defineChallenge = (input: z.input<typeof challenge>): Challenge => read(challenge, input);
+
+function read<Format extends z.ZodType>(format: Format, input: { id: string }): z.output<Format> {
+  const result = format.safeParse(input);
   if (!result.success) throw new Error(`Pelajaran ${input.id}:\n${z.prettifyError(result.error)}`);
   return result.data;
 }

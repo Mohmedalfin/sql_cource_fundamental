@@ -2,7 +2,7 @@
 
 /** Bagian atas Materi: permintaannya, query contoh dengan urutan kerjanya, dan tabel yang bergerak. */
 import { useCallback, useEffect, useRef } from "react";
-import type { Lesson } from "../../../../content/schema";
+import type { TaughtLesson } from "../../../../content/schema";
 import type { Trace } from "../../../../engine/trace/types";
 import { askAbout, momentsOf, settled, stageAt, type Moment, type Pace } from "../../../../stage/process";
 import { LivingStage } from "../../../_ui/living-stage";
@@ -20,7 +20,7 @@ type Props = {
   heading: string;
   request: string;
   trace: Trace;
-  steps: Lesson["demo"]["steps"];
+  steps: TaughtLesson["demo"]["steps"];
 };
 
 export function Explainer({ heading, request, trace, steps }: Props) {

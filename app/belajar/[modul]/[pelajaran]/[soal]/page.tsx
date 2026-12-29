@@ -34,6 +34,7 @@ export default async function Page(props: Props) {
       key={number}
       lesson={infoOf(lesson)}
       exercise={exercise}
+      clues={"clues" in lesson ? lesson.clues : undefined}
       number={number}
       expected={savedResults(lesson)[number - 1]!}
       tables={savedTables(lesson.seed)}

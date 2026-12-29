@@ -8,13 +8,13 @@ import { solvedOf, useLessonProgress } from "../../../_ui/progress";
 import styles from "./lesson-frame.module.css";
 import type { LessonInfo } from "./lesson-info";
 
-/** `current` 0 adalah Materi. Di ponsel nomornya tidak muat, jadi langkahnya dibuka lewat satu tombol. */
-export function LessonHeader({ lesson: { id, title, chapter, exercises }, current }: { lesson: LessonInfo; current: LessonStep }) {
+/** `current` 0 adalah Materi atau halaman pembuka. Di ponsel nomornya tidak muat, jadi langkahnya dibuka lewat satu tombol. */
+export function LessonHeader({ lesson: { id, title, chapter, opening, exercises }, current }: { lesson: LessonInfo; current: LessonStep }) {
   const solved = solvedOf(useLessonProgress(id));
   const finished = exercises.every((_, index) => solved.includes(index + 1));
   const marker = (step: LessonStep) => (step === current ? "page" : undefined);
   const { open, setOpen, menu } = useMenu();
-  const here = current === "selesai" ? "Ringkasan" : current === 0 ? "Materi" : `Soal ${current} dari ${exercises.length}`;
+  const here = current === "selesai" ? "Ringkasan" : current === 0 ? opening : `Soal ${current} dari ${exercises.length}`;
   return (
     <header className={styles.header}>
       <Logo className={styles.logo} />
@@ -28,7 +28,7 @@ export function LessonHeader({ lesson: { id, title, chapter, exercises }, curren
         </button>
         <div id="langkah-pelajaran" className={styles.links} data-open={open || undefined}>
           <Link href={chapter.href} className={styles.up}>Peta {chapter.title}</Link>
-          <Link href={lessonPath(id)} aria-current={marker(0)}>Materi</Link>
+          <Link href={lessonPath(id)} aria-current={marker(0)}>{opening}</Link>
           {exercises.map((name, index) => {
             const number = index + 1;
             const done = solved.includes(number);

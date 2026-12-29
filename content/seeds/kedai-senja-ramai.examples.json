@@ -943,5 +943,123 @@
     "order": "same"
    }
   }
+ },
+ "3.6": {
+  "rules": [
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Dimas"
+     ],
+     [
+      "Fitri"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Ayu",
+      "Sleman"
+     ],
+     [
+      "Bima",
+      "Sleman"
+     ],
+     [
+      "Citra",
+      "Bantul"
+     ],
+     [
+      "Eka",
+      "Yogyakarta"
+     ],
+     [
+      "Dimaz",
+      "Bantul"
+     ],
+     [
+      "Dimas Aji",
+      "Sleman"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Citra",
+      "Bantul"
+     ],
+     [
+      "Dimas",
+      null
+     ],
+     [
+      "Eka",
+      "Yogyakarta"
+     ],
+     [
+      "Dimaz",
+      "Bantul"
+     ],
+     [
+      "Fitri",
+      null
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": []
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": []
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Dimas",
+      null
+     ],
+     [
+      "Fitri",
+      null
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     1
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
  }
 }

@@ -1,6 +1,6 @@
 /** Data yang tampil sebelum database dimuat. Perbarui berkasnya dengan: npm test -- -u */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { lessons } from "../../content/modules";
+import { lessons, taughtLessons } from "../../content/modules";
 import { savedDemo, savedExamples, savedResults, savedTables } from "../../content/saved";
 import { seeds, type SeedName } from "../../content/seeds";
 import { checkAnswer } from "../../engine/grade";
@@ -32,14 +32,14 @@ describe.each(Object.keys(seeds) as SeedName[])("data awal %s", (name) => {
 
   it("Trace contoh di Materi sama dengan keluaran mesin", async () => {
     const demos: Record<string, unknown> = {};
-    for (const lesson of lessons.filter((item) => item.seed === name)) demos[lesson.id] = await engine.trace(lesson.demo.sql);
+    for (const lesson of taughtLessons.filter((item) => item.seed === name)) demos[lesson.id] = await engine.trace(lesson.demo.sql);
 
     await expect(toFile(demos)).toMatchFileSnapshot(`../../content/seeds/${name}.demos.json`);
   });
 
   it("contoh aturan dan query yang kelihatannya benar sama dengan hasil database", async () => {
     const examples: Record<string, unknown> = {};
-    for (const { id, rules, trap } of lessons.filter((item) => item.seed === name)) {
+    for (const { id, rules, trap } of taughtLessons.filter((item) => item.seed === name)) {
       const { verdict } = await checkAnswer(trap.wrong, { solution: trap.right, ordered: false, hiddenData: "SELECT 1" }, engine);
       examples[id] = {
         rules: await Promise.all(rules.map(({ sql }) => engine.db.query(sql))),
@@ -63,7 +63,7 @@ it("setiap soal punya hasil tersimpan dan tabel yang dibuka ada", () => {
 });
 
 it("baris yang disebut di Materi ada di tabelnya", () => {
-  for (const lesson of lessons) {
+  for (const lesson of taughtLessons) {
     const { seed, play, aside } = lesson;
     const table = savedTables(seed).find((item) => item.name === play.table)!;
     const columns = table.columns.map((column) => column.name);
@@ -72,6 +72,7 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     expect(columns).toEqual(expect.arrayContaining(["nama", ...used]));
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
     if (play.kind === "range") for (const value of cellsOf(play.column).map(Number)) expect(value >= play.min && value <= play.max).toBe(true);
+    if (play.kind === "nulls") expect(cellsOf(play.column)).toEqual(expect.arrayContaining([null, play.value]));
     if (play.kind === "combine" || play.kind === "pattern") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     const trace = savedDemo(lesson);
     const dropped = new Set(trace.steps.flatMap((step) => step.dropped.map((item) => item.key)));
@@ -81,7 +82,7 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
   }
 });
 
-const examplesOf = (id: string) => savedExamples(lessons.find((lesson) => lesson.id === id)!);
+const examplesOf = (id: string) => savedExamples(taughtLessons.find((lesson) => lesson.id === id)!);
 
 it("isi contoh di Materi 3.1 sama dengan dokumennya", () => {
   const { rules, trap } = examplesOf("3.1");
@@ -126,6 +127,15 @@ it("isi contoh di Materi 3.5 sama dengan dokumennya", () => {
   ]);
   expect(trap.wrong.rows).toEqual([]);
   expect(trap.right.rows.map((row) => row[0])).toEqual(coffee);
+});
+
+it("isi contoh di Materi 3.6 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("3.6");
+  expect(rules.map((result) => result.rows.map((row) => row[0]))).toEqual([
+    ["Dimas", "Fitri"], ["Ayu", "Bima", "Citra", "Eka", "Dimaz", "Dimas Aji"], ["Citra", "Dimas", "Eka", "Dimaz", "Fitri"], [],
+  ]);
+  expect(trap.wrong.rows).toEqual([]);
+  expect(trap.right.rows.map((row) => row[0])).toEqual(["Dimas", "Fitri"]);
 });
 
 it("isi contoh di Materi 3.2 sama dengan dokumennya", () => {

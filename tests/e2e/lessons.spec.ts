@@ -1,4 +1,4 @@
-/** Soal di pelajaran 3.1 dan 3.3: kesalahan yang dipancing, lalu keenam jawabannya sampai layar selesai. */
+/** Soal di semua pelajaran selain 3.2 (progress.spec.ts): kesalahan yang dipancing, lalu keenam jawabannya sampai layar selesai. */
 import { expect, test, type Page } from "@playwright/test";
 import { lessons } from "../../content/modules";
 
@@ -6,6 +6,7 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });
 const menu = (where: string) => `SELECT nama, harga\nFROM menu\nWHERE ${where}`;
+const people = (where: string) => `SELECT nama, kota\nFROM pelanggan\nWHERE ${where}`;
 
 /** Jawaban salah per soal, dan yang dibaca user. */
 const mistakes: Record<string, [sql: string, says: string][]> = {
@@ -28,6 +29,14 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Pencinta teh": [[menu("nama LIKE 'Teh'"), "2 baris hilang: Teh Melati, Teh Susu."], [menu("nama LIKE '%Teh%'"), "Kebetulan cocok"]],
   "Dimas atau Dimaz": [["SELECT nama, kota FROM pelanggan WHERE nama LIKE 'Dima%'", "1 baris tidak diminta: Dimas Aji."]],
   "Minuman bernama Kopi": [[menu("nama LIKE '%Kopi%' AND harga <= 20000"), "1 baris tidak diminta: Donat Kopi."]],
+  "Kota yang kosong": [[people("kota = NULL"), "2 baris hilang: Dimas, Fitri."]],
+  "Dimas yang mana": [[people("nama LIKE 'Dima%' OR kota IS NULL"), "3 baris tidak diminta: Dimaz, Dimas Aji, Fitri."]],
+  "Bantul atau belum diisi": [[people("kota IN ('Bantul', NULL)"), "2 baris hilang: Dimas, Fitri."]],
+  "Di luar dua kota": [[people("kota NOT IN ('Sleman', 'Bantul', NULL)"), "3 baris hilang: Dimas, Eka, Fitri."]],
+  "Promo sore": [[menu("harga BETWEEN 15000 AND 20000"), "1 baris tidak diminta: Roti Bakar."]],
+  "Dua kesalahan": [[menu("nama NOT LIKE '%susu%' AND kategori != 'makanan' AND harga <= 18000"), "1 baris tidak diminta: Teh Susu."]],
+  "Undangan": [[people("kota != 'Sleman' OR kota IS NULL AND nama != 'Citra'"), "1 baris tidak diminta: Citra."]],
+  "Harga mulai besok": [["SELECT nama, harga, harga + 2000 AS harga_baru FROM menu WHERE harga_baru > 20000", "harga_baru baru dibuat di SELECT"]],
 };
 
 for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.id !== "3.2")) {

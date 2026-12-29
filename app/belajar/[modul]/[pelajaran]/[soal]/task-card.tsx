@@ -1,12 +1,15 @@
 /** Soal, editor, tombol, dan petunjuk dalam satu kartu. */
 import { useState } from "react";
-import type { Exercise } from "../../../../../content/schema";
+import type { Clue, Exercise } from "../../../../../content/schema";
 import { SqlEditor } from "../../../../_ui/sql-editor";
 import frame from "../lesson-frame.module.css";
+import { ClueNote } from "./clue-note";
 import styles from "./exercise.module.css";
 
 type Props = {
   exercise: Exercise;
+  /** Catatan kata, hanya di tantangan akhir. */
+  clues?: Clue[];
   columns: string[];
   sql: string;
   busy: "loading" | "running" | null;
@@ -24,7 +27,7 @@ const kinds: Record<Exercise["kind"], string> = { complete: "Lengkapi", write: "
 
 const list = new Intl.ListFormat("id");
 
-export function TaskCard({ exercise, columns, sql, busy, solved, lit, onPick, onChange, onRun, onReset, onFocus }: Props) {
+export function TaskCard({ exercise, clues, columns, sql, busy, solved, lit, onPick, onChange, onRun, onReset, onFocus }: Props) {
   return (
     <div className={styles.task}>
       <div className={styles.question}>
@@ -34,7 +37,10 @@ export function TaskCard({ exercise, columns, sql, busy, solved, lit, onPick, on
         <p className={styles.columns}>Tampilkan kolom {list.format(columns)}.</p>
       </div>
       <div className={styles.answer}>
-        <p className={styles.editorLabel} aria-hidden="true">Query-mu</p>
+        <div className={styles.editorLabel}>
+          <p aria-hidden="true">Query-mu</p>
+          {clues && <ClueNote clues={clues} />}
+        </div>
         <SqlEditor value={sql} onChange={onChange} onRun={onRun} onFocus={onFocus} lit={lit} onPick={onPick} />
         <div className={styles.actions}>
           <button type="button" onClick={onRun} aria-disabled={busy !== null} className={frame.primary}>

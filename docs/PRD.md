@@ -391,6 +391,10 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 - **Penutup:** catatan ringkas, satu tokoh yang terbuang bilang bahwa ia masih
   ada di tabelnya, dan tombol ke Soal 1.
 
+Tantangan akhir tidak punya Materi. Halaman pembukanya berisi permintaan, tiga
+hal yang perlu diingat, dan catatan kata: “ke atas” biasanya `>=`, dan
+seterusnya. Catatan itu bisa dibuka lagi dari setiap soalnya.
+
 Di ponsel, nomor soal di kepala halaman menjadi satu tombol, misalnya “Soal 2
 dari 6”, yang membuka daftar langkahnya.
 

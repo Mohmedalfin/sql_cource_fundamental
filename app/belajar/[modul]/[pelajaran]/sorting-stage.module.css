@@ -21,7 +21,8 @@
 .name { overflow: hidden; padding-right: 44px; font-size: 15px; font-weight: 600; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
 .answers { display: flex; gap: 6px; }
 .answers span { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 7px; background: rgb(255 255 255 / 0.5); font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
-.answers span[data-yes="true"] { background: #fff; color: #0d6238; font-weight: 600; }
+.answers span[data-answer="yes"] { background: #fff; color: #0d6238; font-weight: 600; }
+.answers span[data-answer="unknown"] { background: var(--brand-ink); color: #fff; }
 
 @media (max-width: 900px) {
   .stage { --above: var(--narrow-above); --lines: var(--narrow-lines); --per-line: 2; padding: 0 8px; }

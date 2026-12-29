@@ -11,14 +11,14 @@ const remember = (page: Page, exercises: Record<number, { sql?: string; solved?:
   page.addInitScript((saved) => localStorage.setItem("barissql:kemajuan", JSON.stringify({ "3.2": saved })), exercises);
 const solved = (...numbers: number[]) => Object.fromEntries(numbers.map((number) => [number, { solved: true as const }]));
 
-test("tujuh pelajaran, yang belum jadi bertanda Segera", async ({ page }) => {
+test("ketujuh pelajarannya terbuka", async ({ page }) => {
   await page.goto(url);
   await expect(page.getByRole("listitem").getByRole("heading")).toHaveText([
     "1. SELECT dan FROM", "2. WHERE dan pembanding", "3. AND, OR, dan NOT", "4. BETWEEN dan IN", "5. LIKE", "6. NULL", "7. Tantangan akhir",
   ]);
-  await expect(page.getByText("Segera")).toHaveCount(2);
+  await expect(page.getByText("Segera")).toHaveCount(0);
   await expect(page.getByText("0 dari 7 pelajaran selesai")).toBeVisible();
-  await expect(links(page)).toHaveCount(5);
+  await expect(links(page)).toHaveCount(7);
   await expect(page.getByText("Mulai dari sini")).toHaveCount(1);
   await expect(lesson(page, "SELECT dan FROM")).toContainText("Mulai dari sini");
   await lesson(page, "SELECT dan FROM").click();
@@ -60,7 +60,7 @@ for (const [width, height] of [[1000, 700], [1280, 600], [1366, 650], [1536, 730
     await page.setViewportSize({ width, height });
     await page.goto(url);
     expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([width, height]);
-    for (const tag of await page.getByText("Segera").all()) await expect(tag).toBeInViewport({ ratio: 1 });
+    for (const link of await links(page).all()) await expect(link).toBeInViewport({ ratio: 1 });
   });
 }
 

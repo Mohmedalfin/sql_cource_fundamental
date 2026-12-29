@@ -4121,5 +4121,671 @@
    ]
   },
   "coverage": "full"
+ },
+ "3.6": {
+  "sql": "SELECT nama, kota\nFROM pelanggan\nWHERE kota != 'Sleman'",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     18,
+     32
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "7",
+       "pelanggan.nama": "Dimas Aji",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "7",
+       "pelanggan.nama": "Dimas Aji",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 8,
+     "rowsOut": 8
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     33,
+     55
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "7",
+       "pelanggan.nama": "Dimas Aji",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "pelanggan:(0,1)",
+      "reason": "false"
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "reason": "unknown"
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "reason": "false"
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "reason": "unknown"
+     }
+    ],
+    "tests": {
+     "pelanggan:(0,1)": [
+      {
+       "text": "'Sleman' != 'Sleman'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Sleman'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,2)": [
+      {
+       "text": "'Sleman' != 'Sleman'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Sleman'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,3)": [
+      {
+       "text": "'Bantul' != 'Sleman'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Bantul'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,4)": [
+      {
+       "text": "NULL != 'Sleman'",
+       "verdict": "unknown",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "NULL",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,5)": [
+      {
+       "text": "'Yogyakarta' != 'Sleman'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Yogyakarta'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,6)": [
+      {
+       "text": "'Bantul' != 'Sleman'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Bantul'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,7)": [
+      {
+       "text": "'Sleman' != 'Sleman'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Sleman'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,8)": [
+      {
+       "text": "NULL != 'Sleman'",
+       "verdict": "unknown",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "NULL",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 8,
+     "rowsOut": 3
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     17
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "nama": "Citra",
+       "kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "nama": "Eka",
+       "kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "nama": "Dimaz",
+       "kota": "Bantul"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 3,
+     "rowsOut": 3
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "kota"
+   ],
+   "rows": [
+    [
+     "Citra",
+     "Bantul"
+    ],
+    [
+     "Eka",
+     "Yogyakarta"
+    ],
+    [
+     "Dimaz",
+     "Bantul"
+    ]
+   ]
+  },
+  "coverage": "full"
  }
 }

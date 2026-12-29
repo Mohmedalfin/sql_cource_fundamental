@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { lessonPath } from "../../../../../content/paths";
 import type { SavedTable } from "../../../../../content/saved";
-import type { Exercise } from "../../../../../content/schema";
+import type { Clue, Exercise } from "../../../../../content/schema";
 import type { CheckResult } from "../../../../../engine/client";
 import type { QueryResult } from "../../../../../engine/database";
 import { askAbout, canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
@@ -26,6 +26,7 @@ type Props = {
   lesson: LessonInfo;
   number: number;
   exercise: Exercise;
+  clues?: Clue[];
   /** Hasil yang diminta, dari berkas tersimpan. */
   expected: QueryResult;
   tables: (SavedTable & { note: string })[];
@@ -37,7 +38,7 @@ type Panel = keyof typeof panels;
 
 const start: Moment & { hold: number } = { step: 0, tested: 0, hold: 0 };
 
-export function Workbench({ lesson, number, exercise, expected, tables, hiddenData }: Props) {
+export function Workbench({ lesson, number, exercise, clues, expected, tables, hiddenData }: Props) {
   const engine = useEngine();
   const verdict = useRef<HTMLDivElement>(null);
   const saved = useLessonProgress(lesson.id);
@@ -142,7 +143,7 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
 
   const message = slow ? loadingMessage : attempt && told && (attempt.result.ok
     ? explainCheck(attempt.result.check, attempt.sql, exercise)
-    : explainError(attempt.result.error));
+    : explainError(attempt.result.error, attempt.sql));
 
   // Di ponsel, penilaiannya memberi tempat ke panggung selama user melihat langkah lain.
   const ended = check?.trace != null && (!staged || view !== "yours" || moment.step === staged.steps.length - 1);
@@ -164,6 +165,7 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
         <section aria-label="Soal dan query" className={styles.left}>
           <TaskCard
             exercise={exercise}
+            clues={clues}
             columns={expected.columns}
             sql={sql}
             busy={busy}

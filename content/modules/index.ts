@@ -1,9 +1,14 @@
 /** Semua pelajaran, berurutan. */
-import type { Lesson } from "../schema";
+import { isTaught, type Lesson } from "../schema";
 import select from "./03-select/01-select";
 import where from "./03-select/02-where";
 import combined from "./03-select/03-and-or-not";
 import ranges from "./03-select/04-between-in";
 import patterns from "./03-select/05-like";
+import nulls from "./03-select/06-null";
+import challenge from "./03-select/07-challenge";
 
-export const lessons: Lesson[] = [select, where, combined, ranges, patterns];
+export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge];
+
+/** Yang punya Materi. */
+export const taughtLessons = lessons.filter(isTaught);
