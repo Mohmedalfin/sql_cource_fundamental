@@ -513,11 +513,12 @@ dibuat lebih dulu dan tetap dipakai. Tampilannya masih bisa berubah.
 - [x] **2. Alur user.** Dari pertama membuka web sampai selesai satu
   pelajaran. Hasilnya lima layar di bagian Layar.
 
-- [ ] **3. Isi belajar.** Garis besar enam pelajaran, lalu satu pelajaran
+- [x] **3. Isi belajar.** Garis besar enam pelajaran, lalu satu pelajaran
   ditulis lengkap. Garis besarnya di `docs/plans/isi-belajar.md`.
 
-- [ ] **4. Desain UI.** Tiga arah gaya untuk layar yang sama, dipilih satu,
-  lalu layar belajar, lalu landing page.
+- [ ] **4. Desain UI.** Arahnya sudah dipilih: layar belajar tenang dan
+  terang, gambar kedai di landing page, peta belajar, dan layar selesai.
+  Berikutnya layar belajar, lalu landing page.
 
 - [ ] **5. Coding.** Satu pelajaran utuh dicoba orang lain, baru lima
   sisanya. Semua bisa dipakai dengan keyboard dan di layar ponsel 390 px,
