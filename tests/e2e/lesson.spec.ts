@@ -180,6 +180,20 @@ for (const [width, height] of [[1024, 700], [1280, 600], [1366, 650], [1920, 950
   });
 }
 
+for (const [width, height] of [[1280, 540], [1366, 480], [1093, 500]] as const) {
+  test(`perayaannya tetap ada di jendela pendek: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    await answer(page, `${base}harga >= 15000`);
+    await expect(verdict(page)).toContainText("Benar");
+    const flag = page.locator("[class*=flag]");
+    await flag.scrollIntoViewIfNeeded();
+    await expect(flag).toBeInViewport({ ratio: 1 });
+    expect((await flag.boundingBox())!.height).toBeGreaterThan(70);
+    await expect(page.locator("[class*=guest]")).toHaveCount(5);
+  });
+}
+
 test("hasil yang barisnya banyak digulir di dalam panelnya", async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 650 });
   await page.goto(url);
