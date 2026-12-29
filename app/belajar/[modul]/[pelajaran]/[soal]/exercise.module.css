@@ -1,20 +1,6 @@
-/* Layar soal. Di laptop kerangkanya setinggi layar dan tidak bergeser: editor mengisi sisa
+/* Layar soal, di dalam lesson-frame.module.css. Di laptop kerangkanya setinggi layar dan tidak bergeser: editor mengisi sisa
    kartu soal, lalu query dan tabel yang panjang digulir di dalam tempatnya sendiri.
    Ponsel (900 px ke bawah) bebas digulir. */
-.page {
-  position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden;
-  background: var(--brand-sky); color: var(--brand-ink);
-  font: 17px/1.5 var(--brand-body); font-variant-numeric: tabular-nums;
-}
-.page :focus-visible { outline: 3px solid #ffb81c; outline-offset: 3px; }
-.page p { text-wrap: pretty; }
-.page h1, .page h2 { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
-.hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
-.clouds { position: absolute; right: 12%; top: 8px; overflow: visible; }
-
-.header { position: relative; display: flex; align-items: center; gap: 28px; width: 100%; max-width: 1680px; margin: 0 auto; padding: 6px clamp(16px, 2.6vw, 38px); }
-.header p { color: #3b4467; }
-.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
 .panels { display: none; }
 .main {
   /* Tempat kucing atau penilaian. Makin lega di layar yang lebih tinggi. */
@@ -25,13 +11,6 @@
 .left { display: flex; flex-direction: column; gap: 14px; }
 /* Tinggi panel data mengikuti panel kiri, bukan banyaknya baris. */
 .right { contain: size; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-
-.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; font-weight: 600; }
-.primary { min-width: 116px; padding: 0 24px 3px; background: var(--brand-blue); color: #fff; box-shadow: inset 0 -4px 0 var(--brand-blue-deep); }
-.primary:hover { background: #1c45c2; }
-.primary[aria-disabled="true"] { background: #5d6ea6; box-shadow: none; cursor: default; }
-.secondary { padding: 0 20px; border: 2px solid var(--brand-ink); background: #fff; }
-.secondary:hover { background: #fff6da; }
 
 /* Kartu soal */
 .task { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 22px 13px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
@@ -49,19 +28,11 @@
 
 /* Penilaian */
 .spot { flex: none; display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--spot); }
-.spoken { display: flex; align-items: flex-end; gap: 20px; }
-.speaker { flex: none; width: 119px; height: 120px; overflow: visible; }
-.verdict { --tone: #ffecea; position: relative; flex: 1; min-width: 0; padding: 12px 18px 15px; background: var(--tone); border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
-.verdict[data-tone="pass"] { --tone: #cdefd8; }
-.verdict[data-tone="note"] { --tone: #fff; }
-.verdict[data-tone="pass"] code { --sign: #0d6238; }
 .verdictHead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 4px; }
-.verdict h2 { font-size: 24px; }
+.verdictHead h2 { font-size: 24px; }
 .cause { min-height: 44px; padding: 0 16px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 13px; font-weight: 600; }
 .cause:hover { background: #fff1c4; }
 .original { margin-top: 4px; font: 14px/1.4 var(--brand-code); color: var(--brand-muted); overflow-wrap: anywhere; }
-/* Ekornya menutup garis tepi balon, jadi mulai 2 px di dalamnya. */
-.tail { position: absolute; left: calc(100% - 2px); bottom: 20px; width: 22px; height: 28px; fill: var(--tone); overflow: visible; }
 .phoneVerdict { display: none; }
 .cat { align-self: center; height: min(var(--spot), 190px); }
 
@@ -90,12 +61,6 @@
 @keyframes fall { from { translate: 0 -60svh; opacity: 0; } 30% { opacity: 1; } }
 @keyframes flutter { 50% { transform: translateY(14px); } }
 
-/* Di jendela yang lebih pendek dari ini, halamannya digulir supaya isinya tidak berdesakan. */
-@media (min-width: 901px) { .page { min-height: max(100svh, 570px); } }
-
-/* Di sini puncak gunung hanya mengintip dari balik kartu, jadi disembunyikan. */
-@media (min-width: 901px) and (max-height: 800px) { .peak { display: none; } }
-
 /* Laptop pendek, misalnya 1280 × 720. */
 @media (min-width: 901px) and (max-height: 645px) {
   .main { padding-bottom: 6px; }
@@ -106,24 +71,18 @@
   .question h1 { font-size: 27px; }
   .answer { gap: 8px; }
   .hints ol { font-size: 16px; line-height: 1.35; }
-  .primary, .secondary { min-height: 44px; }
-  .verdict { padding: 7px 16px 9px; line-height: 1.35; }
   .verdictHead { margin-bottom: 2px; }
-  .verdict h2 { font-size: 22px; }
+  .verdictHead h2 { font-size: 22px; }
   .cause { min-height: 36px; }
-  .speaker { width: 100px; height: 101px; }
 }
 
 @media (max-width: 900px) {
-  .page { background: var(--brand-sky); }
-  .hills { left: -440px; }
-  .clouds, .header p, .shortcut { display: none; }
-  .header { padding-block: 12px; }
+  .shortcut { display: none; }
   .panels { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr 1fr; background: var(--brand-sky); border-bottom: 2px solid var(--brand-ink); }
   .panels button { min-height: 48px; border-bottom: 4px solid transparent; font-size: 16px; font-weight: 600; color: #4a4f63; }
   .panels button[aria-pressed="true"] { border-color: var(--brand-blue); color: #1b3fb5; }
   .main { display: block; padding: 14px 16px 30px; }
-  .page[data-panel="task"] .right, .page[data-panel="data"] .left { display: none; }
+  .screen[data-panel="task"] .right, .screen[data-panel="data"] .left { display: none; }
   .left { min-height: calc(100svh - 170px); gap: 20px; }
 
   .task { gap: 14px; padding: 18px; }
@@ -141,8 +100,6 @@
   .ground { margin: 0 -8px; }
   .flag { height: 128px; margin: 0 -10px; }
   .guest { flex-basis: 62px; }
-  .speaker { width: 88px; height: 89px; }
-  .spoken { gap: 16px; }
   .phoneVerdict { display: block; margin-bottom: 4px; }
   /* Wadahnya selalu ada supaya pembaca layar mendengar isinya muncul. */
   .phoneVerdict:empty { position: absolute; }
@@ -151,8 +108,4 @@
   .verdictHead { column-gap: 10px; }
   .cause { padding: 0 11px; }
   .tables button { padding: 0 11px; font-size: 14px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page *, .page { animation: none !important; transition: none !important; }
 }

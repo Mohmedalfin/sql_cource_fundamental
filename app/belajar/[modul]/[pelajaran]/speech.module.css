@@ -1,0 +1,18 @@
+.spoken { display: flex; align-items: flex-end; gap: 20px; }
+.speaker { flex: none; width: 119px; height: 120px; overflow: visible; }
+.bubble { --tone: #ffecea; position: relative; flex: 1; min-width: 0; padding: 12px 18px 15px; background: var(--tone); border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
+.bubble[data-tone="pass"] { --tone: #cdefd8; }
+.bubble[data-tone="note"] { --tone: #fff; }
+.bubble[data-tone="pass"] code { --sign: #0d6238; }
+/* Ekornya menutup garis tepi balon, jadi mulai 2 px di dalamnya. */
+.tail { position: absolute; left: calc(100% - 2px); bottom: 20px; width: 22px; height: 28px; fill: var(--tone); overflow: visible; }
+
+@media (min-width: 901px) and (max-height: 645px) {
+  .bubble { padding: 7px 16px 9px; line-height: 1.35; }
+  .speaker { width: 100px; height: 101px; }
+}
+
+@media (max-width: 900px) {
+  .speaker { width: 88px; height: 89px; }
+  .spoken { gap: 16px; }
+}

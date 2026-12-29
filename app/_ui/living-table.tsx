@@ -88,9 +88,9 @@ export const Eyes = ({ mood }: { mood: EyeMood }) => (
   <svg className={`${styles.eyes} ${mood === "awake" ? styles.blinking : ""}`} viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">
     {mood === "cool" ? (
       <>
-        <path d="M2 6h40v5H2z" fill={INK} />
-        {[2, 24].map((x) => <rect key={x} x={x} y="6" width="18" height="14" rx="6" fill={INK} />)}
-        {[7, 29].map((x) => <path key={x} d={`M${x} 14l5-5`} stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />)}
+        <path d="M16 9h12v4H16z" fill={INK} />
+        {[1, 24].map((x) => <rect key={x} x={x} y="5" width="19" height="15" rx="6" fill={INK} />)}
+        {[7, 30].map((x) => <path key={x} d={`M${x} 14l5-5`} stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />)}
       </>
     ) : (
       <>

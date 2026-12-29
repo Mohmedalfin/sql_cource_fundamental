@@ -1,8 +1,8 @@
 import { Cloud } from "../../../_iso/shapes";
 import { Mountain, sceneryStyles } from "../../../_ui/scenery";
-import styles from "./lesson.module.css";
+import styles from "./lesson-frame.module.css";
 
-/** Latar layar soal. Bukit menempel di bawah; awan di atas, di luar daerah tabel. */
+/** Latar layar pelajaran. Bukit menempel di bawah; awan di atas, di luar daerah tabel. */
 export const LessonSky = () => (
   <>
     <svg className={styles.hills} viewBox="0 0 1440 1000" width="1440" height="1000" aria-hidden="true">

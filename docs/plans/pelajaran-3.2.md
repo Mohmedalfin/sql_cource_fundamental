@@ -13,8 +13,9 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
 - [x] **4. Hasilmu dan Lihat penyebabnya.** Gerbang WHERE, kolam, dan baris yang
   salah ditandai, semuanya dibaca dari Trace query user. Bagian query yang sedang
   dikerjakan disorot di editor, dan mengkliknya membawa panggung ke langkahnya.
-- [ ] **5. Materi.** Penjelasan dengan tabel yang bergerak, dan bagian
-  “Ganti tandanya”.
+- [x] **5. Materi.** Penjelasan dengan tabel yang bergerak, dan bagian
+  “Ganti tandanya”. Pelajaran sekarang dibuka di Materi, `/belajar/3/2`, dan Soal 1
+  di `/belajar/3/2/1`.
 - [ ] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
   sudah benar dan query terakhir disimpan di browser.
 - [ ] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
@@ -38,6 +39,14 @@ dipasang setelah alamat donasinya ada.
   asal yang tersisa di query user dan di solusi. Kalau tidak ada langkah yang membuang
   atau meloloskan baris yang salah, misalnya WHERE belum ditulis, tombol Lihat
   penyebabnya tidak muncul.
+- Contoh di Materi diputar dari Trace tersimpan (`savedDemo`), jadi database tidak
+  dimuat. Temponya lebih pelan dari Hasilmu, dan baru mulai saat panggungnya terlihat.
+  Dengan gerak dikurangi, contohnya diam sampai user memilih langkah.
+- Panah kiri dan kanan mengganti langkah, R mengulang, di Materi dan di Hasilmu.
+- Siapa yang ikut di “Ganti tandanya” dihitung `app/_ui/signs.ts`, dan tesnya
+  mencocokkan keenam tanda dengan PostgreSQL.
+- `openExercises` di `lesson-header.tsx` menentukan soal yang sudah bisa dibuka. Bagian 6
+  melonggarkannya sampai Soal 4.
 - Penilaian muncul setelah prosesnya selesai diputar. Dengan gerak dikurangi, atau
   tabel lebih dari 12 baris, baris tidak diuji satu per satu.
 - `Stage.tsx` yang lama tetap dipakai `/contoh/total-dobel` sampai adegan JOIN dan

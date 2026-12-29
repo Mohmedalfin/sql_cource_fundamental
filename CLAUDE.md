@@ -35,6 +35,7 @@ app/              halaman Next.js: landing page, belajar/, coba/, contoh/
     brand.css     huruf dan warna desain baru; /contoh dan /coba masih gaya lama
   _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam
   _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
+  belajar/        page.tsx: Materi. [soal]/: layar soal. Kerangka yang sama di lesson-frame.module.css
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -52,7 +53,7 @@ stage/
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
   outline.ts      enam pelajaran; yang belum ada di modules/ bertanda Segera
-  saved.ts        isi tabel dan hasil yang diminta, tampil sebelum database dimuat
+  saved.ts        isi tabel, hasil yang diminta, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/
 ```
@@ -91,7 +92,7 @@ cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
 
 ## Trace tersimpan
 
-`content/demos/*.trace.json` serta `content/seeds/*.tables.json` dan `*.results.json`
+`content/demos/*.trace.json` serta `content/seeds/*.tables.json`, `*.results.json`, dan `*.demos.json`
 dibuat oleh mesin, jangan disunting tangan. Kalau mesin
 atau query contoh berubah, perbarui dengan `npm test -- -u` dan periksa bedanya.
 Peringatan di `content/demos/total-dobel.ts` masih ditulis tangan sampai

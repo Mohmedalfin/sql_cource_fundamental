@@ -39,12 +39,24 @@ const fates = {
   unknown: "Isinya NULL, jadi syaratnya tidak pernah benar. Masuk kolam.",
 };
 
+/** Kalimat ujian satu baris di Materi, dengan nilai kolomnya. */
+export function testCaption({ name, verdict, test }: Gate): string {
+  const compare = test?.compare;
+  if (!compare) return `${name}. ${fates[verdict]}`;
+  const value = compare.left === "NULL" ? "belum diisi" : prettyTest(compare.left).replace(/^'|'$/g, "").replaceAll("''", "'");
+  const fate = verdict === "true" ? "Cocok, jadi lolos." : "Tidak cocok, jadi masuk kolam.";
+  return `${name}, ${ownedBy(compare.column)} ${value}. ${fate}`;
+}
+
+/** "harganya", tetapi "menu_id-nya". */
+const ownedBy = (column: string) => (/^[a-z]+$/.test(column) ? `${column}nya` : `${column}-nya`);
+
 /** Kenapa baris di gerbang ini lolos atau terbuang, padahal soal meminta sebaliknya. */
 function explainGate(gate: Gate, rows: StagedRow[]): Caption {
   const compare = gate.test?.compare;
   const lost = gate.verdict !== "true";
   const names = [gate.name];
-  const owned = compare && (/^[a-z]+$/.test(compare.column) ? `${compare.column}nya` : `${compare.column}-nya`);
+  const owned = compare && ownedBy(compare.column);
   if (compare && gate.verdict === "unknown" && compare.left === "NULL") {
     const text = `${gate.name} terbuang karena ${owned} belum diisi (NULL). NULL tidak bisa dibandingkan, jadi syaratnya tidak pernah benar.`;
     return { text, names };

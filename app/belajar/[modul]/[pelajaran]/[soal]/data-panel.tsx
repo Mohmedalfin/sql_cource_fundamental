@@ -1,18 +1,18 @@
 /** Tiga tampilan tabel: data kedai, hasil yang diminta, dan hasil user. */
 import { useState } from "react";
-import type { SavedColumn, SavedTable } from "../../../../content/saved";
-import type { Exercise } from "../../../../content/schema";
-import type { QueryResult } from "../../../../engine/database";
-import type { AnswerCheck } from "../../../../engine/grade";
-import { canStage, stageAt, type Moment } from "../../../../stage/process";
-import { Highlighted } from "../../../_ui/highlighted";
-import { LivingStage } from "../../../_ui/living-stage";
-import { LivingTable } from "../../../_ui/living-table";
-import { captionOf, describeResult } from "../../../_ui/process-text";
-import { StepBar } from "../../../_ui/step-bar";
-import { formatCell, resultRows, tableRows, type TableRow } from "../../../_ui/table-rows";
+import type { SavedColumn, SavedTable } from "../../../../../content/saved";
+import type { Exercise } from "../../../../../content/schema";
+import type { QueryResult } from "../../../../../engine/database";
+import type { AnswerCheck } from "../../../../../engine/grade";
+import { canStage, stageAt, type Moment } from "../../../../../stage/process";
+import { Highlighted } from "../../../../_ui/highlighted";
+import { LivingStage } from "../../../../_ui/living-stage";
+import { LivingTable } from "../../../../_ui/living-table";
+import { captionOf, describeResult } from "../../../../_ui/process-text";
+import { StepBar } from "../../../../_ui/step-bar";
+import { formatCell, resultRows, tableRows, type TableRow } from "../../../../_ui/table-rows";
 import { Finish } from "./finish";
-import styles from "./lesson.module.css";
+import styles from "./exercise.module.css";
 
 export type DataView = "tables" | "wanted" | "yours";
 const views: Record<DataView, string> = { tables: "Data kedai", wanted: "Yang diminta", yours: "Hasilmu" };
@@ -27,9 +27,10 @@ type Props = {
   moment: Moment;
   /** `replay`: putar ulang langkahnya, tidak langsung ke keadaan akhir. */
   onStep: (step: number, replay: boolean) => void;
+  onReplay: () => void;
 };
 
-export function DataPanel({ exercise, expected, tables, check, view, onView, moment, onStep }: Props) {
+export function DataPanel({ exercise, expected, tables, check, view, onView, moment, onStep, onReplay }: Props) {
   const [open, setOpen] = useState(exercise.table);
   const table = tables.find((item) => item.name === open)!;
   const main = tables.find((item) => item.name === exercise.table)!;
@@ -51,7 +52,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
             </button>
           ))}
         </div>
-        {view === "yours" && staged && <StepBar trace={staged} current={moment.step} onStep={onStep} />}
+        {view === "yours" && staged && <StepBar trace={staged} current={moment.step} onStep={onStep} onReplay={onReplay} />}
       </div>
 
       {view === "tables" && (

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { captionOf, prettyTest } from "../../app/_ui/process-text";
+import { captionOf, prettyTest, testCaption } from "../../app/_ui/process-text";
 import { checkAnswer } from "../../engine/grade";
-import { settled } from "../../stage/process";
+import { settled, stageAt } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
 let engine: TestEngine;
@@ -60,4 +60,13 @@ describe("keterangan tiap langkah", () => {
 it("angka di gerbang memakai titik, teks tidak diubah", () => {
   expect(prettyTest("15000 > 15000")).toBe("15.000 > 15.000");
   expect(prettyTest("'20000' = 'kopi 15000' AND 1500 < 900")).toBe("'20000' = 'kopi 15000' AND 1.500 < 900");
+});
+
+it("di Materi, ujian tiap baris menyebut nilainya", async () => {
+  const says = async (sql: string, tested: number) => testCaption(stageAt(await engine.trace(sql), { step: 1, tested }).gate!);
+  const demo = "SELECT nama FROM menu WHERE kategori = 'kopi'";
+  expect(await says(demo, 0)).toBe("Kopi Susu, kategorinya kopi. Cocok, jadi lolos.");
+  expect(await says(demo, 1)).toBe("Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam.");
+  expect(await says("SELECT nama FROM menu WHERE harga > 15000", 3)).toBe("Americano, harganya 15.000. Tidak cocok, jadi masuk kolam.");
+  expect(await says("SELECT nama FROM pelanggan WHERE kota = 'Sleman'", 3)).toBe("Dimas, kotanya belum diisi. Tidak cocok, jadi masuk kolam.");
 });

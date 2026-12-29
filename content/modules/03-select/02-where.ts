@@ -7,19 +7,44 @@ export default defineLesson({
   seed: "kedai-senja",
   goals: ["Memilih baris dengan satu syarat", "Membedakan > dan >=", "Menyaring angka dan teks"],
   heading: "WHERE membuang baris yang tidak kamu minta",
-  explanation: [
-    "FROM menentukan tabel yang dibaca. WHERE lalu menguji barisnya satu per satu. Baris yang cocok dengan syaratmu lolos, sisanya terbuang dari hasil. Isi tabelnya sendiri tidak berubah.",
-    "Syaratnya memakai tanda pembanding: = sama, <> tidak sama, < kurang dari, > lebih dari. Tambahkan = di belakangnya (<= dan >=) kalau angka batasnya juga ikut. Teks ditulis di antara tanda petik tunggal, angka tidak.",
-  ],
   demo: {
-    caption: "Contoh: tampilkan menu kopi saja",
     sql: "SELECT nama, harga\nFROM menu\nWHERE kategori = 'kopi'",
-    notes: {
-      scan: "Tabel menu berisi 6 baris. Semuanya diambil dulu, belum ada yang dibuang.",
-      filter: "Setiap baris ditanya: apakah kategorinya kopi? Tiga baris lolos, tiga terbuang.",
-      project: "Baru di akhir, kolom nama dan harga yang ditampilkan.",
-    },
+    steps: [
+      {
+        kind: "scan",
+        title: "membaca tabel",
+        detail: "Semua baris menu datang dulu.",
+        note: "Keenam baris datang dulu. Belum ada yang dibuang.",
+      },
+      {
+        kind: "filter",
+        title: "menguji barisnya",
+        detail: "Satu per satu. Yang cocok lolos, sisanya terbuang.",
+        note: "Tiga baris lolos, tiga terbuang ke kolam.",
+      },
+      {
+        kind: "project",
+        title: "memilih kolom",
+        detail: "Hanya nama dan harga yang ditampilkan.",
+        note: "Tinggal kolom nama dan harga. Ini hasil akhirnya.",
+      },
+    ],
   },
+  aside: { row: "Matcha", says: "Tenang, aku masih ada di tabel menu. Aku cuma tidak ikut tampil di hasilnya." },
+  signs: {
+    heading: "Ganti tandanya, lihat siapa yang ikut",
+    intro: "Batasnya 20.000. Tekan tandanya satu per satu.",
+    table: "menu",
+    column: "harga",
+    limit: 20000,
+    start: ">",
+    rows: ["Teh Melati", "Americano", "Kopi Susu", "Croissant", "Matcha"],
+  },
+  literals: [
+    { kind: "text", value: "kopi", title: "Teks dijepit tanda petik", detail: "Pakai tanda petik tunggal di kiri dan kanannya." },
+    { kind: "number", value: "20000", title: "Angka ditulis langsung", detail: "Tanpa tanda petik, dan tanpa titik ribuan." },
+  ],
+  closing: "Sekarang giliranmu menyaring",
   exercises: [
     {
       title: "Menu untuk promo",

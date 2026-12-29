@@ -1,0 +1,95 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const url = "/belajar/3/2";
+const step = (page: Page, name: string) => page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name, exact: true });
+const stage = (page: Page) => page.getByRole("table", { name: "Contoh query, langkah demi langkah" });
+const isCurrent = (page: Page, name: string) => expect(step(page, name)).toHaveAttribute("aria-current", "step");
+
+test("dari landing page ke Materi, lalu ke Soal 1 dan kembali, tanpa memuat database", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(new URL(request.url()).pathname));
+  await page.goto("/");
+  await page.getByRole("link", { name: "Mulai Belajar" }).first().click();
+  await expect(page.getByRole("heading", { name: "WHERE membuang baris yang tidak kamu minta" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Kerjakan Soal 1" }).click();
+  await expect(page).toHaveURL("/belajar/3/2/1");
+  await expect(page.getByRole("heading", { name: "Menu untuk promo" })).toBeVisible();
+  await page.getByRole("link", { name: "Materi" }).click();
+  await expect(page).toHaveURL(url);
+  expect(requests.filter((path) => /\.(wasm|data)$/.test(path))).toEqual([]);
+});
+
+test("contohnya berputar sendiri: FROM, tiap baris di gerbang, lalu SELECT", async ({ page }) => {
+  await page.goto(url);
+  await isCurrent(page, "FROM");
+  await expect(page.getByText("Keenam baris datang dulu.")).toBeVisible();
+  await expect(page.getByText("Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam.")).toBeVisible();
+  await expect(page.locator("code[data-current]")).toHaveText("WHERE kategori = 'kopi'");
+  await expect(page.getByText("Tiga baris lolos, tiga terbuang ke kolam.")).toBeVisible();
+  await isCurrent(page, "SELECT");
+  await expect(stage(page).getByRole("columnheader")).toHaveText(["nama", "harga"]);
+});
+
+test.describe("dengan gerak dikurangi", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("tidak bergerak sendiri; langkah dipilih lewat kartu, titik, atau keyboard", async ({ page }) => {
+    await page.goto(url);
+    const card = page.getByRole("button", { name: /WHERE menguji barisnya/ });
+    await card.click();
+    await expect(card).toHaveAttribute("aria-pressed", "true");
+    await isCurrent(page, "WHERE");
+    await expect(stage(page).locator("[data-place=pool]")).toHaveText(["Matcha", "Croissant", "Teh Melati"]);
+
+    await page.keyboard.press("ArrowRight");
+    await isCurrent(page, "SELECT");
+    await page.keyboard.press("ArrowLeft");
+    await page.keyboard.press("ArrowLeft");
+    await isCurrent(page, "FROM");
+    await page.keyboard.press("r");
+    await isCurrent(page, "SELECT");
+  });
+
+  test("ganti tandanya: yang ikut berdiri, yang tidak masuk air", async ({ page }) => {
+    await page.goto(url);
+    const joining = page.getByRole("listitem").and(page.locator("[data-joins=true]"));
+    const scene = page.getByRole("region", { name: "Ganti tandanya, lihat siapa yang ikut" });
+    await expect(joining).toHaveText([/25\.000/, /30\.000/]);
+    for (const [name, count] of [["= sama dengan", 1], ["<> tidak sama dengan", 4], ["< kurang dari", 2], [">= lebih dari atau sama", 3]] as const) {
+      await scene.getByRole("button", { name, exact: true }).click();
+      await expect(joining).toHaveCount(count);
+    }
+    await expect(scene.getByRole("status")).toContainText("WHERE harga >= 20000");
+    await expect(scene.getByRole("status")).toContainText("dan angka 20.000 juga ikut");
+  });
+
+  for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
+    test(`tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
+      await page.setViewportSize({ width, height });
+      await page.goto(url);
+      for (const name of ["FROM", "WHERE", "SELECT"]) {
+        await step(page, name).click();
+        const { sky, hidden, play } = await page.evaluate(() => {
+          const frame = document.querySelector("[role=table]")!.parentElement!;
+          return {
+            sky: document.querySelector("[class*=sky]")!.getBoundingClientRect().height,
+            hidden: frame.scrollHeight - frame.clientHeight,
+            play: document.querySelector("[aria-labelledby=tanda]")!.getBoundingClientRect().height,
+          };
+        });
+        expect.soft(sky, name).toBe(height);
+        expect.soft(hidden, name).toBeLessThanOrEqual(0);
+        expect.soft(play).toBeLessThanOrEqual(height);
+      }
+    });
+  }
+
+  test("di ponsel 390 px tidak ada yang keluar layar", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    // Hanya tiga baris yang ikut bermain, dan yang tepat di batas ada di tengah.
+    await expect(page.locator("[data-joins]").filter({ visible: true })).toHaveText([/^15\.000/, /^20\.000/, /^25\.000/]);
+  });
+});

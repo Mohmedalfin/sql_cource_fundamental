@@ -1,9 +1,9 @@
 /** Garis akhir di bawah tabel: benderanya menunggu, lalu baris yang benar berkumpul di sana. */
 import type { CSSProperties } from "react";
-import { RowCharacter, rowStyles } from "../../../_iso/row-character";
-import { INK, rowColors } from "../../../_iso/space";
-import { paletteColor } from "../../../_ui/living-table";
-import styles from "./lesson.module.css";
+import { RowCharacter, rowStyles } from "../../../../_iso/row-character";
+import { INK, rowColors } from "../../../../_iso/space";
+import { paletteColor } from "../../../../_ui/living-table";
+import styles from "./exercise.module.css";
 
 /** Lebih dari ini tokohnya terlalu kecil. */
 const MOST_ARRIVED = 6;

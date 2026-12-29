@@ -3,6 +3,7 @@ import { lessons } from "../../content/modules";
 import { defineLesson } from "../../content/schema";
 import { seeds } from "../../content/seeds";
 import { checkAnswer } from "../../engine/grade";
+import { canStage } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
 const where = lessons.find((lesson) => lesson.id === "3.2")!;
@@ -34,11 +35,11 @@ describe.each(lessons)("pelajaran $id", (lesson) => {
   beforeAll(async () => { engine = await createTestEngine(data); });
   afterAll(async () => { await engine.close(); });
 
-  it("contoh di materi bisa dianimasikan dan setiap catatan punya langkahnya", async () => {
+  it("contoh di materi bisa digambar, dan tiap langkahnya dijelaskan", async () => {
     const trace = await engine.trace(lesson.demo.sql);
 
-    expect(trace.coverage).toBe("full");
-    expect(trace.steps.map((step) => step.kind)).toEqual(expect.arrayContaining(Object.keys(lesson.demo.notes)));
+    expect(canStage(trace)).toBe(true);
+    expect(trace.steps.map((step) => step.kind)).toEqual(lesson.demo.steps.map((step) => step.kind));
   });
 
   it.each(lesson.exercises)("soal $title: solusi benar, isi awal belum benar", async (exercise) => {

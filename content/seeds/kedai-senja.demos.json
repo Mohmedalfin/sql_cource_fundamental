@@ -1,0 +1,568 @@
+{
+ "3.2": {
+  "sql": "SELECT nama, harga\nFROM menu\nWHERE kategori = 'kopi'",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     19,
+     28
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 6,
+     "rowsOut": 6
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     29,
+     52
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "menu:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,3)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,6)",
+      "reason": "false"
+     }
+    ],
+    "tests": {
+     "menu:(0,1)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "compare": {
+        "column": "kategori",
+        "operator": "=",
+        "left": "'kopi'",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,2)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "compare": {
+        "column": "kategori",
+        "operator": "=",
+        "left": "'non-kopi'",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,3)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "compare": {
+        "column": "kategori",
+        "operator": "=",
+        "left": "'makanan'",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,4)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "compare": {
+        "column": "kategori",
+        "operator": "=",
+        "left": "'kopi'",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,5)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "compare": {
+        "column": "kategori",
+        "operator": "=",
+        "left": "'kopi'",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,6)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "compare": {
+        "column": "kategori",
+        "operator": "=",
+        "left": "'non-kopi'",
+        "right": "'kopi'"
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 6,
+     "rowsOut": 3
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     18
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu",
+       "harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "nama": "Americano",
+       "harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu Gula Aren",
+       "harga": "23000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 3,
+     "rowsOut": 3
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ }
+}

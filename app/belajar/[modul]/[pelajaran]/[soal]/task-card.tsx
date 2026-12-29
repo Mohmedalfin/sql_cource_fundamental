@@ -1,8 +1,9 @@
 /** Soal, editor, tombol, dan petunjuk dalam satu kartu. */
 import { useState } from "react";
-import type { Exercise } from "../../../../content/schema";
-import { SqlEditor } from "../../../_ui/sql-editor";
-import styles from "./lesson.module.css";
+import type { Exercise } from "../../../../../content/schema";
+import { SqlEditor } from "../../../../_ui/sql-editor";
+import frame from "../lesson-frame.module.css";
+import styles from "./exercise.module.css";
 
 type Props = {
   exercise: Exercise;
@@ -35,10 +36,10 @@ export function TaskCard({ exercise, position: [number, total], columns, sql, bu
         <p className={styles.editorLabel} aria-hidden="true">Query-mu</p>
         <SqlEditor value={sql} onChange={onChange} onRun={onRun} onFocus={onFocus} lit={lit} onPick={onPick} />
         <div className={styles.actions}>
-          <button type="button" onClick={onRun} aria-disabled={busy !== null} className={styles.primary}>
+          <button type="button" onClick={onRun} aria-disabled={busy !== null} className={frame.primary}>
             {busy === "loading" ? "Memuat…" : busy ? "Menjalankan…" : "Jalankan"}
           </button>
-          <button type="button" onClick={onReset} className={styles.secondary}>Ulang dari awal</button>
+          <button type="button" onClick={onReset} className={frame.secondary}>Ulang dari awal</button>
           <span className={styles.shortcut}>Ctrl + Enter</span>
         </div>
         {!solved && <Hints hints={exercise.hints} />}

@@ -2,23 +2,25 @@
 
 /** Layar soal: soal dan query di kiri, data di kanan. Di ponsel menjadi dua tab. */
 import { useEffect, useRef, useState } from "react";
-import type { SavedTable } from "../../../../content/saved";
-import type { Exercise } from "../../../../content/schema";
-import { createEngineClient, type CheckResult, type EngineClient } from "../../../../engine/client";
-import type { QueryResult } from "../../../../engine/database";
-import { canStage, momentsOf, settled, type Moment } from "../../../../stage/process";
-import { Logo } from "../../../_ui/logo";
-import { explainCheck, explainError } from "../../../_ui/messages";
-import { usePlayback } from "../../../_ui/use-playback";
-import { CafeCat } from "../../../_ui/scenery";
+import type { SavedTable } from "../../../../../content/saved";
+import type { Exercise } from "../../../../../content/schema";
+import { createEngineClient, type CheckResult, type EngineClient } from "../../../../../engine/client";
+import type { QueryResult } from "../../../../../engine/database";
+import { canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
+import { explainCheck, explainError } from "../../../../_ui/messages";
+import { usePlayback } from "../../../../_ui/use-playback";
+import { CafeCat } from "../../../../_ui/scenery";
 import { DataPanel, type DataView } from "./data-panel";
-import styles from "./lesson.module.css";
-import { LessonSky } from "./lesson-sky";
+import frame from "../lesson-frame.module.css";
+import { LessonHeader, type LessonLink } from "../lesson-header";
+import { LessonSky } from "../lesson-sky";
+import styles from "./exercise.module.css";
 import { TaskCard } from "./task-card";
 import { SpokenVerdict, Verdict } from "./verdict";
 
 type Props = {
-  lesson: { id: string; title: string };
+  title: string;
+  links: LessonLink[];
   exercise: Exercise;
   /** Nomor soal dan jumlahnya. */
   position: [number, number];
@@ -34,7 +36,7 @@ type Panel = keyof typeof panels;
 
 const start: Moment & { hold: number } = { step: 0, tested: 0, hold: 0 };
 
-export function Workbench({ lesson, exercise, position, expected, tables, data, hiddenData }: Props) {
+export function Workbench({ title, links, exercise, position, expected, tables, data, hiddenData }: Props) {
   const engine = useRef<EngineClient | null>(null);
   const verdict = useRef<HTMLDivElement>(null);
   const [sql, setSql] = useState(exercise.starter);
@@ -94,6 +96,10 @@ export function Workbench({ lesson, exercise, position, expected, tables, data, 
     play(replay ? moments : [{ ...settled(staged, step), hold: 0 }]);
   };
 
+  const replay = () => {
+    if (staged) play(momentsOf(staged), 0, () => setTold(true));
+  };
+
   const cause = check?.cause;
   const showCause = staged && cause ? () => {
     setView("yours");
@@ -118,12 +124,9 @@ export function Workbench({ lesson, exercise, position, expected, tables, data, 
   const ended = check?.trace != null && (!staged || view !== "yours" || moment.step === staged.steps.length - 1);
 
   return (
-    <div className={styles.page} data-panel={panel}>
+    <div className={`${frame.base} ${frame.sky} ${styles.screen}`} data-panel={panel}>
       <LessonSky />
-      <header className={styles.header}>
-        <Logo className={styles.logo} />
-        <p>{lesson.title}</p>
-      </header>
+      <LessonHeader title={title} links={links} current={position[0]} />
 
       <nav aria-label="Bagian layar" className={styles.panels}>
         {(Object.keys(panels) as Panel[]).map((name) => (
@@ -158,7 +161,7 @@ export function Workbench({ lesson, exercise, position, expected, tables, data, 
         </section>
         <section aria-label="Data" className={styles.right}>
           <div role="status" className={styles.phoneVerdict}>{message && ended && <Verdict message={message} onCause={showCause} />}</div>
-          <DataPanel exercise={exercise} expected={expected} tables={tables} check={check} view={view} onView={setView} moment={moment} onStep={goTo} />
+          <DataPanel exercise={exercise} expected={expected} tables={tables} check={check} view={view} onView={setView} moment={moment} onStep={goTo} onReplay={replay} />
         </section>
       </main>
     </div>

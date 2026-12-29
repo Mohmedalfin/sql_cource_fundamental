@@ -1,0 +1,43 @@
+/* Kerangka yang sama untuk Materi dan soal: huruf, langit, kepala halaman, dan tombol. */
+.base { color: var(--brand-ink); font: 17px/1.5 var(--brand-body); font-variant-numeric: tabular-nums; }
+.base :focus-visible { outline: 3px solid #ffb81c; outline-offset: 3px; }
+.base p { text-wrap: pretty; }
+.base h1, .base h2 { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+
+.sky { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: var(--brand-sky); }
+.hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
+.clouds { position: absolute; right: 18%; top: 8px; overflow: visible; }
+
+.header { position: relative; display: flex; align-items: center; gap: 28px; width: 100%; max-width: 1680px; margin: 0 auto; padding: 6px clamp(16px, 2.6vw, 38px); }
+.header p { color: #3b4467; }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
+.links { display: flex; gap: 6px; margin-left: auto; }
+.links a { display: grid; place-items: center; min-width: 38px; height: 36px; padding: 0 12px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 18px; font-size: 15px; font-weight: 600; }
+.links a:hover { background: #fff1c4; }
+.links a[aria-current] { background: var(--brand-ink); color: #fff; }
+
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; font-weight: 600; }
+.primary { min-width: 116px; padding: 0 24px 3px; background: var(--brand-blue); color: #fff; box-shadow: inset 0 -4px 0 var(--brand-blue-deep); }
+.primary:hover { background: #1c45c2; }
+.primary[aria-disabled="true"] { background: #5d6ea6; box-shadow: none; cursor: default; }
+.secondary { padding: 0 20px; border: 2px solid var(--brand-ink); background: #fff; }
+.secondary:hover { background: #fff6da; }
+
+/* Di jendela yang lebih pendek dari ini, halamannya digulir supaya isinya tidak berdesakan. */
+@media (min-width: 901px) { .sky { min-height: max(100svh, 570px); } }
+
+/* Di sini puncak gunung hanya mengintip dari balik kartu, jadi disembunyikan. */
+@media (min-width: 901px) and (max-height: 800px) { .peak { display: none; } }
+
+@media (min-width: 901px) and (max-height: 645px) { .primary, .secondary { min-height: 44px; } }
+
+@media (max-width: 900px) {
+  .hills { left: -440px; }
+  .clouds, .header p { display: none; }
+  .header { padding-block: 12px; }
+  .links a { height: 44px; min-width: 44px; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base, .base * { animation: none !important; transition: none !important; }
+}

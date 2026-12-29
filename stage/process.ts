@@ -52,11 +52,15 @@ export const canStage = (trace: Trace) =>
 /** Lebih dari ini, menunggu tiap baris diuji terlalu lama. */
 const MOST_TESTED = 12;
 
-export function momentsOf(trace: Trace): (Moment & { hold: number })[] {
+/** Lama satu langkah dan satu ujian baris, dalam milidetik. */
+export type Pace = { step: number; row: number };
+const quick: Pace = { step: 800, row: 420 };
+
+export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: number })[] {
   return trace.steps.flatMap((step, index) => {
-    const end = { ...settled(trace, index), hold: index === trace.steps.length - 1 ? 0 : 800 };
+    const end = { ...settled(trace, index), hold: index === trace.steps.length - 1 ? 0 : pace.step };
     if (step.kind !== "filter" || step.rowsIn.length > MOST_TESTED) return [end];
-    return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: 420 })), end];
+    return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: pace.row })), end];
   });
 }
 

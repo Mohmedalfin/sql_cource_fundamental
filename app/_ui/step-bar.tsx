@@ -1,12 +1,35 @@
 /** Titik langkah sesuai urutan database mengerjakan query, dengan tombol maju dan mundur. */
-import type { CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import type { StepKind, Trace } from "../../engine/trace/types";
 import styles from "./step-bar.module.css";
 
-const labels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
+export const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
 
-export function StepBar({ trace, current, onStep }: { trace: Trace; current: number; onStep: (step: number, replay: boolean) => void }) {
+type Props = {
+  trace: Trace;
+  current: number;
+  /** `replay`: putar ulang langkahnya, tidak langsung ke keadaan akhir. */
+  onStep: (step: number, replay: boolean) => void;
+  /** Dari awal lagi. */
+  onReplay: () => void;
+};
+
+/** Selain dengan tombolnya, langkah bisa diganti dengan panah kiri dan kanan, dan R untuk mengulang. */
+export function StepBar({ trace, current, onStep, onReplay }: Props) {
   const last = trace.steps.length - 1;
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const typing = event.target instanceof Element && event.target.closest("input, textarea, [contenteditable]");
+      if (typing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.key === "ArrowLeft" && current > 0) onStep(current - 1, false);
+      if (event.key === "ArrowRight" && current < last) onStep(current + 1, true);
+      if (event.key === "r") onReplay();
+    };
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [current, last, onStep, onReplay]);
+
   return (
     <div role="group" aria-label="Langkah query" className={styles.bar} style={{ "--count": trace.steps.length } as CSSProperties}>
       <Arrow label="Langkah sebelumnya" path="M11 3 5 9l6 6" off={current === 0} onClick={() => onStep(current - 1, false)} />
@@ -19,7 +42,7 @@ export function StepBar({ trace, current, onStep }: { trace: Trace; current: num
               data-done={index < current || undefined}
               onClick={() => onStep(index, true)}
             >
-              {labels[step.kind] ?? step.kind}
+              {stepLabels[step.kind] ?? step.kind}
             </button>
           </li>
         ))}

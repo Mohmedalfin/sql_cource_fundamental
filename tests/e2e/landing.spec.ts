@@ -35,7 +35,7 @@ test("Mulai Belajar dan kartu yang siap membuka pelajaran, sisanya bertanda Sege
   await expect(cards.getByRole("link")).toHaveCount(1);
   await expect(cards.getByRole("link", { name: /Menyaring baris/ })).toHaveAttribute("href", "/belajar/3/2");
   await page.getByRole("link", { name: "Mulai Belajar" }).first().click();
-  await expect(page.getByRole("heading", { name: "Menu untuk promo" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "WHERE membuang baris yang tidak kamu minta" })).toBeVisible();
 });
 
 test("Kenapa totalnya dobel baru diputar saat terlihat, dan bisa dipilih per langkah", async ({ page }) => {

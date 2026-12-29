@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 // Tanpa gerak, panggung langsung sampai di langkah terakhir. Prosesnya diuji sendiri di bawah.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const url = "/belajar/3/2";
+const url = "/belajar/3/2/1";
 const editor = (page: Page) => page.getByRole("textbox", { name: "Tulis query SQL" });
 /** Di ponsel penilaiannya juga muncul di tab Data; hanya satu yang terlihat. */
 const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });

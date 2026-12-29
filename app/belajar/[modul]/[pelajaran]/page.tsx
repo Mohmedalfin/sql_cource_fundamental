@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { lessons } from "../../../../content/modules";
-import { savedResults, savedTables } from "../../../../content/saved";
-import { seeds } from "../../../../content/seeds";
-import { Workbench } from "./workbench";
+import { savedDemo, savedTables } from "../../../../content/saved";
+import type { Lesson } from "../../../../content/schema";
+import { RowCharacter } from "../../../_iso/row-character";
+import { Eyes, paletteColor, rowColor } from "../../../_ui/living-table";
+import { Explainer } from "./explainer";
+import frame from "./lesson-frame.module.css";
+import { LessonHeader, linksOf } from "./lesson-header";
+import { LessonSky } from "./lesson-sky";
+import styles from "./material.module.css";
+import { SignPlayground, type Player } from "./sign-playground";
 
 type Props = { params: Promise<{ modul: string; pelajaran: string }> };
 
@@ -23,18 +31,56 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return { title: `${lesson.title} | BarisSQL`, description: lesson.goals.join(". ") };
 }
 
+/** Materi: satu gagasan, contoh yang bergerak, lalu ajakan ke Soal 1. */
 export default async function Page(props: Props) {
   const lesson = await lessonOf(props);
-  const { data, hiddenData } = seeds[lesson.seed];
+  const links = linksOf(lesson);
+  const trace = savedDemo(lesson);
+  const speaker = trace.steps[0]!.rowsOut.findIndex((row) => Object.values(row.cells).includes(lesson.aside.row));
   return (
-    <Workbench
-      lesson={{ id: lesson.id, title: lesson.title }}
-      exercise={lesson.exercises[0]!}
-      position={[1, lesson.exercises.length]}
-      expected={savedResults(lesson)[0]!}
-      tables={savedTables(lesson.seed)}
-      data={data}
-      hiddenData={hiddenData}
-    />
+    <div className={frame.base}>
+      <div className={frame.sky}>
+        <LessonSky />
+        <LessonHeader title={lesson.title} links={links} current={0} />
+        <Explainer
+          heading={lesson.heading}
+          trace={trace}
+          steps={lesson.demo.steps}
+          aside={{ says: lesson.aside.says, color: paletteColor(speaker) }}
+        />
+      </div>
+      {lesson.signs && <SignPlayground play={lesson.signs} players={playersOf(lesson, lesson.signs)} />}
+      {lesson.literals.length > 0 && (
+        <section className={styles.literals} aria-label="Menulis teks dan angka">
+          {lesson.literals.map(({ kind, value, title, detail }, index) => (
+            <div key={value} className={styles.literal} data-kind={kind}>
+              <div className={styles.written} data-quoted={kind === "text"}>
+                <span className={styles.token} style={rowColor(index === 0 ? 1 : 0)}><Eyes mood="awake" />{value}</span>
+              </div>
+              <div><h2>{title}</h2><p>{detail}</p></div>
+            </div>
+          ))}
+        </section>
+      )}
+      <section className={styles.closing}>
+        <h2>{lesson.closing}</h2>
+        <Link href={links[1]!.href} className={styles.start}>Kerjakan Soal 1</Link>
+        <div className={styles.crowd} aria-hidden="true">
+          {[3, 0, 2, 1].map((color) => (
+            <svg key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={paletteColor(color)} legs /></svg>
+          ))}
+        </div>
+      </section>
+    </div>
   );
+}
+
+/** Baris yang ikut bermain, dengan warna yang sama seperti di tabelnya. */
+function playersOf(lesson: Lesson, { table: name, column, rows }: NonNullable<Lesson["signs"]>): Player[] {
+  const table = savedTables(lesson.seed).find((item) => item.name === name)!;
+  const at = (wanted: string) => table.columns.findIndex((item) => item.name === wanted);
+  return rows.map((label) => {
+    const index = table.rows.findIndex((row) => row[at("nama")] === label);
+    return { name: label, value: Number(table.rows[index]![at(column)]), color: paletteColor(index) };
+  });
 }
