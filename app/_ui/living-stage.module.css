@@ -47,7 +47,7 @@
   top: calc(var(--floor) - var(--pool) + var(--line) * var(--line-height)); animation: float 3s ease-in-out infinite;
 }
 /* Labelnya keluar dari kotak baris, jadi harus di atas baris di bawahnya. */
-.frame .swimming.problem { z-index: 6; }
+.frame .swimming.problem { z-index: calc(7 - var(--line)); }
 .swimming::before, .swimming::after { opacity: 0; }
 .more {
   position: absolute; border: 2px solid var(--brand-ink); border-radius: 13px; background: #fff; text-align: center;
