@@ -11,6 +11,10 @@ const MOST_ROWS = 100;
 const palette = [rowColors.orange, rowColors.green, rowColors.yellow, rowColors.purple, rowColors.teal, rowColors.pink];
 export const paletteColor = (index: number) => palette[index % palette.length]!;
 
+/** Warna balok satu baris, dibaca living-table.module.css. */
+export const rowColor = (index: number) =>
+  ({ "--row": paletteColor(index), "--row-shade": shade(paletteColor(index), 0.8) }) as CSSProperties;
+
 const tags = { extra: "tidak diminta", missing: "tidak ada di hasilmu" };
 
 type Props = {
@@ -48,17 +52,16 @@ export function LivingTable({ label, columns, rows, cheering = false }: Props) {
               </div>
             );
           }
-          const color = paletteColor(row.color);
           return (
             <div
               key={index}
               role="row"
               data-state={row.state}
               className={`${styles.row} ${row.state === "extra" ? styles.extra : ""} ${cheering ? styles.cheering : ""}`}
-              style={{ "--row": color, "--row-shade": shade(color, 0.8) } as CSSProperties}
+              style={rowColor(row.color)}
             >
               <div className={styles.block}>
-                <Eyes sad={row.state === "extra"} />
+                <Eyes mood={row.state === "extra" ? "sad" : "awake"} />
                 <div className={styles.cells}>
                   {row.cells.map((value, i) => (
                     <span key={i} role="cell" className={numeric[i] ? styles.number : undefined}>
@@ -78,12 +81,25 @@ export function LivingTable({ label, columns, rows, cheering = false }: Props) {
   );
 }
 
-const Eyes = ({ sad }: { sad: boolean }) => (
-  <svg className={`${styles.eyes} ${sad ? "" : styles.blinking}`} viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">
-    {[11, 33].map((x) => <circle key={x} cx={x} cy="12" r="10" fill="#FFFFFF" />)}
-    {(sad ? [12, 32] : [13, 35]).map((x) => <circle key={x} cx={x} cy={sad ? 16 : 13} r="5" fill={INK} />)}
-    {sad
-      ? <path d="M2 8 15 2M42 8 29 2" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
-      : [15, 37].map((x) => <circle key={x} cx={x} cy="11" r="1.7" fill="#FFFFFF" />)}
+export type EyeMood = "awake" | "sad" | "cool";
+
+/** cool: berkacamata hitam, untuk baris yang santai di kolam. */
+export const Eyes = ({ mood }: { mood: EyeMood }) => (
+  <svg className={`${styles.eyes} ${mood === "awake" ? styles.blinking : ""}`} viewBox="0 0 44 24" width="44" height="24" aria-hidden="true">
+    {mood === "cool" ? (
+      <>
+        <path d="M2 6h40v5H2z" fill={INK} />
+        {[2, 24].map((x) => <rect key={x} x={x} y="6" width="18" height="14" rx="6" fill={INK} />)}
+        {[7, 29].map((x) => <path key={x} d={`M${x} 14l5-5`} stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />)}
+      </>
+    ) : (
+      <>
+        {[11, 33].map((x) => <circle key={x} cx={x} cy="12" r="10" fill="#FFFFFF" />)}
+        {(mood === "sad" ? [12, 32] : [13, 35]).map((x) => <circle key={x} cx={x} cy={mood === "sad" ? 16 : 13} r="5" fill={INK} />)}
+        {mood === "sad"
+          ? <path d="M2 8 15 2M42 8 29 2" stroke={INK} strokeWidth="3.5" strokeLinecap="round" />
+          : [15, 37].map((x) => <circle key={x} cx={x} cy="11" r="1.7" fill="#FFFFFF" />)}
+      </>
+    )}
   </svg>
 );

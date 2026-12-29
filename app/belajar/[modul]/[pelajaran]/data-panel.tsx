@@ -3,9 +3,14 @@ import { useState } from "react";
 import type { SavedColumn, SavedTable } from "../../../../content/saved";
 import type { Exercise } from "../../../../content/schema";
 import type { QueryResult } from "../../../../engine/database";
-import type { AnswerCheck, Difference } from "../../../../engine/grade";
+import type { AnswerCheck } from "../../../../engine/grade";
+import { canStage, stageAt, type Moment } from "../../../../stage/process";
+import { Highlighted } from "../../../_ui/highlighted";
+import { LivingStage } from "../../../_ui/living-stage";
 import { LivingTable } from "../../../_ui/living-table";
-import { resultRows, tableRows } from "../../../_ui/table-rows";
+import { captionOf, describeResult } from "../../../_ui/process-text";
+import { StepBar } from "../../../_ui/step-bar";
+import { formatCell, resultRows, tableRows, type TableRow } from "../../../_ui/table-rows";
 import { Finish } from "./finish";
 import styles from "./lesson.module.css";
 
@@ -19,9 +24,12 @@ type Props = {
   check: AnswerCheck | null;
   view: DataView;
   onView: (view: DataView) => void;
+  moment: Moment;
+  /** `replay`: putar ulang langkahnya, tidak langsung ke keadaan akhir. */
+  onStep: (step: number, replay: boolean) => void;
 };
 
-export function DataPanel({ exercise, expected, tables, check, view, onView }: Props) {
+export function DataPanel({ exercise, expected, tables, check, view, onView, moment, onStep }: Props) {
   const [open, setOpen] = useState(exercise.table);
   const table = tables.find((item) => item.name === open)!;
   const main = tables.find((item) => item.name === exercise.table)!;
@@ -31,14 +39,19 @@ export function DataPanel({ exercise, expected, tables, check, view, onView }: P
   const difference = check?.verdict.status === "wrong" ? check.verdict.difference : null;
   const yourRows = yours ? resultRows(yours, expected, difference, source) : [];
 
+  const staged = check?.trace && canStage(check.trace) ? check.trace : null;
+
   return (
     <>
-      <div className={styles.views}>
-        {(Object.keys(views) as DataView[]).map((name) => (
-          <button key={name} type="button" aria-pressed={view === name} disabled={name === "yours" && !yours} onClick={() => onView(name)}>
-            {views[name]}
-          </button>
-        ))}
+      <div className={styles.controls}>
+        <div className={styles.views}>
+          {(Object.keys(views) as DataView[]).map((name) => (
+            <button key={name} type="button" aria-pressed={view === name} disabled={name === "yours" && !yours} onClick={() => onView(name)}>
+              {views[name]}
+            </button>
+          ))}
+        </div>
+        {view === "yours" && staged && <StepBar trace={staged} current={moment.step} onStep={onStep} />}
       </div>
 
       {view === "tables" && (
@@ -63,9 +76,10 @@ export function DataPanel({ exercise, expected, tables, check, view, onView }: P
           <Finish arrived={[]} />
         </>
       )}
-      {view === "yours" && yours && (
+      {view === "yours" && check && staged && <Process check={check} moment={moment} results={yourRows} />}
+      {view === "yours" && check && yours && !staged && (
         <>
-          <p className={styles.note}>{describe(yours, difference, solved)}</p>
+          <p className={styles.note}>{describeResult(check)} Prosesnya belum bisa digambar untuk query ini.</p>
           <LivingTable label="Hasilmu" columns={named(yours.columns)} rows={yourRows} cheering={solved} />
           {solved && <Finish arrived={yourRows.map((row) => row.color)} />}
         </>
@@ -76,14 +90,27 @@ export function DataPanel({ exercise, expected, tables, check, view, onView }: P
 
 const named = (columns: string[]) => columns.map((name) => ({ name }));
 
-function describe({ rows }: QueryResult, difference: Difference | null, solved: boolean): string {
-  if (solved) return `Hasilmu ${rows.length} baris, sama dengan yang diminta.`;
-  const parts = [
-    `Hasilmu ${rows.length} baris.`,
-    difference?.missing.length && "Yang bergaris putus-putus diminta soal, tetapi tidak ada di hasilmu.",
-    difference?.extra.length && "Yang bertanda merah ikut tampil, padahal tidak diminta.",
-  ];
-  return parts.filter(Boolean).join(" ");
+/** Query user langkah demi langkah. Di langkah terakhir, baris yang hilang ikut ditandai. */
+function Process({ check, moment, results }: { check: AnswerCheck; moment: Moment; results: TableRow[] }) {
+  const trace = check.trace!;
+  const caption = captionOf(check, moment);
+  const ended = moment.step === trace.steps.length - 1;
+  const slotsOf = (state: TableRow["state"]) => (ended ? results.flatMap((row, slot) => (row.state === state ? [slot] : [])) : []);
+  const gaps = slotsOf("missing");
+  const solved = check.verdict.status === "correct";
+  return (
+    <>
+      <p className={`${styles.note} ${styles.caption}`}><Highlighted {...caption} /></p>
+      <LivingStage
+        label="Hasilmu"
+        view={stageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") })}
+        counting={moment.step > 0}
+        ghosts={gaps.map((slot) => ({ slot, name: formatCell(results[slot]!.cells[0] ?? null, false) }))}
+        celebrates={solved}
+        finish={solved && ended ? <Finish arrived={results.map((row) => row.color)} /> : undefined}
+      />
+    </>
+  );
 }
 
 function hintOf({ key, references, type }: SavedColumn): string {

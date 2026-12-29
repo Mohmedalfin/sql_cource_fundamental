@@ -54,10 +54,11 @@
 .verdict { --tone: #ffecea; position: relative; flex: 1; min-width: 0; padding: 12px 18px 15px; background: var(--tone); border: 2px solid var(--brand-ink); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-ink); }
 .verdict[data-tone="pass"] { --tone: #cdefd8; }
 .verdict[data-tone="note"] { --tone: #fff; }
-.verdict h2 { margin-bottom: 4px; font-size: 24px; }
-.verdict mark, .verdict code { padding: 1px 7px; border-radius: 7px; font-weight: 600; }
-.verdict mark { background: var(--brand-bad-soft); color: var(--brand-bad); }
-.verdict code { background: #fff; color: #0d6238; font-family: var(--brand-code); font-variant-ligatures: none; font-size: 0.94em; }
+.verdict[data-tone="pass"] code { --sign: #0d6238; }
+.verdictHead { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 4px; }
+.verdict h2 { font-size: 24px; }
+.cause { min-height: 44px; padding: 0 16px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 13px; font-weight: 600; }
+.cause:hover { background: #fff1c4; }
 .original { margin-top: 4px; font: 14px/1.4 var(--brand-code); color: var(--brand-muted); overflow-wrap: anywhere; }
 /* Ekornya menutup garis tepi balon, jadi mulai 2 px di dalamnya. */
 .tail { position: absolute; left: calc(100% - 2px); bottom: 20px; width: 22px; height: 28px; fill: var(--tone); overflow: visible; }
@@ -65,6 +66,7 @@
 .cat { align-self: center; height: min(var(--spot), 190px); }
 
 /* Data */
+.controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
 .views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; width: min(100%, 380px); padding: 3px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-ink); }
 .views button { min-height: 44px; border-radius: 11px; font-size: 16px; font-weight: 600; }
 .views button:hover:not(:disabled, [aria-pressed="true"]) { background: #fff1c4; }
@@ -74,6 +76,8 @@
 .tables button { min-height: 44px; padding: 0 13px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-ink); font: 500 15px var(--brand-code); }
 .tables button:hover:not([aria-pressed="true"]) { background: #fff1c4; }
 .note { min-height: 26px; }
+/* Dua baris sejak awal, supaya panggungnya tidak bergeser saat kalimatnya memanjang. */
+.caption { min-height: 51px; }
 /* Garis akhir di bawah tabel hasil. Selalu terlihat: kalau tempatnya kurang, tabelnya yang digulir. */
 .finish { position: relative; flex: 1 1 0; min-height: 92px; container-type: size; }
 .ground { display: flex; align-items: flex-end; justify-content: space-evenly; height: 100%; padding-bottom: 14px; }
@@ -104,7 +108,9 @@
   .hints ol { font-size: 16px; line-height: 1.35; }
   .primary, .secondary { min-height: 44px; }
   .verdict { padding: 7px 16px 9px; line-height: 1.35; }
-  .verdict h2 { margin-bottom: 2px; font-size: 22px; }
+  .verdictHead { margin-bottom: 2px; }
+  .verdict h2 { font-size: 22px; }
+  .cause { min-height: 36px; }
   .speaker { width: 100px; height: 101px; }
 }
 
@@ -141,6 +147,9 @@
   /* Wadahnya selalu ada supaya pembaca layar mendengar isinya muncul. */
   .phoneVerdict:empty { position: absolute; }
   .views { width: 100%; }
+  .caption { min-height: 77px; }
+  .verdictHead { column-gap: 10px; }
+  .cause { padding: 0 11px; }
   .tables button { padding: 0 11px; font-size: 14px; }
 }
 

@@ -62,6 +62,7 @@ test("lebar kolom mengikuti isinya: angka tetap, teks melebar", () => {
   expect(columnTracks([{ name: "id" }, { name: "nama" }, { name: "harga" }], [["1", "Kopi Susu", "20000"]])).toEqual({
     template: "2ch minmax(9ch, 9fr) 6ch",
     minimum: 17,
+    tail: 6,
     numeric: [false, false, true],
   });
 });

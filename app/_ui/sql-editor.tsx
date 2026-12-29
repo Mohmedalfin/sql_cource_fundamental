@@ -4,8 +4,8 @@
 import { defaultKeymap, history, historyKeymap, isolateHistory } from "@codemirror/commands";
 import { PostgreSQL, sql } from "@codemirror/lang-sql";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
-import { Prec } from "@codemirror/state";
-import { drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
+import { Prec, StateEffect, StateField } from "@codemirror/state";
+import { Decoration, type DecorationSet, drawSelection, EditorView, keymap, lineNumbers } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { useEffect, useRef, useState } from "react";
 
@@ -17,6 +17,7 @@ const theme = EditorView.theme({
   ".cm-line": { padding: "0 16px 0 10px" },
   ".cm-gutters": { background: "transparent", border: "none", paddingLeft: "8px", color: "#666b7e" },
   ".cm-lineNumbers .cm-gutterElement": { minWidth: "24px", padding: "0 4px 0 0", fontSize: "14px", lineHeight: "27.2px" },
+  ".cm-lit": { background: "#cbd9ff", borderRadius: "4px", boxShadow: "0 0 0 2px #cbd9ff" },
   ".cm-cursor": { borderLeft: "2px solid var(--brand-blue)" },
   ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground": { background: "#cbd9ff" },
 });
@@ -28,20 +29,43 @@ const colors = syntaxHighlighting(HighlightStyle.define([
   { tag: tags.comment, color: "var(--brand-muted)", fontStyle: "italic" },
 ]));
 
+type Span = readonly [number, number];
+const setLit = StateEffect.define<Span | null>();
+/** Bagian query yang sedang dikerjakan di panggung. */
+const litField = StateField.define<DecorationSet>({
+  create: () => Decoration.none,
+  update(marks, transaction) {
+    let next = marks.map(transaction.changes);
+    for (const effect of transaction.effects) {
+      if (!effect.is(setLit)) continue;
+      const [from, to] = effect.value ?? [0, 0];
+      next = from < to && to <= transaction.state.doc.length
+        ? Decoration.set(Decoration.mark({ class: "cm-lit" }).range(from, to))
+        : Decoration.none;
+    }
+    return next;
+  },
+  provide: (field) => EditorView.decorations.from(field),
+});
+
 type Props = {
   value: string;
   onChange: (value: string) => void;
   onRun: () => void;
   onFocus?: () => void;
+  /** Bagian yang disorot, sebagai indeks string. */
+  lit?: Span | null;
+  /** Tempat yang diklik di teksnya. */
+  onPick?: (position: number) => void;
 };
 
-export function SqlEditor({ value, onChange, onRun, onFocus }: Props) {
+export function SqlEditor({ value, onChange, onRun, onFocus, lit = null, onPick }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const [mounted, setMounted] = useState(false);
   // Editor dibuat sekali, tetapi selalu memanggil fungsi terbaru.
-  const latest = useRef({ value, onChange, onRun, onFocus });
-  latest.current = { value, onChange, onRun, onFocus };
+  const latest = useRef({ value, onChange, onRun, onFocus, onPick });
+  latest.current = { value, onChange, onRun, onFocus, onPick };
 
   useEffect(() => {
     const run = () => { latest.current.onRun(); return true; };
@@ -55,6 +79,13 @@ export function SqlEditor({ value, onChange, onRun, onFocus }: Props) {
         sql({ dialect: PostgreSQL }),
         drawSelection(),
         lineNumbers(),
+        litField,
+        EditorView.domEventHandlers({
+          click: (event, editorView) => {
+            const position = editorView.posAtCoords({ x: event.clientX, y: event.clientY });
+            if (position !== null && editorView.state.selection.main.empty) latest.current.onPick?.(position);
+          },
+        }),
         EditorView.lineWrapping,
         EditorView.contentAttributes.of({ "aria-label": "Tulis query SQL", spellcheck: "false", autocapitalize: "off" }),
         EditorView.updateListener.of((update) => {
@@ -80,6 +111,13 @@ export function SqlEditor({ value, onChange, onRun, onFocus }: Props) {
       });
     }
   }, [value]);
+
+  const [from, to] = lit ?? [0, 0];
+  useEffect(() => {
+    view.current?.dispatch({
+      effects: [setLit.of(from < to ? [from, to] : null), ...(from < to ? [EditorView.scrollIntoView(from)] : [])],
+    });
+  }, [from, to]);
 
   return (
     <div className="grid min-h-0 flex-[1_1_var(--editor-height)] grid-rows-[minmax(0,1fr)] overflow-hidden rounded-2xl border-2 border-(--brand-ink) bg-[#f3f6ff] focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-[#ffb81c]">

@@ -1,4 +1,5 @@
 import type { Plan } from "./analyze";
+import { rowTests } from "./conditions";
 import { column, select, target } from "./nodes";
 import { rowKey, run, step, type Context } from "./helpers";
 import type { Range } from "./ranges";
@@ -34,5 +35,6 @@ export async function filterStep(context: Context, plan: Plan, inputs: TraceRow[
     if (verdict === "t") kept.push(row);
     else dropped.push({ key: row.key, reason: verdict === "f" ? "false" : "unknown" });
   }
-  return step("filter", sqlRange, { in: inputs, out: kept }, { dropped });
+  const tests = await rowTests(context, plan, inputs);
+  return step("filter", sqlRange, { in: inputs, out: kept }, { dropped, tests });
 }

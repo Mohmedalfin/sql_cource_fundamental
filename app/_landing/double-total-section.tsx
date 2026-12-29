@@ -7,7 +7,7 @@ import type { DoubleTotalData } from "./data";
 import { doubleTotalFrames } from "./double-total";
 import { DoubleTotalScene } from "./double-total-scene";
 import styles from "./landing.module.css";
-import { usePlayback } from "./use-playback";
+import { usePlayback } from "../_ui/use-playback";
 
 const steps = ["FROM", "JOIN", "SUM"];
 const money = (value: number) => formatValue("total", value);

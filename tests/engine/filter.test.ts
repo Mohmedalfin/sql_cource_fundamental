@@ -34,3 +34,50 @@ describe("WHERE", () => {
     expect(trace.result.rows).toEqual([]);
   });
 });
+
+describe("WHERE: ujian tiap baris", () => {
+  const testsOf = async (where: string, table = "menu") => {
+    const trace = await engine.trace(`SELECT * FROM ${table} WHERE ${where}`);
+    expect(trace.coverage).toBe("full");
+    return Object.values(trace.steps[1]!.tests ?? {});
+  };
+
+  it("mengganti nama kolom dengan isi barisnya, hasilnya dari PostgreSQL", async () => {
+    const [first, , , fourth] = await testsOf("harga > 15000");
+    expect(first).toEqual([
+      { text: "20000 > 15000", verdict: "true", compare: { column: "harga", operator: ">", left: "20000", right: "15000" } },
+    ]);
+    expect(fourth).toEqual([
+      { text: "15000 > 15000", verdict: "false", compare: { column: "harga", operator: ">", left: "15000", right: "15000" } },
+    ]);
+  });
+
+  it("syarat yang digabung AND diuji sendiri-sendiri", async () => {
+    const all = await testsOf("m.kategori = 'kopi' AND harga >= 20000", "menu m");
+    expect(all.map((tests) => tests.map((test) => [test.text, test.verdict]))[3]).toEqual([
+      ["'kopi' = 'kopi'", "true"], ["15000 >= 20000", "false"],
+    ]);
+  });
+
+  it("syarat OR tetap satu kalimat", async () => {
+    const [first] = await testsOf("harga < 13000 OR kategori = 'kopi'");
+    expect(first!.map((test) => [test.text, test.verdict])).toEqual([["20000 < 13000 OR 'kopi' = 'kopi'", "true"]]);
+  });
+
+  it("kolom di dalam subquery tidak ikut diganti", async () => {
+    const trace = await engine.trace("SELECT nama FROM menu WHERE harga > (SELECT avg(harga) FROM menu)");
+    const [first] = Object.values(trace.steps[1]?.tests ?? {});
+    expect(first?.[0]?.text ?? "").not.toContain("avg(20000)");
+  });
+
+  it("nilai kosong tidak salah dan tidak benar", async () => {
+    const all = await testsOf("kota = 'Sleman'", "pelanggan");
+    expect(all[3]).toMatchObject([{ text: "NULL = 'Sleman'", verdict: "unknown" }]);
+  });
+
+  it("syarat kedua yang gagal dihitung sendiri tidak merusak Trace", async () => {
+    // Syarat pertama melindungi yang kedua dari pembagian dengan nol.
+    const trace = await engine.trace("SELECT nama FROM menu WHERE id <> 1 AND harga / (id - 1) > 12000");
+    expect(trace.steps.at(-1)?.kind ?? trace.coverage).toMatch(/project|result_only/);
+  });
+});

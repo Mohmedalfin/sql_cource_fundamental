@@ -70,6 +70,8 @@ export function columnTracks(columns: Column[], rows: SqlValue[][]) {
   return {
     template: sizes.map((size, i) => (fixed[i] ? `${size}ch` : `minmax(${size}ch, ${size}fr)`)).join(" "),
     minimum: sizes.reduce((sum, size) => sum + size, 0),
+    /** Lebar kolom angka paling kanan, supaya label bisa berdiri di sebelahnya. */
+    tail: numeric.at(-1) ? sizes.at(-1)! : 0,
     numeric,
   };
 }

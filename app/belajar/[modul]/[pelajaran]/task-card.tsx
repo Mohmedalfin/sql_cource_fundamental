@@ -11,6 +11,9 @@ type Props = {
   sql: string;
   busy: "loading" | "running" | null;
   solved: boolean;
+  /** Bagian query yang sedang dikerjakan di panggung. */
+  lit: readonly [number, number] | null;
+  onPick: (position: number) => void;
   onChange: (sql: string) => void;
   onRun: () => void;
   onReset: () => void;
@@ -19,7 +22,7 @@ type Props = {
 
 const list = new Intl.ListFormat("id");
 
-export function TaskCard({ exercise, position: [number, total], columns, sql, busy, solved, onChange, onRun, onReset, onFocus }: Props) {
+export function TaskCard({ exercise, position: [number, total], columns, sql, busy, solved, lit, onPick, onChange, onRun, onReset, onFocus }: Props) {
   return (
     <div className={styles.task}>
       <div className={styles.question}>
@@ -30,7 +33,7 @@ export function TaskCard({ exercise, position: [number, total], columns, sql, bu
       </div>
       <div className={styles.answer}>
         <p className={styles.editorLabel} aria-hidden="true">Query-mu</p>
-        <SqlEditor value={sql} onChange={onChange} onRun={onRun} onFocus={onFocus} />
+        <SqlEditor value={sql} onChange={onChange} onRun={onRun} onFocus={onFocus} lit={lit} onPick={onPick} />
         <div className={styles.actions}>
           <button type="button" onClick={onRun} aria-disabled={busy !== null} className={styles.primary}>
             {busy === "loading" ? "Memuat…" : busy ? "Menjalankan…" : "Jalankan"}

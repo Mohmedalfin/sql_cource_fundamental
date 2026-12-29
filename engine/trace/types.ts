@@ -15,6 +15,16 @@ export type Issue = { code: string; severity: "error" | "warning"; rows: string[
 
 export type Group = { key: string; label: string; members: string[] };
 
+export type Verdict = "true" | "false" | "unknown";
+
+/** Satu syarat yang sudah diisi nilai barisnya. */
+export type Test = {
+  text: string;
+  verdict: Verdict;
+  /** Ada kalau syaratnya membandingkan satu kolom, misalnya `harga > 15000`. */
+  compare?: { column: string; operator: string; left: string; right: string };
+};
+
 export type Step = {
   id: string;
   kind: StepKind;
@@ -24,6 +34,8 @@ export type Step = {
   rowsOut: TraceRow[];
   dropped: { key: string; reason: DropReason }[];
   groups?: Group[];
+  /** Khusus WHERE: ujian tiap baris menurut kuncinya. Syarat AND diuji sendiri-sendiri. */
+  tests?: Record<string, Test[]>;
   stats: { rowsIn: number; rowsOut: number; groups?: number };
   issues: Issue[];
 };
@@ -34,4 +46,14 @@ export type Trace = {
   result: { columns: string[]; rows: unknown[][] };
   coverage: "full" | "result_only";
   unsupported?: string;
+};
+
+/** Langkah tempat hasil user mulai berbeda dari yang diminta. */
+export type Cause = {
+  /** Nomor langkah di Trace user. */
+  step: number;
+  /** Kunci baris yang terbuang di langkah itu, padahal diminta. */
+  missing: string[];
+  /** Kunci baris yang lolos dari langkah itu, padahal tidak diminta. */
+  extra: string[];
 };

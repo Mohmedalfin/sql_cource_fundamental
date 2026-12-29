@@ -7,7 +7,7 @@ import type { MenuRow } from "./data";
 import { LIMITS, paradeFrames, passes, restingPlaces, worlds, type Condition, type WorldSize } from "./filter";
 import { FilterWorld } from "./filter-world";
 import styles from "./landing.module.css";
-import { usePlayback } from "./use-playback";
+import { usePlayback } from "../_ui/use-playback";
 
 /** Sama dengan batas di landing.module.css. */
 const WIDE = "(min-width: 1241px)";

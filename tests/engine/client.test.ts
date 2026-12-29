@@ -67,7 +67,7 @@ describe("createEngineClient", () => {
 
     const sent = workers[0]!.received.at(-1)!;
     expect(sent).toMatchObject({ type: "check", sql: "SELECT 2", key });
-    const check: AnswerCheck = { verdict: { status: "correct" }, trace: null, expected: { columns: [], rows: [] } };
+    const check: AnswerCheck = { verdict: { status: "correct" }, trace: null, expected: { columns: [], rows: [] }, cause: null };
     workers[0]!.send({ type: "checked", id: (sent as { id: number }).id, check });
     await expect(result).resolves.toEqual({ ok: true, check });
   });

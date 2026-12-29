@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// Tanpa gerak, panggung langsung sampai di langkah terakhir. Prosesnya diuji sendiri di bawah.
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 const url = "/belajar/3/2";
 const editor = (page: Page) => page.getByRole("textbox", { name: "Tulis query SQL" });
 /** Di ponsel penilaiannya juga muncul di tab Data; hanya satu yang terlihat. */
@@ -38,9 +41,9 @@ test("jawaban salah menunjuk baris yang hilang, lalu diperbaiki sampai benar", a
   await page.keyboard.press("Control+Enter");
 
   await expect(verdict(page)).toContainText("1 baris hilang: Americano.");
-  await expect(rows(page, "Hasilmu")).toHaveCount(5);
-  // Americano berdiri di tempat seharusnya, antara Croissant dan Kopi Susu Gula Aren.
-  await expect(rows(page, "Hasilmu").nth(3)).toHaveText("Americanotidak ada di hasilmu");
+  // Empat di tabel, dua di kolam, dan tempat kosong Americano.
+  await expect(rows(page, "Hasilmu")).toHaveCount(7);
+  await expect(rows(page, "Hasilmu").filter({ hasText: "tidak ada di hasilmu" })).toHaveText("Americanotidak ada di hasilmu");
 
   await answer(page, `${base}harga >= 15000`);
   await expect(verdict(page)).toContainText("Benar, semua baris cocok");
@@ -53,10 +56,67 @@ test("jawaban salah menunjuk baris yang hilang, lalu diperbaiki sampai benar", a
   await expect(rows(page, "Hasilmu").last()).toContainText("tidak diminta");
   const tag = (await page.getByText("tidak diminta", { exact: true }).boundingBox())!;
   const price = (await page.getByText("12.000", { exact: true }).boundingBox())!;
-  expect(tag.y + tag.height).toBeLessThanOrEqual(price.y + 2);
+  expect(tag.x + tag.width).toBeLessThanOrEqual(price.x);
 
   await answer(page, `${base}harga > 12000`);
   await expect(verdict(page)).toContainText("Kebetulan cocok");
+});
+
+const step = (page: Page, name: string) => page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name, exact: true });
+const lit = (page: Page) => page.locator(".cm-lit");
+
+test("prosesnya diputar dari FROM sampai SELECT, baru dinilai", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(url);
+  await answer(page, `${base}harga > 15000`);
+
+  await expect(page.getByText("Semua baris di tabel menu diambil dulu.")).toBeVisible({ timeout: 20_000 });
+  await expect(verdict(page)).toHaveCount(0);
+  await expect(page.getByText("Gerbang WHERE menguji Americano. Syaratnya tidak cocok, jadi masuk kolam.")).toBeVisible();
+  await expect(lit(page)).toHaveText("WHERE harga > 15000");
+  await expect(step(page, "SELECT")).toHaveAttribute("aria-current", "step");
+  await expect(verdict(page)).toContainText("1 baris hilang: Americano.");
+});
+
+test("Lihat penyebabnya membuka langkah yang membuang barisnya", async ({ page }) => {
+  await page.goto(url);
+  await answer(page, `${base}harga > 15000`);
+  await page.getByRole("button", { name: "Lihat penyebabnya" }).click();
+
+  await expect(page.getByText("Americano harganya tepat 15.000. Tanda > tidak menghitung angka yang sama, jadi barisnya terbuang.")).toBeVisible();
+  await expect(step(page, "WHERE")).toHaveAttribute("aria-current", "step");
+  await expect(page.getByText("15.000 > 15.000 ? tidak")).toBeVisible();
+  await expect(rows(page, "Hasilmu").filter({ hasText: "padahal diminta" })).toHaveText("Americanopadahal diminta");
+  await expect(rows(page, "Hasilmu").filter({ hasText: "lolos" })).toHaveCount(4);
+  await expect(lit(page)).toHaveText("WHERE harga > 15000");
+});
+
+test("langkah dan teks query saling menunjuk", async ({ page }) => {
+  await page.goto(url);
+  await answer(page, `${base}harga > 15000`);
+  await expect(lit(page)).toHaveText("SELECT nama, harga");
+  await expect(page.getByRole("button", { name: "Langkah berikutnya" })).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("button", { name: "Langkah sebelumnya" }).click();
+  await expect(step(page, "WHERE")).toHaveAttribute("aria-current", "step");
+  await step(page, "FROM").press("Enter");
+  await expect(lit(page)).toHaveText("FROM menu");
+  await expect(rows(page, "Hasilmu")).toHaveCount(6);
+
+  await page.locator(".cm-line").nth(2).click({ position: { x: 60, y: 8 } });
+  await expect(step(page, "WHERE")).toHaveAttribute("aria-current", "step");
+  // Teks yang sudah diubah belum dijalankan, jadi tidak ada yang disorot.
+  await editor(page).press("Control+End");
+  await page.keyboard.type("0");
+  await expect(lit(page)).toHaveCount(0);
+});
+
+test("query yang prosesnya belum bisa digambar tetap menampilkan hasilnya", async ({ page }) => {
+  await page.goto(url);
+  await answer(page, "SELECT kategori, count(*) FROM menu GROUP BY kategori");
+  await expect(verdict(page)).toContainText("Belum cocok");
+  await expect(page.getByText("Prosesnya belum bisa digambar untuk query ini.")).toBeVisible();
+  await expect(table(page, "Hasilmu")).toContainText("non-kopi");
+  await expect(page.getByRole("group", { name: "Langkah query" })).toHaveCount(0);
 });
 
 test("query yang gagal atau mengubah data tidak merusak apa pun", async ({ page }) => {
@@ -103,6 +163,10 @@ test("di ponsel 390 px: tulis di satu tab, lalu langsung pindah ke hasilnya", as
   await expect(verdict(page)).toBeInViewport();
   await expect(editor(page)).toBeHidden();
   expect(await width()).toBeLessThanOrEqual(390);
+  await page.getByRole("button", { name: "Lihat penyebabnya" }).click();
+  await expect(page.getByText("Americano harganya tepat 15.000.")).toBeInViewport();
+  await expect(page.getByText("padahal diminta")).toBeInViewport();
+  expect(await width()).toBeLessThanOrEqual(390);
 
   await page.getByRole("button", { name: "Data kedai" }).click();
   for (const name of ["menu", "pelanggan", "pesanan", "item_pesanan"]) {
@@ -117,6 +181,7 @@ const states = {
   hilang: `${base}harga > 15000`,
   "tidak diminta": "SELECT nama, harga\nFROM menu",
   "semua hilang": `${base}harga > 90000`,
+  "banyak terbuang": `${base}harga > 24000`,
   "semua kolom": "SELECT *\nFROM menu",
   "salah tulis": "SELECT nma\nFROM menu",
   benar: `${base}harga >= 15000`,
@@ -134,6 +199,12 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950
       await expect(page.getByRole("button", { name: "Jalankan" })).toBeEnabled();
       await expect(verdict(page)).toContainText(name === "benar" ? "Benar" : name === "salah tulis" ? "belum bisa" : "Belum cocok");
       expect.soft(await tall(), name).toBe(height);
+      if (name === "salah tulis") continue;
+      const hidden = () => table(page, "Hasilmu").evaluate(({ parentElement: box }) => box!.scrollHeight - box!.clientHeight);
+      expect.soft(await hidden(), `panggung: ${name}`).toBeLessThanOrEqual(0);
+      if (await page.getByRole("button", { name: "Lihat penyebabnya" }).isHidden()) continue;
+      await page.getByRole("button", { name: "Lihat penyebabnya" }).filter({ visible: true }).click();
+      expect.soft(await hidden(), `penyebab: ${name}`).toBeLessThanOrEqual(0);
     }
   });
 }
@@ -176,7 +247,8 @@ for (const [width, height] of [[1024, 700], [1280, 600], [1366, 650], [1920, 950
 
     const flag = page.locator("[class*=flag]");
     await expect(flag).toBeInViewport({ ratio: 1 });
-    expect((await flag.boundingBox())!.y).toBeGreaterThanOrEqual(result.y + result.height);
+    const last = (await rows(page, "Hasilmu").and(page.locator("[data-place=table]")).last().boundingBox())!;
+    expect((await flag.boundingBox())!.y).toBeGreaterThanOrEqual(last.y + last.height);
   });
 }
 

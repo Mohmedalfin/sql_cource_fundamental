@@ -1,9 +1,9 @@
 /** Hasil penilaian, diucapkan oleh baris yang bermasalah. */
-import { Fragment } from "react";
 import type { SavedTable } from "../../../../content/saved";
 import type { QueryResult } from "../../../../engine/database";
 import type { AnswerCheck } from "../../../../engine/grade";
 import { RowCharacter, rowStyles } from "../../../_iso/row-character";
+import { Highlighted } from "../../../_ui/highlighted";
 import { paletteColor } from "../../../_ui/living-table";
 import type { Message } from "../../../_ui/messages";
 import { resultRows } from "../../../_ui/table-rows";
@@ -14,10 +14,16 @@ const moods = { pass: "happy", problem: "sad", note: "asleep" } as const;
 /** Warna tokoh saat tidak ada satu baris pun yang bermasalah. */
 const NARRATOR = 3;
 
-export function SpokenVerdict({ message, check, source }: { message: Message; check: AnswerCheck | null; source: SavedTable }) {
+type Props = {
+  message: Message;
+  /** Membawa panggung ke langkah yang salah. */
+  onCause?: () => void;
+};
+
+export function SpokenVerdict({ message, onCause, check, source }: Props & { check: AnswerCheck | null; source: SavedTable }) {
   return (
     <div className={styles.spoken}>
-      <Verdict message={message} speaking />
+      <Verdict message={message} onCause={onCause} speaking />
       <svg className={styles.speaker} viewBox="-87 -52 119 120" aria-hidden="true">
         <g className={message.tone === "pass" ? rowStyles.cheering : undefined}>
           <RowCharacter unit={31} length={3} color={paletteColor(speakerColor(check, source))} legs mood={moods[message.tone]} />
@@ -35,11 +41,14 @@ function speakerColor(check: AnswerCheck | null, source: SavedTable): number {
   return problem?.color ?? NARRATOR;
 }
 
-export function Verdict({ message, speaking = false }: { message: Message; speaking?: boolean }) {
+export function Verdict({ message, onCause, speaking = false }: Props & { speaking?: boolean }) {
   return (
     <div className={styles.verdict} data-tone={message.tone}>
-      <h2>{message.title}</h2>
-      <p><Highlighted text={message.detail} names={message.names ?? []} /></p>
+      <div className={styles.verdictHead}>
+        <h2>{message.title}</h2>
+        {onCause && <button type="button" onClick={onCause} className={styles.cause}>Lihat penyebabnya</button>}
+      </div>
+      <p><Highlighted text={message.detail} names={message.names} /></p>
       {message.original && <p className={styles.original}>{message.original}</p>}
       {speaking && (
         <svg className={styles.tail} viewBox="0 0 22 28" aria-hidden="true">
@@ -48,15 +57,4 @@ export function Verdict({ message, speaking = false }: { message: Message; speak
       )}
     </div>
   );
-}
-
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-/** Nama baris yang bermasalah dan tanda pembanding ditonjolkan di dalam kalimatnya. */
-function Highlighted({ text, names }: { text: string; names: string[] }) {
-  const pattern = new RegExp(`(${[...[...names].sort((a, b) => b.length - a.length).map(escape), "(?<= )(?:>=|<=|<>|>|<)(?=[ .,])"].join("|")})`);
-  return text.split(pattern).map((part, index) => {
-    if (index % 2 === 0) return <Fragment key={index}>{part}</Fragment>;
-    return names.includes(part) ? <mark key={index}>{part}</mark> : <code key={index}>{part}</code>;
-  });
 }

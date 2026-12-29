@@ -1,0 +1,92 @@
+/* Tempat baris dihitung dari nomor urutnya, jadi pindah langkah berarti pindah tempat, bukan muncul tiba-tiba.
+   Jarak antarbaris mengisi tinggi panggung. Kalau tetap tidak muat, panggungnya digulir. */
+.frame { flex: 1 1 0; container-type: size; }
+.frame .stage {
+  --head: 40px;
+  --line-height: 48px;
+  --pool: calc(36px + var(--lines) * var(--line-height));
+  --reserve: 12px;
+  --least: 38px;
+  --between: 10px;
+  --step: clamp(var(--least), (100cqh - var(--head) - var(--reserve) - 12px) / var(--slots), 66px);
+  --height: calc(var(--step) - var(--between));
+  --floor: max(var(--slots) * var(--step) + var(--reserve), 100cqh - var(--head) - 12px);
+}
+.frame .withPool { --reserve: calc(var(--pool) + 30px); }
+.frame .celebrating { --reserve: max(108px, var(--pool) + 30px); }
+.frame .header { position: static; height: 28px; }
+.floor { position: relative; height: var(--floor); }
+.frame .header + .floor { margin-top: 12px; }
+
+.frame .actor {
+  position: absolute; z-index: 1; left: 0; top: calc(var(--slot) * var(--step)); width: 100%; margin: 0;
+  transition: top 0.55s cubic-bezier(0.45, 0.05, 0.3, 1), left 0.55s cubic-bezier(0.45, 0.05, 0.3, 1), width 0.45s, height 0.45s, opacity 0.3s;
+}
+.actor::before, .actor::after { transition: opacity 0.2s; }
+.frame .testing { z-index: 4; animation: hop 0.36s ease-in-out infinite; }
+.frame .swimming {
+  z-index: 5; left: calc(16px + var(--seat) * (100% - 20px) / 3); width: calc((100% - 20px) / 3 - 14px); height: 36px;
+  top: calc(var(--floor) - var(--pool) + var(--line) * var(--line-height)); animation: float 3s ease-in-out infinite;
+}
+.swimming::before, .swimming::after { opacity: 0; }
+.swimmer { display: block; padding: 0 10px 0 68px; font: 600 16px/32px var(--brand-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.problem > :first-child { outline: 3px solid var(--brand-bad); outline-offset: 1px; }
+
+.tag {
+  position: absolute; right: calc(var(--end) + var(--tail) * var(--font) * 0.6 + 16px); top: calc(50% - 14px); padding: 0 8px;
+  background: #fff; border: 2px solid var(--brand-ink); border-radius: 9px; font: 600 14px/21px var(--brand-body); white-space: nowrap;
+}
+.badTag { background: var(--brand-bad); border-color: var(--brand-bad); color: #fff; }
+.swimming .tag { right: auto; left: 50%; top: 27px; font-size: 13px; line-height: 18px; transform: translateX(-50%); }
+
+.gate {
+  position: absolute; z-index: 6; left: -8px; right: -8px; top: calc(var(--slot) * var(--step) - 5px); height: calc(var(--height) + 10px);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 12px 0 calc(var(--start) + 2px);
+  border: 5px solid var(--brand-blue); border-radius: 18px; box-shadow: 0 5px 0 var(--brand-blue-deep); pointer-events: none;
+  transition: top 0.35s cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+.gate b {
+  position: absolute; left: 50%; top: -22px; max-width: 80%; padding: 1px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: var(--brand-blue); border-radius: 10px; color: #fff; font-size: 15px; font-weight: 600; line-height: 22px; transform: translateX(-50%);
+}
+.gate span { flex: none; font-weight: 600; }
+.emptied { z-index: 0; background: rgb(255 255 255 / 0.55); }
+.emptied b { position: static; transform: none; }
+
+.pool {
+  position: absolute; left: 0; right: 0; bottom: 22px; height: var(--pool); background: #66cdeb;
+  border: 11px solid #f9835c; border-radius: 34px; box-shadow: 0 6px 0 #fff, 0 12px 0 #e25c33, inset 0 7px 0 #2f9fcb; transition: opacity 0.3s;
+}
+.pool span {
+  position: absolute; left: 14px; bottom: -28px; padding: 1px 11px; background: #fff; border: 2px solid var(--brand-ink); border-radius: 10px;
+  box-shadow: 0 3px 0 var(--brand-ink); font: 600 15px/1.5 var(--brand-body);
+}
+.frame .ghost { position: absolute; left: 0; right: 0; top: calc(var(--slot) * var(--step)); margin: 0; }
+.finish { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--used) * var(--step) + 4px); display: flex; flex-direction: column; }
+.empty { position: absolute; left: 0; right: 0; top: 0; padding: 8px 18px; border: 2.5px dashed #6687de; border-radius: 13px; font-family: var(--brand-body); }
+.frame .gone { opacity: 0; }
+
+/* Panggung pendek dengan kolam yang penuh, misalnya di layar 1280 × 600. */
+@container (max-height: 410px) {
+  .frame .stage { --line-height: 41px; --least: 33px; --between: 7px; --font: 15px; }
+  .frame .swimming { height: 32px; }
+  .frame .swimmer { line-height: 28px; }
+  .frame .swimming .tag { top: 23px; font-size: 12px; line-height: 15px; }
+}
+
+@media (max-width: 900px) {
+  .frame { flex: none; container-type: normal; }
+  .frame .stage { --line-height: 60px; --step: 54px; --height: 42px; --floor: calc(var(--slots) * var(--step) + var(--reserve)); }
+  .frame .withPool { --reserve: calc(var(--pool) + 44px); }
+  .frame .header + .floor { margin-top: 18px; }
+  .tag { right: 10px; top: -14px; }
+  .swimming .tag { top: 28px; padding: 0 5px; }
+  .frame .swimming { left: calc(14px + var(--seat) * (100% - 22px) / 3); width: calc((100% - 22px) / 3 - 7px); }
+  .swimmer { padding: 0 8px; font-size: 14px; }
+  .swimming svg { left: 4px; top: -16px; }
+  .gate { left: -6px; right: -6px; padding-left: 12px; }
+  .gate b { font-size: 14px; }
+}
+
+@keyframes hop { 50% { transform: translateY(-6px); } }
+@keyframes float { 50% { transform: translateY(5px); } }

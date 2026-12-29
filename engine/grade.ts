@@ -3,9 +3,10 @@
  * pada data yang terlihat user dan pada data tersembunyi.
  */
 import type { QueryResult, SqlValue } from "./database";
+import { findCause } from "./diagnose/cause";
 import type { Context } from "./trace/helpers";
 import { buildTrace } from "./trace/build";
-import type { Trace } from "./trace/types";
+import type { Cause, Trace } from "./trace/types";
 
 export type AnswerKey = {
   solution: string;
@@ -37,6 +38,8 @@ export type AnswerCheck = {
   /** Trace query user, atau null kalau query-nya tidak dijalankan. */
   trace: Trace | null;
   expected: QueryResult;
+  /** Langkah tempat barisnya mulai salah, kalau bisa ditunjuk. */
+  cause: Cause | null;
 };
 
 const messages = {
@@ -50,7 +53,7 @@ const messages = {
 export async function checkAnswer(sql: string, key: AnswerKey, context: Context): Promise<AnswerCheck> {
   const expected = await context.db.query(key.solution);
   const notGraded = (message: string, trace: Trace | null = null): AnswerCheck => ({
-    verdict: { status: "not_graded", message }, trace, expected,
+    verdict: { status: "not_graded", message }, trace, expected, cause: null,
   });
 
   const kind = await kindOf(sql, context);
@@ -66,10 +69,14 @@ export async function checkAnswer(sql: string, key: AnswerKey, context: Context)
   if (kind === "unknownSyntax") return notGraded(messages.unknownSyntax, trace);
 
   const difference = compare(trace.result as QueryResult, expected, key.ordered);
-  if (difference) return { verdict: { status: "wrong", difference }, trace, expected };
+  if (difference) {
+    const rowsDiffer = difference.missing.length > 0 || difference.extra.length > 0;
+    const cause = rowsDiffer ? findCause(trace, await buildTrace(key.solution, context)) : null;
+    return { verdict: { status: "wrong", difference }, trace, expected, cause };
+  }
 
   const status = (await matchesHiddenData(sql, key, context)) ? "correct" : "wrong_on_other_data";
-  return { verdict: { status }, trace, expected };
+  return { verdict: { status }, trace, expected, cause: null };
 }
 
 async function kindOf(sql: string, context: Context): Promise<"select" | keyof typeof messages> {

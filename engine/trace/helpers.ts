@@ -1,7 +1,7 @@
 import type { Node } from "libpg-query";
 import type { Database, QueryResult, SqlValue } from "../database";
 import type { SqlParser } from "../parser";
-import type { RowRef, Step, StepKind, TraceRow, DropReason, Group } from "./types";
+import type { RowRef, Step, StepKind, TraceRow, DropReason, Group, Test } from "./types";
 
 export const MAX_ROWS = 50;
 
@@ -32,7 +32,7 @@ export function step(
   kind: StepKind,
   sqlRange: [number, number],
   rows: { in: TraceRow[]; out: TraceRow[] },
-  extra: { dropped?: { key: string; reason: DropReason }[]; groups?: Group[] } = {},
+  extra: { dropped?: { key: string; reason: DropReason }[]; groups?: Group[]; tests?: Record<string, Test[]> } = {},
 ): Omit<Step, "id"> {
   return {
     kind,
@@ -41,6 +41,7 @@ export function step(
     rowsOut: rows.out,
     dropped: extra.dropped ?? [],
     ...(extra.groups ? { groups: extra.groups } : {}),
+    ...(extra.tests ? { tests: extra.tests } : {}),
     stats: {
       rowsIn: rows.in.length,
       rowsOut: rows.out.length,

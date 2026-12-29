@@ -10,13 +10,18 @@ export function usePlayback<Frame extends { hold: number }>(first: Frame) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const stop = useCallback(() => clearTimeout(timer.current), []);
-  const play = useCallback((frames: Frame[], wait = 0) => {
+  /** `onEnd` dipanggil saat bingkai terakhir tampil. */
+  const play = useCallback((frames: Frame[], wait = 0, onEnd?: () => void) => {
     clearTimeout(timer.current);
     // Dengan gerak dikurangi, langsung tampilkan keadaan akhirnya.
-    if (prefersStill()) return setFrame(frames.at(-1)!);
+    if (prefersStill()) {
+      setFrame(frames.at(-1)!);
+      return onEnd?.();
+    }
     const show = (index: number) => {
       setFrame(frames[index]!);
       if (index + 1 < frames.length) timer.current = setTimeout(() => show(index + 1), frames[index]!.hold);
+      else onEnd?.();
     };
     if (wait) timer.current = setTimeout(() => show(0), wait);
     else show(0);

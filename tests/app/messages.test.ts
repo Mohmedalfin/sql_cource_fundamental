@@ -6,6 +6,7 @@ const wanted = { columns: ["nama", "harga"], rows: [["Matcha", "30000"], ["Ameri
 const check = (verdict: Verdict, rows: (string | null)[][] = wanted.rows): AnswerCheck => ({
   verdict,
   expected: wanted,
+  cause: null,
   trace: { sql: "", steps: [], coverage: "full", result: { columns: ["nama", "harga"], rows } },
 });
 const wrong = (difference: Partial<Difference>): Verdict => ({

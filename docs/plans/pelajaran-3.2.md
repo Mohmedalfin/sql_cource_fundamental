@@ -10,8 +10,9 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
 - [x] **3. Tampilan baru layar soal.** Huruf, warna, dan tokoh baris sebagai komponen.
   Soal dan query di kiri, data di kanan, dua tab di ponsel, kotak penilaian
   dengan tokoh yang berbicara. Hasilmu masih menampilkan hasil akhirnya saja.
-- [ ] **4. Hasilmu dan Lihat penyebabnya.** Gerbang WHERE, kolam, dan baris yang
-  salah ditandai, semuanya dibaca dari Trace query user.
+- [x] **4. Hasilmu dan Lihat penyebabnya.** Gerbang WHERE, kolam, dan baris yang
+  salah ditandai, semuanya dibaca dari Trace query user. Bagian query yang sedang
+  dikerjakan disorot di editor, dan mengkliknya membawa panggung ke langkahnya.
 - [ ] **5. Materi.** Penjelasan dengan tabel yang bergerak, dan bagian
   “Ganti tandanya”.
 - [ ] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
@@ -29,6 +30,16 @@ dipasang setelah alamat donasinya ada.
 - Posisi baris untuk FROM, WHERE, dan SELECT dihitung fungsi murni di `stage/`
   dari Trace, dan dites tanpa browser. Tidak ada hasil WHERE yang dihitung
   ulang di tampilan.
+- `stage/process.ts` hanya untuk query satu tabel tanpa JOIN dan GROUP BY. Query lain
+  menampilkan tabel hasilnya, sampai adegannya dibuat di pelajaran 5.2 dan 6.2.
+- Kalimat ujian di gerbang, misalnya `15.000 > 15.000 ?`, dari `tests` di langkah
+  WHERE. Syarat yang digabung AND diuji satu per satu. Hasil ujiannya dari PostgreSQL.
+- Penyebab jawaban salah dicari `engine/diagnose/cause.ts` dengan membandingkan baris
+  asal yang tersisa di query user dan di solusi. Kalau tidak ada langkah yang membuang
+  atau meloloskan baris yang salah, misalnya WHERE belum ditulis, tombol Lihat
+  penyebabnya tidak muncul.
+- Penilaian muncul setelah prosesnya selesai diputar. Dengan gerak dikurangi, atau
+  tabel lebih dari 12 baris, baris tidak diuji satu per satu.
 - `Stage.tsx` yang lama tetap dipakai `/contoh/total-dobel` sampai adegan JOIN dan
   GROUP BY digambar ulang untuk pelajaran 5.2 dan 6.2.
 - Query dengan coverage `"result_only"` hanya menampilkan tabel hasilnya.
