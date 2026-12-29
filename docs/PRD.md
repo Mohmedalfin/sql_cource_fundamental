@@ -128,7 +128,9 @@ aplikasinya sudah dipakai orang.
 | 12\. Merancang data | 12.1 Normalisasi · 12.2 Transaksi · 12.3 Tabel fakta dan dimensi                                      | Skema laporan untuk kedai               |
 | 13\. Alur data      | 13.1 Tabel staging · 13.2 Membuang duplikat · 13.3 Upsert dengan ON CONFLICT · 13.4 Cek kualitas data | Alur harian dari data mentah ke laporan |
 
-Modul berikutnya terbuka setelah tantangan modul sebelumnya selesai.
+Pelajaran dikunci berurutan. Pelajaran berikutnya terbuka setelah
+tantangan (Soal 4) pelajaran sebelumnya benar. Contoh animasi di beranda
+tidak dikunci, supaya pengunjung langsung bisa melihat JOIN bergerak.
 User yang sudah bisa boleh melompat lewat tes singkat.
 
 ## Data latihan: Kedai Senja
@@ -327,7 +329,7 @@ user ke sana.
 | Layar           | Isi                                                                          |
 |-----------------|------------------------------------------------------------------------------|
 | Beranda         | Satu animasi yang langsung bisa dicoba, daftar level, tombol mulai           |
-| Peta belajar    | 13 modul, progres, dan modul yang terkunci                                   |
+| Peta belajar    | Enam pelajaran, progres, dan pelajaran yang terkunci                         |
 | Pelajaran       | Panggung, editor, penjelasan, dan panel angka                                |
 | Tempat coba     | Editor bebas dengan data kedai dan animasi                                   |
 | Rangkuman modul | Perintah yang dipelajari, kesalahan yang pernah dibuat, tantangan berikutnya |
@@ -552,9 +554,6 @@ perbedaannya.
 - [ ] Nama produk final dan ketersediaan domainnya
 
 - [ ] Gaya visual: warna, ilustrasi kedai, dan karakter
-
-- [ ] Apakah pelajaran dikunci berurutan. Kalau dikunci, perekrut tidak
-  bisa langsung membuka pelajaran JOIN. Diputuskan di tahap 2
 
 - [ ] Saweria atau Trakteer, diputuskan di tahap 6
 
