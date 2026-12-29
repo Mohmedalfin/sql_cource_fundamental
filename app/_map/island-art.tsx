@@ -31,7 +31,7 @@ const Post = ({ x, y }: { x: number; y: number }) => <Box space={space} at={[x, 
 const Beam = ({ x, children }: { x: number; children: string }) => (
   <>
     <Box space={space} at={[x - 0.05, -0.85, 2.3]} size={[0.6, 5.35, 0.8]} colors={land.gateTop} radius={3} />
-    <Sign space={space} at={[x + 0.58, 4.5, 3.1]} middle={72} size={17}>{children}</Sign>
+    <Sign space={space} at={[x + 0.58, 4.5, 3.1]} middle={72} size={20}>{children}</Sign>
   </>
 );
 const Sign = ({ space, at, middle, size, children }: { space: Space; at: [number, number, number]; middle: number; size: number; children: string }) => (
@@ -42,10 +42,10 @@ const Sign = ({ space, at, middle, size, children }: { space: Space; at: [number
 const Select = ({ awake }: Awake) => (
   <>
     <Ground size={[4.7, 5.6]} />
-    {([["Ayu", orange], ["Bima", green], ["Citra", yellow]] as const).map(([name, color], index) => (
-      <g key={name}>
+    {[orange, green, yellow].map((color, index) => (
+      <g key={color}>
         <Box space={space} at={[index * 1.45, 0, 0]} size={[0.95, 1.5, 0.72]} colors={[PALE]} radius={3} />
-        <Row awake={awake} at={[index * 1.45, 1.9]} length={2.9} color={color} text={name} walks={index === 2} />
+        <Row awake={awake} at={[index * 1.45, 1.9]} length={2.9} color={color} walks={index === 2} />
       </g>
     ))}
   </>
@@ -54,13 +54,13 @@ const Select = ({ awake }: Awake) => (
 const Where = ({ awake }: Awake) => (
   <>
     <Ground size={[7.2, 4.4]} colors={land.white} />
-    <Row awake={awake} at={[0, 0]} color={pink} text="12.000" />
+    <Row awake={awake} at={[0, 0]} color={pink} />
     <Post x={2.3} y={-0.8} />
     <Row awake={awake} at={[1.15, 0]} color={purple} />
     <Post x={2.3} y={3.9} />
     <Beam x={2.3}>WHERE</Beam>
-    <Row awake={awake} at={[3.7, 0]} color={green} text="30.000" />
-    <Row awake={awake} at={[5.1, 0]} color={yellow} text="25.000" walks />
+    <Row awake={awake} at={[3.7, 0]} color={green} />
+    <Row awake={awake} at={[5.1, 0]} color={yellow} walks />
   </>
 );
 
@@ -75,7 +75,7 @@ const Combined = ({ awake }: Awake) => (
     <Post x={3.6} y={-0.8} />
     <Post x={3.6} y={3.9} />
     <Beam x={3.6}>OR</Beam>
-    <Row awake={awake} at={[5.1, 0]} color={orange} text="teh" walks />
+    <Row awake={awake} at={[5.1, 0]} color={orange} walks />
   </>
 );
 
@@ -83,13 +83,13 @@ const Combined = ({ awake }: Awake) => (
 const Range = ({ awake }: Awake) => (
   <>
     <Ground size={[7.6, 4.4]} />
-    <Row awake={awake} at={[0, 0]} color={PALE} text="12.000" mood="asleep" />
+    <Row awake={awake} at={[0, 0]} color={PALE} mood="asleep" />
     <Face space={space} radius={U * 0.2} fill="#F3C95A" points={slab(1.6, -0.15, 0, 3.7, 3.9)} />
     <Box space={space} at={[1.4, -0.35, 0]} size={[0.32, 4.2, 0.34]} colors={land.gate} radius={3} />
-    <Row awake={awake} at={[2, 0]} color={green} text="15.000" />
-    <Row awake={awake} at={[3.7, 0]} color={purple} text="20.000" />
+    <Row awake={awake} at={[2, 0]} color={green} />
+    <Row awake={awake} at={[3.7, 0]} color={purple} />
     <Box space={space} at={[5.1, -0.35, 0]} size={[0.32, 4.2, 0.34]} colors={land.gate} radius={3} />
-    <Row awake={awake} at={[5.95, 0]} color={PALE} text="30.000" mood="asleep" />
+    <Row awake={awake} at={[5.95, 0]} color={PALE} mood="asleep" />
   </>
 );
 
@@ -98,9 +98,9 @@ const Pattern = ({ awake }: Awake) => (
   <>
     <Ground size={[6.6, 4.4]} colors={land.violet} />
     <Box space={space} at={[0.1, -0.2, 0]} size={[1.5, 4, 1.7]} colors={land.gate} />
-    <Sign space={space} at={[1.6, 3.8, 1.55]} middle={54} size={22}>%Kopi%</Sign>
-    <Row awake={awake} at={[2.7, 0]} color={orange} text="Kopi" />
-    <Row awake={awake} at={[4.6, 0]} color={teal} text="Es Kopi" walks />
+    <Sign space={space} at={[1.6, 3.8, 1.55]} middle={54} size={26}>%Kopi%</Sign>
+    <Row awake={awake} at={[2.7, 0]} color={orange} />
+    <Row awake={awake} at={[4.6, 0]} color={teal} walks />
   </>
 );
 
@@ -108,9 +108,9 @@ const Pattern = ({ awake }: Awake) => (
 const Unknown = ({ awake }: Awake) => (
   <>
     <Ground size={[5.8, 4.4]} colors={land.white} />
-    <Row awake={awake} at={[0.1, 0]} color={pink} text="Sleman" />
-    <Row awake={awake} at={[1.8, 0]} color={PALE} text="NULL" mood="sad" />
-    <Row awake={awake} at={[3.5, 0]} color={green} text="Bantul" />
+    <Row awake={awake} at={[0.1, 0]} color={pink} />
+    <Row awake={awake} at={[1.8, 0]} color={green} />
+    <Row awake={awake} at={[3.5, 0]} color={PALE} text="NULL" mood="sad" />
   </>
 );
 

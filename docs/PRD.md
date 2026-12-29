@@ -341,12 +341,13 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 ### Susunan peta bab
 
 - **Jalur:** satu pulau untuk tiap pelajaran, disambung jalur putus-putus yang
-  berakhir di meja kucing kedai. Di laptop semuanya muat satu layar. Di
+  berakhir di bendera. Di laptop semuanya muat satu layar. Di
   ponsel jalurnya turun, dan pulaunya bergantian di kiri dan kanan.
 
-- **Tiap pulau:** gambar kecil tentang perintahnya, judul, satu kalimat, dan
-  keadaannya: “Mulai dari sini”, “Lanjutkan, Soal 2 dari 6”, “Selesai”, atau
-  “Segera”. Baris di pulau yang belum jadi masih tidur.
+- **Tiap pulau:** gambar kecil tentang perintahnya, judul, dan keadaannya: “Mulai dari sini”, “Lanjutkan, Soal 2 dari 6”, “Selesai”, atau
+  “Segera”. Baris di pulau yang belum jadi masih tidur. Hanya pelajaran yang
+  disarankan yang punya kalimat penjelas dan tombol biru, supaya jelas mana
+  yang ditekan.
 
 - **Kemajuan:** jumlah pelajaran yang selesai tampil di atas peta dan di kartu
   bab di landing page.

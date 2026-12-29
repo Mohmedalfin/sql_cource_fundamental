@@ -5,7 +5,7 @@
 .base h1, .base h2 { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
 
 .sky { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: var(--brand-sky); }
-.hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
+.hills { position: absolute; left: calc(50% - 720px); bottom: var(--hills, 0px); max-width: none; overflow: visible; }
 .clouds { position: absolute; right: 27%; top: 8px; overflow: visible; }
 
 .header { position: relative; z-index: 20; display: flex; align-items: center; gap: 28px; width: 100%; max-width: 1680px; margin: 0 auto; padding: 6px clamp(16px, 2.6vw, 38px); }

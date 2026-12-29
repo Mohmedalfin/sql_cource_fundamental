@@ -1,6 +1,6 @@
 "use client";
 
-/** Peta sebuah bab: pulau pelajaran yang disambung jalur, berakhir di meja kucing kedai. */
+/** Peta sebuah bab: pulau pelajaran yang disambung jalur, berakhir di bendera. */
 import Link from "next/link";
 import { lessonPath, type LessonStep } from "../../content/paths";
 import type { OutlineLesson } from "../../content/outline";
@@ -39,12 +39,12 @@ export function ChapterMap({ title, summary, lessons }: Props) {
       <ol className={styles.islands} role="list">
         {lessons.map((lesson, index) => (
           <li key={lesson.id}>
-            <Road />
+            {index < lessons.length - 1 && <Road />}
             <Stop lesson={lesson} number={index + 1} step={steps[index]!} suggested={index === suggested} />
           </li>
         ))}
-        <li className={styles.end} aria-hidden="true"><CafeCat className={styles.cat} viewBox="20 24 340 164" /></li>
       </ol>
+      <CafeCat className={styles.cat} viewBox="20 24 340 164" />
     </main>
   );
 }
@@ -57,7 +57,7 @@ function Stop({ lesson: { id, title, summary, exercises }, number, step, suggest
       <IslandArt id={id} awake={step !== null} className={styles.art} />
       <div className={styles.words}>
         <h2>{number}. {title}</h2>
-        <span className={styles.summary}>{summary}</span>
+        {suggested && <p>{summary}</p>}
         <Status step={step} exercises={exercises} suggested={suggested} />
       </div>
     </>

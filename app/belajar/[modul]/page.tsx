@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { outline } from "../../../content/outline";
 import { ChapterMap } from "../../_map/chapter-map";
+import map from "../../_map/map.module.css";
 import { Logo } from "../../_ui/logo";
 import frame from "./[pelajaran]/lesson-frame.module.css";
 import { LessonSky } from "./[pelajaran]/lesson-sky";
@@ -24,9 +25,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Page(props: Props) {
   const { title, lessons } = await chapterFrom(props);
   return (
-    <div className={`${frame.base} ${frame.sky}`}>
+    <div className={`${frame.base} ${frame.sky} ${map.page}`}>
       <LessonSky peak={false} />
-      <header className={frame.header}>
+      <header className={`${frame.header} ${map.header}`}>
         <Logo className={frame.logo} />
         <Link href="/#bab" className={frame.away}>Semua bab</Link>
       </header>
