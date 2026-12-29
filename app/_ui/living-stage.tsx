@@ -4,7 +4,7 @@
  * Panggung "Hasilmu": baris diuji gerbang WHERE, dan yang terbuang masuk kolam. Letaknya dari stage/process.ts.
  * Kalau barisnya tidak muat, yang terlihat mengikuti baris yang diuji dan ukurannya tetap.
  */
-import type { CSSProperties, ReactNode } from "react";
+import { useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import type { SqlValue } from "../../engine/database";
 import { POOL_SEATS, type Gate, type StagedRow, type StageView } from "../../stage/process";
 import { Eyes, rowColor } from "./living-table";
@@ -32,17 +32,37 @@ type Props = {
   celebrates: boolean;
   /** Pengganti kolam di langkah terakhir. */
   finish?: ReactNode;
+  /** Baris yang alasannya sedang dibaca, dan cara menanyakan baris lain selama WHERE. */
+  asked?: string;
+  onAsk?: (key: string) => void;
 };
 
-export function LivingStage({ label, step, view, counting, ghosts, celebrates, finish }: Props) {
+export function LivingStage({ label, step, view, counting, ghosts, celebrates, finish, asked, onAsk }: Props) {
   const { columns, rows, slots, pool, gate } = view;
   const troubled = [...rows.filter((row) => row.place === "table" && row.problem).map((row) => row.slot), ...ghosts.map((ghost) => ghost.slot)];
   const focus = gate?.slot ?? (troubled.length > 0 ? Math.min(...troubled) : null);
-  const { port, ruler, from, until, onScroll, hold, page } = useRowWindow({ step, focus, filled: view.filled });
+  const { port, ruler, from, until, onScroll, hold, page } = useRowWindow({ step, focus, asked: asked ?? null, filled: view.filled });
   // Tempat kosong milik baris yang sudah di kolam tidak dihitung.
   const taken = [...rows.filter((row) => row.place === "table"), ...ghosts].map((item) => item.slot);
   const above = taken.filter((slot) => slot < from).length;
   const below = taken.filter((slot) => slot >= until).length;
+  const askable = view.askable && onAsk !== undefined;
+  const reachable = (row: StagedRow) => (row.place === "pool" ? !row.tucked : row.slot >= from && row.slot < until);
+  // Satu perhentian Tab untuk semua baris. Setelah itu pindah dengan panah.
+  const stop = asked ?? rows.find(reachable)?.key;
+  const floor = useRef<HTMLDivElement>(null);
+  const askNext = (event: KeyboardEvent, index: number) => {
+    const next = index + (event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0);
+    if (next === index || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (!rows[next]) return;
+    floor.current!.querySelectorAll<HTMLElement>("[data-ask]")[next]!.focus({ preventScroll: true });
+    onAsk!(rows[next].key);
+  };
+  const askTucked = () => {
+    const tucked = rows.filter((row) => row.tucked);
+    onAsk!(tucked[(tucked.findIndex((row) => row.key === asked) + 1) % tucked.length]!.key);
+  };
   const inTable = rows.filter((row) => row.place === "table");
   const named = columns.map((name) => ({ name }));
   const { template, minimum, numeric, tail } = columnTracks(named, [...rows.map(valuesOf), ...ghosts.map((ghost) => ghost.cells)].filter((cells) => cells.length > 0));
@@ -74,11 +94,12 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
             <div role="row" className={`${table.cells} ${table.header} ${styles.header}`}>
               {columns.map((name, i) => <span key={i} role="columnheader" className={numeric[i] ? table.number : undefined}>{name}</span>)}
             </div>
-            <div className={styles.floor} role="presentation">
+            <div ref={floor} className={styles.floor} role="presentation">
               <div ref={ruler} className={styles.ruler} aria-hidden="true"><div /></div>
               {pool && (
                 <div className={`${styles.pool} ${finish ? styles.gone : ""}`} aria-hidden="true">
                   <span>{counting ? `terbuang: ${pool.count}` : "kolam untuk yang tidak lolos"}</span>
+                  {askable && <span className={styles.hint}>tekan baris untuk alasannya</span>}
                 </div>
               )}
               {ghosts.map((ghost) => (
@@ -87,17 +108,39 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
                   <b role="cell">tidak ada di hasilmu</b>
                 </div>
               ))}
-              {rows.map((row) => <Actor key={row.key} row={row} numeric={numeric} done={finish !== undefined} />)}
+              {rows.map((row, index) => (
+                <Actor key={row.key} row={row} numeric={numeric} done={finish !== undefined} asked={row.key === asked} pointed={row.key === gate?.key && !gate.asking}>
+                  {askable && (
+                    <span role="cell">
+                      <button
+                        type="button"
+                        data-ask
+                        aria-label={`Alasan ${row.name}`}
+                        aria-pressed={row.key === asked}
+                        tabIndex={row.key === stop ? 0 : -1}
+                        className={`${styles.ask} ${reachable(row) ? "" : styles.away}`}
+                        onClick={() => onAsk(row.key)}
+                        onKeyDown={(event) => askNext(event, index)}
+                      />
+                    </span>
+                  )}
+                </Actor>
+              ))}
               {pool && pool.more > 0 && !finish && (
                 <div
                   className={`${styles.more} ${rows.some((row) => row.tucked && row.problem) ? styles.badMore : ""}`}
                   style={seatOf(POOL_SEATS - 1)}
-                  aria-hidden="true"
+                  {...(askable ? { role: "row" } : { "aria-hidden": true })}
                 >
-                  +{pool.more} lainnya
+                  <span role="cell">+{pool.more} lainnya</span>
+                  {askable && (
+                    <span role="cell">
+                      <button type="button" className={styles.ask} aria-label={`Alasan ${pool.more} baris lainnya di kolam, satu per satu`} onClick={askTucked} />
+                    </span>
+                  )}
                 </div>
               )}
-              {gate && <GateFrame gate={gate} />}
+              {gate && <GateFrame gate={gate} asked={gate.key === asked} />}
               {finish && <div className={styles.finish}>{finish}</div>}
               {inTable.length === 0 && ghosts.length === 0 && !gate && <p className={styles.empty}>Tidak ada baris yang tersisa.</p>}
             </div>
@@ -124,7 +167,9 @@ const More = ({ direction, count, onPage }: { direction: 1 | -1; count: number; 
 
 const seatOf = (slot: number) => ({ "--line": Math.floor(slot / PER_LINE), "--seat": slot % PER_LINE }) as CSSProperties;
 
-function Actor({ row, numeric, done }: { row: StagedRow; numeric: boolean[]; done: boolean }) {
+type ActorProps = { row: StagedRow; numeric: boolean[]; done: boolean; asked: boolean; pointed: boolean; children?: ReactNode };
+
+function Actor({ row, numeric, done, asked, pointed, children }: ActorProps) {
   const { place, state, problem, slot } = row;
   const pooled = place === "pool";
   const gone = done && pooled;
@@ -140,7 +185,7 @@ function Actor({ row, numeric, done }: { row: StagedRow; numeric: boolean[]; don
       data-state={problem ?? state}
       className={[
         table.row, styles.actor,
-        pooled && styles.swimming, row.tucked && styles.gone, state === "testing" && styles.testing, problem && styles.problem, gone && styles.gone, done && !pooled && table.cheering,
+        pooled && styles.swimming, asked && styles.asked, pointed && styles.pointed, row.tucked && styles.gone, state === "testing" && styles.testing, problem && styles.problem, gone && styles.gone, done && !pooled && table.cheering,
       ].filter(Boolean).join(" ")}
       style={{ ...rowColor(row.color), ...position } as CSSProperties}
     >
@@ -159,19 +204,20 @@ function Actor({ row, numeric, done }: { row: StagedRow; numeric: boolean[]; don
         )}
       </div>
       {tag && <span role="cell" className={`${styles.tag} ${problem ? styles.badTag : ""}`}>{tag}</span>}
+      {children}
     </div>
   );
 }
 
 const answers = { true: "ya", false: "tidak", unknown: "tidak diketahui" };
 
-function GateFrame({ gate }: { gate: Gate }) {
+function GateFrame({ gate, asked }: { gate: Gate; asked: boolean }) {
   const question = gate.test ? prettyTest(gate.test.text) : "cocok";
   const emptied = !gate.asking && gate.verdict !== "true";
   return (
     <div className={`${styles.gate} ${emptied ? styles.emptied : ""}`} style={{ "--slot": gate.slot } as CSSProperties} aria-hidden="true">
       <b><span>{question}</span><em>?{gate.asking ? "" : ` ${answers[gate.verdict]}`}</em></b>
-      {emptied && <span>{gate.name}</span>}
+      {emptied && <span className={asked ? styles.known : undefined}>{gate.name}</span>}
     </div>
   );
 }

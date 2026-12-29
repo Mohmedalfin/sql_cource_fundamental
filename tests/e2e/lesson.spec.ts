@@ -329,6 +329,64 @@ for (const [width, height] of [[1280, 600], [390, 844]] as const) {
   });
 }
 
+const reason = (page: Page, name: string) => page.getByRole("button", { name: `Alasan ${name}`, exact: true });
+
+for (const [width, height] of [[1280, 600], [390, 844]] as const) {
+  test(`tekan baris untuk membaca alasannya: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(url);
+    await answer(page, `${base}harga > 20000`);
+    await expect(verdict(page)).toContainText("Belum cocok");
+    await expect(reason(page, "Matcha")).toHaveCount(0);
+    await step(page, "WHERE").click();
+
+    const [dropped, hint] = await Promise.all(["terbuang: 7", "tekan baris untuk alasannya"].map((text) => page.getByText(text).boundingBox()));
+    expect(dropped!.x + dropped!.width).toBeLessThan(hint!.x);
+
+    await reason(page, "Matcha").click();
+    await expect(page.getByText("Matcha, harganya 30.000. Cocok, jadi lolos.")).toBeVisible();
+    await expect(reason(page, "Matcha")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("[class*=gate]")).toHaveText("30.000 > 20.000? ya");
+
+    // Kopi Susu sudah di kolam, dan tempatnya di tabel menunjukkan ujiannya.
+    await reason(page, "Kopi Susu").click();
+    await expect(page.getByText("Kopi Susu harganya tepat 20.000. Tanda > tidak menghitung angka yang sama, jadi barisnya terbuang.")).toBeVisible();
+    await expect(page.locator("[class*=gate]")).toContainText("20.000 > 20.000? tidak");
+
+    // Baris yang bermasalah mendapat tempat lebih dulu, jadi "lainnya" Teh Melati dan Donat Kopi.
+    const others = page.getByRole("button", { name: "Alasan 2 baris lainnya di kolam, satu per satu" });
+    await others.click();
+    await expect(page.getByText(/^Teh Melati, harganya/)).toBeVisible();
+    await others.click();
+    await expect(page.getByText(/^Donat Kopi, harganya/)).toBeVisible();
+    // Tempatnya di luar yang terlihat, jadi panggungnya ikut.
+    await expect(page.locator("[class*=gate]")).toHaveCSS("opacity", "1");
+
+    await reason(page, "Donat Kopi").focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.getByText(/^Teh Susu, harganya/)).toBeVisible();
+    await expect(reason(page, "Teh Susu")).toBeFocused();
+    await expect(reason(page, "Teh Susu")).toHaveAttribute("tabindex", "0");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText(/^Teh Susu, harganya/)).toBeHidden();
+    await step(page, "SELECT").click();
+    await expect(reason(page, "Matcha")).toHaveCount(0);
+  });
+}
+
+test("menekan baris menghentikan prosesnya, dan alasannya tidak hilang sendiri", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(url);
+  await answer(page, `${base}harga > 15000`);
+  // force: barisnya sedang melompat.
+  await reason(page, "Teh Melati").click({ force: true });
+  const text = page.getByText(/^Teh Melati, harganya 12\.000/);
+  await expect(text).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(text).toBeVisible();
+  await expect(verdict(page)).toContainText("1 baris hilang: Americano.");
+});
+
 test("kolam yang penuh menyebut sisanya", async ({ page }) => {
   await page.goto(url);
   await answer(page, `${base}harga > 24000`);

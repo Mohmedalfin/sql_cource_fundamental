@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { canStage, follow, momentsOf, settled, stageAt } from "../../stage/process";
+import { askAbout, canStage, follow, momentsOf, settled, stageAt } from "../../stage/process";
 import { kedaiSenjaRamai } from "../../content/seeds/kedai-senja-ramai";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
@@ -50,6 +50,31 @@ describe("panggung proses", () => {
     const stage = stageAt(trace, settled(trace, 1), { cause: { step: 1, missing, extra: ["menu:(0,6)"] } });
     expect(stage.gate).toMatchObject({ slot: 3, name: "Americano", asking: false });
     expect(stage.rows.map((row) => row.problem)).toEqual(["missing", null, null, "missing", null, "extra"]);
+  });
+
+  it("gerbang pindah ke baris yang ditanyakan, dan baris lain tetap di tempatnya", async () => {
+    const trace = await engine.trace(where);
+    const plain = stageAt(trace, settled(trace, 1));
+    const about = (key: string) => stageAt(trace, askAbout(trace, settled(trace, 1), key));
+    expect(about("menu:(0,2)").gate).toMatchObject({ slot: 1, name: "Matcha", verdict: "true", asking: false });
+    expect(about("menu:(0,6)").gate).toMatchObject({ slot: 5, name: "Teh Melati", verdict: "false", asking: false });
+    expect(about("menu:(0,6)").rows).toEqual(plain.rows);
+  });
+
+  it("baris yang sama ditanyakan lagi berarti selesai; di tengah ujian, ujiannya langsung selesai", async () => {
+    const trace = await engine.trace(where);
+    const asked = askAbout(trace, { step: 1, tested: 2 }, "menu:(0,2)");
+    expect(asked).toEqual({ step: 1, tested: 6, asked: "menu:(0,2)" });
+    expect(askAbout(trace, asked, "menu:(0,2)")).toEqual(settled(trace, 1));
+    expect(askAbout(trace, asked, "menu:(0,3)").asked).toBe("menu:(0,3)");
+  });
+
+  it("baris yang ditanyakan menang atas baris penyebab, lalu gerbangnya kembali ke sana", async () => {
+    const trace = await engine.trace(where);
+    const cause = { step: 1, missing: ["menu:(0,4)"], extra: [] };
+    const asked = askAbout(trace, settled(trace, 1), "menu:(0,1)");
+    expect(stageAt(trace, asked, { cause }).gate?.name).toBe("Kopi Susu");
+    expect(stageAt(trace, askAbout(trace, asked, "menu:(0,1)"), { cause }).gate?.name).toBe("Americano");
   });
 
   it("SELECT: baris yang tersisa merapat, celah untuk baris yang hilang tetap ada", async () => {

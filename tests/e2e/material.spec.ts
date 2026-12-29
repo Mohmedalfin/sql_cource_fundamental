@@ -53,6 +53,14 @@ test.describe("dengan gerak dikurangi", () => {
     await isCurrent(page, "SELECT");
   });
 
+  test("baris contoh bisa ditekan untuk membaca alasannya", async ({ page }) => {
+    await page.goto("/belajar/3/2");
+    const steps = page.getByRole("group", { name: "Langkah query" });
+    await steps.getByRole("button", { name: "WHERE", exact: true }).click();
+    await page.getByRole("button", { name: "Alasan Matcha", exact: true }).click();
+    await expect(page.getByText(/^Matcha, .+ jadi masuk kolam\.$/)).toBeVisible();
+  });
+
   test("ganti tandanya: yang ikut berdiri, yang tidak masuk air", async ({ page }) => {
     await page.goto(url);
     const joining = page.getByRole("listitem").and(page.locator("[data-joins=true]"));

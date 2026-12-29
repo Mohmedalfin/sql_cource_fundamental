@@ -7,7 +7,7 @@ import type { SavedTable } from "../../../../../content/saved";
 import type { Exercise } from "../../../../../content/schema";
 import type { CheckResult } from "../../../../../engine/client";
 import type { QueryResult } from "../../../../../engine/database";
-import { canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
+import { askAbout, canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
 import { explainCheck, explainError, loadingMessage } from "../../../../_ui/messages";
 import { nextStep, progress, solvedOf, useLessonProgress } from "../../../../_ui/progress";
 import { usePlayback } from "../../../../_ui/use-playback";
@@ -100,6 +100,12 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
     play(replay ? moments : [{ ...settled(staged, step), hold: 0 }]);
   };
 
+  const ask = (key: string) => {
+    if (!staged) return;
+    setTold(true);
+    play([{ ...askAbout(staged, moment, key), hold: 0 }]);
+  };
+
   const replay = () => {
     if (staged) play(momentsOf(staged), 0, () => setTold(true));
   };
@@ -179,7 +185,7 @@ export function Workbench({ lesson, number, exercise, expected, tables, hiddenDa
         </section>
         <section aria-label="Data" className={styles.right}>
           <div role="status" className={styles.phoneVerdict}>{message && ended && <Verdict message={message} onCause={showCause} onward={onward} />}</div>
-          <DataPanel exercise={exercise} expected={expected} tables={tables} check={check} view={view} onView={setView} moment={moment} onStep={goTo} onReplay={replay} />
+          <DataPanel exercise={exercise} expected={expected} tables={tables} check={check} view={view} onView={setView} moment={moment} onStep={goTo} onAsk={ask} onReplay={replay} />
         </section>
       </main>
     </div>

@@ -4,8 +4,8 @@
  */
 import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
 
-/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. */
-export type Moment = { step: number; tested: number };
+/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. `asked`: baris yang alasannya sedang dibaca user. */
+export type Moment = { step: number; tested: number; asked?: string };
 
 type Cell = TraceRow["cells"][string];
 
@@ -33,7 +33,7 @@ export type Gate = {
   whole: Test | null;
   /** Syarat yang menentukan nasib baris ini. */
   test: Test | null;
-  /** Masih menguji. Kalau tidak, gerbangnya berhenti menunjuk baris penyebab. */
+  /** Masih menguji. Kalau tidak, gerbangnya berhenti di baris penyebab atau baris yang ditanyakan. */
   asking: boolean;
 };
 
@@ -46,6 +46,8 @@ export type StageView = {
   /** `capacity` tetap di semua langkah, supaya panggungnya tidak berubah ukuran. `more`: yang tidak kebagian tempat. */
   pool: { count: number; capacity: number; more: number } | null;
   gate: Gate | null;
+  /** Barisnya sedang di WHERE, jadi alasannya bisa ditanyakan. */
+  askable: boolean;
 };
 
 const kinds = ["scan", "filter", "project", "sort", "limit"];
@@ -79,6 +81,11 @@ export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: n
 export const settled = (trace: Trace, step: number): Moment =>
   ({ step, tested: trace.steps[step]!.kind === "filter" ? trace.steps[step]!.rowsIn.length : 0 });
 
+/** Gerbang pindah ke baris ini. Kalau barisnya sudah di gerbang karena user, gerbangnya dilepas. */
+export function askAbout(trace: Trace, { step, asked }: Moment, key: string): Moment {
+  return asked === key ? settled(trace, step) : { ...settled(trace, step), asked: key };
+}
+
 type Options = {
   cause?: Cause | null;
   /** Tempat yang dikosongkan untuk baris yang hilang. */
@@ -87,7 +94,7 @@ type Options = {
   extra?: number[];
 };
 
-export function stageAt(trace: Trace, { step: index, tested }: Moment, { cause = null, gaps = [], extra = [] }: Options = {}): StageView {
+export function stageAt(trace: Trace, { step: index, tested, asked }: Moment, { cause = null, gaps = [], extra = [] }: Options = {}): StageView {
   const step = trace.steps[index]!;
   const source = trace.steps[0]!.rowsOut;
   const testing = step.kind === "filter" && tested < step.rowsIn.length;
@@ -135,7 +142,8 @@ export function stageAt(trace: Trace, { step: index, tested }: Moment, { cause =
     slots: source.length,
     filled: step.kind === "scan" || step.kind === "filter" ? source.length : order.length + gaps.length,
     pool: hasPool ? { count: pooled.length, capacity: Math.min(capacity, POOL_SEATS), more } : null,
-    gate: gateOf(step, tested, testing, rows, index === cause?.step ? cause : null),
+    askable: step.kind === "filter",
+    gate: gateOf(step, testing ? step.rowsIn[tested]!.key : asked ?? suspectOf(step, index === cause?.step ? cause : null), testing, rows),
   };
 }
 
@@ -155,10 +163,8 @@ const poolOrder = (trace: Trace, index: number) =>
 /** Selama WHERE, tempat baris yang terbuang dibiarkan kosong. */
 const keysInTable = (step: Step) => (step.kind === "filter" ? step.rowsIn : step.rowsOut).map((row) => row.key);
 
-function gateOf(step: Step, tested: number, testing: boolean, rows: StagedRow[], cause: Cause | null): Gate | null {
-  if (step.kind !== "filter") return null;
-  const key = testing ? step.rowsIn[tested]!.key : suspectOf(step, cause);
-  if (!key) return null;
+function gateOf(step: Step, key: string | undefined, testing: boolean, rows: StagedRow[]): Gate | null {
+  if (step.kind !== "filter" || !key) return null;
   const reason = step.dropped.find((item) => item.key === key)?.reason;
   const verdict: Verdict = !reason ? "true" : reason === "unknown" ? "unknown" : "false";
   const tests = step.tests?.[key] ?? [];

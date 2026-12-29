@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prettyTest } from "../../app/_ui/condition-text";
 import { captionOf, testCaption } from "../../app/_ui/process-text";
 import { checkAnswer } from "../../engine/grade";
-import { settled, stageAt } from "../../stage/process";
+import { askAbout, settled, stageAt } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
 let engine: TestEngine;
@@ -84,6 +84,18 @@ describe("keterangan tiap langkah", () => {
   ])("penyebab di %s: %s", async (table, wrong, right, text) => {
     const query = (where: string) => `SELECT nama FROM ${table} WHERE ${where}`;
     expect(await say(query(wrong), 1, undefined, query(right))).toBe(text);
+  });
+
+  it.each([
+    ["harga > 15000", 2, "Matcha, harganya 30.000. Cocok, jadi lolos."],
+    ["harga > 15000", 6, "Teh Melati, harganya 12.000. Tidak cocok, jadi masuk kolam."],
+    ["harga > 15000", 4, "Americano harganya tepat 15.000. Tanda > tidak menghitung angka yang sama, jadi barisnya terbuang."],
+    ["harga > 24000", 1, "Kopi Susu, harganya 20.000. Tidak cocok, jadi terbuang, padahal diminta soal."],
+    ["harga > 1000", 6, "Teh Melati, harganya 12.000. Cocok, jadi lolos, padahal tidak diminta soal."],
+  ])("baris yang ditanyakan: %s, baris %i", async (where, id, text) => {
+    const check = await checkAnswer(from + where, { solution: promo, ordered: false, hiddenData: "SELECT 1" }, engine);
+    const trace = check.trace!;
+    expect(captionOf(check, askAbout(trace, settled(trace, 1), `menu:(0,${id})`)).text).toBe(text);
   });
 
   it("LIMIT yang memotong baris yang diminta", async () => {

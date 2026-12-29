@@ -28,9 +28,11 @@ type Props = {
   /** `replay`: putar ulang langkahnya, tidak langsung ke keadaan akhir. */
   onStep: (step: number, replay: boolean) => void;
   onReplay: () => void;
+  /** User ingin tahu kenapa baris ini lolos atau terbuang. */
+  onAsk: (key: string) => void;
 };
 
-export function DataPanel({ exercise, expected, tables, check, view, onView, moment, onStep, onReplay }: Props) {
+export function DataPanel({ exercise, expected, tables, check, view, onView, moment, onStep, onReplay, onAsk }: Props) {
   const [open, setOpen] = useState(exercise.table);
   const table = tables.find((item) => item.name === open)!;
   const main = tables.find((item) => item.name === exercise.table)!;
@@ -77,7 +79,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
           <Finish arrived={[]} />
         </>
       )}
-      {view === "yours" && check && staged && <Process check={check} table={exercise.table} moment={moment} results={yourRows} />}
+      {view === "yours" && check && staged && <Process check={check} table={exercise.table} moment={moment} results={yourRows} onAsk={onAsk} />}
       {view === "yours" && check && yours && !staged && (
         <>
           <p className={styles.note}>{describeResult(check)} Prosesnya belum bisa digambar untuk query ini.</p>
@@ -91,24 +93,29 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
 
 const named = (columns: string[]) => columns.map((name) => ({ name }));
 
+type ProcessProps = Pick<Props, "moment" | "onAsk"> & { check: AnswerCheck; table: string; results: TableRow[] };
+
 /** Query user langkah demi langkah. Di langkah terakhir, baris yang hilang ikut ditandai. */
-function Process({ check, table, moment, results }: { check: AnswerCheck; table: string; moment: Moment; results: TableRow[] }) {
+function Process({ check, table, moment, results, onAsk }: ProcessProps) {
   const trace = check.trace!;
   const caption = captionOf(check, moment);
   const ended = moment.step === trace.steps.length - 1;
   const slotsOf = (state: TableRow["state"]) => (ended ? results.flatMap((row, slot) => (row.state === state ? [slot] : [])) : []);
   const gaps = slotsOf("missing");
   const solved = check.verdict.status === "correct";
+  const view = stageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") });
   return (
     <>
-      <p className={`${styles.note} ${styles.caption}`}><Highlighted {...caption} /></p>
+      <p className={`${styles.note} ${styles.caption}`} aria-live={view.askable && !view.gate?.asking ? "polite" : "off"}><Highlighted {...caption} /></p>
       <LivingStage
         label="Hasilmu"
         step={moment.step}
-        view={stageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") })}
+        view={view}
         counting={moment.step > 0}
         ghosts={gaps.map((slot) => ({ slot, name: rowName(trace.result.columns, results[slot]!.cells, table), cells: results[slot]!.cells }))}
         celebrates={solved}
+        asked={moment.asked}
+        onAsk={onAsk}
         finish={solved && ended ? <Finish arrived={results.map((row) => row.color)} /> : undefined}
       />
     </>

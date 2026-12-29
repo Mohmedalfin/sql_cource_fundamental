@@ -23,6 +23,10 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
   }
   if (step.kind === "filter") {
     if (gate?.asking) return plain(testCaption(gate));
+    if (gate && moment.asked) {
+      const row = rows.filter((item) => item.key === gate.key);
+      return row[0]?.problem ? explainGate(gate, row, true) : plain(testCaption(gate));
+    }
     if (blamed && gate) return explainGate(gate, rows);
     return plain(`Setiap baris diuji. ${step.stats.rowsOut} lolos, ${step.dropped.length} terbuang.`);
   }
@@ -40,8 +44,8 @@ export function testCaption({ name, verdict, whole }: Gate): string {
   return `${facts} ${judgement}, jadi ${verdict === "true" ? "lolos" : "masuk kolam"}.`;
 }
 
-/** Kenapa baris di gerbang ini lolos atau terbuang, padahal soal meminta sebaliknya. */
-function explainGate(gate: Gate, rows: StagedRow[]): Caption {
+/** Kenapa baris di gerbang ini lolos atau terbuang, padahal soal meminta sebaliknya. `asked`: hanya baris ini yang dibahas. */
+function explainGate(gate: Gate, rows: StagedRow[], asked = false): Caption {
   const lost = gate.verdict !== "true";
   const name = sentenceStart(gate.name);
   const names = [name];
@@ -68,7 +72,7 @@ function explainGate(gate: Gate, rows: StagedRow[]): Caption {
   const alone = rows.filter((row) => row.problem === (lost ? "missing" : "extra")).length === 1;
   const simple = gate.whole?.reason?.kind === "compare";
   const wrongCase = reason !== undefined && onlyCaseDiffers(reason);
-  if (gate.whole?.reason && (wrongCase || (alone && !simple))) {
+  if (gate.whole?.reason && (asked || wrongCase || (alone && !simple))) {
     const { facts, judgement } = tellRow(name, wrongCase ? gate.test : gate.whole, gate.verdict);
     return { text: `${facts} ${judgement}, jadi ${lost ? "terbuang, padahal diminta" : "lolos, padahal tidak diminta"} soal.`, names };
   }

@@ -4,7 +4,7 @@
 import { Fragment, useCallback, useEffect, useRef } from "react";
 import type { Lesson } from "../../../../content/schema";
 import type { Trace } from "../../../../engine/trace/types";
-import { momentsOf, settled, stageAt, type Pace } from "../../../../stage/process";
+import { askAbout, momentsOf, settled, stageAt, type Moment, type Pace } from "../../../../stage/process";
 import { LivingStage } from "../../../_ui/living-stage";
 import { testCaption } from "../../../_ui/process-text";
 import { StepBar, stepLabels } from "../../../_ui/step-bar";
@@ -23,7 +23,7 @@ type Props = {
 };
 
 export function Explainer({ heading, trace, steps, aside }: Props) {
-  const { frame: moment, play } = usePlayback({ step: 0, tested: 0, hold: 0 });
+  const { frame: moment, play } = usePlayback<Moment & { hold: number }>({ step: 0, tested: 0, hold: 0 });
   const stage = useRef<HTMLElement>(null);
   const started = useRef(false);
 
@@ -36,6 +36,11 @@ export function Explainer({ heading, trace, steps, aside }: Props) {
     started.current = true;
     play(again ? momentsOf(trace, calm).filter((item) => item.step === step) : [{ ...settled(trace, step), hold: 0 }]);
   }, [play, trace]);
+
+  const ask = (key: string) => {
+    started.current = true;
+    play([{ ...askAbout(trace, moment, key), hold: 0 }]);
+  };
 
   // Mulai saat panggungnya terlihat. Di ponsel letaknya di bawah penjelasan.
   useEffect(() => {
@@ -82,8 +87,8 @@ export function Explainer({ heading, trace, steps, aside }: Props) {
             <span>Putar ulang</span>
           </button>
         </div>
-        <p className={styles.caption}>{view.gate?.asking ? testCaption(view.gate) : steps[moment.step]!.note}</p>
-        <LivingStage label="Contoh query, langkah demi langkah" step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} />
+        <p className={styles.caption} aria-live={view.askable && !view.gate?.asking ? "polite" : "off"}>{view.gate ? testCaption(view.gate) : steps[moment.step]!.note}</p>
+        <LivingStage label="Contoh query, langkah demi langkah" step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} asked={moment.asked} onAsk={ask} />
       </section>
     </main>
   );

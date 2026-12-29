@@ -8,16 +8,18 @@ type Options = {
   step: number;
   /** Baris yang harus terlihat, atau null kalau tidak ada yang khusus. */
   focus: number | null;
+  /** Baris yang ditanyakan user. */
+  asked: string | null;
   filled: number;
 };
 
-export function useRowWindow({ step, focus, filled }: Options) {
+export function useRowWindow({ step, focus, asked, filled }: Options) {
   const port = useRef<HTMLDivElement>(null);
   /** Setinggi baris yang terlihat, dan isinya setinggi satu baris. Ukurannya dihitung CSS. */
   const ruler = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState<number | null>(null);
   const [from, setFrom] = useState(0);
-  const last = useRef({ step, from: 0 });
+  const last = useRef({ step, asked, from: 0 });
   /** User sedang melihat baris lain, jadi jangan digeser sampai langkahnya berganti. */
   const held = useRef(false);
 
@@ -47,10 +49,19 @@ export function useRowWindow({ step, focus, filled }: Options) {
       last.current.step = step;
       held.current = false;
     }
-    if (visible === null || held.current) return;
+    const asking = asked !== null && asked !== last.current.asked;
+    last.current.asked = asked;
+    if (visible === null) return;
+    if (asking && focus !== null) {
+      // Baris yang sudah terlihat tidak digeser, supaya tidak lari dari penunjuk.
+      const first = last.current.from;
+      if (focus >= first && focus < first + visible) return;
+      held.current = false;
+    }
+    if (held.current) return;
     const start = changed ? 0 : last.current.from;
     moveTo(follow({ from: start, visible, filled }, focus ?? start + 1));
-  }, [step, focus, filled, visible, moveTo]);
+  }, [step, focus, asked, filled, visible, moveTo]);
 
   const onScroll = useCallback(() => {
     const height = heightOf();

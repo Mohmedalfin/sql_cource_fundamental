@@ -44,6 +44,10 @@ jawaban masing-masing. Kalau syaratnya lebih dari dua, hanya yang menentukan yan
 kalimatnya tetap dua baris. Parser mengubah `!=` menjadi `<>`, jadi tandanya dibaca lagi dari
 teks query lewat posisinya, yang dihitung dalam byte.
 
+**Tekan baris.** Di langkah WHERE, menekan baris mana pun memindahkan gerbang ke baris itu, dan
+kalimatnya tetap tampil sampai user pindah. Berlaku di Materi dan latihan, juga untuk baris di
+kolam. Dengan keyboard: Tab ke baris, lalu panah atas dan bawah. Kecepatan prosesnya tidak berubah.
+
 **Format pelajaran.** Di `content/schema.ts`, Materi mendapat `request`, `rules`, `play`,
 `trap`, dan `recap`. `play` adalah salah satu dari enam jenis: kolom, tanda, gabungan,
 rentang, pola, atau NULL. Hasil tiap contoh disimpan mesin seperti Trace contoh, jadi database
