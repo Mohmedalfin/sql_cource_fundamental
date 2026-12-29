@@ -23,11 +23,11 @@ const exercises = [
   },
   {
     title: "Selain kopi", right: "SELECT nama, kategori\nFROM menu\nWHERE kategori <> 'kopi'",
-    wrong: { sql: "SELECT nama, kategori\nFROM menu\nWHERE kategori = 'non-kopi'", says: "1 baris hilang: Croissant.", because: "Croissant terbuang di sini, padahal diminta soal." },
+    wrong: { sql: "SELECT nama, kategori\nFROM menu\nWHERE kategori = 'non-kopi'", says: "3 baris hilang: Croissant, Roti Bakar, Donat Kopi.", because: "Croissant, Roti Bakar, dan Donat Kopi terbuang di sini, padahal diminta soal." },
   },
   {
     title: "Pesanan kecil", right: "SELECT id, total\nFROM pesanan\nWHERE total <= 40000",
-    wrong: { sql: "SELECT id, total\nFROM pesanan\nWHERE total < 40000", says: "1 baris hilang: pesanan 2.", because: "Pesanan 2 totalnya tepat 40.000." },
+    wrong: { sql: "SELECT id, total\nFROM pesanan\nWHERE total < 40000", says: "2 baris hilang: pesanan 2, pesanan 6.", because: "Pesanan 2 totalnya tepat 40.000." },
   },
 ];
 

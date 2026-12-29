@@ -23,10 +23,10 @@ test("dari landing page ke Materi, lalu ke Soal 1 dan kembali, tanpa memuat data
 test("contohnya berputar sendiri: FROM, tiap baris di gerbang, lalu SELECT", async ({ page }) => {
   await page.goto(url);
   await isCurrent(page, "FROM");
-  await expect(page.getByText("Keenam baris datang dulu.")).toBeVisible();
+  await expect(page.getByText("Sepuluh baris datang dulu.")).toBeVisible();
   await expect(page.getByText("Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam.")).toBeVisible();
   await expect(page.locator("code[data-current]")).toHaveText("WHERE kategori = 'kopi'");
-  await expect(page.getByText("Tiga baris lolos, tiga terbuang ke kolam.")).toBeVisible();
+  await expect(page.getByText("Empat baris lolos, enam terbuang ke kolam.")).toBeVisible();
   await isCurrent(page, "SELECT");
   await expect(stage(page).getByRole("columnheader")).toHaveText(["nama", "harga"]);
 });
@@ -40,7 +40,7 @@ test.describe("dengan gerak dikurangi", () => {
     await card.click();
     await expect(card).toHaveAttribute("aria-pressed", "true");
     await isCurrent(page, "WHERE");
-    await expect(stage(page).locator("[data-place=pool]")).toHaveText(["Matcha", "Croissant", "Teh Melati"]);
+    await expect(stage(page).locator("[data-place=pool]")).toHaveText(["Matcha", "Croissant", "Teh Melati", "Roti Bakar", "Donat Kopi", "Teh Susu"]);
 
     await page.keyboard.press("ArrowRight");
     await isCurrent(page, "SELECT");
@@ -71,10 +71,10 @@ test.describe("dengan gerak dikurangi", () => {
       for (const name of ["FROM", "WHERE", "SELECT"]) {
         await step(page, name).click();
         const { sky, hidden, play } = await page.evaluate(() => {
-          const frame = document.querySelector("[role=table]")!.parentElement!;
+          const stage = document.querySelector<HTMLElement>("[role=table]")!;
           return {
             sky: document.querySelector("[class*=sky]")!.getBoundingClientRect().height,
-            hidden: frame.scrollHeight - frame.clientHeight,
+            hidden: stage.offsetHeight - stage.parentElement!.clientHeight,
             play: document.querySelector("[aria-labelledby=tanda]")!.getBoundingClientRect().height,
           };
         });

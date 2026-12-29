@@ -83,7 +83,7 @@ export function Explainer({ heading, trace, steps, aside }: Props) {
           </button>
         </div>
         <p className={styles.caption}>{view.gate?.asking ? testCaption(view.gate) : steps[moment.step]!.note}</p>
-        <LivingStage label="Contoh query, langkah demi langkah" view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} />
+        <LivingStage label="Contoh query, langkah demi langkah" step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} />
       </section>
     </main>
   );

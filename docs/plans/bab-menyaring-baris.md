@@ -4,7 +4,7 @@ Isinya disetujui 29 Des 2026, di `isi-menyaring-data.md`. Tiap bagian di bawah d
 setelah pemilik proyek setuju. Mulai bagian 3, tiap bagian menghasilkan sesuatu yang bisa
 dicoba di browser.
 
-- [ ] **1. Data dan panggung sepuluh baris.** Data awal baru khusus bab ini, data
+- [x] **1. Data dan panggung sepuluh baris.** Data awal baru khusus bab ini, data
   tersembunyinya, dan panggung yang tetap muat di laptop kecil. Dikerjakan pertama karena
   paling berisiko.
 - [ ] **2. Kalimat di gerbang.** Alasan untuk OR, NOT, BETWEEN, IN, LIKE, dan IS NULL,
@@ -29,11 +29,13 @@ beranda tetap memakai `kedai-senja`, jadi angka 325.000 di beranda tidak berubah
 tersembunyinya harus menolak jawaban yang cocok karena kebetulan, misalnya
 `id IN (6, 10)` untuk menu yang diawali Teh.
 
-**Panggung.** Di layar 1280 × 600, tabel punya tempat setinggi 382 px. Enam baris memakai
-55 px per baris. Untuk sepuluh baris dan kolam yang menampung sepuluh tokoh, tinggi baris
-harus turun ke sekitar 27 px, dan kolam berisi lima tokoh per deret, bukan tiga. Kalau
-hurufnya menjadi kurang dari 14 px, panel datanya yang digulir. Pelajaran dengan
-enam baris tidak berubah.
+**Panggung.** Ukuran baris dan hurufnya tetap seperti sekarang. Kalau sepuluh baris tidak
+muat, panggungnya menjadi jendela yang bergeser mengikuti baris yang diuji. Baris yang sudah
+lewat bisa dilihat lagi dengan menggulir atau menekan tombol "↑ 4 baris di atas". Saat kolamnya
+penuh, yang terlihat 6 baris di 1280 × 600 dan 1366 × 650, 7 di 1280 × 720, dan semuanya di
+1920 × 950. Kolam tetap dua deret berisi tiga tokoh. Kalau yang terbuang lebih dari enam, tempat
+terakhir menjadi "+3 lainnya", dan baris yang salah dibuang selalu mendapat tempat lebih dulu.
+"Lihat penyebabnya" langsung berhenti di baris yang bermasalah.
 
 **Kalimat gerbang.** Hasil ujian tetap dari PostgreSQL. Yang ditambah di
 `engine/trace/conditions.ts` hanya jenis syarat dan nilainya, lalu kalimatnya disusun di

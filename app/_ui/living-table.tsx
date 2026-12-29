@@ -6,6 +6,8 @@ import { columnTracks, formatCell, type Column, type TableRow } from "./table-ro
 
 /** Lebih dari ini membuat halaman berat, misalnya setelah JOIN tanpa syarat. */
 const MOST_ROWS = 100;
+/** Lebih dari ini tabelnya bisa bergulir di laptop pendek, jadi harus bisa dijangkau keyboard. */
+const ALWAYS_FITS = 6;
 
 /** Urutannya sama dengan urutan menu di data kedai. */
 const palette = [rowColors.orange, rowColors.green, rowColors.yellow, rowColors.purple, rowColors.teal, rowColors.pink];
@@ -33,7 +35,7 @@ export function LivingTable({ label, columns, rows, cheering = false }: Props) {
   } as CSSProperties;
 
   return (
-    <div className={styles.scroller}>
+    <div className={styles.scroller} {...(rows.length > ALWAYS_FITS && { tabIndex: 0, role: "group", "aria-label": `${label}, bisa digulir` })}>
       <div role="table" aria-label={label} aria-rowcount={rows.length + 1} className={styles.table} style={size}>
         <div role="row" className={`${styles.cells} ${styles.header}`}>
           {columns.map(({ name, hint }, i) => (

@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { canStage, momentsOf, settled, stageAt } from "../../stage/process";
+import { canStage, follow, momentsOf, settled, stageAt } from "../../stage/process";
+import { kedaiSenjaRamai } from "../../content/seeds/kedai-senja-ramai";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
 let engine: TestEngine;
@@ -22,7 +23,7 @@ describe("panggung proses", () => {
     expect(stage.columns).toEqual(["id", "nama", "kategori", "harga"]);
     expect(stage.rows.map((row) => row.slot)).toEqual([0, 1, 2, 3, 4, 5]);
     expect(stage.rows.every((row) => row.place === "table" && row.state === "waiting")).toBe(true);
-    expect(stage).toMatchObject({ slots: 6, pool: { capacity: 2, count: 0 }, gate: null });
+    expect(stage).toMatchObject({ slots: 6, pool: { capacity: 2, count: 0, more: 0 }, gate: null });
   });
 
   it("WHERE: barisnya diuji satu per satu", async () => {
@@ -39,7 +40,7 @@ describe("panggung proses", () => {
       ["Kopi Susu", "table", 0], ["Matcha", "table", 1], ["Croissant", "table", 2], ["Americano", "pool", 0],
       ["Kopi Susu Gula Aren", "table", 4], ["Teh Melati", "pool", 1],
     ]);
-    expect(stage.pool).toEqual({ capacity: 2, count: 2 });
+    expect(stage.pool).toEqual({ capacity: 2, count: 2, more: 0 });
     expect(stage.gate).toBeNull();
   });
 
@@ -94,5 +95,50 @@ describe("urutan putar", () => {
   it("tabel panjang diuji sekaligus", async () => {
     await engine.db.exec("CREATE TABLE banyak AS SELECT n AS id FROM generate_series(1, 30) n");
     expect(momentsOf(await engine.trace("SELECT id FROM banyak WHERE id > 3"))).toHaveLength(3);
+  });
+});
+
+describe("tabel yang lebih panjang dari panggungnya", () => {
+  let busy: TestEngine;
+  beforeAll(async () => { busy = await createTestEngine(kedaiSenjaRamai); });
+  afterAll(async () => { await busy.close(); });
+  const pooled = (stage: ReturnType<typeof stageAt>) =>
+    stage.rows.filter((row) => row.place === "pool").sort((a, b) => a.slot - b.slot).map((row) => (row.tucked ? `(${row.name})` : row.name));
+
+  it("kolam yang pas enam baris menampilkan semuanya", async () => {
+    const trace = await busy.trace("SELECT nama FROM menu WHERE kategori = 'kopi'");
+    const stage = stageAt(trace, settled(trace, 1));
+    expect(stage.pool).toEqual({ count: 6, capacity: 6, more: 0 });
+    expect(stage.rows.some((row) => row.tucked)).toBe(false);
+  });
+
+  it("lebih dari enam: tempat terakhir untuk sisanya", async () => {
+    const trace = await busy.trace("SELECT nama FROM menu WHERE harga > 24000");
+    const stage = stageAt(trace, settled(trace, 1));
+    expect(stage.pool).toEqual({ count: 8, capacity: 6, more: 3 });
+    expect(pooled(stage)).toEqual(["Kopi Susu", "Americano", "Kopi Susu Gula Aren", "Teh Melati", "Es Kopi Hitam", "(Roti Bakar)", "(Donat Kopi)", "(Teh Susu)"]);
+    // Baris keenam baru diselipkan setelah yang ketujuh datang.
+    expect(stageAt(trace, { step: 1, tested: 8 }).pool).toEqual({ count: 6, capacity: 6, more: 0 });
+  });
+
+  it("baris yang salah dibuang tidak pernah tersembunyi lebih dulu", async () => {
+    const trace = await busy.trace("SELECT nama FROM menu WHERE harga > 24000");
+    const stage = stageAt(trace, settled(trace, 1), { cause: { step: 1, missing: ["menu:(0,9)", "menu:(0,10)"], extra: [] } });
+    expect(pooled(stage).slice(0, 3)).toEqual(["Donat Kopi", "Teh Susu", "Kopi Susu"]);
+  });
+
+  it("tempat yang terisi menyusut setelah WHERE selesai", async () => {
+    const trace = await busy.trace("SELECT nama FROM menu WHERE kategori = 'kopi'");
+    expect([0, 1, 2].map((step) => stageAt(trace, settled(trace, step)).filled)).toEqual([10, 10, 4]);
+    expect(stageAt(trace, settled(trace, 2), { gaps: [1, 2] }).filled).toBe(6);
+  });
+
+  it("bergeser hanya kalau perlu, dan menyisakan satu baris di atas dan di bawahnya", () => {
+    const seen = (slot: number, from = 0) => follow({ from, visible: 6, filled: 10 }, slot);
+    expect([0, 3, 4, 5, 7, 9].map((slot) => seen(slot))).toEqual([0, 0, 0, 1, 3, 4]);
+    expect(seen(4, 4)).toBe(3);
+    expect(seen(0, 4)).toBe(0);
+    expect(follow({ from: 3, visible: 6, filled: 4 }, 3)).toBe(0);
+    expect(follow({ from: 0, visible: 10, filled: 10 }, 9)).toBe(0);
   });
 });

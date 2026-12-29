@@ -1,0 +1,136 @@
+{
+ "3.2": [
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ],
+    [
+     "Roti Bakar",
+     "18000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Teh Melati",
+     "12000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ],
+    [
+     "Roti Bakar",
+     "18000"
+    ],
+    [
+     "Donat Kopi",
+     "14000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "kategori"
+   ],
+   "rows": [
+    [
+     "Matcha",
+     "non-kopi"
+    ],
+    [
+     "Croissant",
+     "makanan"
+    ],
+    [
+     "Teh Melati",
+     "non-kopi"
+    ],
+    [
+     "Roti Bakar",
+     "makanan"
+    ],
+    [
+     "Donat Kopi",
+     "makanan"
+    ],
+    [
+     "Teh Susu",
+     "non-kopi"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "id",
+    "total"
+   ],
+   "rows": [
+    [
+     "2",
+     "40000"
+    ],
+    [
+     "3",
+     "30000"
+    ],
+    [
+     "4",
+     "15000"
+    ],
+    [
+     "6",
+     "40000"
+    ],
+    [
+     "8",
+     "23000"
+    ]
+   ]
+  }
+ ]
+}

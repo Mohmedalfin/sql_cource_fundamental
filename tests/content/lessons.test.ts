@@ -61,25 +61,25 @@ const answers: Record<string, Answers> = {
   "Menu untuk promo": {
     right: ["harga > 14999", "NOT harga < 15000"],
     wrong: [["harga > 15000", { missing: [3], extra: [] }]],
-    lucky: ["harga > 12000", "harga <> 12000", "nama <> 'Teh Melati'", "id < 6", "harga BETWEEN 15000 AND 30000"],
+    lucky: ["harga > 14000", "harga <> 12000 AND harga <> 14000", "id NOT IN (6, 9)", "harga BETWEEN 15000 AND 30000"],
   },
   "Menu hemat": {
     right: ["harga <= 19999", "20000 > harga"],
     wrong: [["harga <= 20000", { missing: [], extra: [0] }]],
-    lucky: ["harga <= 15000", "harga < 16000", "nama = 'Americano' OR nama = 'Teh Melati'", "id = 4 OR id = 6"],
+    lucky: ["harga <= 18000", "harga < 19000", "harga <= 19000", "id = 4 OR id > 5"],
   },
   "Selain kopi": {
     right: ["kategori != 'kopi'", "NOT kategori = 'kopi'"],
     wrong: [
-      ["kategori = 'non-kopi'", { missing: [1], extra: [] }],
-      ["kategori <> 'Kopi'", { missing: [], extra: [0, 3, 4] }],
+      ["kategori = 'non-kopi'", { missing: [1, 3, 4], extra: [] }],
+      ["kategori <> 'Kopi'", { missing: [], extra: [0, 3, 4, 6] }],
     ],
-    lucky: ["id = 2 OR id = 3 OR id = 6", "harga >= 25000 OR harga = 12000"],
+    lucky: ["id IN (2, 3, 6, 8, 9, 10)", "kategori <> 'kopi' AND harga <= 30000"],
   },
   "Pesanan kecil": {
     right: ["total < 40001", "NOT total > 40000"],
-    wrong: [["total < 40000", { missing: [0], extra: [] }]],
-    lucky: ["total < 75000", "total <= 50000", "id > 1", "total <> 75000"],
+    wrong: [["total < 40000", { missing: [0, 3], extra: [] }]],
+    lucky: ["total < 55000", "total <= 50000", "id IN (2, 3, 4, 6, 8)"],
   },
 };
 

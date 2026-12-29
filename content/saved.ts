@@ -6,12 +6,16 @@ import { seeds, type SeedName } from "./seeds";
 import kedaiDemos from "./seeds/kedai-senja.demos.json";
 import kedaiResults from "./seeds/kedai-senja.results.json";
 import kedaiTables from "./seeds/kedai-senja.tables.json";
+import ramaiDemos from "./seeds/kedai-senja-ramai.demos.json";
+import ramaiResults from "./seeds/kedai-senja-ramai.results.json";
+import ramaiTables from "./seeds/kedai-senja-ramai.tables.json";
 
 export type SavedColumn = { name: string; type: string; key: boolean; references: string | null };
 export type SavedTable = { name: string; columns: SavedColumn[]; rows: (string | null)[][] };
 
 const saved: Record<SeedName, { tables: SavedTable[]; results: Record<string, QueryResult[]>; demos: Record<string, Trace> }> = {
   "kedai-senja": { tables: kedaiTables, results: kedaiResults, demos: kedaiDemos as unknown as Record<string, Trace> },
+  "kedai-senja-ramai": { tables: ramaiTables, results: ramaiResults, demos: ramaiDemos as unknown as Record<string, Trace> },
 };
 
 export function savedTables(seed: SeedName): (SavedTable & { note: string })[] {

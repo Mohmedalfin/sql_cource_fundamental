@@ -4,7 +4,7 @@ export default defineLesson({
   id: "3.2",
   title: "Menyaring baris dengan WHERE",
   minutes: 10,
-  seed: "kedai-senja",
+  seed: "kedai-senja-ramai",
   goals: ["Memilih baris dengan satu syarat", "Membedakan > dan >=", "Menyaring angka dan teks"],
   heading: "WHERE membuang baris yang tidak kamu minta",
   demo: {
@@ -14,13 +14,13 @@ export default defineLesson({
         kind: "scan",
         title: "membaca tabel",
         detail: "Semua baris menu datang dulu.",
-        note: "Keenam baris datang dulu. Belum ada yang dibuang.",
+        note: "Sepuluh baris datang dulu. Belum ada yang dibuang.",
       },
       {
         kind: "filter",
         title: "menguji barisnya",
         detail: "Satu per satu. Yang cocok lolos, sisanya terbuang.",
-        note: "Tiga baris lolos, tiga terbuang ke kolam.",
+        note: "Empat baris lolos, enam terbuang ke kolam.",
       },
       {
         kind: "project",
@@ -84,7 +84,7 @@ export default defineLesson({
         "Tanda <> berarti tidak sama dengan.",
         "Tulis teksnya persis seperti di tabel, di antara tanda petik tunggal: 'kopi'.",
       ],
-      takeaway: "Croissant juga bukan kopi. Tanda <> mengambil semua kategori lain, tidak hanya non-kopi.",
+      takeaway: "Makanan juga bukan kopi. Tanda <> mengambil semua kategori lain, tidak hanya non-kopi.",
     },
     {
       title: "Pesanan kecil",

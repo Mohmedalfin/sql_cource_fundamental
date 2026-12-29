@@ -19,6 +19,8 @@ export type StagedRow = {
   color: number;
   place: "table" | "pool";
   slot: number;
+  /** Kolamnya penuh, jadi baris ini hanya terhitung di "lainnya". */
+  tucked: boolean;
   state: "waiting" | "testing" | "passed" | "dropped";
   problem: "missing" | "extra" | null;
 };
@@ -35,8 +37,10 @@ export type StageView = {
   columns: string[];
   rows: StagedRow[];
   slots: number;
-  /** `capacity` tetap di semua langkah, supaya panggungnya tidak berubah ukuran. */
-  pool: { count: number; capacity: number } | null;
+  /** Tempat yang masih terisi. Setelah WHERE selesai, sisanya merapat ke atas. */
+  filled: number;
+  /** `capacity` tetap di semua langkah, supaya panggungnya tidak berubah ukuran. `more`: yang tidak kebagian tempat. */
+  pool: { count: number; capacity: number; more: number } | null;
   gate: Gate | null;
 };
 
@@ -48,6 +52,9 @@ export const canStage = (trace: Trace) =>
   trace.steps.length > 0 &&
   trace.steps.every((step) => kinds.includes(step.kind)) &&
   trace.steps.filter((step) => step.kind === "scan").length === 1;
+
+/** Tempat di kolam. Kalau lebih, tempat terakhir dipakai untuk "+3 lainnya". */
+export const POOL_SEATS = 6;
 
 /** Lebih dari ini, menunggu tiap baris diuji terlalu lama. */
 const MOST_TESTED = 12;
@@ -85,6 +92,7 @@ export function stageAt(trace: Trace, { step: index, tested }: Moment, { cause =
     const at = step.kind === "filter" ? step.rowsIn.findIndex((row) => row.key === key) : -1;
     return at === -1 || at < tested;
   });
+  const more = pooled.length > POOL_SEATS ? pooled.length - POOL_SEATS + 1 : 0;
   const order = keysInTable(step);
   const free = Array.from({ length: order.length + gaps.length }, (_, slot) => slot).filter((slot) => !gaps.includes(slot));
   const current = new Map((step.kind === "filter" ? step.rowsIn : step.rowsOut).map((row) => [row.key, row]));
@@ -95,10 +103,13 @@ export function stageAt(trace: Trace, { step: index, tested }: Moment, { cause =
     return cause.missing.includes(key) ? "missing" : cause.extra.includes(key) ? "extra" : null;
   };
 
+  // Yang salah dibuang mendapat tempat lebih dulu.
+  const seats = [...pooled].sort((a, b) => Number(problemOf(b) !== null) - Number(problemOf(a) !== null));
   const rows = source.map((row, color): StagedRow => {
-    const inPool = pooled.indexOf(row.key);
+    const inPool = seats.indexOf(row.key);
+    const tucked = more > 0 && inPool >= POOL_SEATS - 1;
     const at = step.kind === "filter" ? step.rowsIn.findIndex((item) => item.key === row.key) : -1;
-    const slot = inPool >= 0 ? inPool : free[order.indexOf(row.key)] ?? color;
+    const slot = tucked ? POOL_SEATS - 1 : inPool >= 0 ? inPool : free[order.indexOf(row.key)] ?? color;
     return {
       key: row.key,
       name: nameOf(row),
@@ -106,6 +117,7 @@ export function stageAt(trace: Trace, { step: index, tested }: Moment, { cause =
       color,
       place: inPool >= 0 ? "pool" : "table",
       slot,
+      tucked,
       state: inPool >= 0 ? "dropped" : at < 0 ? "waiting" : at < tested ? "passed" : at === tested ? "testing" : "waiting",
       problem: problemOf(row.key) ?? (inPool < 0 && extra.includes(slot) ? "extra" : null),
     };
@@ -117,9 +129,19 @@ export function stageAt(trace: Trace, { step: index, tested }: Moment, { cause =
     columns: step.kind === "scan" || step.kind === "filter" ? sourceColumns(source) : trace.result.columns,
     rows,
     slots: source.length,
-    pool: hasPool ? { count: pooled.length, capacity } : null,
+    filled: step.kind === "scan" || step.kind === "filter" ? source.length : order.length + gaps.length,
+    pool: hasPool ? { count: pooled.length, capacity: Math.min(capacity, POOL_SEATS), more } : null,
     gate: gateOf(step, tested, testing, rows, index === cause?.step ? cause : null),
   };
+}
+
+/** Bagian tabel yang terlihat: baris pertamanya, dan banyaknya. */
+export type Window = { from: number; visible: number; filled: number };
+
+/** Baris pertama yang terlihat setelah bergeser secukupnya ke `slot`, dengan satu baris tetangga di tiap sisi. */
+export function follow({ from, visible, filled }: Window, slot: number): number {
+  const wanted = Math.min(Math.max(from, slot - visible + 2), Math.max(0, slot - 1));
+  return Math.max(0, Math.min(wanted, filled - visible));
 }
 
 /** Urutan masuk kolam sampai langkah ini. Yang terbuang lebih dulu ada di depan. */
