@@ -128,10 +128,9 @@ aplikasinya sudah dipakai orang.
 | 12\. Merancang data | 12.1 Normalisasi · 12.2 Transaksi · 12.3 Tabel fakta dan dimensi                                      | Skema laporan untuk kedai               |
 | 13\. Alur data      | 13.1 Tabel staging · 13.2 Membuang duplikat · 13.3 Upsert dengan ON CONFLICT · 13.4 Cek kualitas data | Alur harian dari data mentah ke laporan |
 
-Pelajaran dikunci berurutan. Pelajaran berikutnya terbuka setelah
-tantangan (Soal 4) pelajaran sebelumnya benar. Contoh animasi di beranda
-tidak dikunci, supaya pengunjung langsung bisa melihat JOIN bergerak.
-User yang sudah bisa boleh melompat lewat tes singkat.
+Semua pelajaran terbuka sejak awal. Peta belajar menyarankan urutannya
+dan menandai pelajaran pertama dengan “Mulai dari sini”. Tiap pelajaran
+punya data awal yang lengkap, jadi user bisa melompat ke mana saja.
 
 ## Data latihan: Kedai Senja
 
@@ -329,7 +328,7 @@ user ke sana.
 | Layar           | Isi                                                                          |
 |-----------------|------------------------------------------------------------------------------|
 | Beranda         | Satu animasi yang langsung bisa dicoba, daftar level, tombol mulai           |
-| Peta belajar    | Enam pelajaran, progres, dan pelajaran yang terkunci                         |
+| Peta belajar    | Enam pelajaran, urutan yang disarankan, dan progres                          |
 | Pelajaran       | Panggung, editor, penjelasan, dan panel angka                                |
 | Tempat coba     | Editor bebas dengan data kedai dan animasi                                   |
 | Rangkuman modul | Perintah yang dipelajari, kesalahan yang pernah dibuat, tantangan berikutnya |
