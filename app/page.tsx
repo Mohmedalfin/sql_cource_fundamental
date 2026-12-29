@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { chapterPath, outline, startPath, type Chapter } from "../content/outline";
 import { ChapterBadge } from "./_landing/chapter-badge";
-import { CreatorTag } from "./_landing/creator";
+import { CreatorLink } from "./_landing/creator";
 import { doubleTotal, landingMenu } from "./_landing/data";
 import { DoubleTotalSection } from "./_landing/double-total-section";
 import { FilterPlayground } from "./_landing/filter-playground";
@@ -29,7 +29,7 @@ export default function Home() {
             <a href="#bab" className={styles.navLink}>
               <span className={styles.longLabel}>Lihat semua bab</span><span className={styles.shortLabel}>Semua bab</span>
             </a>
-            <CreatorTag />
+            <CreatorLink />
           </div>
         </header>
         <main className={styles.heroInner}>
