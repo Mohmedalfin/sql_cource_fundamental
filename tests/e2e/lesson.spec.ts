@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { recordStage } from "./recorder";
 
 // Tanpa gerak, panggung langsung sampai di langkah terakhir. Prosesnya diuji sendiri di bawah.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -66,15 +67,22 @@ const lit = (page: Page) => page.locator(".cm-lit");
 
 test("prosesnya diputar dari FROM sampai SELECT, baru dinilai", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  const shots = await recordStage(page);
   await page.goto(url);
   await answer(page, `${base}harga > 15000`);
-
-  await expect(page.getByText("Semua baris di tabel menu diambil dulu.")).toBeVisible({ timeout: 20_000 });
-  await expect(verdict(page)).toHaveCount(0);
-  await expect(page.getByText("Gerbang WHERE menguji Americano. Syaratnya tidak cocok, jadi masuk kolam.")).toBeVisible();
-  await expect(lit(page)).toHaveText("WHERE harga > 15000");
-  await expect(step(page, "SELECT")).toHaveAttribute("aria-current", "step");
   await expect(verdict(page)).toContainText("1 baris hilang: Americano.");
+  await expect(step(page, "SELECT")).toHaveAttribute("aria-current", "step");
+
+  const playing = (await shots()).filter((shot) => !shot.verdict);
+  expect(playing).toContainEqual({ caption: "Semua baris di tabel menu diambil dulu. Belum ada yang dibuang.", lit: "FROM menu", verdict: false });
+  expect(playing).toContainEqual({
+    caption: "Gerbang WHERE menguji Americano. Syaratnya tidak cocok, jadi masuk kolam.", lit: "WHERE harga > 15000", verdict: false,
+  });
+  // Tiap baris diuji satu kali, urut dari atas.
+  const tested = playing.flatMap((shot) => /menguji (.+?)\. Syaratnya/.exec(shot.caption)?.[1] ?? []);
+  expect(tested.filter((name, i) => name !== tested[i - 1])).toEqual([
+    "Kopi Susu", "Matcha", "Croissant", "Americano", "Kopi Susu Gula Aren", "Teh Melati", "Es Kopi Hitam", "Roti Bakar", "Donat Kopi", "Teh Susu",
+  ]);
 });
 
 test("Lihat penyebabnya membuka langkah yang membuang barisnya", async ({ page }) => {

@@ -104,7 +104,7 @@ test("pergi sebelum prosesnya selesai diputar, jawabannya tetap tercatat", async
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(`${lesson}/1`);
   await answer(page, exercises[0]!.right);
-  await expect(page.getByText("Semua baris di tabel menu diambil dulu.")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("group", { name: "Langkah query" })).toBeVisible({ timeout: 20_000 });
   await expect(steps(page).getByRole("link", { name: "Soal 1", exact: true })).toBeVisible();
   await steps(page).getByRole("link", { name: "Soal 2" }).click();
   await expect(steps(page).getByRole("link", { name: "Soal 1, sudah benar" })).toBeVisible();

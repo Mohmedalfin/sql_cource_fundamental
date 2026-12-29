@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { recordStage } from "./recorder";
 
 const url = "/belajar/3/2";
 const step = (page: Page, name: string) => page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name, exact: true });
@@ -21,13 +22,14 @@ test("dari landing page ke Materi, lalu ke Soal 1 dan kembali, tanpa memuat data
 });
 
 test("contohnya berputar sendiri: FROM, tiap baris di gerbang, lalu SELECT", async ({ page }) => {
+  const shots = await recordStage(page);
   await page.goto(url);
-  await isCurrent(page, "FROM");
-  await expect(page.getByText("Sepuluh baris datang dulu.")).toBeVisible();
-  await expect(page.getByText("Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam.")).toBeVisible();
-  await expect(page.locator("code[data-current]")).toHaveText("WHERE kategori = 'kopi'");
-  await expect(page.getByText("Empat baris lolos, enam terbuang ke kolam.")).toBeVisible();
   await isCurrent(page, "SELECT");
+  const where = "WHERE kategori = 'kopi'";
+  const seen = (await shots()).map(({ caption, lit }) => [lit, caption]);
+  expect(seen[0]).toEqual(["FROM menu", "Sepuluh baris datang dulu. Belum ada yang dibuang."]);
+  expect(seen).toContainEqual([where, "Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam."]);
+  expect(seen).toContainEqual([where, "Empat baris lolos, enam terbuang ke kolam."]);
   await expect(stage(page).getByRole("columnheader")).toHaveText(["nama", "harga"]);
 });
 
