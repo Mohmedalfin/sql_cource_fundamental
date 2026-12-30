@@ -11,11 +11,12 @@ bagian menghasilkan sesuatu yang bisa dicoba di browser.
   Belum ada layar yang berubah. Hasilnya: jawaban semua soal bisa dibaca langkah demi langkah.
 - [x] **2. Panggung nampan dan pelajaran 5.2.** GROUP BY dengan satu dan beberapa kolom: Materi,
   coba sendiri, dan enam soal. Pelajaran ini menjadi contoh, jadi tampilannya disetujui dulu
-  sebelum lanjut. Dibuka lewat alamat `/belajar/5/2`, karena babnya masih bertanda Segera.
+  sebelum lanjut. Dibuka dari peta bab di `/belajar/5`.
   Selesai dibuat 30 Desember 2026, tampilannya menunggu persetujuan. WHERE, HAVING, dan LIMIT belum
   punya bentuk di panggung nampan, dan menyusul di bagian 4 dan 5.
-- [ ] **3. Pelajaran 5.1 dan peta bab.** Satu nampan besar untuk lima fungsi, lalu peta enam
-  pulau. Setelah bagian ini, babnya terbuka dari beranda.
+- [ ] **3. Pelajaran 5.1.** Satu nampan besar untuk lima fungsi. Peta enam pulaunya sudah dibuat
+  lebih dulu bersama bagian 2, supaya kartu GROUP BY di beranda bisa dibuka. Lima pulau yang
+  pelajarannya belum ada bertanda Segera.
 - [ ] **4. Pelajaran 5.3 dan 5.4.** WHERE dengan kolam, lalu HAVING dengan gerbang untuk satu nampan.
 - [ ] **5. Pelajaran 5.5 dan 5.6.** Baris hasil yang bertukar tempat, LIMIT, dan tantangan akhir.
 

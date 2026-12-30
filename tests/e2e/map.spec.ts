@@ -25,6 +25,20 @@ test("ketujuh pelajarannya terbuka", async ({ page }) => {
   await expect(page).toHaveURL("/belajar/3/1");
 });
 
+test("dari kartu GROUP BY ke petanya: satu pelajaran terbuka, lima masih Segera", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Meringkas penjualan/ }).click();
+  await expect(page).toHaveURL("/belajar/5");
+  await expect(page.getByRole("heading", { name: "Meringkas penjualan", exact: true })).toBeVisible();
+  await expect(page.getByRole("listitem")).toHaveCount(6);
+  await expect(page.getByText("Segera")).toHaveCount(5);
+  await expect(links(page)).toHaveCount(1);
+  await lesson(page, "GROUP BY").click();
+  await expect(page).toHaveURL("/belajar/5/2");
+  await page.getByRole("link", { name: "Meringkas penjualan", exact: true }).click();
+  await expect(page).toHaveURL("/belajar/5");
+});
+
 test("melanjutkan dari soal pertama yang belum benar", async ({ page }) => {
   await remember(page, { ...solved(1, 2, 4), 5: { sql: "SELECT" } });
   await page.goto(url);
@@ -55,13 +69,15 @@ test("kartu beranda mengajak melanjutkan sebelum ada pelajaran yang selesai", as
 });
 
 for (const [width, height] of [[1000, 700], [1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
-  test(`peta muat satu layar di ${width} × ${height}`, async ({ page }) => {
-    await remember(page, solved(1));
-    await page.setViewportSize({ width, height });
-    await page.goto(url);
-    expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([width, height]);
-    for (const link of await links(page).all()) await expect(link).toBeInViewport({ ratio: 1 });
-  });
+  for (const chapter of [3, 5]) {
+    test(`peta bab ${chapter} muat satu layar di ${width} × ${height}`, async ({ page }) => {
+      await remember(page, solved(1));
+      await page.setViewportSize({ width, height });
+      await page.goto(`/belajar/${chapter}`);
+      expect(await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight])).toEqual([width, height]);
+      for (const stop of await page.getByRole("listitem").all()) await expect(stop).toBeInViewport({ ratio: 1 });
+    });
+  }
 }
 
 test("di ponsel petanya turun, tanpa melebar", async ({ page }) => {

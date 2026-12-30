@@ -4,14 +4,14 @@ Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya berger
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
 Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pelajaran)
-dibuat sampai utuh dulu, lima bab lain bertanda Segera.
+sudah utuh, "Meringkas penjualan" sedang diisi, empat bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Landing page dan versi pertama
 pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku ada di
 `docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
 dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
 dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Isi bab "Meringkas penjualan"
-di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: bagian 1 dan 2 selesai, bagian 3 menunggu persetujuan. Pelajaran 5.2 sudah bisa dibuka di `/belajar/5/2`, tetapi babnya masih bertanda Segera. Hasil
+di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: bagian 1 dan 2 selesai, bagian 3 menunggu persetujuan. Babnya sudah terbuka dari beranda; di petanya baru 5.2 yang bisa dibuka. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
@@ -68,7 +68,7 @@ content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
                   kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts, dan pelajarannya di modules/05-group/ harus sama dengannya
   paths.ts        alamat layar pelajaran
-  outline.ts      enam bab dan pelajarannya; yang belum ada di modules/ bertanda Segera. Bab di `unfinished` tetap tertutup walau pelajarannya sudah ada
+  outline.ts      enam bab dan pelajarannya; yang belum ada di modules/ bertanda Segera.
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/

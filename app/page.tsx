@@ -77,7 +77,7 @@ function ChapterCard({ chapter: { id, title, command, summary, lessons, open } }
   }
   return (
     <Link href={chapterPath(id)} className={styles.card}>
-      <LessonArt id={id}><ChapterBadge lessons={lessons.map((lesson) => ({ id: lesson.id, exercises: lesson.exercises }))} /></LessonArt>
+      <LessonArt id={id}><ChapterBadge lessons={lessons.map((lesson) => ({ id: lesson.id, exercises: lesson.exercises }))} first={chapterPath(id) === startPath} /></LessonArt>
       {text}
     </Link>
   );

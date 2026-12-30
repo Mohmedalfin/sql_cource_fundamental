@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lessons } from "../../../../../content/modules";
-import { chapterHome, chapterOf, chapterPath, outline } from "../../../../../content/outline";
+import { chapterOf, chapterPath, outline } from "../../../../../content/outline";
 import { lessonPath } from "../../../../../content/paths";
 import { artBackground, LessonArt } from "../../../../_landing/lesson-art";
 import { IslandArt } from "../../../../_map/island-art";
@@ -34,9 +34,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 /** Selesai: apa yang sudah dikuasai, catatan untuk diingat, dan pelajaran berikutnya. */
 export default async function Page(props: Props) {
   const lesson = await lessonOf(props);
-  const chapter = chapterOf(lesson.id);
-  const { id, lessons: siblings } = chapter;
-  const map = chapterHome(chapter);
+  const { id, lessons: siblings } = chapterOf(lesson.id);
+  const map = chapterPath(id);
   const next = siblings[siblings.findIndex((item) => item.id === lesson.id) + 1];
   const nextChapter = outline[outline.findIndex((item) => item.id === id) + 1];
   return (

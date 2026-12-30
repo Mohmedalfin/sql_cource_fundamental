@@ -24,7 +24,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 /** Peta belajar: semua pelajaran di satu bab. */
 export default async function Page(props: Props) {
-  const { title, lessons } = await chapterFrom(props);
+  const { title, goal, lessons } = await chapterFrom(props);
   return (
     <div className={`${frame.base} ${frame.sky} ${map.page}`}>
       <LessonSky peak={false} />
@@ -33,7 +33,7 @@ export default async function Page(props: Props) {
         <Link href="/#bab" className={frame.away}>Semua bab</Link>
         <ThemeToggle />
       </header>
-      <ChapterMap title={title} summary="Belajar memilih baris dari satu tabel." lessons={lessons} />
+      <ChapterMap title={title} summary={goal} lessons={lessons} />
     </div>
   );
 }

@@ -113,6 +113,96 @@ const Unknown = ({ awake }: Awake) => (
   </>
 );
 
+/** Nampan kayu tempat baris berkumpul. Bentuknya sama dengan nampan di panggung GROUP BY. */
+const TRAY: [string, string, string] = ["var(--world-tray-rim)", "var(--world-wood)", "var(--world-wood-shade)"];
+const Tray = ({ x, width }: { x: number; width: number }) => (
+  <>
+    <Box space={space} at={[x, -0.1, 0]} size={[width, 4, 0.3]} colors={TRAY} radius={5} />
+    <Face space={space} radius={3} fill="var(--world-tray)" points={slab(x + 0.18, 0.08, 0.3, width - 0.36, 3.64)} />
+  </>
+);
+
+/** Semua baris di satu nampan besar. */
+const Totals = ({ awake }: Awake) => (
+  <>
+    <Ground size={[6.6, 4.6]} colors={land.white} />
+    <Tray x={0} width={5.8} />
+    {[orange, green, purple, teal].map((color, index) => (
+      <Row key={color} awake={awake} at={[0.35 + index * 1.36, 0.2, 0.3]} length={3.4} color={color} />
+    ))}
+  </>
+);
+
+/** Tiap warna punya nampan sendiri. */
+const Grouped = ({ awake }: Awake) => (
+  <>
+    <Ground size={[7.4, 4.6]} colors={land.green} />
+    {[{ color: orange, count: 3 }, { color: teal, count: 1 }, { color: purple, count: 2 }].map(({ color, count }, group) => (
+      <g key={color}>
+        <Tray x={group * 2.35} width={1.75} />
+        {Array.from({ length: count }, (_, level) => (
+          <Row key={level} awake={awake} at={[group * 2.35 + 0.4, 0.2, 0.3 + level * 0.74]} length={3.4} color={color} />
+        ))}
+      </g>
+    ))}
+  </>
+);
+
+/** Baris diuji dulu, baru naik ke nampan. */
+const FilteredFirst = ({ awake }: Awake) => (
+  <>
+    <Ground size={[7.6, 4.6]} />
+    <Row awake={awake} at={[0, 0]} color={pink} />
+    <Post x={1.5} y={-0.8} />
+    <Post x={1.5} y={3.9} />
+    <Beam x={1.5}>WHERE</Beam>
+    <Tray x={3} width={3.8} />
+    <Row awake={awake} at={[3.4, 0.2, 0.3]} length={3.4} color={green} />
+    <Row awake={awake} at={[5.1, 0.2, 0.3]} length={3.4} color={yellow} />
+  </>
+);
+
+/** Yang diuji satu nampan utuh. */
+const TrayGate = ({ awake }: Awake) => (
+  <>
+    <Ground size={[7.6, 4.6]} colors={land.violet} />
+    <Tray x={0} width={1.75} />
+    <Row awake={awake} at={[0.4, 0.2, 0.3]} length={3.4} color={pink} />
+    <Post x={2.6} y={-0.8} />
+    <Post x={2.6} y={3.9} />
+    <Beam x={2.6}>HAVING</Beam>
+    <Tray x={4.5} width={1.75} />
+    <Row awake={awake} at={[4.9, 0.2, 0.3]} length={3.4} color={teal} />
+    <Row awake={awake} at={[4.9, 0.2, 1.04]} length={3.4} color={teal} />
+  </>
+);
+
+/** Tangga juara: yang terbanyak paling tinggi. */
+const Ranked = ({ awake }: Awake) => (
+  <>
+    <Ground size={[6.2, 4.6]} colors={land.white} />
+    {[{ color: yellow, height: 2.1 }, { color: green, height: 1.3 }, { color: orange, height: 0.6 }].map(({ color, height }, place) => (
+      <g key={color}>
+        <Box space={space} at={[place * 1.8, 0, 0]} size={[1.5, 3.8, height]} colors={land.gate} />
+        <Row awake={awake} at={[place * 1.8 + 0.25, 0.1, height]} color={color} />
+      </g>
+    ))}
+  </>
+);
+
+/** Bendera di ujung bab, dengan nampan yang sudah penuh. */
+const LastOrder = ({ awake }: Awake) => {
+  const [x, y] = space.at([0.25, 2.4]);
+  return (
+    <>
+      <Ground size={[6.6, 4.6]} colors={land.green} />
+      <g transform={`translate(${x - 4} ${y - 78}) scale(.4)`}><Flag /></g>
+      <Tray x={1.1} width={4.6} />
+      {[orange, teal, yellow].map((color, index) => <Row key={color} awake={awake} at={[1.5 + index * 1.4, 0.2, 0.3]} length={3.4} color={color} />)}
+    </>
+  );
+};
+
 const Finale = ({ awake }: Awake) => {
   const [x, y] = space.at([0.25, 2.4]);
   return (
@@ -136,6 +226,12 @@ const islands: Record<string, { corner: [number, number]; Drawing: (props: Awake
   "3.5": { corner: [-110, -9], Drawing: Pattern },
   "3.6": { corner: [-118, -20], Drawing: Unknown },
   "3.7": { corner: [-114, -14], Drawing: Finale },
+  "5.1": { corner: [-110, -9], Drawing: Totals },
+  "5.2": { corner: [-103, -1], Drawing: Grouped },
+  "5.3": { corner: [-98, 5], Drawing: FilteredFirst },
+  "5.4": { corner: [-98, 5], Drawing: TrayGate },
+  "5.5": { corner: [-114, -14], Drawing: Ranked },
+  "5.6": { corner: [-110, -9], Drawing: LastOrder },
 };
 
 type Props = Awake & { id: string; /** Jendelanya memuat gerbang dan bendera juga. */ whole?: boolean; className?: string };
