@@ -44,6 +44,8 @@ di `content/modules/03-select/02-where.ts`.
 
 ## 5.2 GROUP BY: meringkas penjualan
 
+Usulan penggantinya, delapan pelajaran, ada di `isi-meringkas-penjualan.md` dan menunggu persetujuan.
+
 **Gagasan:** baris berkumpul ke wadah, lalu tiap wadah menjadi satu baris.
 Materi juga memperkenalkan `COUNT`, `SUM`, dan `AS`.
 
