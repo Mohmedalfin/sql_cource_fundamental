@@ -98,7 +98,7 @@ async function buildSteps(
 
   let identities: string[] | undefined;
   if (plan.grouped) {
-    const sqlRange = plan.groupBy.length ? ranges.group : ranges.select;
+    const sqlRange = plan.groupBy.length ? ranges.group : ranges.items;
     const group = await groupStep(context, plan, current, sqlRange);
     steps.push(group.step);
     current = group.step.rowsOut;

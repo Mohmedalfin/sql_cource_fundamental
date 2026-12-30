@@ -1,9 +1,12 @@
 /** Kalimat di atas panggung "Hasilmu": apa yang sedang terjadi, atau kenapa barisnya salah. */
 import type { AnswerCheck } from "../../engine/grade";
 import type { Cause, Trace } from "../../engine/trace/types";
-import { limitTest, reversed, stageAt, touchesLimit, type Gate, type Moment, type StagedRow } from "../../stage/process";
+import { isSole, limitTest, reversed, stageAt, touchesLimit, type Gate, type Moment, type StagedRow, type StageView } from "../../stage/process";
 import { canTray, trayStageAt, type TrayView } from "../../stage/trays";
+import { countTitle, readCall } from "../../stage/summary";
+import type { SqlValue } from "../../engine/database";
 import { misreadText, nounOf, onlyCaseDiffers, ownedBy, plainValue, sentenceStart, tellRow } from "./condition-text";
+import { formatCell } from "./table-rows";
 
 export type Caption = { text: string; names: string[] };
 
@@ -14,7 +17,8 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
   const trace = check.trace!;
   const step = trace.steps[moment.step]!;
   if (step.kind !== "scan" && canTray(trace)) return trayCaption(check, moment);
-  const { rows, gate } = stageAt(trace, moment, { cause: check.cause });
+  const view = stageAt(trace, moment, { cause: check.cause });
+  const { rows, gate } = view;
   const blamed = moment.step === check.cause?.step;
 
   if (step.kind === "scan") {
@@ -32,11 +36,62 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
     if (blamed && gate) return explainGate(gate, rows);
     return plain(`Setiap baris diuji. ${step.stats.rowsOut} lolos, ${step.dropped.length} terbuang.`);
   }
+  if (isSole(step)) return countingCaption(check, view, blamed);
   if (step.kind === "limit" && blamed) return listed(rows, "missing", "terpotong LIMIT, padahal diminta soal.");
+  if (view.tray && check.verdict.status === "correct") return plain("Satu nampan menjadi satu baris hasil, sama dengan yang diminta.");
   if (moment.step === trace.steps.length - 1) return plain(describeResult(check));
+  if (view.tray) return plain("Satu nampan menjadi satu baris hasil.");
   if (step.kind === "sort") return plain("Baris yang tersisa diurutkan.");
   return plain(`Dari baris yang tersisa, hanya kolom ${new Intl.ListFormat("id").format(trace.result.columns)} yang ditampilkan.`);
 }
+
+/** Semua baris di satu nampan: saat baru naik, lalu tiap hitungan di notanya. */
+function countingCaption({ cause }: AnswerCheck, view: StageView, blamed: boolean): Caption {
+  const written = countingText(view);
+  if (blamed && cause!.grouping) return plain(groupingText(cause!.grouping));
+  if (written === null) {
+    if (blamed && view.rows.some((row) => row.problem)) return listed(view.rows, "extra", "ikut naik ke nampan, padahal tidak diminta soal.");
+    if (view.tray!.seats.length === 0) return plain("Tidak ada baris yang lolos, jadi nampannya kosong.");
+    return plain(view.pool ? "Hanya baris yang lolos yang naik ke nampan." : "Tidak ada `GROUP BY`, jadi semua baris naik ke satu nampan.");
+  }
+  const active = view.tray!.notes.find((note) => note.state === "active")!;
+  const place = active.problem && cause!.counts!.find(({ label }) => countTitle(label) === active.title)?.column;
+  return plain(place ? `${written} Untuk ${place}, soal meminta hitungan yang lain.` : written);
+}
+
+const figure = (value: unknown) => formatCell(value as SqlValue, /^-?\d+(\.\d+)?$/.test(String(value)));
+
+/** Hitungan yang sedang ditulis di notanya, dan baris mana yang dipakainya. Null kalau belum ada. Dipakai di Materi dan Hasilmu. */
+export function countingText({ tray, rows }: StageView): string | null {
+  const note = tray?.phase === "seated" && tray.notes.find((item) => item.state === "active");
+  if (!note) return null;
+  const { seats } = tray;
+  const title = `\`${note.title}\``;
+  if (seats.length === 0) return note.value === null ? `Tidak ada yang bisa dihitung, jadi ${title} menghasilkan NULL.` : `Nampannya kosong, jadi ${title} menghasilkan ${figure(note.value)}.`;
+  const call = readCall(note.title);
+  if (!call) return `${title} dihitung dari ${seats.length} baris di atas nampan.`;
+  const { name, distinct, column } = call;
+  if (column === null) return `${title} menghitung barisnya. Isinya tidak dilihat. Ada ${seats.length} baris.`;
+  const used = seats.filter((seat) => seat.used);
+  const names = (chosen: typeof seats) => chosen.map((seat) => rows.find((row) => row.key === seat.key)!.name);
+  if (name === "MIN" || name === "MAX") {
+    const found = used.length === 0 ? "Semuanya NULL" : used.length === 1 ? `${names(used)[0]}` : `${figure(note.value)}, ada di ${used.length} baris`;
+    return `${title} membandingkan semua ${column}, lalu memilih yang ${extremes(note.value)[name]}: ${found}.`;
+  }
+  const empty = seats.filter((seat) => seat.shown === null);
+  const skipped = empty.length === 0 ? "" : empty.length <= MOST_NAMED ? ` NULL dilewati: ${list.format(names(empty))}.` : ` ${empty.length} baris berisi NULL, jadi dilewati.`;
+  if (distinct) return `${title} memakai isi yang sama sekali saja. Dari ${seats.length} baris, ${used.length} yang dipakai.`;
+  if (name === "COUNT") return `${title} menghitung baris yang ${ownedBy(column)} terisi. Ada ${figure(note.value)}.${skipped}`;
+  if (name === "SUM") return `${title} menjumlahkan isi kolom ${column} dari ${empty.length === 0 ? "semua" : used.length} baris.${skipped}`;
+  return `${title} membagi jumlah ${column} dengan banyaknya, yaitu ${used.length} baris.${skipped}`;
+}
+
+/** Tanggal tidak punya yang terkecil, tetapi punya yang paling awal. */
+const extremes = (value: unknown) => {
+  const text = String(value);
+  if (/^\d{4}-\d\d-\d\d/.test(text)) return { MIN: "paling awal", MAX: "paling akhir" };
+  return /^-?\d/.test(text) ? { MIN: "terkecil", MAX: "terbesar" } : { MIN: "pertama menurut abjad", MAX: "terakhir menurut abjad" };
+};
 
 /** Baris yang berkumpul di nampan, notanya, lalu hasilnya. */
 function trayCaption(check: AnswerCheck, moment: Moment): Caption {

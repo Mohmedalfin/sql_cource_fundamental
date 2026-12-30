@@ -99,7 +99,7 @@ ORDER BY, urutan baris di dokumen ini dirapikan supaya mudah dibaca. Hasil aslin
 
 ### Materi
 
-**Permintaan.** Pemilik kedai menutup buku minggu pertama Januari. Ia mau tiga angka: ada berapa pesanan, berapa uangnya, dan berapa pesanan terbesarnya.
+**Permintaan.** Pemilik kedai menutup buku minggu pertama Januari. Ia mau tiga angka: banyak pesanan, uangnya, dan pesanan terbesar.
 
 **Contoh yang bergerak.**
 

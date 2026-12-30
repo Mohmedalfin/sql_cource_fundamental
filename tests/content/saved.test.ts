@@ -68,8 +68,9 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     const table = savedTables(seed).find((item) => item.name === play.table)!;
     const columns = table.columns.map((column) => column.name);
     const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
-    const used = play.kind === "columns" ? play.start : play.kind === "groups" ? [...play.columns, play.sum] : play.kind === "combine" ? play.conditions.map(({ column }) => column) : [play.column];
-    expect(columns).toEqual(expect.arrayContaining(play.kind === "groups" ? used : ["nama", ...used]));
+    const used = play.kind === "columns" ? play.start : play.kind === "groups" ? [...play.columns, play.sum] : play.kind === "combine" ? play.conditions.map(({ column }) => column)
+      : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : [play.column];
+    expect(columns).toEqual(expect.arrayContaining(play.kind === "groups" || play.kind === "functions" ? used : ["nama", ...used]));
     if (play.kind === "groups") expect(cellsOf(play.sum)).not.toContain(null);
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
     if (play.kind === "range") for (const value of cellsOf(play.column).map(Number)) expect(value >= play.min && value <= play.max).toBe(true);
@@ -164,4 +165,14 @@ it("isi contoh di Materi 3.2 sama dengan dokumennya", () => {
   expect(trap.wrong.rows).toEqual([]);
   expect(trap.right.rows.map((row) => row[0])).toEqual(["Croissant", "Roti Bakar", "Donat Kopi"]);
   expect(trap.difference).toMatchObject({ missing: [0, 1, 2], extra: [] });
+});
+
+it("isi contoh di Materi 5.1 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("5.1");
+  expect(rules.map(({ columns, rows }) => [columns, rows])).toEqual([
+    [["semua", "kota_terisi"], [["8", "6"]]], [["porsi"], [["18"]]], [["rata_rata"], [["19100"]]],
+    [["pertama", "terakhir"], [["2027-01-04", "2027-01-07"]]], [["count"], [["10"]]],
+  ]);
+  expect([trap.wrong.rows, trap.right.rows, trap.difference.values]).toEqual([[["11"]], [["18"]], ["porsi"]]);
+  expect(savedDemo(taughtLessons.find((lesson) => lesson.id === "5.1")!).result.rows).toEqual([["10", "413000", "90000"]]);
 });

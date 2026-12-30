@@ -83,10 +83,12 @@ export function columnTracks(columns: Column[], rows: SqlValue[][]) {
     return Math.min(LONGEST, Math.max(name.length, Math.ceil(hint.length * 0.75), ...values));
   });
   const fixed = columns.map(({ name }, i) => numeric[i]! || isId(name));
+  // Baris ringkasan isinya angka semua. Kolomnya dibagi rata, supaya tidak berdesakan di kiri.
+  if (numeric.every(Boolean)) fixed.fill(false);
   // Paling tidak satu kolom melebar, supaya barisnya selalu penuh.
   if (fixed.every(Boolean)) fixed[fixed.length - 1] = false;
   return {
-    template: sizes.map((size, i) => (fixed[i] ? `${size}ch` : `minmax(${size}ch, ${size}fr)`)).join(" "),
+    template: sizes.map((size, i) => (fixed[i] ? `${size}ch` : `minmax(${size}ch, ${numeric[i] && !fixed.includes(true) ? 1 : size}fr)`)).join(" "),
     minimum: sizes.reduce((sum, size) => sum + size, 0),
     /** Lebar kolom angka paling kanan, supaya label bisa berdiri di sebelahnya. */
     tail: numeric.at(-1) ? sizes.at(-1)! : 0,

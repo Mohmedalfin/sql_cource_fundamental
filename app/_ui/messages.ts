@@ -2,6 +2,8 @@
 import type { SqlValue } from "../../engine/database";
 import type { AnswerCheck } from "../../engine/grade";
 import type { QueryError } from "../../engine/protocol";
+import type { Cause, Step } from "../../engine/trace/types";
+import { isSole } from "../../stage/process";
 import { groupedColumns } from "./grouped";
 import { groupingText } from "./process-text";
 import { formatCell, rowName, type Cells } from "./table-rows";
@@ -38,10 +40,12 @@ export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, s
   const wanted = groupedColumns(solution);
   const lost = grouping ? [] : names(missing, expected, table, wanted);
   const unwanted = grouping ? [] : names(extra, { columns: trace?.result.columns ?? [], rows }, read, groupedColumns(sql));
+  const single = trace?.steps.find(isSole);
   const parts = [
     columns === "reordered" && missing.length + extra.length + values.length === 0 && "Isinya sudah benar, urutan kolomnya belum.",
     columns !== "same" && `Kolomnya harus ${expected.columns.join(", lalu ")}.`,
     columns === "different" && `Yang muncul: ${shown.map((name) => (name === "?column?" ? "kolom tanpa judul" : name)).join(", lalu ")}.`,
+    single && countedRows(cause, single),
     values.length > 0 && wrongValue(values, expected, { columns: shown, rows }, wanted),
     grouping && groupingText(grouping),
     !grouping && missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
@@ -75,14 +79,25 @@ function wrongValue(values: string[], expected: Cells, result: Cells, grouped: s
   // Barisnya dipasangkan lewat kolom pengelompoknya, atau kolom pertama yang isinya sudah benar.
   const right = expected.columns.filter((name) => !values.includes(name));
   const labels = right.some((name) => grouped.includes(name)) ? right.filter((name) => grouped.includes(name)) : right.slice(0, 1);
-  if (labels.length === 0) return told;
   const cell = ({ columns }: Cells, row: SqlValue[] | undefined, name: string) => row?.[columns.indexOf(name)] ?? null;
+  if (expected.rows.length === 1 && result.rows.length === 1) {
+    const [wanted, got] = [cell(expected, expected.rows[0], column), cell(result, result.rows[0], column)];
+    return `Isi kolom ${list} belum benar.${values.length > 1 ? ` Untuk ${column}, harusnya` : " Harusnya"} ${readable(wanted)}, bukan ${readable(got)}.`;
+  }
+  if (labels.length === 0) return told;
   for (const row of expected.rows) {
     const twins = result.rows.filter((other) => labels.every((label) => cell(result, other, label) === cell(expected, row, label)));
     const [wanted, got] = [cell(expected, row, column), cell(result, twins[0], column)];
     if (twins.length === 1 && wanted !== got) return `${told} Di baris ${labels.map((label) => cell(expected, row, label) ?? "NULL").join(" · ")} harusnya ${readable(wanted)}, bukan ${readable(got)}.`;
   }
   return told;
+}
+
+/** Tanpa GROUP BY, hitungannya bisa salah karena barisnya yang salah. */
+function countedRows(cause: Cause | null, { rowsIn }: Step): string | false {
+  if (!cause || cause.counts || cause.grouping || cause.missing.length + cause.extra.length === 0) return false;
+  const wanted = rowsIn.length - cause.extra.length + cause.missing.length;
+  return rowsIn.length === wanted ? "Baris yang dihitung belum tepat." : `Yang dihitung ${rowsIn.length} baris, padahal seharusnya ${wanted}.`;
 }
 
 const readable = (value: SqlValue) => formatCell(value, /^-?\d+(\.\d+)?$/.test(value ?? ""));

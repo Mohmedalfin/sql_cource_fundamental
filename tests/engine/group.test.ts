@@ -39,7 +39,7 @@ describe("GROUP BY", () => {
     expect(trace.steps[1]!.groups).toEqual([
       { key: "group:1", label: "Semua baris", members: ["pesanan:(0,1)", "pesanan:(0,2)", "pesanan:(0,3)"] },
     ]);
-    expect(sql.slice(...trace.steps[1]!.sqlRange)).toBe("SELECT count(*), sum(total)");
+    expect(sql.slice(...trace.steps[1]!.sqlRange)).toBe("count(*), sum(total)");
     expect(trace.result.rows).toEqual([["3", "145000"]]);
   });
 

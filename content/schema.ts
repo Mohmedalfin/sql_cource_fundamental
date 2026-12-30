@@ -122,6 +122,19 @@ const groups = z.strictObject({
   start: z.array(text),
 });
 
+/** Coba sendiri: fungsi ringkasannya diganti, baris yang tidak dipakai tertidur. */
+const functions = z.strictObject({
+  kind: z.literal("functions"),
+  heading: text,
+  intro: text,
+  table: text,
+  /** `column` "*" hanya untuk COUNT. SUM dan AVG butuh kolom angka. */
+  choices: z.array(z.strictObject({ name: z.enum(["COUNT", "SUM", "AVG", "MIN", "MAX"]), column: text })).min(2).max(6)
+    .refine((choices) => choices.every(({ name, column }) => column !== "*" || name === "COUNT"), "Bintang hanya untuk COUNT"),
+  /** Nomor pilihan yang pertama tampil, mulai dari 0. */
+  start: z.int().min(0),
+}).refine(({ choices, start }) => start < choices.length, "Pilihan pertamanya tidak ada");
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -163,7 +176,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -190,6 +203,7 @@ export type RangePlay = z.infer<typeof range>;
 export type PatternPlay = z.infer<typeof pattern>;
 export type NullPlay = z.infer<typeof nulls>;
 export type GroupPlay = z.infer<typeof groups>;
+export type FunctionPlay = z.infer<typeof functions>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

@@ -3,8 +3,9 @@
  * Baris yang terbuang pindah ke kolam dan tetap di sana sampai akhir.
  */
 import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
+import { countTitle, fillTray, findWritten, fitsTray, type SoleTray } from "./summary";
 
-/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. `asked`: baris yang alasannya sedang dibaca user. */
+/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. Tanpa GROUP BY, notanya ditulis satu hitungan demi satu. `asked`: baris yang alasannya sedang dibaca user. */
 export type Moment = { step: number; tested: number; asked?: string };
 
 export type Cell = TraceRow["cells"][string];
@@ -17,7 +18,8 @@ export type StagedRow = {
   cells: Cell[];
   /** Nomor baris di tabel asalnya, jadi warnanya sama di semua langkah. */
   color: number;
-  place: "table" | "pool";
+  /** Di "tray", tempat dan nilainya ada di `tray.seats`. */
+  place: "table" | "pool" | "tray";
   slot: number;
   /** Kolamnya penuh, jadi baris ini hanya terhitung di "lainnya". */
   tucked: boolean;
@@ -46,18 +48,28 @@ export type StageView = {
   /** `capacity` tetap di semua langkah, supaya panggungnya tidak berubah ukuran. `more`: yang tidak kebagian tempat. */
   pool: { count: number; capacity: number; more: number } | null;
   gate: Gate | null;
+  /** Hanya untuk hitungan tanpa GROUP BY. Ada sejak langkah pertama, supaya ukurannya bisa disiapkan. */
+  tray: SoleTray | null;
   /** Barisnya sedang di WHERE, jadi alasannya bisa ditanyakan. */
   askable: boolean;
 };
 
 const kinds = ["scan", "filter", "project", "sort", "limit"];
+const soleKinds = ["scan", "filter", "group", "project", "sort"];
+
+/** Langkah yang menghitung semua baris menjadi satu, tanpa GROUP BY. */
+export const isSole = (step: Step) => step.kind === "group" && step.by!.length === 0;
+const labelsOf = (step: Step) => Object.keys(step.rowsOut[0]?.cells ?? {});
 
 /** Query satu tabel yang barisnya tidak digabung atau dikelompokkan. Yang dikelompokkan ada di trays.ts. */
-export const canStage = (trace: Trace) =>
-  trace.coverage === "full" &&
-  trace.steps.length > 0 &&
-  trace.steps.every((step) => kinds.includes(step.kind)) &&
-  trace.steps.filter((step) => step.kind === "scan").length === 1;
+export const canStage = (trace: Trace) => {
+  const sole = trace.steps.find(isSole);
+  return trace.coverage === "full"
+    && trace.steps.length > 0
+    && trace.steps.every((step) => (sole ? soleKinds : kinds).includes(step.kind))
+    && trace.steps.filter((step) => step.kind === "scan").length === 1
+    && (!sole || fitsTray(labelsOf(sole).length, sole.rowsIn.length));
+};
 
 /** Tempat di kolam. Kalau lebih, tempat terakhir dipakai untuk "+3 lainnya". */
 export const POOL_SEATS = 6;
@@ -72,6 +84,7 @@ const quick: Pace = { step: 800, row: 420 };
 export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: number })[] {
   return trace.steps.flatMap((step, index) => {
     const end = { ...settled(trace, index), hold: index === trace.steps.length - 1 ? 0 : pace.step };
+    if (isSole(step)) return Array.from({ length: labelsOf(step).length + 1 }, (_, tested) => ({ step: index, tested, hold: pace.step }));
     if (step.kind === "group") return [{ step: index, tested: 0, hold: pace.step }, end];
     if (step.kind !== "filter" || step.rowsIn.length > MOST_TESTED) return [end];
     return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: pace.row })), end];
@@ -80,13 +93,41 @@ export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: n
 
 /** Keadaan akhir satu langkah. */
 export const settled = (trace: Trace, index: number): Moment => {
-  const { kind, rowsIn } = trace.steps[index]!;
-  return { step: index, tested: kind === "filter" ? rowsIn.length : kind === "group" ? 1 : 0 };
+  const step = trace.steps[index]!;
+  return { step: index, tested: step.kind === "filter" ? step.rowsIn.length : isSole(step) ? labelsOf(step).length : step.kind === "group" ? 1 : 0 };
 };
+
+/** Saat yang memperlihatkan penyebabnya: hitungan pertama yang salah, atau barisnya saat baru naik ke nampan. */
+export function blamedAt(trace: Trace, { step: index, counts }: Cause): Moment {
+  const step = trace.steps[index]!;
+  if (!isSole(step)) return settled(trace, index);
+  return { step: index, tested: counts ? Math.min(...counts.map(({ label }) => labelsOf(step).indexOf(label))) + 1 : 0 };
+}
+
+/** Bagian query yang sedang dikerjakan. Tanpa GROUP BY, hanya hitungan yang sedang ditulis di notanya. */
+export function writtenAt(trace: Trace, { step: index, tested }: Moment): [number, number] {
+  const step = trace.steps[index]!;
+  const [from, to] = step.sqlRange;
+  const label = isSole(step) ? labelsOf(step)[tested - 1] : undefined;
+  const found = label === undefined ? null : findWritten(trace.sql.slice(from, to), countTitle(label));
+  return found ? [from + found[0], from + found[1]] : [from, to];
+}
 
 /** Gerbang pindah ke baris ini. Kalau barisnya sudah di gerbang karena user, gerbangnya dilepas. */
 export function askAbout(trace: Trace, { step, asked }: Moment, key: string): Moment {
   return asked === key ? settled(trace, step) : { ...settled(trace, step), asked: key };
+}
+
+/** Keadaan yang dijelaskan bagian query di posisi ini, misalnya setelah teksnya ditekan. */
+export function momentAt(trace: Trace, position: number): Moment | null {
+  const index = trace.steps.findIndex(({ sqlRange: [from, to] }) => from <= position && position <= to);
+  if (index < 0) return null;
+  const step = trace.steps[index]!;
+  const note = !isSole(step) ? -1 : labelsOf(step).findIndex((_, at) => {
+    const [from, to] = writtenAt(trace, { step: index, tested: at + 1 });
+    return from <= position && position <= to;
+  });
+  return note < 0 ? settled(trace, index) : { step: index, tested: note + 1 };
 }
 
 type Options = {
@@ -102,6 +143,7 @@ export function stageAt(trace: Trace, { step: index, tested, asked }: Moment, { 
   const source = trace.steps[0]!.rowsOut;
   const testing = step.kind === "filter" && tested < step.rowsIn.length;
 
+  const groupAt = trace.steps.findIndex(isSole);
   const pooled = poolOrder(trace, index).filter((key) => {
     const at = step.kind === "filter" ? step.rowsIn.findIndex((row) => row.key === key) : -1;
     return at === -1 || at < tested;
@@ -129,25 +171,43 @@ export function stageAt(trace: Trace, { step: index, tested, asked }: Moment, { 
       name: nameOf(row),
       cells: Object.values(current.get(row.key)?.cells ?? {}),
       color,
-      place: inPool >= 0 ? "pool" : "table",
+      place: inPool >= 0 ? "pool" : groupAt >= 0 && index >= groupAt ? "tray" : "table",
       slot,
       tucked,
       state: inPool >= 0 ? "dropped" : at < 0 ? "waiting" : at < tested ? "passed" : at === tested ? "testing" : "waiting",
-      problem: problemOf(row.key) ?? (inPool < 0 && extra.includes(slot) ? "extra" : null),
+      problem: problemOf(row.key) ?? (inPool < 0 && (groupAt < 0 || index < groupAt) && extra.includes(slot) ? "extra" : null),
     };
   });
+  const tray = groupAt < 0 ? null : trayAt(trace, groupAt, index, tested, cause);
+  const served = tray?.phase === "served" ? step.rowsOut.map((row, place): StagedRow => ({
+    key: row.key, name: "", cells: Object.values(row.cells), color: place, place: "table", slot: free[place]!, tucked: false,
+    state: "waiting", problem: extra.includes(free[place]!) ? "extra" : null,
+  })) : [];
 
   const capacity = trace.steps.reduce((sum, item) => sum + item.dropped.length, 0);
   const hasPool = capacity > 0 || trace.steps.some((item) => item.kind === "filter");
   return {
-    columns: step.kind === "scan" || step.kind === "filter" ? sourceColumns(source) : trace.result.columns,
-    rows,
+    columns: ["scan", "filter", "group"].includes(step.kind) ? sourceColumns(source) : trace.result.columns,
+    rows: [...rows, ...served],
     slots: source.length,
     filled: step.kind === "scan" || step.kind === "filter" ? source.length : order.length + gaps.length,
     pool: hasPool ? { count: pooled.length, capacity: Math.min(capacity, POOL_SEATS), more } : null,
+    tray,
     askable: step.kind === "filter",
     gate: gateOf(step, testing ? step.rowsIn[tested]!.key : asked ?? suspectOf(step, index === cause?.step ? cause : null), testing, rows),
   };
+}
+
+function trayAt(trace: Trace, at: number, index: number, tested: number, cause: Cause | null): SoleTray {
+  const { rowsIn, rowsOut } = trace.steps[at]!;
+  const wrong = cause?.step === at ? cause.counts?.map(({ label }) => label) ?? [] : [];
+  return fillTray({
+    columns: sourceColumns(trace.steps[0]!.rowsOut),
+    rows: rowsIn.map(({ key, cells }) => ({ key, cells: Object.values(cells) })),
+    notes: Object.entries(rowsOut[0]!.cells).map(([label, value]) => ({ title: countTitle(label), value, problem: wrong.includes(label) })),
+    phase: index < at ? "waiting" : index > at ? "served" : "seated",
+    written: index === at ? tested : 0,
+  });
 }
 
 /** Bagian tabel yang terlihat: baris pertamanya, dan banyaknya. */

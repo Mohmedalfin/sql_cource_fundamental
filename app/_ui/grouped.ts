@@ -8,6 +8,9 @@ export function groupedColumns(sql: string): string[] {
   return list ? list.split(",").map((name) => name.trim().split(".").at(-1)!) : [];
 }
 
+/** Barisnya diringkas, dengan atau tanpa GROUP BY. */
+export const summarizes = (sql: string) => groupedColumns(sql).length > 0 || /\bSELECT\b.*?\b(?:COUNT|SUM|AVG|MIN|MAX)\s*\(/is.test(sql);
+
 /** Nomor warna baris hasil menurut kolom pengelompok pertamanya, sama dengan warna nampannya. */
 export function colorByGroup(sql: string, source: Cells): ((columns: string[], cells: Cells["rows"][number]) => number | null) | undefined {
   const name = groupedColumns(sql)[0];

@@ -1,4 +1,74 @@
 {
+ "5.1": [
+  {
+   "columns": [
+    "penjualan"
+   ],
+   "rows": [
+    [
+     "413000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "rata_rata"
+   ],
+   "rows": [
+    [
+     "41300"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "termurah",
+    "termahal"
+   ],
+   "rows": [
+    [
+     "12000",
+     "30000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "banyak_pesanan",
+    "sudah_dibayar"
+   ],
+   "rows": [
+    [
+     "10",
+     "9"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "porsi"
+   ],
+   "rows": [
+    [
+     "18"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "banyak_pesanan",
+    "uang_tunai",
+    "rata_rata"
+   ],
+   "rows": [
+    [
+     "5",
+     "190000",
+     "38000"
+    ]
+   ]
+  }
+ ],
  "5.2": [
   {
    "columns": [

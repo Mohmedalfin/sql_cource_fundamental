@@ -37,6 +37,14 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Dua kesalahan": [[menu("nama NOT LIKE '%susu%' AND kategori != 'makanan' AND harga <= 18000"), "1 baris tidak diminta: Teh Susu."]],
   "Undangan": [[people("kota != 'Sleman' OR kota IS NULL AND nama != 'Citra'"), "1 baris tidak diminta: Citra."]],
   "Harga mulai besok": [["SELECT nama, harga, harga + 2000 AS harga_baru FROM menu WHERE harga_baru > 20000", "harga_baru baru dibuat di SELECT"]],
+  "Uang satu minggu": [["SELECT COUNT(total) AS penjualan FROM pesanan", "Harusnya 413.000, bukan 10."]],
+  "Ujung harga": [["SELECT MAX(harga) AS termurah, MIN(harga) AS termahal FROM menu", "Untuk termurah, harusnya 12.000, bukan 30.000."]],
+  "Sudah bayar berapa": [["SELECT COUNT(*) AS banyak_pesanan, COUNT(*) AS sudah_dibayar FROM pesanan", "Harusnya 9, bukan 10."]],
+  "Satu angka saja": [["SELECT menu_id, SUM(jumlah) AS porsi FROM item_pesanan", "Kolom menu_id belum dikelompokkan."]],
+  "Isi laci kasir": [
+    ["SELECT COUNT(*) AS banyak_pesanan, SUM(total) AS uang_tunai, ROUND(AVG(total)) AS rata_rata FROM pesanan", "Yang dihitung 10 baris, padahal seharusnya 5."],
+    ["SELECT COUNT(*) AS banyak_pesanan, SUM(total) AS uang_tunai, ROUND(AVG(total)) AS rata_rata FROM pesanan WHERE bayar = 'Tunai'", "Yang dihitung 0 baris, padahal seharusnya 5."],
+  ],
   "Menu tiap kategori": [
     ["SELECT kategori, COUNT(*) AS banyak_menu FROM menu", "Kolom kategori belum dikelompokkan."],
     ["SELECT kategori, COUNT(*) AS banyak_menu FROM menu GROUP BY kategori, nama", "Kelompoknya terlalu kecil: ada 10, padahal yang diminta 3."],

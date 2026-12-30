@@ -9,12 +9,13 @@ import type { Difference } from "../../../../engine/grade";
 import { settled } from "../../../../stage/process";
 import { canTray, inOrder, trayStageAt } from "../../../../stage/trays";
 import { RowCharacter } from "../../../_iso/row-character";
-import { colorByGroup, groupedColumns } from "../../../_ui/grouped";
+import { colorByGroup, summarizes } from "../../../_ui/grouped";
 import { paletteColor } from "../../../_ui/living-table";
 import { resultRows } from "../../../_ui/table-rows";
 import { ColumnPlayground } from "./column-playground";
 import { CombinePlayground, type Tested } from "./combine-playground";
 import { Explainer } from "./explainer";
+import { FunctionPlayground } from "./function-playground";
 import frame from "./lesson-frame.module.css";
 import { GroupPlayground } from "./group-playground";
 import { LessonHeader } from "./lesson-header";
@@ -109,7 +110,7 @@ function shownIn(lesson: TaughtLesson) {
       columns: result.columns,
       rows: resultRows(result, wanted?.right ?? result, wanted?.difference ?? null, source, colorByGroup(sql, source)),
       total: table.rows.length,
-      grouped: groupedColumns(sql).length > 0,
+      grouped: summarizes(sql),
     };
   };
 }
@@ -130,6 +131,7 @@ function Play({ lesson: { seed, play } }: { lesson: TaughtLesson }) {
     }
     case "columns": return <ColumnPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "groups": return <GroupPlayground play={play} source={{ columns, rows: table.rows }} />;
+    case "functions": return <FunctionPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "combine": {
       const [first, second] = play.conditions;
       const players = table.rows.map((_, row): Tested => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));

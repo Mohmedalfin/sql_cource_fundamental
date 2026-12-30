@@ -4,6 +4,7 @@
  */
 import type { Cause, Trace } from "../engine/trace/types";
 import { bare, nameOf, sourceColumns, type Cell, type Moment } from "./process";
+import { countTitle, shownColumn } from "./summary";
 
 export type TrayPhase = "rows" | "gathered" | "counted" | "result";
 
@@ -116,16 +117,6 @@ export function inOrder(a: Cell, b: Cell): number {
   if (a === null || b === null) return Number(a === null) - Number(b === null);
   if (isNumber(a) && isNumber(b)) return Number(a) - Number(b);
   return String(a) < String(b) ? -1 : a === b ? 0 : 1;
-}
-
-/** `sum(p.total)` ditulis `SUM(total)`. */
-export const countTitle = (label: string) =>
-  label.replace(/'[^']*'|\b\w+(?=\()|\b\w+\.(?=\w)/g, (part) => (part.startsWith("'") ? part : part.endsWith(".") ? "" : part.toUpperCase()));
-
-/** Isi kolom yang sedang dihitung. COUNT(*) tidak menunjuk kolom, jadi yang tampil nama barisnya, atau totalnya. */
-export function shownColumn(columns: string[], counts: string[]): string | null {
-  const counted = counts.map((label) => /\((?:DISTINCT )?(?:\w+\.)?(\w+)\)$/i.exec(label)?.[1]).find((name) => name && columns.includes(name));
-  return counted ?? (columns.includes("nama") ? null : columns.includes("total") ? "total" : columns[0]!);
 }
 
 /** Dipakai juga oleh "coba sendiri", yang tidak punya Trace. */

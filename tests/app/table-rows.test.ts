@@ -74,6 +74,11 @@ test("lebar kolom mengikuti isinya: angka tetap, teks melebar", () => {
   });
 });
 
+test("baris ringkasan yang isinya angka semua dibagi rata, bukan hanya kolom terakhir", () => {
+  const { template } = columnTracks([{ name: "banyak" }, { name: "uang" }], [["10", "413000"]]);
+  expect(template).toBe("minmax(6ch, 1fr) minmax(7ch, 1fr)");
+});
+
 test("rata-rata yang panjang ditulis dua angka di belakang koma, angka lain tetap", () => {
   expect(["46666.666666666667", "41300.0000000000000000", "1234.5", "20000"].map((value) => formatCell(value, true))).toEqual(["46.666,67", "41.300", "1.234,5", "20.000"]);
   expect(formatCell("15.000", false)).toBe("15.000");

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { kedaiSenjaMinggu } from "../../content/seeds/kedai-senja-minggu";
 import { momentsOf, settled } from "../../stage/process";
-import { canTray, countTitle, groupColors, shownColumn, trayStageAt } from "../../stage/trays";
+import { canTray, groupColors, trayStageAt } from "../../stage/trays";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 
 let engine: TestEngine;
@@ -77,19 +77,6 @@ describe("panggung nampan", () => {
       for (const { across, lines } of [wide, narrow]) expect(across * lines, by).toBeGreaterThanOrEqual(Math.max(...trays.map((tray) => tray.size)));
     }
   });
-});
-
-it("nilai yang tampil di atas nampan adalah yang sedang dihitung", () => {
-  const orders = ["id", "tanggal", "bayar", "total"];
-  expect(shownColumn(orders, ["count(*)", "sum(p.total)"])).toBe("total");
-  expect(shownColumn(orders, ["count(DISTINCT bayar)"])).toBe("bayar");
-  expect(shownColumn(orders, ["count(*)"])).toBe("total");
-  expect(shownColumn(["id", "nama", "harga"], ["count(*)"])).toBeNull();
-  expect(shownColumn(["id", "jumlah"], ["count(*)"])).toBe("id");
-});
-
-it("judul hitungan ditulis seperti di pelajaran", () => {
-  expect(["count(*)", "sum(p.total)", "count(DISTINCT bayar)"].map(countTitle)).toEqual(["COUNT(*)", "SUM(total)", "COUNT(DISTINCT bayar)"]);
 });
 
 it("warna kelompok tidak bergantung pada urutan barisnya", () => {

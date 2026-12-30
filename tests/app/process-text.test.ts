@@ -189,3 +189,50 @@ describe("GROUP BY", () => {
     expect(await judge(pairs.replace("GROUP", "WHERE bayar IS NOT NULL GROUP"), pairs)).toBe("1 baris hilang: 2027-01-06 · NULL.");
   });
 });
+
+describe("hitungan tanpa GROUP BY", () => {
+  let week: TestEngine;
+  beforeAll(async () => { week = await createTestEngine(kedaiSenjaMinggu); });
+  afterAll(async () => { await week.close(); });
+
+  const drawer = "SELECT COUNT(*) AS banyak, SUM(total) AS uang FROM pesanan WHERE bayar = 'tunai'";
+  const check = (sql: string, solution = sql) => checkAnswer(sql, { solution, ordered: false, hiddenData: "SELECT 1" }, week);
+  const say = async (sql: string, step: number, tested?: number, solution = sql) => {
+    const result = await check(sql, solution);
+    return captionOf(result, tested === undefined ? settled(result.trace!, step) : { step, tested }).text;
+  };
+
+  it("barisnya naik dulu, lalu tiap fungsi dijelaskan", async () => {
+    const sql = "SELECT COUNT(*), COUNT(bayar), SUM(total), AVG(total), MAX(total) FROM pesanan";
+    expect(await Promise.all([0, 1, 2, 3, 4, 5].map((tested) => say(sql, 1, tested)))).toEqual([
+      "Tidak ada `GROUP BY`, jadi semua baris naik ke satu nampan.",
+      "`COUNT(*)` menghitung barisnya. Isinya tidak dilihat. Ada 10 baris.",
+      "`COUNT(bayar)` menghitung baris yang bayarnya terisi. Ada 9. NULL dilewati: pesanan 17.",
+      "`SUM(total)` menjumlahkan isi kolom total dari semua baris.",
+      "`AVG(total)` membagi jumlah total dengan banyaknya, yaitu 10 baris.",
+      "`MAX(total)` membandingkan semua total, lalu memilih yang terbesar: pesanan 18.",
+    ]);
+    expect(await say(sql, 2)).toBe("Satu nampan menjadi satu baris hasil, sama dengan yang diminta.");
+    expect(await say("SELECT MIN(tanggal), SUM(DISTINCT total) FROM pesanan", 1, 1)).toBe("`MIN(tanggal)` membandingkan semua tanggal, lalu memilih yang paling awal: 2027-01-04, ada di 3 baris.");
+    expect(await say("SELECT SUM(DISTINCT total) FROM pesanan", 1)).toBe("`SUM(DISTINCT total)` memakai isi yang sama sekali saja. Dari 10 baris, 9 yang dipakai.");
+  });
+
+  it("hitungan yang salah menyebut kolomnya", async () => {
+    const solution = "SELECT SUM(total) AS penjualan FROM pesanan";
+    const sql = "SELECT COUNT(total) AS penjualan FROM pesanan";
+    expect(await say(sql, 1, undefined, solution)).toBe("`COUNT(total)` menghitung baris yang totalnya terisi. Ada 10. Untuk penjualan, soal meminta hitungan yang lain.");
+    expect(explainCheck(await check(sql, solution), sql, { takeaway: "", table: "pesanan", solution }).detail).toBe("Isi kolom penjualan belum benar. Harusnya 413.000, bukan 10.");
+  });
+
+  it("baris yang salah: lupa WHERE, atau WHERE yang membuang semuanya", async () => {
+    const forgot = "SELECT COUNT(*) AS banyak, SUM(total) AS uang FROM pesanan";
+    expect(await say(forgot, 1, 0, drawer)).toBe("Pesanan 10, pesanan 12, pesanan 13, dan 2 lainnya ikut naik ke nampan, padahal tidak diminta soal.");
+    expect(explainCheck(await check(forgot, drawer), forgot, { takeaway: "", table: "pesanan", solution: drawer }).detail)
+      .toBe("Yang dihitung 10 baris, padahal seharusnya 5. Isi kolom banyak dan uang belum benar. Untuk banyak, harusnya 5, bukan 10.");
+    const capital = drawer.replace("tunai", "Tunai");
+    expect(await say(capital, 1, undefined, drawer)).toContain("Huruf besar dan kecil dibedakan");
+    expect(await say(capital, 2, 0, drawer)).toBe("Tidak ada baris yang lolos, jadi nampannya kosong.");
+    expect(await say(capital, 2, 1, drawer)).toBe("Nampannya kosong, jadi `COUNT(*)` menghasilkan 0.");
+    expect(await say(capital, 2, 2, drawer)).toBe("Tidak ada yang bisa dihitung, jadi `SUM(total)` menghasilkan NULL.");
+  });
+});

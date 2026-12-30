@@ -6,6 +6,8 @@ export type Range = [number, number];
 export type Ranges = {
   from: Range;
   select: Range;
+  /** Isi SELECT tanpa kata SELECT-nya. */
+  items: Range;
   tables: Range[];
   joins: Range[];
   where: Range;
@@ -79,6 +81,7 @@ export function clauseRanges(sql: string, tokens: ScanToken[]): Ranges {
 
   return {
     select: span(selectAt, fromAt),
+    items: span(selectAt + 1, fromAt),
     from: span(fromAt, fromEnd),
     tables: [
       span(fromAt, joinStarts[0] ?? fromEnd),

@@ -2,6 +2,7 @@
 
 /**
  * Panggung "Hasilmu": baris diuji gerbang WHERE, dan yang terbuang masuk kolam. Letaknya dari stage/process.ts.
+ * Hitungan tanpa GROUP BY menaikkan sisanya ke satu nampan (summary-tray.tsx), lalu nampan itu menjadi satu baris hasil.
  * Kalau barisnya tidak muat, yang terlihat mengikuti baris yang diuji dan ukurannya tetap.
  */
 import { useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
@@ -11,6 +12,7 @@ import { Eyes, rowColor } from "./living-table";
 import table from "./living-table.module.css";
 import styles from "./living-stage.module.css";
 import { gateText } from "./condition-text";
+import { SeatCells, seated, SeatHeader, seatOf as trayStyle, served, SummaryTray, traySize, trayStage } from "./summary-tray";
 import { columnTracks, formatCell } from "./table-rows";
 import { useRowWindow } from "./use-row-window";
 
@@ -38,7 +40,7 @@ type Props = {
 };
 
 export function LivingStage({ label, step, view, counting, ghosts, celebrates, finish, asked, onAsk }: Props) {
-  const { columns, rows, slots, pool, gate } = view;
+  const { columns, rows, slots, pool, gate, tray } = view;
   const troubled = [...rows.filter((row) => row.place === "table" && row.problem).map((row) => row.slot), ...ghosts.map((ghost) => ghost.slot)];
   const focus = gate?.slot ?? (troubled.length > 0 ? Math.min(...troubled) : null);
   const { port, ruler, from, until, onScroll, hold, page } = useRowWindow({ step, focus, asked: asked ?? null, filled: view.filled });
@@ -76,11 +78,12 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
     "--filled": view.filled,
     "--from": from,
     "--lines": pool ? Math.max(1, Math.ceil(pool.capacity / PER_LINE)) : 0,
+    ...(tray && traySize(tray)),
   } as CSSProperties;
 
   return (
     <div className={styles.frame}>
-      <div className={`${styles.body} ${pool ? styles.withPool : ""} ${celebrates ? styles.celebrating : ""}`} style={size}>
+      <div className={`${styles.body} ${pool ? styles.withPool : ""} ${celebrates ? styles.celebrating : ""} ${tray ? trayStage : ""}`} data-phase={tray?.phase} style={size}>
         <div
           ref={port}
           className={`${table.scroller} ${styles.port}`}
@@ -91,9 +94,11 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
           {...(above + below > 0 && { tabIndex: 0, role: "group", "aria-label": `${label}, bisa digulir` })}
         >
           <div role="table" aria-label={label} className={`${table.table} ${styles.stage}`}>
-            <div role="row" className={`${table.cells} ${table.header} ${styles.header}`}>
-              {columns.map((name, i) => <span key={i} role="columnheader" className={numeric[i] ? table.number : undefined}>{name}</span>)}
-            </div>
+            {tray?.phase === "seated" ? <SeatHeader tray={tray} /> : (
+              <div role="row" className={`${table.cells} ${table.header} ${styles.header}`}>
+                {columns.map((name, i) => <span key={i} role="columnheader" className={numeric[i] ? table.number : undefined}>{name}</span>)}
+              </div>
+            )}
             <div ref={floor} className={styles.floor} role="presentation">
               <div ref={ruler} className={styles.ruler} aria-hidden="true"><div /></div>
               {pool && (
@@ -108,8 +113,9 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
                   <b role="cell">tidak ada di hasilmu</b>
                 </div>
               ))}
+              {tray && <SummaryTray tray={tray} />}
               {rows.map((row, index) => (
-                <Actor key={row.key} row={row} numeric={numeric} done={finish !== undefined} asked={row.key === asked} pointed={row.key === gate?.key && !gate.asking}>
+                <Actor key={row.key} row={row} numeric={numeric} tray={tray} done={finish !== undefined} asked={row.key === asked} pointed={row.key === gate?.key && !gate.asking}>
                   {askable && (
                     <span role="cell">
                       <button
@@ -142,7 +148,7 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
               )}
               {gate && <GateFrame gate={gate} asked={gate.key === asked} />}
               {finish && <div className={styles.finish}>{finish}</div>}
-              {inTable.length === 0 && ghosts.length === 0 && !gate && <p className={styles.empty}>Tidak ada baris yang tersisa.</p>}
+              {inTable.length === 0 && ghosts.length === 0 && !gate && tray?.phase !== "seated" && <p className={styles.empty}>Tidak ada baris yang tersisa.</p>}
             </div>
           </div>
           <div className={styles.rest} />
@@ -169,31 +175,34 @@ export const More = ({ direction, count, noun = "baris", onPage }: MoreProps) =>
 
 const seatOf = (slot: number) => ({ "--line": Math.floor(slot / PER_LINE), "--seat": slot % PER_LINE }) as CSSProperties;
 
-type ActorProps = { row: StagedRow; numeric: boolean[]; done: boolean; asked: boolean; pointed: boolean; children?: ReactNode };
+type ActorProps = { row: StagedRow; numeric: boolean[]; tray: StageView["tray"]; done: boolean; asked: boolean; pointed: boolean; children?: ReactNode };
 
-function Actor({ row, numeric, done, asked, pointed, children }: ActorProps) {
+function Actor({ row, numeric, tray, done, asked, pointed, children }: ActorProps) {
   const { place, state, problem, slot } = row;
   const pooled = place === "pool";
-  const gone = done && pooled;
-  const tag = pooled
+  const at = place === "tray" ? tray!.seats.findIndex((seat) => seat.key === row.key) : -1;
+  const seat = tray?.seats[at];
+  const gone = (done && pooled) || (seat && tray!.phase !== "seated");
+  const tag = seat ? null : pooled
     ? problem && "padahal diminta"
     : problem ? "tidak diminta" : state === "passed" ? "lolos" : null;
-  const position = pooled ? seatOf(slot) : { "--slot": slot };
+  const position = seat ? trayStyle(at, seat, row.color, tray!.seating) : pooled ? seatOf(slot) : { "--slot": slot };
   return (
     <div
       role="row"
       aria-hidden={gone || undefined}
       data-place={place}
       data-state={problem ?? state}
+      data-asleep={(seat && !seat.used) || undefined}
       className={[
         table.row, styles.actor,
-        pooled && styles.swimming, asked && styles.asked, pointed && styles.pointed, row.tucked && styles.gone, state === "testing" && styles.testing, problem && styles.problem, gone && styles.gone, done && !pooled && table.cheering,
+        pooled && styles.swimming, asked && styles.asked, pointed && styles.pointed, row.tucked && styles.gone, seat && seated, tray?.phase === "served" && place === "table" && served, state === "testing" && styles.testing, problem && styles.problem, gone && styles.gone, done && !pooled && table.cheering,
       ].filter(Boolean).join(" ")}
       style={{ ...rowColor(row.color), ...position } as CSSProperties}
     >
       <div className={table.block}>
-        <Eyes mood={problem ? "sad" : pooled ? "cool" : "awake"} />
-        {pooled ? (
+        <Eyes mood={seat && !seat.used ? "asleep" : problem ? "sad" : pooled ? "cool" : "awake"} />
+        {seat ? <SeatCells seat={seat} labelled={tray!.labelled !== null} /> : pooled ? (
           <span role="cell" className={styles.swimmer}>{row.name}</span>
         ) : (
           <div className={table.cells}>

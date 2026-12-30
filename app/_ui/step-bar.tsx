@@ -1,9 +1,13 @@
 /** Titik langkah sesuai urutan database mengerjakan query, dengan tombol maju dan mundur. */
 import { useEffect, type CSSProperties } from "react";
-import type { StepKind, Trace } from "../../engine/trace/types";
+import type { Step, StepKind, Trace } from "../../engine/trace/types";
+import { isSole } from "../../stage/process";
 import styles from "./step-bar.module.css";
 
-export const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", group: "GROUP BY", having: "HAVING", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
+const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", group: "GROUP BY", having: "HAVING", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
+
+/** Tanpa GROUP BY, menghitung tidak punya perintah sendiri. */
+export const labelOf = (step: Step) => (isSole(step) ? "Hitung" : stepLabels[step.kind] ?? step.kind);
 
 type Props = {
   trace: Trace;
@@ -42,7 +46,7 @@ export function StepBar({ trace, current, onStep, onReplay }: Props) {
               data-done={index < current || undefined}
               onClick={() => onStep(index, true)}
             >
-              {stepLabels[step.kind] ?? step.kind}
+              {labelOf(step)}
             </button>
           </li>
         ))}

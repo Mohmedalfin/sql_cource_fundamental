@@ -21,7 +21,11 @@
 /* Baris query yang dilipat lebih rapat dari jarak antarperintah. */
 .query > div { display: flex; align-items: center; gap: 12px; min-height: 1lh; }
 .query i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; background: var(--brand-solid); color: var(--brand-on-solid); border-radius: 50%; font: 600 14px var(--brand-body); }
-.query > div > span { padding: 0 7px; line-height: 1.35; border-radius: 7px; transition: background-color 0.3s; }
+.clause { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.35; }
+.clause > span { padding: 0 7px; border-radius: 7px; transition: background-color 0.3s; }
+/* Hitungan tanpa GROUP BY ditulis satu per baris, jadi jarak antarperintahnya lebih rapat. */
+.query[data-tall] { padding-block: calc(2px + var(--extra) * 0.01); font-size: clamp(16px, 2svh, 20px); line-height: calc(22px + var(--extra) * 0.035); }
+.query[data-tall] .clause { line-height: 1.2; }
 .query span[data-current] { background: var(--brand-mark); }
 
 .steps { display: flex; flex-direction: column; gap: calc(2px + var(--extra) * 0.03); margin: 0 -8px; list-style: none; }

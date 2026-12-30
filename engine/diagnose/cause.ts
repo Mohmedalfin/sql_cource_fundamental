@@ -7,20 +7,23 @@ import type { Cause, Step, Trace, TraceRow } from "../trace/types";
  */
 export function findCause(trace: Trace, wanted: Trace): Cause | null {
   const [mine, theirs] = [groupingOf(trace), groupingOf(wanted)];
-  if (mine && theirs) return compareGroups(trace, mine, theirs);
-  if (!followsRows(trace) || !followsRows(wanted)) return null;
-  const wantedRows = new Set(wanted.steps.at(-1)!.rowsOut.map(originOf));
+  if (mine && theirs && mine.by!.length + theirs.by!.length > 0) return compareGroups(trace, mine, theirs);
+  // Tanpa GROUP BY, yang dibandingkan baris yang ikut dihitung.
+  const [left, asked] = mine && theirs ? [mine.rowsIn, theirs.rowsIn] : [trace, wanted].map((item) => (followsRows(item) ? item.steps.at(-1)!.rowsOut : null));
+  if (!left || !asked) return null;
+  const wantedRows = new Set(asked.map(originOf));
   const isWanted = (row: TraceRow) => wantedRows.has(originOf(row));
 
   const droppedAt = trace.steps.map((step) => {
     const dropped = new Set(step.dropped.map((item) => item.key));
     return step.rowsIn.filter((row) => dropped.has(row.key) && isWanted(row)).map((row) => row.key);
   });
-  const extra = trace.steps.at(-1)!.rowsOut.filter((row) => !isWanted(row)).map((row) => row.key);
+  const extra = left.filter((row) => !isWanted(row)).map((row) => row.key);
   // Semua barisnya asing berarti tabelnya yang salah, bukan penyaringannya.
   if (![...trace.steps[0]!.rowsOut].some(isWanted)) return null;
 
-  const filter = trace.steps.findIndex((step) => step.kind === "filter");
+  // Kalau tidak ada WHERE, baris yang berlebih baru ketahuan saat naik ke nampannya.
+  const filter = trace.steps.findIndex((step) => step.kind === "filter" || (step === mine && !trace.steps.some((item) => item.kind === "filter")));
   const firstDrop = droppedAt.findIndex((keys) => keys.length > 0);
   const step = firstDrop >= 0 ? firstDrop : extra.length > 0 ? filter : -1;
   if (step < 0) return null;
@@ -42,16 +45,26 @@ function compareGroups(trace: Trace, mine: Step, theirs: Step): Cause | null {
 export function findWrongCounts(trace: Trace, wrong: { row: TraceRow; column: string }[]): Cause | null {
   const step = groupingOf(trace);
   if (!step) return null;
+  const { columns } = trace.result;
   const counted = ({ row, column }: { row: TraceRow; column: string }) => {
     const cells = step.rowsOut.find((item) => item.key === row.key)?.cells ?? {};
-    return Object.entries(cells).some(([name, value]) => !step.by!.includes(name) && value === row.cells[column]);
+    const labels = Object.keys(cells).filter((name) => !step.by!.includes(name));
+    // Dua hitungan bisa bernilai sama. Yang seurutan dengan kolomnya didahulukan.
+    const beside = labels[columns.indexOf(column) - columns.length + labels.length];
+    return [beside, ...labels].find((name) => name !== undefined && cells[name] === row.cells[column]);
   };
-  if (wrong.length === 0 || !wrong.every(counted)) return null;
-  return { step: trace.steps.indexOf(step), missing: [], extra: [...new Set(wrong.map(({ row }) => row.key))] };
+  const counts = wrong.map((item) => ({ label: counted(item), column: item.column }));
+  if (counts.length === 0 || !counts.every((item): item is { label: string; column: string } => item.label !== undefined)) return null;
+  return {
+    step: trace.steps.indexOf(step), missing: [], extra: [...new Set(wrong.map(({ row }) => row.key))],
+    counts: counts.filter((item, index) => counts.findIndex((other) => other.column === item.column) === index),
+  };
 }
 
-/** Baris kedua hasil yang berasal dari baris tabel yang sama. Null kalau barisnya tidak sama persis. */
+/** Baris kedua hasil yang berasal dari baris tabel yang sama. Null kalau barisnya tidak sama persis. Tanpa GROUP BY, satu baris hasilnya selalu berpasangan. */
 export function pairRows(trace: Trace, wanted: Trace): [TraceRow, TraceRow][] | null {
+  const ends = [trace, wanted].map((item) => (groupingOf(item)?.by!.length === 0 ? item.steps.at(-1)!.rowsOut : []));
+  if (ends.every((rows) => rows.length === 1)) return [[ends[0]![0]!, ends[1]![0]!]];
   const comparable = (followsRows(trace) && followsRows(wanted)) || (groupingOf(trace) && groupingOf(wanted));
   if (!comparable) return null;
   const rows = new Map(trace.steps.at(-1)!.rowsOut.map((row) => [originOf(row), row]));
@@ -62,9 +75,9 @@ export function pairRows(trace: Trace, wanted: Trace): [TraceRow, TraceRow][] | 
 const followsRows = (trace: Trace) =>
   trace.steps.length > 0 && trace.steps.every((step) => ["scan", "join", "filter", "project", "sort", "limit"].includes(step.kind));
 
-/** Langkah GROUP BY dari query satu tabel. */
+/** Langkah GROUP BY dari query satu tabel, atau hitungan tanpa GROUP BY. */
 const groupingOf = (trace: Trace) =>
-  trace.steps.some((step) => step.kind === "join") ? undefined : trace.steps.find((step) => step.kind === "group" && step.by!.length > 0);
+  trace.steps.some((step) => step.kind === "join") ? undefined : trace.steps.find((step) => step.kind === "group");
 
 const bare = (name: string) => name.slice(name.indexOf(".") + 1);
 

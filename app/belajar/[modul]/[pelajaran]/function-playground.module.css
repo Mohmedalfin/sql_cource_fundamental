@@ -1,0 +1,6 @@
+.call.call { justify-content: center; font-family: var(--brand-code); }
+.stage { display: flex; flex-direction: column; height: clamp(372px, 60svh, 410px); padding: 4px clamp(18px, 2.2vw, 32px) 4px; }
+
+@media (max-width: 900px) {
+  .stage { height: auto; padding: 8px 16px 12px; }
+}

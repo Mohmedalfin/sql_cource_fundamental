@@ -77,7 +77,7 @@ export async function checkAnswer(sql: string, key: AnswerKey, context: Context)
     const wrong = wanted ? wrongValues(trace, wanted, expected.columns) : [];
     if (wrong.length > 0) {
       const values = expected.columns.filter((name) => wrong.some(({ column }) => column === name));
-      return { verdict: { status: "wrong", difference: { ...difference, missing: [], extra: [], values } }, trace, expected, cause: findWrongCounts(trace, wrong) };
+      return { verdict: { status: "wrong", difference: { ...difference, missing: [], extra: [], values } }, trace, expected, cause: findCause(trace, wanted!) ?? findWrongCounts(trace, wrong) };
     }
     return { verdict: { status: "wrong", difference }, trace, expected, cause: wanted && findCause(trace, wanted) };
   }

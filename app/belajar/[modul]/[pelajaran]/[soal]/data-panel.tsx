@@ -4,7 +4,7 @@ import type { SavedColumn, SavedTable } from "../../../../../content/saved";
 import type { Exercise } from "../../../../../content/schema";
 import type { QueryResult } from "../../../../../engine/database";
 import type { AnswerCheck } from "../../../../../engine/grade";
-import { canStage, stageAt, type Moment } from "../../../../../stage/process";
+import { canStage, isSole, stageAt, type Moment } from "../../../../../stage/process";
 import { canTray, trayStageAt } from "../../../../../stage/trays";
 import { colorByGroup, groupedColumns } from "../../../../_ui/grouped";
 import { Highlighted } from "../../../../_ui/highlighted";
@@ -49,7 +49,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
 
   return (
     <>
-      <div className={styles.controls} data-long={staged?.steps.some((step) => step.kind === "group") || undefined}>
+      <div className={styles.controls} data-long={staged?.steps.some((step) => step.kind === "group" && (!isSole(step) || staged.steps.length > 3)) || undefined}>
         <div className={styles.views}>
           {(Object.keys(views) as DataView[]).map((name) => (
             <button key={name} type="button" aria-pressed={view === name} disabled={name === "yours" && !yours} onClick={() => onView(name)}>

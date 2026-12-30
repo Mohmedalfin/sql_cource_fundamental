@@ -7,9 +7,10 @@ import ranges from "./03-select/04-between-in";
 import patterns from "./03-select/05-like";
 import nulls from "./03-select/06-null";
 import challenge from "./03-select/07-challenge";
+import functions from "./05-group/01-functions";
 import groups from "./05-group/02-group-by";
 
-export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge, groups];
+export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge, functions, groups];
 
 /** Yang punya Materi. */
 export const taughtLessons = lessons.filter(isTaught);

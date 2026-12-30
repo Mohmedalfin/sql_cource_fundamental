@@ -7,7 +7,7 @@ import type { SavedTable } from "../../../../../content/saved";
 import type { Clue, Exercise } from "../../../../../content/schema";
 import type { CheckResult } from "../../../../../engine/client";
 import type { QueryResult } from "../../../../../engine/database";
-import { askAbout, canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
+import { askAbout, blamedAt, canStage, momentAt, momentsOf, settled, writtenAt, type Moment } from "../../../../../stage/process";
 import { canTray } from "../../../../../stage/trays";
 import { explainCheck, explainError, loadingMessage } from "../../../../_ui/messages";
 import { nextStep, progress, solvedOf, useLessonProgress } from "../../../../_ui/progress";
@@ -130,16 +130,19 @@ export function Workbench({ lesson, number, exercise, clues, expected, tables, h
   const showCause = staged && cause ? () => {
     setView("yours");
     setPanel("data");
-    goTo(cause.step, false);
+    setTold(true);
+    play([{ ...blamedAt(staged, cause), hold: 0 }]);
   } : undefined;
 
   // Setelah teksnya diubah, letak klausanya tidak lagi cocok dengan yang dijalankan.
   const follows = staged !== null && view === "yours" && attempt?.sql === sql;
-  const lit = follows ? staged.steps[moment.step]!.sqlRange : null;
+  const lit = follows ? writtenAt(staged, moment) : null;
   const pick = (position: number) => {
     if (!follows) return;
-    const step = staged.steps.findIndex(({ sqlRange: [from, to] }) => from <= position && position <= to);
-    if (step >= 0 && step !== moment.step) goTo(step, false);
+    const next = momentAt(staged, position);
+    if (!next || (next.step === moment.step && next.tested === moment.tested)) return;
+    setTold(true);
+    play([{ ...next, hold: 0 }]);
   };
 
   const message = slow ? loadingMessage : attempt && told && (attempt.result.ok

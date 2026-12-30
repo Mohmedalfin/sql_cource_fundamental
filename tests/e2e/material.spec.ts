@@ -124,6 +124,23 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
+  test("5.1, ganti fungsinya: baris yang tidak dipakai tertidur", async ({ page }) => {
+    await page.goto("/belajar/5/1");
+    const play = page.getByRole("region", { name: "Ganti fungsinya, lihat baris mana yang dipakai" });
+    const asleep = play.locator("[data-asleep]");
+    const height = (await play.boundingBox())!.height;
+    for (const [call, says, unused] of [
+      ["COUNT(*)", "Semua baris dihitung, apa pun isinya.", 0],
+      ["COUNT(bayar)", "Kolom bayar di pesanan 17 berisi NULL, jadi barisnya dilewati.", 1],
+      ["MAX(total)", "Yang terbesar ada di pesanan 18.", 9],
+    ] as const) {
+      await play.getByRole("button", { name: call, exact: true }).click();
+      await expect(play.getByRole("status")).toContainText(says);
+      await expect(asleep).toHaveCount(unused);
+      expect((await play.boundingBox())!.height).toBe(height);
+    }
+  });
+
   test("5.2, nyalakan kolomnya: barisnya pindah nampan", async ({ page }) => {
     await page.goto("/belajar/5/2");
     const play = page.getByRole("region", { name: "Nyalakan kolomnya, barisnya pindah nampan" });
@@ -275,13 +292,13 @@ test.describe("dengan gerak dikurangi", () => {
     });
   }
 
-  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.2"]) {
+  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2"]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await page.goto(`/belajar/${lesson.replace(".", "/")}`);
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
-        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|SELECT)$/ }).all()) {
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|Hitung|SELECT)$/ }).all()) {
           await button.click();
           const { sky, hidden } = await page.evaluate(() => {
             const stage = document.querySelector<HTMLElement>("[role=table]")!;

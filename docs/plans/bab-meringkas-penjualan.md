@@ -14,9 +14,9 @@ bagian menghasilkan sesuatu yang bisa dicoba di browser.
   sebelum lanjut. Dibuka dari peta bab di `/belajar/5`.
   Selesai dibuat 30 Desember 2026, tampilannya menunggu persetujuan. WHERE, HAVING, dan LIMIT belum
   punya bentuk di panggung nampan, dan menyusul di bagian 4 dan 5.
-- [ ] **3. Pelajaran 5.1.** Satu nampan besar untuk lima fungsi. Peta enam pulaunya sudah dibuat
-  lebih dulu bersama bagian 2, supaya kartu GROUP BY di beranda bisa dibuka. Lima pulau yang
-  pelajarannya belum ada bertanda Segera.
+- [x] **3. Pelajaran 5.1.** Satu nampan besar untuk lima fungsi. Peta enam pulaunya sudah dibuat
+  lebih dulu bersama bagian 2, supaya kartu GROUP BY di beranda bisa dibuka. Pulau yang
+  pelajarannya belum ada bertanda Segera. Selesai dibuat 30 Desember 2026, dari gambar yang disetujui.
 - [ ] **4. Pelajaran 5.3 dan 5.4.** WHERE dengan kolam, lalu HAVING dengan gerbang untuk satu nampan.
 - [ ] **5. Pelajaran 5.5 dan 5.6.** Baris hasil yang bertukar tempat, LIMIT, dan tantangan akhir.
 
@@ -47,9 +47,12 @@ ikut tercatat di kelompoknya, jadi notanya bisa menampilkannya.
 **Panggung.** Letak nampan dihitung fungsi murni di `stage/`, terpisah dari `process.ts` yang mengurus
 satu tabel. Query yang tidak dikelompokkan tetap memakai panggung sekarang. Kalau nampannya tidak muat,
 nampannya digulir dengan cara yang sama seperti baris. "Lihat penyebabnya" berhenti di nampan yang salah.
+Satu nampan tanpa GROUP BY (5.1) memakai panggung baris yang lama, dihitung di `stage/summary.ts`, supaya
+gerbang WHERE dan kolamnya ikut terpakai.
 
 **Yang tertulis di baris.** Di atas nampan, tiap baris hanya menampilkan satu nilai: isi kolom yang
 sedang dihitung. Untuk `COUNT(*)`, yang tampil nama barisnya, atau totalnya kalau tidak punya nama.
+Di satu nampan besar, id-nya ikut tertulis di kiri, dan `COUNT(*)` menampilkan nomor urut barisnya.
 
 **Nota.** Hasil hitungan tertulis di kertas nota putih, sama siang dan malam. Warnanya didaftarkan di
 `brand.css` bersama warna nampan.

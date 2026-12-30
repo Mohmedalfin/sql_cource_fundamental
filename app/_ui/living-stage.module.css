@@ -19,7 +19,7 @@
 }
 /* Tanpa batang gulir, supaya lebar tabelnya sama di semua langkah. Tandanya tombol di atas dan di bawah baris. */
 .frame .port { --height: calc(var(--step) - var(--between)); height: 100%; margin: 0; scrollbar-width: none; }
-.withPool { --reserve: calc(var(--pool) + 24px); }
+.withPool { --pool-room: calc(var(--pool) + 24px); --reserve: var(--pool-room); }
 .celebrating { --reserve: max(108px, var(--pool) + 24px); }
 /* Panggungnya diam. Yang digulir hanya ruang kosong di bawahnya, lalu barisnya pindah tempat. */
 .stage { position: sticky; top: 0; }
@@ -128,7 +128,7 @@
     --line-height: 60px; --window: min(var(--slots), 6); --step: 54px; --between: 12px;
     --floor: calc(var(--window) * var(--step) + var(--reserve)); height: calc(var(--head) + 18px + var(--floor));
   }
-  .withPool { --reserve: calc(var(--pool) + 44px); }
+  .withPool { --pool-room: calc(var(--pool) + 44px); }
   .frame .header + .floor { margin-top: 18px; }
   .tag { right: 10px; top: -14px; }
   .swimming .tag { top: 28px; padding: 0 5px; }

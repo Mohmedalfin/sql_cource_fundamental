@@ -1,4 +1,93 @@
 {
+ "5.1": {
+  "rules": [
+   {
+    "columns": [
+     "semua",
+     "kota_terisi"
+    ],
+    "rows": [
+     [
+      "8",
+      "6"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "porsi"
+    ],
+    "rows": [
+     [
+      "18"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "rata_rata"
+    ],
+    "rows": [
+     [
+      "19100"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "pertama",
+     "terakhir"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "2027-01-07"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "count"
+    ],
+    "rows": [
+     [
+      "10"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "porsi"
+    ],
+    "rows": [
+     [
+      "11"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "porsi"
+    ],
+    "rows": [
+     [
+      "18"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [],
+    "extra": [],
+    "order": "same",
+    "values": [
+     "porsi"
+    ]
+   }
+  }
+ },
  "5.2": {
   "rules": [
    {

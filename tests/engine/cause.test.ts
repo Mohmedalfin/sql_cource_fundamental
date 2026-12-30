@@ -87,3 +87,32 @@ describe("penyebab jawaban salah", () => {
     expect(cause).toMatchObject({ missing: ["menu:(0,1)"] });
   });
 });
+
+describe("hitungan tanpa GROUP BY", () => {
+  const total = "SELECT COUNT(*) AS banyak, SUM(total) AS uang FROM pesanan WHERE pelanggan_id = 1";
+  const causeIn = async (sql: string, key = total) => {
+    const { cause, trace, verdict } = await checkAnswer(sql, { solution: key, ordered: false, hiddenData: "SELECT 1" }, engine);
+    return { step: cause && trace!.steps[cause.step]!.kind, cause, values: verdict.status === "wrong" ? verdict.difference.values : undefined };
+  };
+
+  it("hitungannya yang salah: yang ditunjuk hitungan dan kolomnya", async () => {
+    const { step, cause, values } = await causeIn("SELECT COUNT(*) AS banyak, COUNT(total) AS uang FROM pesanan WHERE pelanggan_id = 1");
+    expect([step, values, cause!.missing]).toEqual(["group", ["uang"], []]);
+    expect(cause!.counts).toEqual([{ label: "count(total)", column: "uang" }]);
+  });
+
+  it("barisnya yang salah: WHERE, atau nampannya kalau belum ada WHERE", async () => {
+    const wrongFilter = await causeIn("SELECT COUNT(*) AS banyak, SUM(total) AS uang FROM pesanan WHERE pelanggan_id = 2");
+    expect(wrongFilter.step).toBe("filter");
+    expect(wrongFilter.cause!.missing.length).toBeGreaterThan(0);
+    const unfiltered = await causeIn("SELECT COUNT(*) AS banyak, SUM(total) AS uang FROM pesanan");
+    expect([unfiltered.step, unfiltered.values, unfiltered.cause!.missing]).toEqual(["group", ["banyak", "uang"], []]);
+    expect(unfiltered.cause!.extra.length).toBeGreaterThan(0);
+    expect(unfiltered.cause!.extra.every((key) => key.startsWith("pesanan:"))).toBe(true);
+  });
+
+  it("GROUP BY yang tidak diminta ditunjuk sebagai kelompok yang terlalu kecil", async () => {
+    const { cause } = await causeIn("SELECT SUM(total) AS uang FROM pesanan GROUP BY pelanggan_id", "SELECT SUM(total) AS uang FROM pesanan");
+    expect(cause!.grouping).toMatchObject({ wanted: 1, needless: ["pelanggan_id"], lacking: [] });
+  });
+});
