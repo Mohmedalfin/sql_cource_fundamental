@@ -16,5 +16,5 @@ tidak berubah. Tiap bagian dijelaskan dulu, dan dimulai setelah pemilik proyek s
   impornya dijaga `tests/engine/boundary.test.ts`. Pemindahan ini sempat mengubah tinggi tombol di
   coba sendiri 3.6 di ponsel, karena pemenang dua aturan CSS ditentukan urutan berkasnya; selektor
   seperti itu sekarang diperkuat. Hasilnya dibandingkan dengan 271 tangkapan layar versi lama.
-- [ ] **3. README dan aturan.** README menjelaskan proyek, cara menjalankan, dan struktur foldernya.
-  Aturan penempatan berkas ditulis di `CLAUDE.md`.
+- [x] **3. README dan aturan.** README menjelaskan proyek, cara menjalankan, dan struktur foldernya.
+  Aturan penempatan berkas ditulis di `CLAUDE.md`, bagian Menaruh berkas baru.

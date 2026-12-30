@@ -6,13 +6,15 @@ langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pelajaran)
 dan "Meringkas penjualan" (enam pelajaran) sudah utuh, empat bab lain bertanda Segera.
 
-Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Landing page dan versi pertama
-pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku ada di
-`docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
-dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
-dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Isi bab "Meringkas penjualan"
-di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: kelima bagiannya selesai. Sebelum bab JOIN, strukturnya dirapikan dulu: `docs/plans/rapikan-struktur.md`, bagian 1 dan 2 selesai, bagian 3 menunggu persetujuan. Hasil
-pembuatan mesin di `docs/plans/fase-0.md`.
+Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
+setelah pemilik proyek setuju. Berikutnya: rancangan isi bab "Menggabungkan tabel" (JOIN).
+Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
+
+- Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
+- Garis besar semua bab: `docs/plans/isi-belajar.md`.
+- Menyaring baris: isi di `docs/plans/isi-menyaring-data.md`, rencana di `docs/plans/bab-menyaring-baris.md`.
+- Meringkas penjualan: isi di `docs/plans/isi-meringkas-penjualan.md`, rencana di `docs/plans/bab-meringkas-penjualan.md`.
+- Mode malam: `docs/plans/mode-malam.md`. Mesin: `docs/plans/fase-0.md`. Susunan folder: `docs/plans/rapikan-struktur.md`.
 
 ## Perintah proyek
 
@@ -84,6 +86,26 @@ tests/            engine/, stage/, content/, features/, e2e/
 docs/             PRD.md, plans/
 ```
 
+## Menaruh berkas baru
+
+| Yang dibuat | Tempatnya |
+| --- | --- |
+| Halaman atau alamat baru | `app/`, isinya hanya alamat, judul, dan satu komponen dari `features/` |
+| Tampilan atau hitungan untuk satu bagian situs | folder bagian itu di `features/`, bersebelahan |
+| Panggung animasi, atau kalimat yang menjelaskannya | `features/animation/` |
+| Dipakai dua fitur atau lebih, dan tidak mengenal pelajaran | `components/` |
+| Tokoh baris, pulau, atau benda isometrik lain | `components/iso/` kalau dipakai bersama, kalau tidak di fiturnya |
+| Letak benda di satu langkah, tanpa React | `stage/` |
+| Menjalankan, memecah, atau menilai query | `engine/` |
+| Teks pelajaran, soal, dan data kedai | `content/` |
+| JSON yang ditulis tes | `content/generated/` |
+| Tes | `tests/`, di folder dengan nama yang sama: `features/playground/signs.ts` di `tests/features/signs.test.ts` |
+
+- CSS satu komponen bernama sama dan di sebelahnya: `speech.tsx`, `speech.module.css`.
+- Mulai di satu fitur dulu. Pindahkan ke `components/` setelah fitur kedua benar-benar memakainya.
+- Fitur baru hanya untuk bagian situs yang berdiri sendiri, bukan untuk satu bab atau satu pelajaran.
+  Bab baru menambah isi di `content/` dan memakai fitur yang ada.
+
 ## Aturan
 
 - `engine/` tidak boleh mengimpor React. `stage/` hanya membaca Trace.
@@ -125,6 +147,10 @@ butuh alamat di sana (kemajuan user disimpan dengan alamat itu, jadi jangan diga
 `tests/content/lessons.test.ts` memeriksa semua pelajaran: solusinya benar dan bisa
 dianimasikan, isi awalnya belum benar. Untuk tiap soal, tambahkan jawaban yang hanya
 cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
+
+Data awal baru: dua berkas di `content/seeds/` (yang tampil dan `-hidden`), daftarkan di `content/seeds/index.ts`
+dan `content/saved.ts`. Jenis "coba sendiri" baru: bentuknya di `content/schema.ts`, hitungan dan tampilannya di
+`features/playground/`, lalu sambungkan di `play.tsx`.
 
 ## Trace tersimpan
 
