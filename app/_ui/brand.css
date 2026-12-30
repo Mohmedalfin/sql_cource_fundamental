@@ -115,7 +115,7 @@
   --sky-flame-heart: #fff6da;
   --sky-lamp: #eef2ff;
 
-  /* Benda yang warnanya tetap: kolam, meja kasir, nampan dan notanya, kilap di punggung baris */
+  /* Benda yang warnanya tetap: kolam, meja kasir, nampan dan notanya, tombol berbentuk baris, kilap di punggung baris */
   --world-water: #66cdeb;
   --world-water-calm: #57c1e2;
   --world-water-deep: #46b6da;
@@ -133,6 +133,11 @@
   --world-note-ink: #1d2033;
   --world-note-fold: #cdd3e6;
   --world-note-wrong: #c5281c;
+  --world-button: #fff;
+  --world-button-shade: #a5b5e6;
+  --world-button-ink: #1d2033;
+  --world-done: #8fd694;
+  --world-done-shade: #64ac6b;
   --world-shine: rgb(255 255 255 / 0.4);
   --world-shine-strong: rgb(255 255 255 / 0.5);
 }

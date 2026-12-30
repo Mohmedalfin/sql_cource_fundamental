@@ -354,7 +354,9 @@ diingat di browser. Rinciannya di docs/plans/mode-malam.md.
 - **Tiap pulau:** gambar kecil tentang perintahnya, judul, dan keadaannya: “Mulai dari sini”, “Mulai”, “Lanjutkan, Soal 2 dari 6”, “Selesai”, atau
   “Segera”. Baris di pulau yang belum jadi masih tidur. Hanya pelajaran yang
   disarankan yang punya kalimat penjelas dan tombol biru, supaya jelas mana
-  yang ditekan.
+  yang ditekan. Tombolnya juga berbentuk baris: putih dan tidur sebelum
+  dimulai, biru dan bangun di pelajaran yang disarankan, hijau dan bercentang
+  setelah selesai. Yang tidur bangun saat didekati.
 
 - **Kemajuan:** jumlah pelajaran yang selesai tampil di atas peta dan di kartu
   bab di landing page.
