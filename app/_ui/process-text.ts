@@ -1,17 +1,19 @@
 /** Kalimat di atas panggung "Hasilmu": apa yang sedang terjadi, atau kenapa barisnya salah. */
 import type { AnswerCheck } from "../../engine/grade";
-import type { Trace } from "../../engine/trace/types";
+import type { Cause, Trace } from "../../engine/trace/types";
 import { limitTest, reversed, stageAt, touchesLimit, type Gate, type Moment, type StagedRow } from "../../stage/process";
+import { canTray, trayStageAt, type TrayView } from "../../stage/trays";
 import { misreadText, nounOf, onlyCaseDiffers, ownedBy, plainValue, sentenceStart, tellRow } from "./condition-text";
 
 export type Caption = { text: string; names: string[] };
 
 const MOST_NAMED = 3;
 
-/** Trace di dalam `check` harus lolos canStage. */
+/** Trace di dalam `check` harus lolos canStage atau canTray. */
 export function captionOf(check: AnswerCheck, moment: Moment): Caption {
   const trace = check.trace!;
   const step = trace.steps[moment.step]!;
+  if (step.kind !== "scan" && canTray(trace)) return trayCaption(check, moment);
   const { rows, gate } = stageAt(trace, moment, { cause: check.cause });
   const blamed = moment.step === check.cause?.step;
 
@@ -34,6 +36,79 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
   if (moment.step === trace.steps.length - 1) return plain(describeResult(check));
   if (step.kind === "sort") return plain("Baris yang tersisa diurutkan.");
   return plain(`Dari baris yang tersisa, hanya kolom ${new Intl.ListFormat("id").format(trace.result.columns)} yang ditampilkan.`);
+}
+
+/** Baris yang berkumpul di nampan, notanya, lalu hasilnya. */
+function trayCaption(check: AnswerCheck, moment: Moment): Caption {
+  const trace = check.trace!;
+  const view = trayStageAt(trace, moment, { cause: check.cause });
+  if (view.phase === "gathered") return plain(gatherCaption(view));
+  if (view.phase === "counted") {
+    const { cause } = check;
+    if (moment.step !== cause?.step) return plain(view.counts.length > 0 ? countCaption(view) : gatherCaption(view));
+    return cause.grouping ? plain(groupingText(cause.grouping)) : wrongNotes(view);
+  }
+  const trays = view.trays.length;
+  const became = `${sentenceStart(inWords(trays))} nampan menjadi ${inWords(trays)} baris hasil`;
+  if (moment.step < trace.steps.length - 1) return plain(`${became}.`);
+  if (check.verdict.status === "correct") return plain(trace.steps[moment.step]!.kind === "sort" ? "Baris hasilnya diurutkan, dan semuanya sama dengan yang diminta." : `${became}, sama dengan yang diminta.`);
+  return plain(describeResult(check));
+}
+
+const list = new Intl.ListFormat("id");
+const words = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
+const inWords = (count: number) => words[count] ?? String(count);
+/** Isi nampan seperti yang tertulis di labelnya. */
+const labelOf = ({ values }: TrayView["trays"][number]) => values.map((value) => value ?? "NULL").join(" · ");
+
+/** Baris baru saja naik ke nampannya. Dipakai di Materi dan Hasilmu. */
+export function gatherCaption({ by, trays }: TrayView): string {
+  const told = by.length === 1
+    ? `Tiap ${by[0]} punya nampan sendiri. Baris yang ${ownedBy(by[0]!)} sama naik ke nampan yang sama.`
+    : `Satu nampan untuk tiap pasangan ${list.format(by)}.`;
+  return trays.some(({ values }) => values.includes(null)) ? `${told} NULL juga punya nampan sendiri.` : told;
+}
+
+/** Apa yang ditulis di notanya. */
+function countCaption({ counts, trays }: TrayView): string {
+  if (counts.length > 1) return `Tiap nampan punya satu nota dengan ${inWords(counts.length)} hitungan, semuanya dari baris yang sama.`;
+  const title = counts[0]!;
+  const [, name, distinct, column] = /^(\w+)\((DISTINCT )?(.+)\)$/.exec(title) ?? [];
+  if (title === "COUNT(*)") {
+    const fullest = trays.reduce((most, tray) => (tray.size > most.size ? tray : most));
+    return `\`COUNT(*)\` menghitung baris di tiap nampan. Di nampan ${labelOf(fullest)} ada ${fullest.size} baris.`;
+  }
+  const works: Record<string, string> = {
+    COUNT: distinct ? `menghitung ${column} yang berbeda` : `menghitung ${column} yang sudah diisi`,
+    SUM: `menjumlahkan ${column}`,
+    AVG: `menghitung rata-rata ${column}`,
+    MIN: `mencari ${column} yang paling kecil`,
+    MAX: `mencari ${column} yang paling besar`,
+  };
+  return `\`${title}\` ${works[name ?? ""] ?? "dihitung"} di tiap nampan.`;
+}
+
+/** Kelompok yang dibuat dari kolom yang bukan diminta. Dipakai juga di penilaian. */
+export function groupingText({ made, wanted, needless, lacking }: NonNullable<Cause["grouping"]>): string {
+  if (needless.length > 0 && lacking.length > 0) return `Kelompoknya dibuat dari ${list.format(needless)}, padahal seharusnya dari ${list.format(lacking)}.`;
+  const [size, told] = needless.length > 0
+    ? ["kecil", `Kolom ${list.format(needless)} tidak perlu ada di GROUP BY.`]
+    : ["besar", `Kolom ${list.format(lacking)} belum ada di GROUP BY.`];
+  return made === wanted ? told : `Kelompoknya terlalu ${size}: ada ${made}, padahal yang diminta ${wanted}. ${told}`;
+}
+
+/** Nampannya benar, angka di notanya yang salah. */
+function wrongNotes({ trays, counts }: TrayView): Caption {
+  const wrong = trays.filter((tray) => tray.problem);
+  const names = wrong.slice(0, MOST_NAMED).map(labelOf);
+  // COUNT(kolom) melewati NULL, jadi angkanya lebih kecil dari isi nampannya.
+  const skipping = counts.findIndex((title) => /^COUNT\((?!DISTINCT |\*)/.test(title));
+  const first = wrong[0];
+  if (skipping !== -1 && first && Number(first.counts[skipping]) < first.size) {
+    return { text: `\`${counts[skipping]}\` melewati NULL. Di nampan ${names[0]} ada ${first.size} baris, tetapi notanya ${first.counts[skipping]}.`, names: names.slice(0, 1) };
+  }
+  const rest = wrong.length - names.length;
+  return { text: `Nampannya sudah benar, hitungannya belum. Periksa nota ${list.format(rest > 0 ? [...names, `${rest} lainnya`] : names)}.`, names };
 }
 
 const plain = (text: string): Caption => ({ text, names: [] });

@@ -3,8 +3,10 @@ import { lessons } from "../../content/modules";
 import { chapterOf, chapterPath, outline, startPath } from "../../content/outline";
 
 test("bab yang punya pelajaran jadi bisa dibuka, sisanya belum", () => {
-  expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5.2", "6.2", "6.5", "8.3"]);
+  expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5", "6.2", "6.5", "8.3"]);
   expect(outline.filter((chapter) => chapter.open).map((chapter) => chapter.id)).toEqual(["3"]);
+  // Pelajaran 5.2 sudah ada, tetapi babnya menunggu petanya.
+  expect(chapterOf("5.2")).toMatchObject({ id: "5", open: false });
   expect(startPath).toBe("/belajar/3");
   expect(chapterPath("3")).toBe("/belajar/3");
 });

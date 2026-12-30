@@ -37,10 +37,40 @@ describe("penyebab jawaban salah", () => {
     ["jawabannya benar", solution],
     ["belum ada WHERE yang bisa disalahkan", "SELECT nama, harga FROM menu"],
     ["hanya kolomnya yang salah", "SELECT * FROM menu WHERE harga >= 15000"],
-    ["query-nya mengelompokkan baris", "SELECT kategori, count(*) FROM menu GROUP BY kategori"],
+    ["hanya query-nya yang mengelompokkan baris", "SELECT kategori AS nama, count(*) AS harga FROM menu GROUP BY kategori"],
     ["tabelnya lain", "SELECT nama, id FROM pelanggan WHERE id > 2"],
   ])("tidak ada kalau %s", async (_, sql) => {
     expect(await causeOf(sql)).toBeNull();
+  });
+
+  describe("GROUP BY", () => {
+    const perKota = "SELECT kota, count(*) AS banyak FROM pelanggan GROUP BY kota";
+    const causeIn = async (sql: string, key = perKota) => {
+      const { cause, trace, verdict } = await checkAnswer(sql, { solution: key, ordered: false, hiddenData: "SELECT 1" }, engine);
+      const labels = cause?.extra.map((group) => trace!.steps[cause.step]!.groups!.find((item) => item.key === group)!.label);
+      return { labels, grouping: cause?.grouping, values: verdict.status === "wrong" ? verdict.difference.values : undefined };
+    };
+
+    it("kolom tambahan memecah kelompoknya, dan yang ditunjuk hanya yang pecah", async () => {
+      expect(await causeIn("SELECT p.kota, count(*) AS banyak FROM pelanggan p GROUP BY p.kota, p.nama")).toEqual({
+        labels: ["Sleman, Ayu", "Sleman, Bima"], grouping: { made: 5, wanted: 4, needless: ["nama"], lacking: [] }, values: undefined,
+      });
+    });
+
+    it("kolom yang belum dikelompokkan membuat isinya bercampur", async () => {
+      const key = "SELECT tanggal, pelanggan_id, sum(total) AS uang FROM pesanan GROUP BY tanggal, pelanggan_id";
+      expect(await causeIn("SELECT tanggal, min(pelanggan_id) AS pelanggan_id, sum(total) AS uang FROM pesanan GROUP BY tanggal", key))
+        .toMatchObject({ grouping: { needless: [], lacking: ["pelanggan_id"] } });
+    });
+
+    it("kelompoknya benar, hitungannya salah di satu kelompok", async () => {
+      expect(await causeIn("SELECT kota, count(kota) AS banyak FROM pelanggan GROUP BY kota")).toEqual({ labels: ["NULL"], grouping: undefined, values: ["banyak"] });
+    });
+
+    it("nilai yang diubah di SELECT tidak menunjuk kelompok", async () => {
+      expect(await causeIn("SELECT coalesce(kota, 'kosong') AS kota, count(*) AS banyak FROM pelanggan GROUP BY pelanggan.kota"))
+        .toEqual({ labels: undefined, grouping: undefined, values: ["kota"] });
+    });
   });
 
   it("isi yang sama tetapi urutannya salah tidak punya baris penyebab", async () => {

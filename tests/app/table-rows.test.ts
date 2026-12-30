@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import type { Difference } from "../../engine/grade";
-import { columnTracks, resultRows, tableRows } from "../../app/_ui/table-rows";
+import { colorByGroup, groupedColumns } from "../../app/_ui/grouped";
+import { columnTracks, formatCell, resultRows, rowName, tableRows } from "../../app/_ui/table-rows";
 
 const menu = {
   columns: ["id", "nama", "kategori", "harga"],
@@ -70,5 +71,36 @@ test("lebar kolom mengikuti isinya: angka tetap, teks melebar", () => {
     minimum: 17,
     tail: 6,
     numeric: [false, false, true],
+  });
+});
+
+test("rata-rata yang panjang ditulis dua angka di belakang koma, angka lain tetap", () => {
+  expect(["46666.666666666667", "41300.0000000000000000", "1234.5", "20000"].map((value) => formatCell(value, true))).toEqual(["46.666,67", "41.300", "1.234,5", "20.000"]);
+  expect(formatCell("15.000", false)).toBe("15.000");
+});
+
+describe("hasil GROUP BY", () => {
+  const orders = { columns: ["id", "tanggal", "bayar"], rows: [["9", "2027-01-04", "tunai"], ["10", "2027-01-04", "qris"], ["12", "2027-01-05", null]] };
+
+  test.each([
+    ["SELECT kota, COUNT(*) FROM pelanggan GROUP BY kota", ["kota"]],
+    ["SELECT p.tanggal, bayar\nFROM pesanan p\nGROUP BY p.tanggal,\n  bayar\nHAVING COUNT(*) > 1", ["tanggal", "bayar"]],
+    ["SELECT tanggal FROM pesanan group by tanggal ORDER BY tanggal", ["tanggal"]],
+    ["SELECT nama FROM menu", []],
+  ])("%s", (sql, columns) => { expect(groupedColumns(sql)).toEqual(columns); });
+
+  test("barisnya berwarna menurut kolom pengelompok pertamanya, dan yang hilang juga", () => {
+    const summary = { columns: ["tanggal", "bayar", "n"], rows: [["2027-01-05", null, "1"], ["2027-01-04", "qris", "1"], ["2027-01-04", "tunai", "1"]] };
+    const color = colorByGroup("SELECT 1 FROM pesanan GROUP BY tanggal, bayar", orders);
+    const colors = resultRows({ ...summary, rows: summary.rows.slice(0, 2) }, summary, { ...same, missing: [2] }, orders, color).map((row) => row.color);
+    expect(colors[1]).toBe(colors[2]);
+    expect(colors[0]).not.toBe(colors[1]);
+    expect(colorByGroup("SELECT nama FROM menu", orders)).toBeUndefined();
+  });
+
+  test("sebutannya memakai semua kolom pengelompoknya", () => {
+    expect(rowName(["tanggal", "bayar", "n"], ["2027-01-06", null, "1"], "pesanan", ["tanggal", "bayar"])).toBe("2027-01-06 · NULL");
+    expect(rowName(["pelanggan_id", "belanja"], ["1", "40000"], "pesanan", ["pelanggan_id", "bayar"])).toBe("pelanggan 1");
+    expect(rowName(["id", "total"], ["9", "40000"], "pesanan")).toBe("pesanan 9");
   });
 });

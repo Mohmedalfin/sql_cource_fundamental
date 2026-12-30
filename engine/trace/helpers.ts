@@ -32,7 +32,7 @@ export function step(
   kind: StepKind,
   sqlRange: [number, number],
   rows: { in: TraceRow[]; out: TraceRow[] },
-  extra: { dropped?: { key: string; reason: DropReason }[]; groups?: Group[]; tests?: Record<string, Test[]> } = {},
+  extra: { dropped?: { key: string; reason: DropReason }[]; groups?: Group[]; by?: string[]; tests?: Record<string, Test[]> } = {},
 ): Omit<Step, "id"> {
   return {
     kind,
@@ -41,6 +41,7 @@ export function step(
     rowsOut: rows.out,
     dropped: extra.dropped ?? [],
     ...(extra.groups ? { groups: extra.groups } : {}),
+    ...(extra.by ? { by: extra.by } : {}),
     ...(extra.tests ? { tests: extra.tests } : {}),
     stats: {
       rowsIn: rows.in.length,

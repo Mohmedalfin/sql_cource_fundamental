@@ -16,11 +16,15 @@ export type TableRow = {
 export const tableRows = (rows: SqlValue[][]): TableRow[] =>
   rows.map((cells, color) => ({ cells, color, state: "normal" }));
 
+/** Warna baris hasil yang tidak ditentukan baris asalnya, misalnya kelompok. */
+export type ColorIn = (columns: string[], cells: SqlValue[]) => number | null;
+
 /** Hasil query, dengan baris yang hilang disisipkan di tempat seharusnya. */
-export function resultRows(result: Cells, expected: Cells, difference: Difference | null, source: Cells): TableRow[] {
+export function resultRows(result: Cells, expected: Cells, difference: Difference | null, source: Cells, colorIn?: ColorIn): TableRow[] {
+  const color = (cells: SqlValue[], guess?: number) => colorIn?.(result.columns, cells) ?? colorOf(result.columns, cells, source, guess);
   const rows: TableRow[] = result.rows.map((cells, index) => ({
     cells,
-    color: colorOf(result.columns, cells, source, index) ?? index,
+    color: color(cells, index) ?? index,
     state: difference?.extra.includes(index) ? "extra" : "normal",
   }));
 
@@ -31,7 +35,7 @@ export function resultRows(result: Cells, expected: Cells, difference: Differenc
     const before = index > 0 ? JSON.stringify(asUser(expected.rows[index - 1]!)) : null;
     const place = before === null ? -1 : rows.map((row) => JSON.stringify(row.cells)).lastIndexOf(before);
     const at = before !== null && place === -1 ? rows.length : place + 1;
-    rows.splice(at, 0, { cells, color: colorOf(result.columns, cells, source) ?? index, state: "missing" });
+    rows.splice(at, 0, { cells, color: color(cells) ?? index, state: "missing" });
   }
   return rows;
 }
@@ -49,10 +53,16 @@ function colorOf(columns: string[], cells: SqlValue[], source: Cells, guess = 0)
   return index === -1 ? null : index;
 }
 
-/** Sebutan baris: nilai kolom pertamanya. Nomor saja tidak cukup jelas, jadi ditulis "pesanan 2". */
-export function rowName(columns: string[], cells: SqlValue[], table: string): string {
-  const first = cells[0] ?? "NULL";
-  return isId(columns[0] ?? "") ? `${table} ${first}` : first;
+/**
+ * Sebutan baris: nilai kolom pertamanya, atau semua kolom pengelompoknya kalau hasilnya dari GROUP BY.
+ * Nomor saja tidak cukup jelas, jadi ditulis "pesanan 2".
+ */
+export function rowName(columns: string[], cells: SqlValue[], table: string, grouped: string[] = []): string {
+  const places = grouped.map((name) => columns.indexOf(name)).filter((at) => at !== -1);
+  return (places.length > 0 ? places : [0]).map((at) => {
+    const [name, value] = [columns[at] ?? "", cells[at] ?? "NULL"];
+    return isId(name) ? `${name.replace(/_?id$/i, "") || table} ${value}` : value;
+  }).join(" · ");
 }
 
 const isId = (name: string) => /(^|_)id$/i.test(name);
@@ -84,11 +94,11 @@ export function columnTracks(columns: Column[], rows: SqlValue[][]) {
   };
 }
 
-/** 20000 menjadi 20.000 dan 1234.5 menjadi 1.234,5, tanpa membulatkan. */
+/** 20000 menjadi 20.000 dan 1234.5 menjadi 1.234,5. Hasil AVG yang panjang ditulis dua angka di belakang koma. */
 export function formatCell(value: SqlValue, numeric: boolean): string {
   if (value === null) return "NULL";
   if (!numeric) return value;
-  const [whole, fraction] = value.split(".");
+  const [whole, fraction] = (/\.\d{3}/.test(value) ? String(Number(Number(value).toFixed(2))) : value).split(".");
   const thousands = whole!.replace(/\B(?=(\d{3})+$)/g, ".");
   return fraction ? `${thousands},${fraction}` : thousands;
 }

@@ -40,6 +40,8 @@ export function useRowWindow({ step, focus, asked, filled }: Options) {
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(ruler.current!);
+    // Tinggi totalnya bisa sama walau tinggi satu barisnya berubah.
+    observer.observe(ruler.current!.firstElementChild!);
     return () => observer.disconnect();
   }, []);
 

@@ -93,6 +93,22 @@ describe("explainError", () => {
     expect(explainError(error, "SELECT harga AS harga_baruan FROM menu WHERE harga_baru > 20000").detail).toContain("Kolom harga_baru tidak ada.");
   });
 
+  it("judul dari SELECT yang dipakai di HAVING", () => {
+    const error = { code: "42703", message: 'column "penjualan" does not exist' };
+    expect(explainError(error, "SELECT tanggal, SUM(total) AS penjualan FROM pesanan GROUP BY tanggal HAVING penjualan > 9").detail)
+      .toBe("penjualan baru dibuat di SELECT, dan HAVING bekerja sebelum itu. Tulis hitungannya langsung di HAVING.");
+  });
+
+  it("kolom yang belum dikelompokkan, dan hitungan di tempat yang keliru", () => {
+    const lacking = { code: "42803", message: 'column "pesanan.bayar" must appear in the GROUP BY clause or be used in an aggregate function' };
+    expect(explainError(lacking, "SELECT bayar, COUNT(*) FROM pesanan GROUP BY tanggal").detail)
+      .toBe("Kolom bayar belum dikelompokkan. Tambahkan di GROUP BY, atau masukkan ke fungsi seperti COUNT dan SUM.");
+    expect(explainError(lacking, "SELECT bayar, COUNT(*) FROM pesanan").detail)
+      .toBe("Kolom bayar belum dikelompokkan. Tulis GROUP BY bayar, atau masukkan ke fungsi seperti COUNT dan SUM.");
+    expect(explainError({ code: "42803", message: "aggregate functions are not allowed in WHERE" }).detail).toContain("ditulis di HAVING");
+    expect(explainError({ code: "42803", message: "aggregate function calls cannot be nested" }).detail).toContain("tidak bisa ditulis di tempat itu");
+  });
+
   it.each([
     ["42703", 'column "nma" does not exist', "Kolom nma tidak ada. Periksa ejaan dan tabelnya di Data kedai."],
     ["42703", 'column "Teh%" does not exist', "Petik dua dipakai untuk nama kolom. Teks ditulis dengan petik satu: 'Teh%'."],

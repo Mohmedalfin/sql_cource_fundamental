@@ -8,6 +8,7 @@ import type { Clue, Exercise } from "../../../../../content/schema";
 import type { CheckResult } from "../../../../../engine/client";
 import type { QueryResult } from "../../../../../engine/database";
 import { askAbout, canStage, momentsOf, settled, type Moment } from "../../../../../stage/process";
+import { canTray } from "../../../../../stage/trays";
 import { explainCheck, explainError, loadingMessage } from "../../../../_ui/messages";
 import { nextStep, progress, solvedOf, useLessonProgress } from "../../../../_ui/progress";
 import { usePlayback } from "../../../../_ui/use-playback";
@@ -79,7 +80,7 @@ export function Workbench({ lesson, number, exercise, clues, expected, tables, h
     setBusy(null);
     setAttempt({ sql, result });
     const trace = result.ok ? result.check.trace : null;
-    const animated = trace !== null && canStage(trace);
+    const animated = trace !== null && (canStage(trace) || canTray(trace));
     setTold(!animated);
     if (animated) play(momentsOf(trace), 0, () => setTold(true));
     setView((now) => (hasRows ? "yours" : now === "yours" ? "tables" : now));
@@ -93,7 +94,7 @@ export function Workbench({ lesson, number, exercise, clues, expected, tables, h
   };
 
   const check = attempt?.result.ok ? attempt.result.check : null;
-  const staged = check?.trace && canStage(check.trace) ? check.trace : null;
+  const staged = check?.trace && (canStage(check.trace) || canTray(check.trace)) ? check.trace : null;
   const goTo = (step: number, replay: boolean) => {
     if (!staged) return;
     setTold(true);

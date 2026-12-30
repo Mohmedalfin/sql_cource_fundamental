@@ -1,1 +1,834 @@
-{}
+{
+ "5.2": {
+  "sql": "SELECT tanggal, SUM(total) AS penjualan\nFROM pesanan\nGROUP BY tanggal",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     40,
+     52
+    ],
+    "rowsIn": [
+     {
+      "key": "pesanan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "9",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "10",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "75000"
+      }
+     },
+     {
+      "key": "pesanan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "11",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "25000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "12",
+       "pesanan.pelanggan_id": "5",
+       "pesanan.tanggal": "2027-01-05",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "60000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "13",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-05",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "14",
+       "pesanan.pelanggan_id": "4",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "15000"
+      }
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "15",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "16",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,9)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "17",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": null,
+       "pesanan.total": "18000"
+      }
+     },
+     {
+      "key": "pesanan:(0,10)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "18",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-07",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "90000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pesanan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "9",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "10",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "75000"
+      }
+     },
+     {
+      "key": "pesanan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "11",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "25000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "12",
+       "pesanan.pelanggan_id": "5",
+       "pesanan.tanggal": "2027-01-05",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "60000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "13",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-05",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "14",
+       "pesanan.pelanggan_id": "4",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "15000"
+      }
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "15",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "16",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,9)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "17",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": null,
+       "pesanan.total": "18000"
+      }
+     },
+     {
+      "key": "pesanan:(0,10)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "18",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-07",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "90000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   },
+   {
+    "id": "2-group",
+    "kind": "group",
+    "sqlRange": [
+     53,
+     69
+    ],
+    "rowsIn": [
+     {
+      "key": "pesanan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "9",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "10",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "75000"
+      }
+     },
+     {
+      "key": "pesanan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "11",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-04",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "25000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "12",
+       "pesanan.pelanggan_id": "5",
+       "pesanan.tanggal": "2027-01-05",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "60000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "13",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-05",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "14",
+       "pesanan.pelanggan_id": "4",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "15000"
+      }
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "15",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "16",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": "qris",
+       "pesanan.total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,9)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "17",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-06",
+       "pesanan.bayar": null,
+       "pesanan.total": "18000"
+      }
+     },
+     {
+      "key": "pesanan:(0,10)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "18",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-07",
+       "pesanan.bayar": "tunai",
+       "pesanan.total": "90000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "group:1",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-04",
+       "sum(total)": "140000"
+      }
+     },
+     {
+      "key": "group:2",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-05",
+       "sum(total)": "100000"
+      }
+     },
+     {
+      "key": "group:3",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-06",
+       "sum(total)": "83000"
+      }
+     },
+     {
+      "key": "group:4",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-07",
+       "sum(total)": "90000"
+      }
+     }
+    ],
+    "dropped": [],
+    "groups": [
+     {
+      "key": "group:1",
+      "label": "2027-01-04",
+      "members": [
+       "pesanan:(0,1)",
+       "pesanan:(0,2)",
+       "pesanan:(0,3)"
+      ]
+     },
+     {
+      "key": "group:2",
+      "label": "2027-01-05",
+      "members": [
+       "pesanan:(0,4)",
+       "pesanan:(0,5)"
+      ]
+     },
+     {
+      "key": "group:3",
+      "label": "2027-01-06",
+      "members": [
+       "pesanan:(0,6)",
+       "pesanan:(0,7)",
+       "pesanan:(0,8)",
+       "pesanan:(0,9)"
+      ]
+     },
+     {
+      "key": "group:4",
+      "label": "2027-01-07",
+      "members": [
+       "pesanan:(0,10)"
+      ]
+     }
+    ],
+    "by": [
+     "pesanan.tanggal"
+    ],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 4,
+     "groups": 4
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     39
+    ],
+    "rowsIn": [
+     {
+      "key": "group:1",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-04",
+       "sum(total)": "140000"
+      }
+     },
+     {
+      "key": "group:2",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-05",
+       "sum(total)": "100000"
+      }
+     },
+     {
+      "key": "group:3",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-06",
+       "sum(total)": "83000"
+      }
+     },
+     {
+      "key": "group:4",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "pesanan.tanggal": "2027-01-07",
+       "sum(total)": "90000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "group:3",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-06",
+       "penjualan": "83000"
+      }
+     },
+     {
+      "key": "group:4",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-07",
+       "penjualan": "90000"
+      }
+     },
+     {
+      "key": "group:2",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-05",
+       "penjualan": "100000"
+      }
+     },
+     {
+      "key": "group:1",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-04",
+       "penjualan": "140000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 4,
+     "rowsOut": 4
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "tanggal",
+    "penjualan"
+   ],
+   "rows": [
+    [
+     "2027-01-06",
+     "83000"
+    ],
+    [
+     "2027-01-07",
+     "90000"
+    ],
+    [
+     "2027-01-05",
+     "100000"
+    ],
+    [
+     "2027-01-04",
+     "140000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ }
+}

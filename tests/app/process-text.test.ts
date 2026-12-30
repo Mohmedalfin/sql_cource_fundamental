@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { gateText, prettyTest } from "../../app/_ui/condition-text";
 import { captionOf, testCaption } from "../../app/_ui/process-text";
+import { explainCheck } from "../../app/_ui/messages";
+import { kedaiSenjaMinggu } from "../../content/seeds/kedai-senja-minggu";
 import { checkAnswer } from "../../engine/grade";
 import { askAbout, settled, stageAt } from "../../stage/process";
 import { createTestEngine, type TestEngine } from "../engine/setup";
@@ -145,4 +147,45 @@ it("di Materi, ujian tiap baris menyebut nilainya", async () => {
   expect(await says(demo, 1)).toBe("Matcha, kategorinya non-kopi. Tidak cocok, jadi masuk kolam.");
   expect(await says("SELECT nama FROM menu WHERE harga > 15000", 3)).toBe("Americano, harganya 15.000. Tidak cocok, jadi masuk kolam.");
   expect(await says("SELECT nama FROM pelanggan WHERE kota = 'Sleman'", 3)).toBe("Dimas, kotanya belum diisi. Jawabannya tidak diketahui, jadi masuk kolam.");
+});
+
+describe("GROUP BY", () => {
+  let week: TestEngine;
+  beforeAll(async () => { week = await createTestEngine(kedaiSenjaMinggu); });
+  afterAll(async () => { await week.close(); });
+  const tell = async (sql: string, step: number, solution = sql, tested?: number) => {
+    const check = await checkAnswer(sql, { solution, ordered: false, hiddenData: "SELECT 1" }, week);
+    return captionOf(check, tested === undefined ? settled(check.trace!, step) : { step, tested }).text;
+  };
+  const daily = "SELECT tanggal, SUM(total) AS penjualan FROM pesanan GROUP BY tanggal";
+  const pairs = "SELECT tanggal, bayar, COUNT(*) AS banyak FROM pesanan GROUP BY tanggal, bayar";
+  const cities = (count: string) => `SELECT kota, ${count} AS banyak FROM pelanggan GROUP BY kota`;
+
+  it("baris naik, notanya terisi, lalu menjadi hasil", async () => {
+    expect(await tell(daily, 0)).toBe("Semua baris di tabel pesanan diambil.");
+    expect(await tell(daily, 1, daily, 0)).toBe("Tiap tanggal punya nampan sendiri. Baris yang tanggalnya sama naik ke nampan yang sama.");
+    expect(await tell(daily, 1)).toBe("`SUM(total)` menjumlahkan total di tiap nampan.");
+    expect(await tell(daily, 2)).toBe("Empat nampan menjadi empat baris hasil, sama dengan yang diminta.");
+    expect(await tell(pairs, 1, pairs, 0)).toBe("Satu nampan untuk tiap pasangan tanggal dan bayar. NULL juga punya nampan sendiri.");
+    expect(await tell("SELECT kategori, COUNT(*) FROM menu GROUP BY kategori", 1)).toBe("`COUNT(*)` menghitung baris di tiap nampan. Di nampan kopi ada 4 baris.");
+    expect(await tell("SELECT kategori, MIN(harga), MAX(harga) FROM menu GROUP BY kategori", 1)).toContain("satu nota dengan dua hitungan");
+  });
+
+  it("penyebabnya: kolom pengelompok yang salah, atau COUNT yang melewati NULL", async () => {
+    expect(await tell("SELECT tanggal, SUM(total) AS penjualan FROM pesanan GROUP BY tanggal, id", 1, daily))
+      .toBe("Kelompoknya terlalu kecil: ada 10, padahal yang diminta 4. Kolom id tidak perlu ada di GROUP BY.");
+    expect(await tell("SELECT tanggal, MIN(bayar) AS bayar, COUNT(*) AS banyak FROM pesanan GROUP BY tanggal", 1, pairs))
+      .toBe("Kelompoknya terlalu besar: ada 4, padahal yang diminta 7. Kolom bayar belum ada di GROUP BY.");
+    expect(await tell(cities("COUNT(kota)"), 1, cities("COUNT(*)"))).toBe("`COUNT(kota)` melewati NULL. Di nampan NULL ada 2 baris, tetapi notanya 0.");
+    expect(await tell("SELECT tanggal, MAX(total) AS penjualan FROM pesanan GROUP BY tanggal", 1, daily))
+      .toBe("Nampannya sudah benar, hitungannya belum. Periksa nota 2027-01-04, 2027-01-05, dan 2027-01-06.");
+  });
+
+  it("penilaiannya memakai alasan yang sama, dan menyebut kelompoknya", async () => {
+    const judge = async (sql: string, solution: string) =>
+      explainCheck(await checkAnswer(sql, { solution, ordered: false, hiddenData: "SELECT 1" }, week), sql, { takeaway: "", table: "pesanan", solution }).detail;
+    expect(await judge(`${daily}, id`, daily)).toBe("Kelompoknya terlalu kecil: ada 10, padahal yang diminta 4. Kolom id tidak perlu ada di GROUP BY.");
+    expect(await judge(pairs.replace("COUNT(*)", "COUNT(bayar)"), pairs)).toBe("Barisnya sudah benar, isi kolom banyak belum. Di baris 2027-01-06 · NULL harusnya 1, bukan 0.");
+    expect(await judge(pairs.replace("GROUP", "WHERE bayar IS NOT NULL GROUP"), pairs)).toBe("1 baris hilang: 2027-01-06 · NULL.");
+  });
 });

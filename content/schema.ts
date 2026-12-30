@@ -22,7 +22,7 @@ const exercise = z.strictObject({
   takeaway: text,
 });
 
-const stepKind = z.enum(["scan", "join", "filter", "group", "project", "sort", "limit"]);
+const stepKind = z.enum(["scan", "join", "filter", "group", "having", "project", "sort", "limit"]);
 
 /** Satu aturan menulis, dengan contoh yang hasilnya disimpan mesin. */
 const rule = z.strictObject({
@@ -109,6 +109,19 @@ const nulls = z.strictObject({
   value: text,
 });
 
+/** Coba sendiri: kolom pengelompok dinyalakan dan dimatikan, barisnya pindah nampan. */
+const groups = z.strictObject({
+  kind: z.literal("groups"),
+  heading: text,
+  intro: text,
+  table: text,
+  columns: z.array(text).min(2).max(3),
+  /** Kolom angka yang dijumlahkan di tiap nampan. */
+  sum: text,
+  /** Kolom yang sudah menyala, menurut urutan `columns`. */
+  start: z.array(text),
+});
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -150,7 +163,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -176,6 +189,7 @@ export type CombinePlay = z.infer<typeof combine>;
 export type RangePlay = z.infer<typeof range>;
 export type PatternPlay = z.infer<typeof pattern>;
 export type NullPlay = z.infer<typeof nulls>;
+export type GroupPlay = z.infer<typeof groups>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

@@ -124,6 +124,24 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
+  test("5.2, nyalakan kolomnya: barisnya pindah nampan", async ({ page }) => {
+    await page.goto("/belajar/5/2");
+    const play = page.getByRole("region", { name: "Nyalakan kolomnya, barisnya pindah nampan" });
+    const trays = play.locator("[data-tray]");
+    await expect(play.getByRole("status")).toContainText("4 nampan, satu untuk tiap tanggal. Hasilnya 4 baris.");
+    await expect(trays).toHaveCount(4);
+    await play.getByRole("button", { name: "bayar" }).click();
+    await expect(play.getByRole("status")).toContainText("7 nampan");
+    await expect(trays).toHaveCount(7);
+    await play.getByRole("button", { name: "tanggal" }).click();
+    await expect(trays).toHaveCount(3);
+    const height = (await play.boundingBox())!.height;
+    await play.getByRole("button", { name: "bayar" }).click();
+    await expect(play.getByRole("status")).toContainText("Tanpa GROUP BY");
+    await expect(trays).toHaveCount(1);
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
   test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
     await page.goto("/belajar/3/3");
     const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
@@ -257,13 +275,13 @@ test.describe("dengan gerak dikurangi", () => {
     });
   }
 
-  for (const lesson of [1, 2, 3, 4, 5, 6]) {
+  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.2"]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
-      test(`3.${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
+      test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
-        await page.goto(`/belajar/3/${lesson}`);
+        await page.goto(`/belajar/${lesson.replace(".", "/")}`);
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
-        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|SELECT)$/ }).all()) {
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|SELECT)$/ }).all()) {
           await button.click();
           const { sky, hidden } = await page.evaluate(() => {
             const stage = document.querySelector<HTMLElement>("[role=table]")!;
@@ -286,9 +304,9 @@ test.describe("dengan gerak dikurangi", () => {
       });
     }
 
-    test(`3.${lesson}, di ponsel 390 px tidak ada yang keluar layar`, async ({ page }) => {
+    test(`${lesson}, di ponsel 390 px tidak ada yang keluar layar`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(`/belajar/3/${lesson}`);
+      await page.goto(`/belajar/${lesson.replace(".", "/")}`);
       for (const rule of await page.getByRole("region", { name: "Aturan menulisnya" }).getByRole("button").all()) {
         await rule.click();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

@@ -3,7 +3,7 @@ import { useEffect, type CSSProperties } from "react";
 import type { StepKind, Trace } from "../../engine/trace/types";
 import styles from "./step-bar.module.css";
 
-export const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
+export const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", group: "GROUP BY", having: "HAVING", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
 
 type Props = {
   trace: Trace;

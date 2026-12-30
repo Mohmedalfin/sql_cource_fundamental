@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seeds } from "../../content/seeds";
 import { checkAnswer } from "../../engine/grade";
 import { createTestEngine, type TestEngine } from "../engine/setup";
+import { lessons } from "../../content/modules";
 import { salesAnswers } from "./sales-answers";
 
 const { data, hiddenData } = seeds["kedai-senja-minggu"];
@@ -56,5 +57,19 @@ describe.each([["terlihat", ""], ["tersembunyi", hiddenData]])("data %s", (_, ch
     const { rows } = await engine.db.query(sql);
     await engine.db.exec("ROLLBACK");
     expect(new Set(rows.map(([value]) => value)).size).toBe(rows.length);
+  });
+});
+
+/** Pelajaran yang sudah jadi harus memakai soal yang datanya diuji di atas. */
+describe.each(lessons.filter((lesson) => salesAnswers[lesson.id]))("soal di pelajaran $id", (lesson) => {
+  const flat = (sql = "") => sql.replace(/\s+/g, " ").trim();
+
+  it("sama dengan jawaban yang sudah diuji", () => {
+    expect(lesson.exercises.map(({ title, solution, starter, ordered }) => [title, flat(solution), flat(starter), ordered]))
+      .toEqual(salesAnswers[lesson.id]!.map(({ title, solution, starter, ordered = false }) => [title, flat(solution), flat(starter), ordered]));
+  });
+
+  it("susunan jenis soalnya sama dengan bab lain", () => {
+    expect(lesson.exercises.map((exercise) => exercise.kind)).toEqual(["complete", "complete", "write", "write", "fix", "challenge"]);
   });
 });

@@ -5,15 +5,19 @@ import { useCallback, useEffect, useRef } from "react";
 import type { TaughtLesson } from "../../../../content/schema";
 import type { Trace } from "../../../../engine/trace/types";
 import { askAbout, momentsOf, settled, stageAt, type Moment, type Pace } from "../../../../stage/process";
+import { canTray, trayStageAt } from "../../../../stage/trays";
+import { Highlighted } from "../../../_ui/highlighted";
 import { LivingStage } from "../../../_ui/living-stage";
-import { testCaption } from "../../../_ui/process-text";
+import { gatherCaption, testCaption } from "../../../_ui/process-text";
 import { SqlText } from "../../../_ui/sql-text";
 import { StepBar, stepLabels } from "../../../_ui/step-bar";
+import { TrayStage } from "../../../_ui/tray-stage";
 import { usePlayback } from "../../../_ui/use-playback";
 import styles from "./material.module.css";
 import { CatSpeech } from "./speech";
 
-/** Lebih pelan dari Hasilmu, karena ini pertama kalinya user melihat gerbangnya. */
+const EXAMPLE = "Contoh query, langkah demi langkah";
+/** Lebih pelan dari Hasilmu, karena ini pertama kalinya user melihat gerbang atau nampannya. */
 const calm: Pace = { step: 2400, row: 950 };
 
 type Props = {
@@ -55,7 +59,8 @@ export function Explainer({ heading, request, trace, steps }: Props) {
     return () => observer.disconnect();
   }, [replay]);
 
-  const view = stageAt(trace, moment);
+  const gathering = canTray(trace) ? trayStageAt(trace, moment) : null;
+  const view = gathering ? null : stageAt(trace, moment);
   return (
     <main className={styles.main}>
       <section aria-label="Cara kerjanya" className={styles.left}>
@@ -86,8 +91,11 @@ export function Explainer({ heading, request, trace, steps }: Props) {
             <span>Putar ulang</span>
           </button>
         </div>
-        <p className={styles.caption} aria-live={view.askable && !view.gate?.asking ? "polite" : "off"}>{view.gate ? testCaption(view.gate) : steps[moment.step]!.note}</p>
-        <LivingStage label="Contoh query, langkah demi langkah" step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} asked={moment.asked} onAsk={ask} />
+        <p className={styles.caption} aria-live={view?.askable && !view.gate?.asking ? "polite" : "off"}>
+          {gathering?.phase === "gathered" ? <Highlighted text={gatherCaption(gathering)} /> : view?.gate ? testCaption(view.gate) : steps[moment.step]!.note}
+        </p>
+        {gathering && <TrayStage label={EXAMPLE} step={moment.step} view={gathering} />}
+        {view && <LivingStage label={EXAMPLE} step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} asked={moment.asked} onAsk={ask} />}
       </section>
     </main>
   );

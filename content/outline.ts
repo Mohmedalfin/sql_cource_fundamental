@@ -10,13 +10,16 @@ export type OutlineLesson = {
 };
 export type Chapter = { id: string; title: string; command: string; summary: string; lessons: OutlineLesson[]; open: boolean };
 
+/** Bab yang pelajarannya sudah ada, tetapi petanya belum. Pelajarannya hanya bisa dibuka lewat alamatnya. */
+const unfinished = ["5"];
+
 const chapter = (id: string, title: string, command: string, summary: string, lessons: [id: string, title: string, summary: string][] = []): Chapter => ({
   id, title, command, summary,
   lessons: lessons.map(([lesson, name, idea]) => ({
     id: lesson, title: name, summary: idea,
     exercises: made.find((item) => item.id === lesson)?.exercises.length ?? 0,
   })),
-  open: lessons.some(([lesson]) => made.some((item) => item.id === lesson)),
+  open: !unfinished.includes(id) && lessons.some(([lesson]) => made.some((item) => item.id === lesson)),
 });
 
 export const outline: Chapter[] = [
@@ -30,7 +33,9 @@ export const outline: Chapter[] = [
     ["3.6", "NULL", "Temukan nilai yang belum diisi."],
     ["3.7", "Tantangan akhir", "Jawab pertanyaan pemilik kedai."],
   ]),
-  chapter("5.2", "Meringkas penjualan", "GROUP BY", "Kumpulkan baris sejenis, lalu hitung isinya."),
+  chapter("5", "Meringkas penjualan", "GROUP BY", "Kumpulkan baris sejenis, lalu hitung isinya.", [
+    ["5.2", "GROUP BY", "Satu nampan untuk tiap nilai."],
+  ]),
   chapter("6.2", "Menggabungkan tabel", "INNER JOIN", "Pasangkan baris yang kuncinya sama."),
   chapter("6.5", "Kenapa totalnya dobel?", "JOIN dan SUM", "Temukan baris yang diam-diam terhitung berkali-kali."),
   chapter("8.3", "Ringkas dulu, baru gabungkan", "CTE", "Perbaiki laporannya dengan dua langkah yang rapi."),
@@ -40,6 +45,9 @@ export const chapterOf = (lessonId: string) => outline.find((item) => item.lesso
 
 /** Peta belajar sebuah bab. */
 export const chapterPath = (id: string) => `/belajar/${id}`;
+
+/** Tempat kembali dari pelajaran: petanya, atau daftar bab di beranda kalau petanya belum ada. */
+export const chapterHome = ({ id, open }: Chapter) => (open ? chapterPath(id) : "/#bab");
 
 /** Tujuan tombol Mulai Belajar. */
 export const startPath = chapterPath(outline.find((item) => item.open)!.id);

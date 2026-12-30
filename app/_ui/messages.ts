@@ -2,6 +2,8 @@
 import type { SqlValue } from "../../engine/database";
 import type { AnswerCheck } from "../../engine/grade";
 import type { QueryError } from "../../engine/protocol";
+import { groupedColumns } from "./grouped";
+import { groupingText } from "./process-text";
 import { formatCell, rowName, type Cells } from "./table-rows";
 
 export type Message = {
@@ -14,7 +16,9 @@ export type Message = {
   original?: string;
 };
 
-export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: string, { takeaway, table }: { takeaway: string; table: string }): Message {
+type Asked = { takeaway: string; table: string; solution?: string };
+
+export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, sql: string, { takeaway, table, solution = "" }: Asked): Message {
   if (verdict.status === "correct") return { tone: "pass", title: "Benar, semua baris cocok", detail: takeaway };
   if (verdict.status === "not_graded") return { tone: "note", title: "Belum dinilai", detail: verdict.message };
   if (verdict.status === "wrong_on_other_data") {
@@ -29,15 +33,19 @@ export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: str
   const rows = (trace?.result.rows ?? []) as SqlValue[][];
   const shown = trace?.result.columns ?? [];
   const read = trace?.steps[0]?.rowsOut[0]?.sources[0]?.table ?? table;
-  const lost = names(missing, expected, table);
-  const unwanted = names(extra, { columns: trace?.result.columns ?? [], rows }, read);
+  // Kelompok yang salah dijelaskan lewat kolom pengelompoknya, bukan dengan menyebut semua barisnya.
+  const grouping = cause?.grouping;
+  const wanted = groupedColumns(solution);
+  const lost = grouping ? [] : names(missing, expected, table, wanted);
+  const unwanted = grouping ? [] : names(extra, { columns: trace?.result.columns ?? [], rows }, read, groupedColumns(sql));
   const parts = [
     columns === "reordered" && missing.length + extra.length + values.length === 0 && "Isinya sudah benar, urutan kolomnya belum.",
     columns !== "same" && `Kolomnya harus ${expected.columns.join(", lalu ")}.`,
     columns === "different" && `Yang muncul: ${shown.map((name) => (name === "?column?" ? "kolom tanpa judul" : name)).join(", lalu ")}.`,
-    values.length > 0 && wrongValue(values, expected, { columns: shown, rows }),
-    missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
-    extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
+    values.length > 0 && wrongValue(values, expected, { columns: shown, rows }, wanted),
+    grouping && groupingText(grouping),
+    !grouping && missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
+    !grouping && extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
     order === "different" && "Isinya sudah sama, urutan barisnya belum.",
     dottedNumber(sql),
   ];
@@ -51,8 +59,8 @@ export function explainCheck({ verdict, expected, trace }: AnswerCheck, sql: str
 
 const MOST_NAMED = 3;
 
-const names = (indexes: number[], { columns, rows }: Cells, table: string) =>
-  indexes.slice(0, MOST_NAMED).map((index) => rowName(columns, rows[index] ?? [], table));
+const names = (indexes: number[], { columns, rows }: Cells, table: string, grouped: string[]) =>
+  indexes.slice(0, MOST_NAMED).map((index) => rowName(columns, rows[index] ?? [], table, grouped));
 
 function listRows(names: string[], total: number): string {
   const rest = total - names.length;
@@ -60,19 +68,19 @@ function listRows(names: string[], total: number): string {
 }
 
 /** Kolom yang isinya salah, dengan contoh dari baris pertama yang berbeda. */
-function wrongValue(values: string[], expected: Cells, result: Cells): string {
+function wrongValue(values: string[], expected: Cells, result: Cells, grouped: string[]): string {
   const list = new Intl.ListFormat("id").format(values);
   const told = `Barisnya sudah benar, isi kolom ${list} belum.`;
   const column = values[0]!;
-  // Barisnya dipasangkan lewat kolom pertama yang isinya sudah benar.
-  const label = expected.columns.find((name) => !values.includes(name));
-  if (!label) return told;
+  // Barisnya dipasangkan lewat kolom pengelompoknya, atau kolom pertama yang isinya sudah benar.
+  const right = expected.columns.filter((name) => !values.includes(name));
+  const labels = right.some((name) => grouped.includes(name)) ? right.filter((name) => grouped.includes(name)) : right.slice(0, 1);
+  if (labels.length === 0) return told;
   const cell = ({ columns }: Cells, row: SqlValue[] | undefined, name: string) => row?.[columns.indexOf(name)] ?? null;
   for (const row of expected.rows) {
-    const name = cell(expected, row, label);
-    const twins = result.rows.filter((other) => cell(result, other, label) === name);
+    const twins = result.rows.filter((other) => labels.every((label) => cell(result, other, label) === cell(expected, row, label)));
     const [wanted, got] = [cell(expected, row, column), cell(result, twins[0], column)];
-    if (twins.length === 1 && wanted !== got) return `${told} Di baris ${name} harusnya ${readable(wanted)}, bukan ${readable(got)}.`;
+    if (twins.length === 1 && wanted !== got) return `${told} Di baris ${labels.map((label) => cell(expected, row, label) ?? "NULL").join(" · ")} harusnya ${readable(wanted)}, bukan ${readable(got)}.`;
   }
   return told;
 }
@@ -103,16 +111,23 @@ export function explainError({ code, message }: QueryError, sql = ""): Message {
   if (engineTitles[code]) return { tone: "note", title: engineTitles[code], detail: message };
 
   const name = /"([^"]+)"/.exec(message)?.[1] ?? /column (\S+) does not exist/.exec(message)?.[1];
-  // Judul kolom yang dibuat di SELECT belum ada saat WHERE bekerja.
+  const bareName = name?.split(".").at(-1);
+  const inHaving = name && new RegExp(`\\bHAVING\\b[^;]*\\b${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(sql);
+  // Judul kolom yang dibuat di SELECT belum ada saat WHERE dan HAVING bekerja.
   const madeLater = name && new RegExp(`\\bAS\\s+"?${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\w)`, "i").test(sql);
   const details: Record<string, string> = {
     // Nama kolom tidak memuat spasi atau tanda persen, jadi ini teks yang memakai petik dua.
     "42703": madeLater
-      ? `${name} baru dibuat di SELECT, dan WHERE bekerja sebelum itu. Tulis hitungannya langsung di WHERE.`
+      ? `${name} baru dibuat di SELECT, dan ${inHaving ? "HAVING" : "WHERE"} bekerja sebelum itu. Tulis hitungannya langsung di ${inHaving ? "HAVING" : "WHERE"}.`
       : name && /[^\p{L}\p{N}_.]/u.test(name)
       ? `Petik dua dipakai untuk nama kolom. Teks ditulis dengan petik satu: '${name}'.`
       : `Kolom ${name} tidak ada. Periksa ejaan dan tabelnya di Data kedai.`,
     ...(/type boolean/.test(message) && { "22P02": `'${name}' belum menjadi syarat. Di kedua sisi AND dan OR, tulis juga kolom dan tandanya.` }),
+    "42803": /not allowed in WHERE/.test(message)
+      ? "WHERE bekerja sebelum barisnya berkumpul, jadi hitungannya belum ada. Syarat untuk hitungan ditulis di HAVING, setelah GROUP BY."
+      : name && /must appear in the GROUP BY/.test(message)
+      ? `Kolom ${bareName} belum dikelompokkan. ${/\bGROUP\s+BY\b/i.test(sql) ? "Tambahkan di GROUP BY" : `Tulis GROUP BY ${bareName}`}, atau masukkan ke fungsi seperti COUNT dan SUM.`
+      : "Hitungan seperti COUNT dan SUM tidak bisa ditulis di tempat itu.",
     "42P01": `Tabel ${name} tidak ada. Lihat daftar tabelnya di Data kedai.`,
     "42601": name ? `Susunan query-nya keliru di dekat ${name}.` : "Query-nya belum selesai ditulis.",
   };

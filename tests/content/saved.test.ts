@@ -68,8 +68,9 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     const table = savedTables(seed).find((item) => item.name === play.table)!;
     const columns = table.columns.map((column) => column.name);
     const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
-    const used = play.kind === "columns" ? play.start : play.kind === "combine" ? play.conditions.map(({ column }) => column) : [play.column];
-    expect(columns).toEqual(expect.arrayContaining(["nama", ...used]));
+    const used = play.kind === "columns" ? play.start : play.kind === "groups" ? [...play.columns, play.sum] : play.kind === "combine" ? play.conditions.map(({ column }) => column) : [play.column];
+    expect(columns).toEqual(expect.arrayContaining(play.kind === "groups" ? used : ["nama", ...used]));
+    if (play.kind === "groups") expect(cellsOf(play.sum)).not.toContain(null);
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
     if (play.kind === "range") for (const value of cellsOf(play.column).map(Number)) expect(value >= play.min && value <= play.max).toBe(true);
     if (play.kind === "nulls") expect(cellsOf(play.column)).toEqual(expect.arrayContaining([null, play.value]));
@@ -136,6 +137,20 @@ it("isi contoh di Materi 3.6 sama dengan dokumennya", () => {
   ]);
   expect(trap.wrong.rows).toEqual([]);
   expect(trap.right.rows.map((row) => row[0])).toEqual(["Dimas", "Fitri"]);
+});
+
+it("isi contoh di Materi 5.2 sama dengan dokumennya", () => {
+  const { rules, trap } = examplesOf("5.2");
+  const lines = (rows: (string | null)[][]) => rows.map((row) => row.map((cell) => (cell ?? "NULL").replace("2027-01-0", "")).join(" ")).sort();
+  expect(rules.map((result) => lines(result.rows as (string | null)[][]))).toEqual([
+    ["kopi 4", "makanan 3", "non-kopi 3"],
+    ["1 5", "2 7", "3 1", "4 4", "8 1"],
+    ["Bantul 2", "NULL 2", "Sleman 3", "Yogyakarta 1"],
+    ["4 qris 75000", "4 tunai 65000", "5 qris 100000", "6 NULL 18000", "6 qris 30000", "6 tunai 35000", "7 tunai 90000"],
+    ["qris 2"],
+  ]);
+  expect(trap.wrong.rows).toHaveLength(10);
+  expect(lines(trap.right.rows as (string | null)[][])).toEqual(["4 140000", "5 100000", "6 83000", "7 90000"]);
 });
 
 it("isi contoh di Materi 3.2 sama dengan dokumennya", () => {

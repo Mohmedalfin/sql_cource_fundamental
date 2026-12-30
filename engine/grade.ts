@@ -3,10 +3,10 @@
  * pada data yang terlihat user dan pada data tersembunyi.
  */
 import type { QueryResult, SqlValue } from "./database";
-import { findCause, pairRows } from "./diagnose/cause";
+import { findCause, findWrongCounts, pairRows } from "./diagnose/cause";
 import type { Context } from "./trace/helpers";
 import { buildTrace } from "./trace/build";
-import type { Cause, Trace } from "./trace/types";
+import type { Cause, Trace, TraceRow } from "./trace/types";
 
 export type AnswerKey = {
   solution: string;
@@ -74,8 +74,11 @@ export async function checkAnswer(sql: string, key: AnswerKey, context: Context)
   if (difference) {
     const rowsDiffer = difference.missing.length > 0 || difference.extra.length > 0;
     const wanted = rowsDiffer ? await buildTrace(key.solution, context) : null;
-    const values = wanted && wrongValues(trace, wanted, expected.columns);
-    if (values) return { verdict: { status: "wrong", difference: { ...difference, missing: [], extra: [], values } }, trace, expected, cause: null };
+    const wrong = wanted ? wrongValues(trace, wanted, expected.columns) : [];
+    if (wrong.length > 0) {
+      const values = expected.columns.filter((name) => wrong.some(({ column }) => column === name));
+      return { verdict: { status: "wrong", difference: { ...difference, missing: [], extra: [], values } }, trace, expected, cause: findWrongCounts(trace, wrong) };
+    }
     return { verdict: { status: "wrong", difference }, trace, expected, cause: wanted && findCause(trace, wanted) };
   }
 
@@ -141,11 +144,10 @@ function compare(actual: QueryResult, expected: QueryResult, ordered: boolean): 
   return sameRows && difference.columns === "same" && difference.order === "same" ? null : difference;
 }
 
-/** Kolom yang isinya berbeda di baris asal yang sama. Null kalau barisnya sendiri sudah berbeda. */
-function wrongValues(trace: Trace, wanted: Trace, columns: string[]): string[] | null {
-  const pairs = pairRows(trace, wanted);
-  const wrong = columns.filter((name) => pairs?.some(([row, target]) => plain(row.cells[name] as SqlValue) !== plain(target.cells[name] as SqlValue)));
-  return wrong.length > 0 ? wrong : null;
+/** Sel yang isinya berbeda di baris asal yang sama. Kosong kalau barisnya sendiri sudah berbeda. */
+function wrongValues(trace: Trace, wanted: Trace, columns: string[]): { row: TraceRow; column: string }[] {
+  return (pairRows(trace, wanted) ?? []).flatMap(([row, target]) =>
+    columns.filter((name) => plain(row.cells[name] as SqlValue) !== plain(target.cells[name] as SqlValue)).map((column) => ({ row, column })));
 }
 
 /** Letak tiap kolom yang diminta di hasil user. Null kalau kolomnya memang lain. */

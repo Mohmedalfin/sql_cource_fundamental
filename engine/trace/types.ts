@@ -47,6 +47,8 @@ export type Step = {
   rowsOut: TraceRow[];
   dropped: { key: string; reason: DropReason }[];
   groups?: Group[];
+  /** Khusus GROUP BY: nama kolom pengelompoknya di `cells`. Sisanya hitungan. Kosong kalau semua baris satu kelompok. */
+  by?: string[];
   /** Khusus WHERE dan HAVING: ujian tiap baris atau kelompok menurut kuncinya. Syarat AND diuji sendiri-sendiri. */
   tests?: Record<string, Test[]>;
   stats: { rowsIn: number; rowsOut: number; groups?: number };
@@ -67,6 +69,16 @@ export type Cause = {
   step: number;
   /** Kunci baris yang terbuang di langkah itu, padahal diminta. */
   missing: string[];
-  /** Kunci baris yang lolos dari langkah itu, padahal tidak diminta. */
+  /** Kunci baris yang lolos dari langkah itu, padahal tidak diminta. Di GROUP BY: kelompok yang salah. */
   extra: string[];
+  /** Kelompoknya dibuat dari kolom yang lain. Tidak ada kalau kelompoknya sudah benar dan hanya hitungannya yang salah. */
+  grouping?: {
+    /** Banyaknya kelompok di query user dan yang diminta. */
+    made: number;
+    wanted: number;
+    /** Kolom yang tidak perlu dikelompokkan. */
+    needless: string[];
+    /** Kolom yang belum dikelompokkan. */
+    lacking: string[];
+  };
 };

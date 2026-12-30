@@ -154,14 +154,16 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
   );
 }
 
+type MoreProps = { direction: 1 | -1; count: number; noun?: string; onPage: (direction: 1 | -1) => void };
+
 /** Tanda bahwa masih ada baris di atas atau di bawah yang terlihat. */
-const More = ({ direction, count, onPage }: { direction: 1 | -1; count: number; onPage: (direction: 1 | -1) => void }) => (
+export const More = ({ direction, count, noun = "baris", onPage }: MoreProps) => (
   <button
     type="button"
     className={`${styles.hidden} ${direction < 0 ? styles.above : styles.below}`}
     onClick={() => onPage(direction)}
   >
-    <span aria-hidden="true">{direction < 0 ? "↑" : "↓"}</span> {count} baris di {direction < 0 ? "atas" : "bawah"}
+    <span aria-hidden="true">{direction < 0 ? "↑" : "↓"}</span> {count} {noun} di {direction < 0 ? "atas" : "bawah"}
   </button>
 );
 

@@ -8,7 +8,7 @@ const verdict = (page: Page) => page.getByRole("status").filter({ visible: true 
 const menu = (where: string) => `SELECT nama, harga\nFROM menu\nWHERE ${where}`;
 const people = (where: string) => `SELECT nama, kota\nFROM pelanggan\nWHERE ${where}`;
 
-/** Jawaban salah per soal, dan yang dibaca user. */
+/** Jawaban salah per soal (dengan nomor pelajaran kalau judulnya dipakai dua kali), dan yang dibaca user. */
 const mistakes: Record<string, [sql: string, says: string][]> = {
   "Papan menu": [["SELECT nama, kategori harga FROM menu", "Yang muncul: nama, lalu harga."]],
   "Kota dulu": [["SELECT nama, kota FROM pelanggan", "Isinya sudah benar, urutan kolomnya belum."]],
@@ -29,7 +29,7 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Pencinta teh": [[menu("nama LIKE 'Teh'"), "2 baris hilang: Teh Melati, Teh Susu."], [menu("nama LIKE '%Teh%'"), "Kebetulan cocok"]],
   "Dimas atau Dimaz": [["SELECT nama, kota FROM pelanggan WHERE nama LIKE 'Dima%'", "1 baris tidak diminta: Dimas Aji."]],
   "Minuman bernama Kopi": [[menu("nama LIKE '%Kopi%' AND harga <= 20000"), "1 baris tidak diminta: Donat Kopi."]],
-  "Kota yang kosong": [[people("kota = NULL"), "2 baris hilang: Dimas, Fitri."]],
+  "3.6 Kota yang kosong": [[people("kota = NULL"), "2 baris hilang: Dimas, Fitri."]],
   "Dimas yang mana": [[people("nama LIKE 'Dima%' OR kota IS NULL"), "3 baris tidak diminta: Dimaz, Dimas Aji, Fitri."]],
   "Bantul atau belum diisi": [[people("kota IN ('Bantul', NULL)"), "2 baris hilang: Dimas, Fitri."]],
   "Di luar dua kota": [[people("kota NOT IN ('Sleman', 'Bantul', NULL)"), "3 baris hilang: Dimas, Eka, Fitri."]],
@@ -37,6 +37,15 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Dua kesalahan": [[menu("nama NOT LIKE '%susu%' AND kategori != 'makanan' AND harga <= 18000"), "1 baris tidak diminta: Teh Susu."]],
   "Undangan": [[people("kota != 'Sleman' OR kota IS NULL AND nama != 'Citra'"), "1 baris tidak diminta: Citra."]],
   "Harga mulai besok": [["SELECT nama, harga, harga + 2000 AS harga_baru FROM menu WHERE harga_baru > 20000", "harga_baru baru dibuat di SELECT"]],
+  "Menu tiap kategori": [
+    ["SELECT kategori, COUNT(*) AS banyak_menu FROM menu", "Kolom kategori belum dikelompokkan."],
+    ["SELECT kategori, COUNT(*) AS banyak_menu FROM menu GROUP BY kategori, nama", "Kelompoknya terlalu kecil: ada 10, padahal yang diminta 3."],
+  ],
+  "Antrean kasir": [["SELECT tanggal, MIN(bayar) AS bayar, COUNT(*) AS banyak_pesanan FROM pesanan GROUP BY tanggal", "Kolom bayar belum ada di GROUP BY."]],
+  "Harga tiap kategori": [["SELECT kategori, MAX(harga) AS termurah, MIN(harga) AS termahal FROM menu GROUP BY kategori", "isi kolom termurah"]],
+  "Kebiasaan bayar": [["SELECT pelanggan_id, bayar, SUM(total) AS belanja FROM pesanan WHERE bayar IS NOT NULL GROUP BY pelanggan_id, bayar", "1 baris hilang: pelanggan 8 · NULL."]],
+  "5.2 Kota yang kosong": [["SELECT kota, COUNT(kota) AS banyak_pelanggan FROM pelanggan GROUP BY kota", "Di baris NULL harusnya 2, bukan 0."]],
+  "Lembar setoran": [["SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS setoran, AVG(jumlah) AS rata_rata FROM pesanan GROUP BY tanggal, bayar", "Kolom jumlah tidak ada."]],
 };
 
 for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.id !== "3.2")) {
@@ -58,7 +67,7 @@ for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.i
       };
       for (const [index, { title, solution }] of exercises.entries()) {
         await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
-        for (const [sql, says] of mistakes[title] ?? []) {
+        for (const [sql, says] of mistakes[title] ?? mistakes[`${id} ${title}`] ?? []) {
           await answer(sql);
           await expect(verdict(page)).toContainText(says);
           await fits(`${title}: ${says}`);

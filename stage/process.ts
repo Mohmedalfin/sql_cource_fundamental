@@ -4,10 +4,10 @@
  */
 import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
 
-/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. `asked`: baris yang alasannya sedang dibaca user. */
+/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. `asked`: baris yang alasannya sedang dibaca user. */
 export type Moment = { step: number; tested: number; asked?: string };
 
-type Cell = TraceRow["cells"][string];
+export type Cell = TraceRow["cells"][string];
 
 export type StagedRow = {
   key: string;
@@ -52,7 +52,7 @@ export type StageView = {
 
 const kinds = ["scan", "filter", "project", "sort", "limit"];
 
-/** Baru query satu tabel yang barisnya tidak digabung atau dikelompokkan. */
+/** Query satu tabel yang barisnya tidak digabung atau dikelompokkan. Yang dikelompokkan ada di trays.ts. */
 export const canStage = (trace: Trace) =>
   trace.coverage === "full" &&
   trace.steps.length > 0 &&
@@ -72,14 +72,17 @@ const quick: Pace = { step: 800, row: 420 };
 export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: number })[] {
   return trace.steps.flatMap((step, index) => {
     const end = { ...settled(trace, index), hold: index === trace.steps.length - 1 ? 0 : pace.step };
+    if (step.kind === "group") return [{ step: index, tested: 0, hold: pace.step }, end];
     if (step.kind !== "filter" || step.rowsIn.length > MOST_TESTED) return [end];
     return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: pace.row })), end];
   });
 }
 
 /** Keadaan akhir satu langkah. */
-export const settled = (trace: Trace, step: number): Moment =>
-  ({ step, tested: trace.steps[step]!.kind === "filter" ? trace.steps[step]!.rowsIn.length : 0 });
+export const settled = (trace: Trace, index: number): Moment => {
+  const { kind, rowsIn } = trace.steps[index]!;
+  return { step: index, tested: kind === "filter" ? rowsIn.length : kind === "group" ? 1 : 0 };
+};
 
 /** Gerbang pindah ke baris ini. Kalau barisnya sudah di gerbang karena user, gerbangnya dilepas. */
 export function askAbout(trace: Trace, { step, asked }: Moment, key: string): Moment {
@@ -223,10 +226,10 @@ export function reversed({ low, high }: { low: string; high: string }): boolean 
 const isNumber = (value: string) => /^-?\d+(\.\d+)?$/.test(value);
 const sameValue = (a: string, b: string) => (isNumber(a) && isNumber(b) ? Number(a) === Number(b) : a === b && a !== "NULL");
 
-const bare = (name: string) => name.slice(name.indexOf(".") + 1);
-const sourceColumns = (rows: TraceRow[]) => Object.keys(rows[0]?.cells ?? {}).map(bare);
+export const bare = (name: string) => name.slice(name.indexOf(".") + 1);
+export const sourceColumns = (rows: TraceRow[]) => Object.keys(rows[0]?.cells ?? {}).map(bare);
 
-function nameOf(row: TraceRow): string {
+export function nameOf(row: TraceRow): string {
   const cells = Object.entries(row.cells).map(([name, value]) => [bare(name), value] as const);
   const name = cells.find(([column]) => column === "nama")?.[1];
   return name ? String(name) : `${row.sources[0]!.table} ${cells[0]?.[1] ?? ""}`.trim();

@@ -11,7 +11,7 @@ pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku a
 `docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
 dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
 dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Isi bab "Meringkas penjualan"
-di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: bagian 1 selesai, bagian 2 menunggu persetujuan. Hasil
+di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: bagian 1 dan 2 selesai, bagian 3 menunggu persetujuan. Pelajaran 5.2 sudah bisa dibuka di `/belajar/5/2`, tetapi babnya masih bertanda Segera. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
@@ -35,8 +35,10 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 app/              halaman Next.js: landing page, belajar/, coba/, contoh/
   _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
+    tray-stage.tsx    panggung GROUP BY: baris naik ke nampan, notanya terisi, lalu nampannya menjadi baris hasil
+    grouped.ts        kolom pengelompok sebuah query, untuk warna dan sebutan baris hasilnya
     condition-text.ts  kalimat ujian satu baris di gerbang, satu bentuk untuk tiap jenis syarat
-    signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
+    signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, grouping-choice.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
     progress.ts   kemajuan user di localStorage
     brand.css     huruf dan semua warna desain baru, dinamai menurut perannya; nilai malam di bagian bawah. /contoh dan /coba masih gaya lama
@@ -59,13 +61,14 @@ stage/
   layout.ts       posisi tiap benda untuk satu langkah, fungsi murni
   scenes/         satu berkas per jenis langkah, dipakai layout.ts
   process.ts      letak baris di panggung Hasilmu untuk query satu tabel, fungsi murni
+  trays.ts        nampan dan isinya untuk query GROUP BY satu tabel, fungsi murni
   read.ts         pembacaan Trace untuk tampilan
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
-                  kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts
+                  kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts, dan pelajarannya di modules/05-group/ harus sama dengannya
   paths.ts        alamat layar pelajaran
-  outline.ts      enam bab dan pelajarannya; yang belum ada di modules/ bertanda Segera
+  outline.ts      enam bab dan pelajarannya; yang belum ada di modules/ bertanda Segera. Bab di `unfinished` tetap tertutup walau pelajarannya sudah ada
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/

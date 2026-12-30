@@ -2,17 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { lessons } from "../../../../content/modules";
 import { lessonPath } from "../../../../content/paths";
-import { savedDemo, savedExamples, savedTables } from "../../../../content/saved";
+import { savedDemo, savedExamples, savedTables, type SavedExamples } from "../../../../content/saved";
 import { isTaught, type TaughtLesson } from "../../../../content/schema";
 import type { QueryResult } from "../../../../engine/database";
 import type { Difference } from "../../../../engine/grade";
+import { settled } from "../../../../stage/process";
+import { canTray, inOrder, trayStageAt } from "../../../../stage/trays";
 import { RowCharacter } from "../../../_iso/row-character";
+import { colorByGroup, groupedColumns } from "../../../_ui/grouped";
 import { paletteColor } from "../../../_ui/living-table";
 import { resultRows } from "../../../_ui/table-rows";
 import { ColumnPlayground } from "./column-playground";
 import { CombinePlayground, type Tested } from "./combine-playground";
 import { Explainer } from "./explainer";
 import frame from "./lesson-frame.module.css";
+import { GroupPlayground } from "./group-playground";
 import { LessonHeader } from "./lesson-header";
 import { infoOf } from "./lesson-info";
 import { LessonSky } from "./lesson-sky";
@@ -22,7 +26,7 @@ import { Opening } from "./opening";
 import { PatternPlayground, type Named } from "./pattern-playground";
 import { RangePlayground, type Priced } from "./range-playground";
 import { RecapList } from "./recap-list";
-import { RuleBook } from "./rule-book";
+import { RuleBook, type RuleExample } from "./rule-book";
 import { SignPlayground } from "./sign-playground";
 import { Speech } from "./speech";
 import { TrapStory } from "./trap-story";
@@ -53,6 +57,7 @@ export default async function Page(props: Props) {
   const { rules, trap } = savedExamples(lesson);
   const trace = savedDemo(lesson);
   const speaker = trace.steps[0]!.rowsOut.findIndex((row) => Object.values(row.cells).includes(lesson.aside.row));
+  const color = canTray(trace) ? trayStageAt(trace, settled(trace, 0)).rows[speaker]!.color : speaker;
   const shownOf = shownIn(lesson);
   return (
     <div className={frame.base}>
@@ -63,12 +68,12 @@ export default async function Page(props: Props) {
       </div>
       <RuleBook rules={lesson.rules} examples={lesson.rules.map(({ sql }, index) => shownOf(sql, rules[index]!))} />
       <Play lesson={lesson} />
-      <TrapStory trap={lesson.trap} before={shownOf(lesson.trap.wrong, trap.wrong, trap)} after={shownOf(lesson.trap.right, trap.right)} />
+      <TrapStory trap={lesson.trap} {...trapRows(lesson, trap)} />
       <section className={styles.closing} aria-label="Catatan ringkas">
         <div className={styles.notes}>
           <h2>Yang perlu diingat</h2>
           <RecapList notes={lesson.recap} />
-          <Speech tone="note" color={paletteColor(speaker)} sunglasses><p>{lesson.aside.says}</p></Speech>
+          <Speech tone="note" color={paletteColor(color)} sunglasses><p>{lesson.aside.says}</p></Speech>
         </div>
         <div className={styles.turn}>
           <h2>{lesson.closing}</h2>
@@ -84,6 +89,16 @@ export default async function Page(props: Props) {
   );
 }
 
+/** Isi etalase sebelum dan sesudah diperbaiki. Kelompok yang salah ditulis berurutan, supaya nilai yang berulang kelihatan bersebelahan. */
+function trapRows(lesson: TaughtLesson, saved: SavedExamples["trap"]) {
+  const shownOf = shownIn(lesson);
+  const { wrong, right } = lesson.trap;
+  const [before, after] = [shownOf(wrong, saved.wrong, saved), shownOf(right, saved.right)];
+  if (!before.grouped) return { before, after };
+  const ordered = ({ rows }: RuleExample) => rows.filter((row) => row.state !== "missing").sort((a, b) => inOrder(a.cells[0]!, b.cells[0]!));
+  return { before: { ...before, rows: ordered(before) }, after: { ...after, rows: ordered(after) } };
+}
+
 /** Hasil contoh sebagai tokoh baris, dengan warna yang sama seperti di tabel asalnya. */
 function shownIn(lesson: TaughtLesson) {
   const tables = savedTables(lesson.seed);
@@ -92,8 +107,9 @@ function shownIn(lesson: TaughtLesson) {
     const source = { columns: table.columns.map((column) => column.name), rows: table.rows };
     return {
       columns: result.columns,
-      rows: resultRows(result, wanted?.right ?? result, wanted?.difference ?? null, source),
+      rows: resultRows(result, wanted?.right ?? result, wanted?.difference ?? null, source, colorByGroup(sql, source)),
       total: table.rows.length,
+      grouped: groupedColumns(sql).length > 0,
     };
   };
 }
@@ -113,6 +129,7 @@ function Play({ lesson: { seed, play } }: { lesson: TaughtLesson }) {
       return <SignPlayground play={play} players={players} />;
     }
     case "columns": return <ColumnPlayground play={play} source={{ columns, rows: table.rows }} />;
+    case "groups": return <GroupPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "combine": {
       const [first, second] = play.conditions;
       const players = table.rows.map((_, row): Tested => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));

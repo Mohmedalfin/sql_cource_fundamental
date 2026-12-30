@@ -126,7 +126,7 @@ test("langkah dan teks query saling menunjuk", async ({ page }) => {
 
 test("query yang prosesnya belum bisa digambar tetap menampilkan hasilnya", async ({ page }) => {
   await page.goto(url);
-  await answer(page, "SELECT kategori, count(*) FROM menu GROUP BY kategori");
+  await answer(page, "SELECT DISTINCT kategori FROM menu");
   await expect(verdict(page)).toContainText("Belum cocok");
   await expect(page.getByText("Prosesnya belum bisa digambar untuk query ini.")).toBeVisible();
   await expect(table(page, "Hasilmu")).toContainText("non-kopi");

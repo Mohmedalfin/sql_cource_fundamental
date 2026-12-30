@@ -49,8 +49,8 @@ const saved: Record<SeedName, Saved> = {
   "kedai-senja-minggu": {
     tables: mingguTables,
     results: mingguResults,
-    demos: mingguDemos,
-    examples: mingguExamples,
+    demos: mingguDemos as unknown as Record<string, Trace>,
+    examples: mingguExamples as unknown as Record<string, SavedExamples>,
   },
 };
 

@@ -91,7 +91,7 @@ export async function groupStep(
   });
 
   return {
-    step: step("group", sqlRange, { in: inputs, out: rows }, { groups }),
+    step: step("group", sqlRange, { in: inputs, out: rows }, { groups, by: plan.groupLabels }),
     identities: summaries.rows.map((values) => JSON.stringify(values.slice(0, groupBy.length))),
   };
 }

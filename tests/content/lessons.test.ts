@@ -4,7 +4,9 @@ import { defineLesson, isTaught } from "../../content/schema";
 import { seeds } from "../../content/seeds";
 import { checkAnswer, type Difference } from "../../engine/grade";
 import { canStage } from "../../stage/process";
+import { canTray } from "../../stage/trays";
 import { createTestEngine, type TestEngine } from "../engine/setup";
+import { salesAnswers } from "./sales-answers";
 
 const where = taughtLessons.find((lesson) => lesson.id === "3.2")!;
 
@@ -39,7 +41,7 @@ describe.each(lessons)("pelajaran $id", (lesson) => {
     if (!isTaught(lesson)) return;
     const trace = await engine.trace(lesson.demo.sql);
 
-    expect(canStage(trace)).toBe(true);
+    expect(canStage(trace) || canTray(trace)).toBe(true);
     expect(trace.steps.map((step) => step.kind)).toEqual(lesson.demo.steps.map((step) => step.kind));
   });
 
@@ -51,7 +53,9 @@ describe.each(lessons)("pelajaran $id", (lesson) => {
     expect(solved.trace?.coverage).toBe("full");
     expect(solved.expected.rows.length).toBeGreaterThan(0);
     if (exercise.starter) {
-      expect((await checkAnswer(exercise.starter, key, engine)).verdict.status).not.toBe("correct");
+      // Isi awal boleh ditolak PostgreSQL, misalnya karena GROUP BY-nya belum ada.
+      const status = await checkAnswer(exercise.starter, key, engine).then((check) => check.verdict.status, () => "rejected");
+      expect(status).not.toBe("correct");
     }
   });
 });
@@ -379,7 +383,8 @@ const conditions: Record<string, Answers> = {
   },
 };
 
-const answered = lessons.map((lesson) => ({
+/** Bab "Meringkas penjualan" punya berkas jawaban sendiri, lengkap dengan yang ditolak: sales-answers.test.ts. */
+const answered = lessons.filter((lesson) => !salesAnswers[lesson.id]).map((lesson) => ({
   id: lesson.id, seed: seeds[lesson.seed], taught: isTaught(lesson),
   exercises: lesson.exercises.map((exercise) => {
     const queried = queries[exercise.title];

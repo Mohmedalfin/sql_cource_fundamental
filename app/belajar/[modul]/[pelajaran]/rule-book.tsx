@@ -9,8 +9,8 @@ import { SqlText } from "../../../_ui/sql-text";
 import type { TableRow } from "../../../_ui/table-rows";
 import styles from "./rule-book.module.css";
 
-/** `total`: banyaknya baris di tabel yang dibaca contohnya. */
-export type RuleExample = { columns: string[]; rows: TableRow[]; total: number };
+/** `total`: banyaknya baris di tabel yang dibaca contohnya. `grouped`: barisnya diringkas, bukan disaring. */
+export type RuleExample = { columns: string[]; rows: TableRow[]; total: number; grouped: boolean };
 
 /** Hasil yang lebih panjang dari ini tidak muat di satu layar laptop, jadi hanya sebagian yang digambar. */
 export const MOST = 7, SHOWN = 5;
@@ -29,7 +29,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
       <h2 id="aturan">Aturan menulisnya</h2>
       <ol className={styles.rules} role="list">
         {rules.map(({ title, detail, sql, values }, index) => {
-          const { columns, rows, total } = examples[index]!;
+          const { columns, rows, total, grouped } = examples[index]!;
           const active = index === open;
           return (
             <li key={title}>
@@ -47,7 +47,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
               </button>
               <div id={`aturan-${index + 1}`} role="group" aria-label={`Contoh: ${title}`} data-closed={!active || undefined} className={styles.example}>
                 <div className={styles.query}><SqlText sql={sql} /></div>
-                <p className={styles.count}>{rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`}</p>
+                <p className={styles.count}>{grouped ? /\bWHERE\b/.test(sql) ? `Hasilnya ${rows.length} baris.` : `${total} baris diringkas menjadi ${rows.length}.` : rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`}</p>
                 <LivingTable label={`Hasil: ${title}`} columns={columns.map((name) => ({ name }))} rows={rows} most={rows.length > MOST ? SHOWN : undefined} />
                 {values.length > 0 && (
                   <ul className={styles.values}>
