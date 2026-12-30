@@ -1425,11 +1425,10 @@ cocok karena kebetulan. Contohnya di 5.5 Soal 2: `ORDER BY kategori` saja sudah 
 
 ## Yang harus dibuat di aplikasi
 
-- **HAVING.** Mesin sudah bisa menilainya, tetapi animasinya belum ada. Query lain di dokumen
-  ini sudah bisa dibaca langkah demi langkah oleh mesin.
+HAVING di mesin, data awal, dan data tersembunyinya sudah jadi. Sisanya:
+
 - **Panggung nampan.** Panggung "Hasilmu" sekarang hanya mengenal satu tabel yang disaring.
 - **Lima "coba sendiri"** yang baru, satu untuk tiap pelajaran.
 - **Penjelasan pesan error** dalam bahasa Indonesia, terutama kolom yang lupa dikelompokkan.
-- **Data awal baru** dan data tersembunyinya.
 - **Peta enam pulau.** Bab "Menyaring baris" punya tujuh.
 - **Angka rata-rata** tanpa ROUND, yang dari database datang dengan banyak nol di belakang koma.

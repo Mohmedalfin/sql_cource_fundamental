@@ -10,6 +10,7 @@ export type Ranges = {
   joins: Range[];
   where: Range;
   group: Range;
+  having: Range;
   order: Range;
   limit: Range;
 };
@@ -61,7 +62,9 @@ export function clauseRanges(sql: string, tokens: ScanToken[]): Ranges {
   const orderAt = top((w, i) => w.word === "order" && list[i + 1]?.word === "by");
   const limitAt = top((w, i) => i > fromAt && ["limit", "offset", "fetch"].includes(w.word));
   const orderEnd = limitAt > orderAt ? limitAt : end;
-  const groupEnd = orderAt >= 0 ? orderAt : limitAt >= 0 ? limitAt : end;
+  const havingAt = top((w) => w.word === "having");
+  const havingEnd = orderAt >= 0 ? orderAt : limitAt >= 0 ? limitAt : end;
+  const groupEnd = havingAt >= 0 ? havingAt : havingEnd;
   const whereEnd = groupAt >= 0 ? groupAt : groupEnd;
   const fromEnd = whereAt >= 0 ? whereAt : whereEnd;
 
@@ -84,6 +87,7 @@ export function clauseRanges(sql: string, tokens: ScanToken[]): Ranges {
     joins: joinStarts.map((start, i) => span(start, joinEnds[i]!)),
     where: span(whereAt, whereEnd),
     group: span(groupAt, groupEnd),
+    having: span(havingAt, havingEnd),
     order: span(orderAt, orderEnd),
     limit: span(limitAt, end),
   };

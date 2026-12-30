@@ -8,6 +8,10 @@ import kedaiDemos from "./seeds/kedai-senja.demos.json";
 import kedaiExamples from "./seeds/kedai-senja.examples.json";
 import kedaiResults from "./seeds/kedai-senja.results.json";
 import kedaiTables from "./seeds/kedai-senja.tables.json";
+import mingguDemos from "./seeds/kedai-senja-minggu.demos.json";
+import mingguExamples from "./seeds/kedai-senja-minggu.examples.json";
+import mingguResults from "./seeds/kedai-senja-minggu.results.json";
+import mingguTables from "./seeds/kedai-senja-minggu.tables.json";
 import ramaiDemos from "./seeds/kedai-senja-ramai.demos.json";
 import ramaiExamples from "./seeds/kedai-senja-ramai.examples.json";
 import ramaiResults from "./seeds/kedai-senja-ramai.results.json";
@@ -41,6 +45,12 @@ const saved: Record<SeedName, Saved> = {
     results: ramaiResults,
     demos: ramaiDemos as unknown as Record<string, Trace>,
     examples: ramaiExamples as unknown as Record<string, SavedExamples>,
+  },
+  "kedai-senja-minggu": {
+    tables: mingguTables,
+    results: mingguResults,
+    demos: mingguDemos,
+    examples: mingguExamples,
   },
 };
 

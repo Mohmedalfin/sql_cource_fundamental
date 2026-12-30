@@ -1,6 +1,8 @@
 /** Data awal yang bisa dipakai pelajaran. */
 import { kedaiSenja } from "./kedai-senja";
 import { kedaiSenjaHidden } from "./kedai-senja-hidden";
+import { kedaiSenjaMinggu } from "./kedai-senja-minggu";
+import { kedaiSenjaMingguHidden } from "./kedai-senja-minggu-hidden";
 import { kedaiSenjaRamai } from "./kedai-senja-ramai";
 import { kedaiSenjaRamaiHidden } from "./kedai-senja-ramai-hidden";
 
@@ -15,6 +17,11 @@ const notes = {
 export const seeds = {
   "kedai-senja": { data: kedaiSenja, hiddenData: kedaiSenjaHidden, notes },
   "kedai-senja-ramai": { data: kedaiSenjaRamai, hiddenData: kedaiSenjaRamaiHidden, notes },
+  "kedai-senja-minggu": {
+    data: kedaiSenjaMinggu,
+    hiddenData: kedaiSenjaMingguHidden,
+    notes: { ...notes, pesanan: "Satu baris adalah satu transaksi. NULL berarti belum dibayar." },
+  },
 };
 
 export type SeedName = keyof typeof seeds;

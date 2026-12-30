@@ -1,0 +1,362 @@
+[
+ {
+  "name": "item_pesanan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "pesanan_id",
+    "type": "integer",
+    "key": false,
+    "references": "pesanan"
+   },
+   {
+    "name": "menu_id",
+    "type": "integer",
+    "key": false,
+    "references": "menu"
+   },
+   {
+    "name": "jumlah",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "13",
+    "9",
+    "1",
+    "2"
+   ],
+   [
+    "14",
+    "10",
+    "2",
+    "2"
+   ],
+   [
+    "15",
+    "10",
+    "4",
+    "1"
+   ],
+   [
+    "16",
+    "11",
+    "3",
+    "1"
+   ],
+   [
+    "17",
+    "12",
+    "2",
+    "2"
+   ],
+   [
+    "18",
+    "13",
+    "1",
+    "2"
+   ],
+   [
+    "19",
+    "14",
+    "4",
+    "1"
+   ],
+   [
+    "20",
+    "15",
+    "1",
+    "1"
+   ],
+   [
+    "21",
+    "16",
+    "4",
+    "2"
+   ],
+   [
+    "22",
+    "17",
+    "8",
+    "1"
+   ],
+   [
+    "23",
+    "18",
+    "2",
+    "3"
+   ]
+  ]
+ },
+ {
+  "name": "menu",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "kategori",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "harga",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "Kopi Susu",
+    "kopi",
+    "20000"
+   ],
+   [
+    "2",
+    "Matcha",
+    "non-kopi",
+    "30000"
+   ],
+   [
+    "3",
+    "Croissant",
+    "makanan",
+    "25000"
+   ],
+   [
+    "4",
+    "Americano",
+    "kopi",
+    "15000"
+   ],
+   [
+    "5",
+    "Kopi Susu Gula Aren",
+    "kopi",
+    "23000"
+   ],
+   [
+    "6",
+    "Teh Melati",
+    "non-kopi",
+    "12000"
+   ],
+   [
+    "7",
+    "Es Kopi Hitam",
+    "kopi",
+    "18000"
+   ],
+   [
+    "8",
+    "Roti Bakar",
+    "makanan",
+    "18000"
+   ],
+   [
+    "9",
+    "Donat Kopi",
+    "makanan",
+    "14000"
+   ],
+   [
+    "10",
+    "Teh Susu",
+    "non-kopi",
+    "16000"
+   ]
+  ]
+ },
+ {
+  "name": "pelanggan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "kota",
+    "type": "text",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "Ayu",
+    "Sleman"
+   ],
+   [
+    "2",
+    "Bima",
+    "Sleman"
+   ],
+   [
+    "3",
+    "Citra",
+    "Bantul"
+   ],
+   [
+    "4",
+    "Dimas",
+    null
+   ],
+   [
+    "5",
+    "Eka",
+    "Yogyakarta"
+   ],
+   [
+    "6",
+    "Dimaz",
+    "Bantul"
+   ],
+   [
+    "7",
+    "Dimas Aji",
+    "Sleman"
+   ],
+   [
+    "8",
+    "Fitri",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "pesanan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "pelanggan_id",
+    "type": "integer",
+    "key": false,
+    "references": "pelanggan"
+   },
+   {
+    "name": "tanggal",
+    "type": "date",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "bayar",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "total",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "9",
+    "1",
+    "2027-01-04",
+    "tunai",
+    "40000"
+   ],
+   [
+    "10",
+    "2",
+    "2027-01-04",
+    "qris",
+    "75000"
+   ],
+   [
+    "11",
+    "3",
+    "2027-01-04",
+    "tunai",
+    "25000"
+   ],
+   [
+    "12",
+    "5",
+    "2027-01-05",
+    "qris",
+    "60000"
+   ],
+   [
+    "13",
+    "1",
+    "2027-01-05",
+    "qris",
+    "40000"
+   ],
+   [
+    "14",
+    "4",
+    "2027-01-06",
+    "tunai",
+    "15000"
+   ],
+   [
+    "15",
+    "3",
+    "2027-01-06",
+    "tunai",
+    "20000"
+   ],
+   [
+    "16",
+    "1",
+    "2027-01-06",
+    "qris",
+    "30000"
+   ],
+   [
+    "17",
+    "8",
+    "2027-01-06",
+    null,
+    "18000"
+   ],
+   [
+    "18",
+    "2",
+    "2027-01-07",
+    "tunai",
+    "90000"
+   ]
+  ]
+ }
+]

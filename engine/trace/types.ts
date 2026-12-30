@@ -17,7 +17,7 @@ export type Group = { key: string; label: string; members: string[] };
 
 export type Verdict = "true" | "false" | "unknown";
 
-/** Satu syarat yang sudah diisi nilai barisnya. */
+/** Satu syarat yang sudah diisi nilai baris atau kelompoknya. */
 export type Test = {
   text: string;
   verdict: Verdict;
@@ -25,7 +25,7 @@ export type Test = {
   reason?: Reason;
 };
 
-/** `left` adalah isi kolomnya. Semua nilai ditulis seperti di SQL, jadi teks memakai petik. */
+/** `column` nama kolom atau hitungan, misalnya `sum(total)`. `left` adalah isinya. Semua nilai ditulis seperti di SQL, jadi teks memakai petik. */
 type Subject = { column: string; left: string };
 export type Reason =
   | (Subject & { kind: "compare"; operator: string; right: string })
@@ -47,7 +47,7 @@ export type Step = {
   rowsOut: TraceRow[];
   dropped: { key: string; reason: DropReason }[];
   groups?: Group[];
-  /** Khusus WHERE: ujian tiap baris menurut kuncinya. Syarat AND diuji sendiri-sendiri. */
+  /** Khusus WHERE dan HAVING: ujian tiap baris atau kelompok menurut kuncinya. Syarat AND diuji sendiri-sendiri. */
   tests?: Record<string, Test[]>;
   stats: { rowsIn: number; rowsOut: number; groups?: number };
   issues: Issue[];

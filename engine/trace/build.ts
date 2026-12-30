@@ -4,6 +4,7 @@ import { align } from "./align";
 import { analyze, type Plan } from "./analyze";
 import { filterStep } from "./filter";
 import { groupStep } from "./group";
+import { havingStep } from "./having";
 import { step, type Context } from "./helpers";
 import { joinStep } from "./join";
 import { cut, limitStep, limitWindow } from "./limit";
@@ -102,6 +103,14 @@ async function buildSteps(
     steps.push(group.step);
     current = group.step.rowsOut;
     identities = group.identities;
+  }
+
+  if (plan.statement.havingClause) {
+    const having = await havingStep(context, sql, plan, current, ranges.having);
+    steps.push(having);
+    const kept = new Set(having.rowsOut);
+    identities = identities!.filter((_, i) => kept.has(having.rowsIn[i]!));
+    current = having.rowsOut;
   }
 
   const { rows: candidates, names } = await projectRows(context, plan, current, original.columns, identities);

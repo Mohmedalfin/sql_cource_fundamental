@@ -1,13 +1,13 @@
 # Bab "Meringkas penjualan"
 
-**Rencana ini menunggu persetujuan pemilik proyek.** Isinya sudah disetujui, di
+Disetujui pemilik proyek pada 30 Desember 2026. Isinya sudah disetujui juga, di
 `isi-meringkas-penjualan.md`. Bentuk nampannya juga, di halaman "Meringkas penjualan" pada
 [kanvas desain](https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6).
 
 Tiap bagian dijelaskan dulu, dan dimulai setelah pemilik proyek setuju. Mulai bagian 2, tiap
 bagian menghasilkan sesuatu yang bisa dicoba di browser.
 
-- [ ] **1. Data dan mesin.** Data awal baru, data tersembunyinya, dan animasi HAVING di mesin.
+- [x] **1. Data dan mesin.** Data awal baru, data tersembunyinya, dan animasi HAVING di mesin.
   Belum ada layar yang berubah. Hasilnya: jawaban semua soal bisa dibaca langkah demi langkah.
 - [ ] **2. Panggung nampan dan pelajaran 5.2.** GROUP BY dengan satu dan beberapa kolom: Materi,
   coba sendiri, dan enam soal. Pelajaran ini menjadi contoh, jadi tampilannya disetujui dulu
@@ -33,10 +33,13 @@ Dua bentuk ini diperlihatkan dulu sebagai gambar di bagiannya, sebelum pelajaran
 **Data.** Data awal baru `kedai-senja-minggu`. Menu dan pelanggannya sama dengan
 `kedai-senja-ramai`, lalu pesanannya diganti dengan minggu pertama Januari dan mendapat kolom `bayar`.
 Data lama tidak disentuh, jadi bab "Menyaring baris" dan beranda tidak berubah.
+Jawaban untuk 36 soalnya, termasuk yang hanya cocok karena kebetulan, ada di
+`tests/content/sales-answers.ts`, dan diuji sebelum pelajarannya dibuat.
 
 **Mesin.** Jenis langkah `having` di antara `group` dan `project`. PostgreSQL yang menentukan kelompok
 mana yang lolos, termasuk jawaban “tidak diketahui”, dan nilai tiap syaratnya dipakai untuk kalimat di
-gerbang. HAVING tanpa GROUP BY tetap hanya menampilkan hasil.
+gerbang. HAVING tanpa GROUP BY tetap hanya menampilkan hasil. Hitungan yang hanya dipakai di HAVING
+ikut tercatat di kelompoknya, jadi notanya bisa menampilkannya.
 
 **Panggung.** Letak nampan dihitung fungsi murni di `stage/`, terpisah dari `process.ts` yang mengurus
 satu tabel. Query yang tidak dikelompokkan tetap memakai panggung sekarang. Kalau nampannya tidak muat,

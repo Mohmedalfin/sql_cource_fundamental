@@ -33,7 +33,7 @@ describe("langkah terakhir sama dengan hasil query asli", () => {
 
     // Tidak ada baris yang hilang atau muncul begitu saja di antara langkah.
     for (const step of trace.steps) {
-      if (step.kind === "filter" || step.kind === "limit") {
+      if (["filter", "having", "limit"].includes(step.kind)) {
         expect(step.rowsOut.length + step.dropped.length).toBe(step.rowsIn.length);
       }
       if (step.kind === "project" || step.kind === "sort") {

@@ -13,7 +13,7 @@ export async function checkCoverage(context: Context, statement: SelectStmt): Pr
   if (statement.valuesLists) throw notYet("VALUES");
   if (statement.withClause) throw notYet("CTE (WITH)");
   if (statement.distinctClause) throw notYet("DISTINCT");
-  if (statement.havingClause) throw notYet("HAVING");
+  if (statement.havingClause && !statement.groupClause) throw notYet("HAVING tanpa GROUP BY");
   if (statement.windowClause) throw notYet("Window function");
   if (statement.intoClause) throw notYet("SELECT INTO");
   if (statement.lockingClause) throw notYet("FOR UPDATE dan sejenisnya");

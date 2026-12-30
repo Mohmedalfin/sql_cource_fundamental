@@ -55,6 +55,14 @@ export const corpus: string[] = [
   "SELECT p.kota, sum(o.total) AS penjualan, sum(i.jumlah) AS gelas FROM pesanan o JOIN pelanggan p ON p.id = o.pelanggan_id JOIN item_pesanan i ON i.pesanan_id = o.id GROUP BY p.kota",
   "SELECT p.nama, count(o.id) AS pesanan FROM pelanggan p LEFT JOIN pesanan o ON o.pelanggan_id = p.id GROUP BY p.nama",
   "SELECT m.kategori, sum(i.jumlah * m.harga) AS omzet FROM item_pesanan i JOIN menu m ON m.id = i.menu_id WHERE m.kategori <> 'makanan' GROUP BY m.kategori",
+  // HAVING
+  "SELECT kota, count(*) FROM pelanggan GROUP BY kota HAVING count(*) > 1",
+  "SELECT kategori FROM menu GROUP BY kategori HAVING avg(harga) < 20000 OR count(*) = 1",
+  "SELECT upper(kategori) AS jenis, max(harga) FROM menu GROUP BY 1 HAVING upper(kategori) <> 'KOPI'",
+  "SELECT pelanggan_id, sum(total) FROM pesanan WHERE total > 30000 GROUP BY pelanggan_id HAVING NOT sum(total) < 50000",
+  "SELECT m.nama FROM menu m LEFT JOIN item_pesanan i ON i.menu_id = m.id GROUP BY m.id HAVING count(i.id) = 0",
+  "SELECT p.kota, sum(o.total) AS penjualan FROM pesanan o JOIN pelanggan p ON p.id = o.pelanggan_id GROUP BY p.kota HAVING sum(o.total) > 20000 ORDER BY penjualan DESC LIMIT 1",
+  "SELECT count(*) FROM menu GROUP BY kategori HAVING kategori IN ('kopi', 'makanan') ORDER BY max(harga)",
   // ORDER BY dan LIMIT
   "SELECT * FROM menu ORDER BY harga",
   "SELECT nama FROM menu ORDER BY kategori, harga DESC",

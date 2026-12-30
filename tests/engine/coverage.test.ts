@@ -17,7 +17,7 @@ afterAll(async () => { await engine.close(); });
 
 describe("di luar cakupan: hasil saja", () => {
   it.each<[string, RegExp]>([
-    ["SELECT kota, count(*) FROM pelanggan GROUP BY kota HAVING count(*) > 1", /HAVING/],
+    ["SELECT count(*) FROM pelanggan HAVING count(*) > 1", /HAVING tanpa GROUP BY/],
     ["SELECT DISTINCT kota FROM pelanggan", /DISTINCT/],
     ["WITH k AS (SELECT * FROM menu) SELECT * FROM k", /CTE/],
     ["SELECT * FROM pelanggan WHERE id IN (SELECT pelanggan_id FROM pesanan)", /[Ss]ubquery/],

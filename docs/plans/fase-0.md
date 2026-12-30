@@ -62,7 +62,8 @@ sejenisnya, window function, RIGHT/FULL/CROSS/NATURAL JOIN, `USING`, koma di
 FROM, fungsi acak atau waktu sekarang, perintah tulis, dan banyak perintah
 sekaligus.
 
-HAVING, DISTINCT, dan CTE tidak ada di daftar Fase 0. CTE dibutuhkan di Fase 1
+HAVING, DISTINCT, dan CTE tidak ada di daftar Fase 0. HAVING sudah dianimasikan sejak
+bab "Meringkas penjualan". CTE dibutuhkan di Fase 1
 karena solusi pelajaran 6.5 memakainya.
 
 **Tidak dikerjakan:** `stage/`, animasi, editor, pelajaran, `diagnose/` (jadi

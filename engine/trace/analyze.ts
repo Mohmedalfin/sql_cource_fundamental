@@ -23,6 +23,8 @@ export type Plan = {
   groupLabels: string[];
   aggregates: Node[];
   aggregateLabels: string[];
+  /** Label tiap pemanggilan agregat di pohon query, termasuk yang ditulis dua kali. */
+  aggregateNames: Map<object, string>;
 };
 
 export async function analyze(context: Context, statement: SelectStmt): Promise<Plan> {
@@ -40,7 +42,7 @@ export async function analyze(context: Context, statement: SelectStmt): Promise<
 
   const outputs = expandOutputs(statement.targetList ?? [], relations);
 
-  const aggregates = await collectAggregates(context, [statement.targetList, statement.sortClause]);
+  const aggregates = await collectAggregates(context, [statement.targetList, statement.sortClause, statement.havingClause]);
   const groupBy = (statement.groupClause ?? []).map((node) => resolveGroupItem(node, outputs, relations));
 
   return {
@@ -53,6 +55,7 @@ export async function analyze(context: Context, statement: SelectStmt): Promise<
     groupLabels: await Promise.all(groupBy.map((node) => labelOf(context, node, relations))),
     aggregates: aggregates.nodes,
     aggregateLabels: aggregates.labels,
+    aggregateNames: aggregates.names,
   };
 }
 
@@ -84,15 +87,17 @@ async function collectAggregates(context: Context, clauses: unknown) {
 
   const nodes: Node[] = [];
   const labels: string[] = [];
+  const names = new Map<object, string>();
   for (const node of calls) {
     const call = (node as { FuncCall: FuncCall }).FuncCall;
     if (!(await functionInfo(context, call))?.aggregate) continue;
     const label = await context.parser.deparse(node);
+    names.set(call, label);
     if (labels.includes(label)) continue;
     nodes.push(node);
     labels.push(label);
   }
-  return { nodes, labels };
+  return { nodes, labels, names };
 }
 
 const MAX_TABLES = 4;

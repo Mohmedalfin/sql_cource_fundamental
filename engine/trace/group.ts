@@ -18,6 +18,19 @@ export const denseRank = (orderClause: Node[]): Node => ({
   FuncCall: { funcname: [str("dense_rank")], over: { orderClause, frameOptions: 1058 } },
 });
 
+/** Satu baris jawaban per kelompok, sebelum HAVING. Urutan kelompoknya selalu sama. */
+export function askGroups(context: Context, { statement, groupBy }: Plan, nodes: Node[]) {
+  return run(
+    context,
+    select({
+      targetList: nodes.map((node) => target(node)),
+      fromClause: statement.fromClause,
+      whereClause: statement.whereClause,
+      ...(groupBy.length ? { groupClause: groupBy, sortClause: groupBy.map(ascending) } : {}),
+    }),
+  );
+}
+
 export type Grouped = {
   step: ReturnType<typeof step>;
   /** Kunci pencocokan (nilai GROUP BY) tiap baris kelompok, urut sama dengan `step.rowsOut`. */
@@ -32,16 +45,7 @@ export async function groupStep(
   sqlRange: Range,
 ): Promise<Grouped> {
   const { statement, relations, groupBy, aggregates } = plan;
-  const source = { fromClause: statement.fromClause, whereClause: statement.whereClause };
-
-  const summaries = await run(
-    context,
-    select({
-      targetList: [...groupBy, ...aggregates, countAll].map((node) => target(node)),
-      ...source,
-      ...(groupBy.length ? { groupClause: groupBy, sortClause: groupBy.map(ascending) } : {}),
-    }),
-  );
+  const summaries = await askGroups(context, plan, [...groupBy, ...aggregates, countAll]);
 
   const members: string[][] = summaries.rows.map(() => []);
   if (groupBy.length === 0) {
@@ -54,7 +58,8 @@ export async function groupStep(
           ...relations.map((relation) => target(column(relation.alias, "ctid"))),
           target(denseRank(groupBy.map(ascending))),
         ],
-        ...source,
+        fromClause: statement.fromClause,
+        whereClause: statement.whereClause,
       }),
     );
     const rankOf = new Map(
