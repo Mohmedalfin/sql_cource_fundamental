@@ -208,7 +208,7 @@ describe("WHERE dan HAVING bersama GROUP BY", () => {
   it("yang benar: baris diuji dulu, sisanya naik nampan, lalu nampannya diuji", async () => {
     expect(await tell(cash, 1)).toBe("Setiap baris diuji. 5 lolos, 5 terbuang.");
     expect(await tell(cash, 2, cash, 0)).toBe("Hanya baris yang lolos yang naik ke nampan, satu nampan untuk tiap tanggal. Tanggal 2027-01-05 tidak punya nampan, karena semua barisnya di kolam.");
-    expect(await tell(rich, 2, rich, 2)).toBe("Tanggal 2027-01-06, SUM(total)-nya 83.000. Tidak cocok, jadi nampannya masuk kolam bersama isinya.");
+    expect(await tell(rich, 2, rich, 2)).toBe("Tanggal 2027-01-06, SUM(total)-nya 83.000. Tidak cocok, jadi masuk kolam.");
     expect(await tell(rich, 2)).toBe("`HAVING` menguji nampannya, bukan barisnya. Tiga lolos, satu terbuang bersama isinya.");
     expect(await tell(rich.replace("90000", "999999"), 2)).toBe("`HAVING` menguji nampannya, bukan barisnya. Tidak ada nampan yang lolos.");
     expect(await tell(rich, 3)).toBe("Tiga nampan menjadi tiga baris hasil, sama dengan yang diminta.");

@@ -178,6 +178,39 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
+  for (const [path, step, name] of [
+    ["3/2", "WHERE", "Alasan Americano"],
+    ["5/3", "WHERE", "Alasan pesanan 10"],
+    ["5/4", "HAVING", "Alasan tanggal 2027-01-05"],
+  ] as const) {
+    test(`${path}, gerbangnya memagari seluruh baris atau nampan yang diuji`, async ({ page }) => {
+      await page.goto(`/belajar/${path}`);
+      await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: step, exact: true }).click();
+      const item = page.getByRole("button", { name });
+      await item.click();
+      await expect(async () => {
+        const [gate, tested] = [(await page.locator("[data-gate]").boundingBox())!, (await item.boundingBox())!];
+        expect(gate.y).toBeLessThan(tested.y);
+        expect(gate.y + gate.height).toBeGreaterThan(tested.y + tested.height);
+        expect(gate.height - tested.height).toBeLessThan(16);
+      }).toPass({ timeout: 5000 });
+    });
+  }
+
+  test("5.4, nampannya tidak berubah ukuran saat ada yang gagal", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 600 });
+    await page.goto("/belajar/5/4");
+    await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: "HAVING", exact: true }).click();
+    const first = page.locator('[data-tray="2027-01-04"]').first();
+    const sizes: (number | undefined)[] = [];
+    for (const name of ["Alasan tanggal 2027-01-05", "Alasan tanggal 2027-01-06", "Alasan tanggal 2027-01-07"]) {
+      await page.getByRole("button", { name }).click();
+      await page.waitForTimeout(700);
+      sizes.push((await first.boundingBox())?.height);
+    }
+    expect(new Set(sizes).size).toBe(1);
+  });
+
   test("5.4, satu batas di dua tempat: WHERE membuang baris, HAVING membuang nampan", async ({ page }) => {
     await page.goto("/belajar/5/4");
     const play = page.getByRole("region", { name: "Satu syarat, dua tempat" });

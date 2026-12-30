@@ -11,13 +11,13 @@
 
   --row-window: min(var(--rows), max(3, round(down, tan(atan2(var(--free), 36px)) + 0.01, 1)));
   --row-step: clamp(36px, var(--free) / var(--row-window), 66px);
-  --row-height: calc(var(--row-step) - 10px);
+  --row-between: 10px; --row-height: calc(var(--row-step) - var(--row-between));
 
   --tray-least: calc(6px + var(--lines) * 37px);
   --tray-most: max(128px, var(--lines) * 62px);
   --tray-window: min(var(--trays), max(2, round(down, tan(atan2(var(--free), var(--tray-least))) + 0.01, 1)));
   --tray-step: clamp(var(--tray-least), var(--free) / var(--tray-window), var(--tray-most));
-  --tray-height: calc(var(--tray-step) - clamp(9px, var(--tray-step) * 0.2, 16px));
+  --tray-between: clamp(9px, var(--tray-step) * 0.2, 16px); --tray-height: calc(var(--tray-step) - var(--tray-between));
 
   --result-window: min(var(--results), max(2, round(down, tan(atan2(var(--free) - var(--more-room), 33px)) + 0.01, 1)));
   --result-step: clamp(33px, (var(--free) - var(--more-room)) / var(--result-window), 48px);
@@ -34,9 +34,9 @@
 .body[data-trial] { --trial: 58px; }
 .body[data-trial="long"] { --trial: 112px; }
 .celebrating { --reserve: 96px; }
-/* Yang sedang digulir. */
-.body[data-phase="rows"] { --window: var(--row-window); --step: var(--row-step); --height: var(--row-height); }
-.body[data-phase="gathered"], .body[data-phase="counted"] { --window: var(--tray-window); --step: var(--tray-step); --height: var(--tray-height); }
+/* Yang sedang digulir. Tinggi gerbangnya dihitung living-stage.module.css dari --step dan --between. */
+.body[data-phase="rows"] { --window: var(--row-window); --step: var(--row-step); --between: var(--row-between); }
+.body[data-phase="gathered"], .body[data-phase="counted"] { --window: var(--tray-window); --step: var(--tray-step); --between: var(--tray-between); }
 .body[data-phase="result"] { --window: var(--result-window); --step: var(--result-step); }
 
 /* Baris dan nampan tidak pernah lebih lebar dari panggungnya. */
@@ -185,8 +185,8 @@
 @media (max-width: 900px) {
   /* Halamannya yang digulir, jadi semua nampan terlihat. Tingginya sama di semua langkah. */
   .body {
-    --tray-window: min(var(--trays), 7); --tray-step: calc(63px + var(--slim-lines) * 37px + var(--stacked) * 32px); --tray-height: calc(var(--tray-step) - 16px);
-    --row-window: min(var(--rows), 10); --row-step: 46px; --row-height: 34px;
+    --tray-window: min(var(--trays), 7); --tray-step: calc(63px + var(--slim-lines) * 37px + var(--stacked) * 32px); --tray-between: 16px;
+    --row-window: min(var(--rows), 10); --row-step: 46px; --row-between: 12px;
     --result-window: min(var(--results), 10); --result-step: 48px; --result-height: 36px;
     --floor: calc(max(var(--tray-window) * var(--tray-step), var(--row-window) * var(--row-step), var(--result-window) * var(--result-step) + var(--more-room)) + var(--pool-room) + 6px);
     --pool: calc(var(--slim-pool) + 32px); --edge: 17px;

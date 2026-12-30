@@ -197,7 +197,7 @@ export function GateFrame({ gate, asked }: { gate: Gate; asked: boolean }) {
   const question = gate.test ? gateText(gate.test) : "cocok";
   const emptied = !gate.asking && gate.verdict !== "true";
   return (
-    <div className={`${styles.gate} ${emptied ? styles.emptied : ""}`} style={{ "--slot": gate.slot } as CSSProperties} aria-hidden="true">
+    <div className={`${styles.gate} ${emptied ? styles.emptied : ""}`} style={{ "--slot": gate.slot } as CSSProperties} data-gate aria-hidden="true">
       <b><span>{question}</span><em>?{gate.asking ? "" : ` ${answers[gate.verdict]}`}</em></b>
       {emptied && <span className={asked ? styles.known : undefined}>{gate.name}</span>}
     </div>

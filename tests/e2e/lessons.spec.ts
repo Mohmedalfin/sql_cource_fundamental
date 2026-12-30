@@ -117,7 +117,7 @@ test("nampan yang salah di HAVING: penyebabnya disebut, dan tiap nampan bisa dit
   await expect(pooled).toHaveCount(2);
   await expect(pooled.filter({ hasText: "padahal diminta" })).toHaveAttribute("data-tray", "1");
   await page.getByRole("button", { name: "Alasan pelanggan 4" }).click();
-  await expect(page.getByText("Pelanggan 4, SUM(total)-nya 15.000. Tidak cocok, jadi nampannya masuk kolam bersama isinya.")).toBeVisible();
+  await expect(page.getByText("Pelanggan 4, SUM(total)-nya 15.000. Tidak cocok, jadi masuk kolam.")).toBeVisible();
   // Setelah semua diuji, nampan yang lolos terlihat walau layarnya pendek.
   await page.setViewportSize({ width: 1280, height: 600 });
   await page.getByRole("button", { name: "Langkah sebelumnya" }).click();

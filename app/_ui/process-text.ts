@@ -200,7 +200,8 @@ const plain = (text: string): Caption => ({ text, names: [] });
 /** Satu baris di gerbang: isinya, lalu kenapa ia lolos atau masuk kolam. Dipakai di Materi dan Hasilmu. */
 export function testCaption({ of, name, verdict, whole }: Gate): string {
   const { facts, judgement } = tellRow(sentenceStart(name), whole, verdict);
-  if (of === "tray") return `${facts} ${judgement}, jadi nampannya ${verdict === "true" ? "lolos" : "masuk kolam bersama isinya"}.`;
+  // Yang gagal ditulis pendek supaya satu baris di laptop kecil: kalau menjadi dua, nampannya bergeser di tengah ujian.
+  if (of === "tray") return `${facts} ${judgement}, jadi ${verdict === "true" ? "nampannya lolos" : "masuk kolam"}.`;
   return `${facts} ${judgement}, jadi ${verdict === "true" ? "lolos" : "masuk kolam"}.`;
 }
 
