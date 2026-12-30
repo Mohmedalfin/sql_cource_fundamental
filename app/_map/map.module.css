@@ -27,24 +27,15 @@ a.stop:hover .art { transform: translateY(-5px) scale(1.06); }
 /* Yang belum jadi lebih tenang daripada yang bisa dibuka. */
 div.stop h2 { color: var(--brand-calm); }
 .soon { margin-top: 2px; color: var(--brand-calm-soft); }
-/* Tombol berbentuk baris: sisi depannya lebih gelap, matanya mengintip di atas, dan kakinya keluar saat didekati. */
+/* Sisi depannya lebih gelap, seperti tombol lain. Saat didekati tombolnya terangkat sedikit. */
 .go {
-  --front: var(--world-button-shade); position: relative; display: inline-flex; align-items: center; gap: 9px; min-height: 38px; margin-top: 13px; padding: 1px 12px 5px 16px;
-  border-radius: 11px; background: var(--world-button); color: var(--world-button-ink); box-shadow: inset 0 -5px 0 var(--front); font-weight: 600; transition: transform 0.2s;
+  --front: var(--world-button-shade); display: inline-flex; align-items: center; gap: 9px; min-height: 38px; margin-top: 8px; padding: 1px 12px 5px 16px;
+  border-radius: 11px; background: var(--world-button); color: var(--world-button-ink); box-shadow: inset 0 -4px 0 var(--front); font-weight: 600; transition: transform 0.2s;
 }
-.go::before, .go::after { content: ""; position: absolute; top: 100%; width: 6px; height: 4px; border-radius: 0 0 3px 3px; background: var(--sky-furniture); transition: height 0.2s; }
-.go::before { left: 20px; }
-.go::after { right: 20px; }
-.go > svg:not(.sign) { left: 13px; top: -12px; width: 31px; height: 17px; }
-.sign { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
-.go[data-look="suggested"] { --front: var(--brand-blue-deep); background: var(--brand-blue); color: var(--brand-on-blue); box-shadow: inset 0 -5px 0 var(--front); }
+.go[data-look="suggested"] { --front: var(--brand-blue-deep); background: var(--brand-blue); color: var(--brand-on-blue); }
 .go[data-look="done"] { --front: var(--world-done-shade); background: var(--world-done); }
-/* Matanya putih juga, jadi diberi tepi supaya tetap terbaca. */
-.go[data-look="waiting"] > svg:not(.sign) { filter: drop-shadow(0 0 0.6px var(--world-note-fold)) drop-shadow(0 0 0.6px var(--front)); }
-.go[data-look="waiting"] > svg:nth-child(2), a.stop:is(:hover, :focus-visible) .go[data-look="waiting"] > svg:first-child { display: none; }
-a.stop:is(:hover, :focus-visible) .go[data-look="waiting"] > svg:nth-child(2) { display: block; }
-a.stop:hover .go { transform: translateY(-4px); }
-a.stop:hover .go::before, a.stop:hover .go::after { height: 8px; }
+.sign { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
+a.stop:hover .go { transform: translateY(-2px); }
 a.stop:hover .go:not([data-look="done"]) .sign { transform: translateX(3px); }
 .code { font-family: var(--brand-code); font-variant-ligatures: none; font-weight: 600; white-space: pre; }
 

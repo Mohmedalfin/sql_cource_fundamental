@@ -6,7 +6,7 @@ import { lessonPath, type LessonStep } from "../../content/paths";
 import type { OutlineLesson } from "../../content/outline";
 import { RowCharacter } from "../_iso/row-character";
 import { quietColors } from "../_iso/colors";
-import { Eyes, paletteColor } from "../_ui/living-table";
+import { paletteColor } from "../_ui/living-table";
 import { resumeStep, useProgress } from "../_ui/progress";
 import { CafeCat } from "../_ui/scenery";
 import { IslandArt } from "./island-art";
@@ -70,15 +70,12 @@ function Stop({ lesson: { id, title, summary, exercises }, number, step, suggest
     : <Link href={lessonPath(id, step)} className={styles.stop}>{inside}</Link>;
 }
 
-/** Tombolnya juga tokoh baris: tidur sebelum dimulai, bangun saat dikerjakan, dan bercentang setelah selesai. */
+/** Tombol pelajaran: putih, biru untuk yang disarankan, hijau bercentang setelah selesai. */
 function Status({ step, exercises, suggested }: { step: LessonStep | null; exercises: number; suggested: boolean }) {
   if (step === null) return <span className={styles.soon}>Segera</span>;
   const done = step === "selesai";
-  const waiting = step === 0 && !suggested;
   return (
-    <span className={styles.go} data-look={done ? "done" : waiting ? "waiting" : suggested ? "suggested" : undefined}>
-      {waiting && <Eyes mood="asleep" />}
-      <Eyes mood="awake" />
+    <span className={styles.go} data-look={done ? "done" : suggested ? "suggested" : undefined}>
       {done ? "Selesai" : step === 0 ? (suggested ? "Mulai dari sini" : "Mulai") : <span>Lanjutkan, Soal {step}<span className={styles.total}> dari {exercises}</span></span>}
       <svg className={styles.sign} viewBox="0 0 20 20" aria-hidden="true"><path d={done ? "m4.5 10.5 4 4 7.5-9" : "M3.5 10h12m-5-5 5 5-5 5"} /></svg>
     </span>
