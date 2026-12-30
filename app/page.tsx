@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { outline, startPath, type Chapter } from "../content/outline";
-import { ChapterBadge } from "./_landing/chapter-badge";
-import { CreatorLink } from "./_landing/creator";
-import { doubleTotal, landingMenu } from "./_landing/data";
-import { DoubleTotalSection } from "./_landing/double-total-section";
-import { FilterPlayground } from "./_landing/filter-playground";
-import { Footer } from "./_landing/footer";
-import styles from "./_landing/landing.module.css";
-import { LessonArt } from "./_landing/lesson-art";
-import { Sky, WaitingRows } from "./_landing/scenery";
-import { Logo } from "./_ui/logo";
-import { CafeCat } from "./_ui/scenery";
-import { ThemeToggle } from "./_ui/theme-toggle";
+import { outline, startPath, type Chapter } from "@/content/outline";
+import { ChapterBadge } from "@/features/landing/chapter-badge";
+import { CreatorLink } from "@/features/landing/creator";
+import { doubleTotal, landingMenu } from "@/features/landing/data";
+import { DoubleTotalSection } from "@/features/landing/double-total-section";
+import { FilterPlayground } from "@/features/landing/filter-playground";
+import { Footer } from "@/features/landing/footer";
+import styles from "@/features/landing/landing.module.css";
+import { LessonArt } from "@/features/landing/lesson-art";
+import { Sky, WaitingRows } from "@/features/landing/scenery";
+import { Logo } from "@/components/logo";
+import { CafeCat } from "@/components/scenery";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export const metadata: Metadata = {
   title: "BarisSQL | Belajar SQL sambil melihat datanya bergerak",

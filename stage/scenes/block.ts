@@ -1,5 +1,5 @@
 /** Satu tabel di panggung: judul, nama kolom, dan baris-baris yang bagiannya menempel. */
-import type { TraceRow } from "../../engine/trace/types";
+import type { TraceRow } from "@/engine/trace/types";
 import type { Cell, Header, SceneContext, Seg, Tone } from "../layout";
 import { EM, type Metrics } from "../metrics";
 import { formatValue, partsOf } from "../read";

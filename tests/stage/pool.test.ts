@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { planPool, type Floater, type PoolPlan } from "../../stage/pool";
+import { planPool, type Floater, type PoolPlan } from "@/stage/pool";
 
 const row = (key: string, letters = 9): Floater => ({ key, letters, seats: null });
 const tray = (key: string, seats: number, letters = 10): Floater => ({ key, letters, seats });

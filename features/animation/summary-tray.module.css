@@ -1,0 +1,91 @@
+/* Nampan, nota, dan baris yang duduk di sana. Tempat dan ukurannya dihitung dari tinggi panggung living-stage.module.css. */
+.stage {
+  --tray-room: calc(var(--floor) - var(--pool-room, 6px) - 6px);
+  --tray: min(var(--tray-room), max(var(--notes) * 52px + 32px, var(--seat-lines) * 56px + 26px));
+  --pitch: calc((var(--tray) - 24px) / var(--seat-lines));
+  --chip: min(36px, var(--pitch) - 12px);
+  --side: 18px; --between-seats: 16px; --beside-note: calc(var(--note-width) + 36px);
+  --unit: calc((100% - var(--side) - var(--beside-note) - (var(--across) - 1) * var(--between-seats)) / var(--across));
+  --glide: cubic-bezier(0.45, 0.05, 0.3, 1);
+}
+
+.header { display: flex; gap: var(--between-seats); height: 28px; padding: 0 var(--beside-note) 0 var(--side); font-weight: 600; }
+.pair, .chip { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.pair { flex: 1 1 0; padding: 0 14px 0 48px; animation: appear 0.4s 0.25s both; }
+.pair > *, .chip > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pair > :first-child:not(.value), .chip > :first-child:not(.value) { flex: none; }
+.value { margin-left: auto; text-align: right; }
+
+.tray, .note { position: absolute; opacity: 0; transition: top 0.6s var(--glide), height 0.6s var(--glide), opacity 0.35s; }
+.tray {
+  z-index: 1; left: 0; top: 24px; width: 100%; height: var(--tray); background: var(--world-tray); border: 5px solid var(--world-tray-rim); border-radius: 20px;
+  box-shadow: 0 6px 0 var(--world-wood-shade), inset 0 4px 0 var(--world-tray-dip); color: var(--brand-on-bright);
+}
+.tray span { position: absolute; left: 24px; right: var(--beside-note); top: calc(50% - 13px); font: 500 18px/26px var(--brand-body); text-align: center; }
+/* Tepi kirinya bergerigi seperti kertas yang disobek. */
+.note {
+  z-index: 2; right: 14px; top: 38px; width: var(--note-width); height: calc(var(--tray) - 28px); display: flex; flex-direction: column; padding: 6px; isolation: isolate;
+  color: var(--world-note-ink); filter: drop-shadow(0 3px 0 var(--world-tray-rim));
+}
+.note::before {
+  --teeth: conic-gradient(from 45deg at left, transparent, black 1deg 89deg, transparent 90deg) 0 50% / 100% 9px;
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 -5px; border-radius: 0 11px 11px 0; background: var(--world-note); mask: var(--teeth);
+}
+.note > div { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px; transition: background-color 0.3s; }
+.note > div + div { border-top: 2px dashed var(--world-note-fold); }
+.note > div[data-state="active"] { background: var(--world-note-lit); }
+.note span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 16px; }
+.note b { flex: none; font-size: 22px; font-weight: 700; }
+.note [data-state="active"] b { animation: write 0.45s 0.1s both; }
+.note [data-problem] { color: var(--world-note-wrong); }
+/* Satu hitungan mendapat seluruh notanya. */
+.note > div:only-child { flex-direction: column; justify-content: center; gap: 4px; background: none; }
+.note > div:only-child span { max-width: 100%; }
+.note > div:only-child b { font-size: 32px; line-height: 1.2; }
+
+.stage[data-phase="seated"] :is(.tray, .note) { opacity: 1; }
+.stage[data-phase="seated"] .tray { top: 0; }
+.stage[data-phase="seated"] .note { top: 14px; }
+.stage[data-phase="served"] :is(.tray, .note) { top: 0; height: calc(var(--step) - 10px); opacity: 0; }
+
+/* Baris yang naik ke nampan, di atas aturan tempat di living-stage.module.css. */
+.stage .seated.seated {
+  z-index: 3; height: var(--chip); opacity: 1;
+  left: calc(var(--side) + var(--column) * (var(--unit) + var(--between-seats))); width: var(--unit);
+  top: calc(18px + var(--line) * var(--pitch) + (var(--pitch) - 12px - var(--chip)) / 2);
+  transition-property: top, left, width, height, opacity;
+}
+.stage .seated > :first-child { transition: background-color 0.3s, box-shadow 0.3s; }
+.stage .seated::before, .stage .seated::after { opacity: 0; }
+.stage .seated svg { left: 8px; top: -9px; width: 32px; height: 18px; }
+.chip { position: absolute; inset: 0 0 4px; padding: 0 14px 0 48px; font-size: 15px; font-weight: 500; }
+.stage[data-phase="served"] .seated.seated { left: 80%; top: 4px; width: 60px; height: 28px; opacity: 0; }
+.served { animation: serve 0.6s var(--glide) both; }
+
+@media (max-width: 900px) {
+  /* Notanya di bawah baris, selebar nampannya. */
+  .stage {
+    --note-height: max(62px, var(--notes) * 38px);
+    --pitch: 45px; --chip: 31px; --side: 12px; --between-seats: 10px; --beside-note: 12px;
+    --tray: calc(var(--seat-lines) * var(--pitch) + var(--note-height) + 34px);
+  }
+  /* Halamannya yang digulir, jadi tingginya cukup untuk nampannya sejak langkah pertama. */
+  .stage.stage {
+    --window: min(var(--slots), max(6, round(down, tan(atan2(var(--tray), 54px)), 1)));
+    --floor: max(var(--window) * 54px + var(--reserve), var(--tray) + var(--pool-room, 12px));
+  }
+  .header { font-size: 13px; }
+  .pair, .chip { padding: 0 10px 0 44px; }
+  .chip { font-size: 13px; }
+  .tray span { right: 24px; top: calc((var(--tray) - var(--note-height)) / 2 - 18px); font-size: 16px; }
+  .note, .stage[data-phase="seated"] .note { top: calc(var(--tray) - var(--note-height) - 17px); left: 17px; right: 12px; width: auto; height: var(--note-height); }
+  .note { padding: 4px; }
+  .note span { font-size: 15px; }
+  .note b { font-size: 18px; }
+  .note > div:only-child { flex-direction: row; justify-content: space-between; }
+  .note > div:only-child b { font-size: 24px; }
+}
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes write { from { opacity: 0; transform: translateY(6px); } }
+@keyframes serve { from { opacity: 0; height: 90px; } }

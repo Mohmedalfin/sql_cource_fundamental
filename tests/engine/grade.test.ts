@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { checkAnswer, type AnswerKey } from "../../engine/grade";
+import { checkAnswer, type AnswerKey } from "@/engine/grade";
 import { createTestEngine, type TestEngine } from "./setup";
 
 const seed = `

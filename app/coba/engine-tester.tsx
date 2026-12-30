@@ -2,8 +2,8 @@
 
 /** Halaman uji Fase 0: query masuk, Trace keluar. Belum ada animasi. */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { kedaiSenja } from "../../content/seeds/kedai-senja";
-import { createEngineClient, type EngineClient, type RunResult } from "../../engine/client";
+import { kedaiSenja } from "@/content/seeds/kedai-senja";
+import { createEngineClient, type EngineClient, type RunResult } from "@/engine/client";
 
 const example = `SELECT p.kota, SUM(o.total) AS penjualan, SUM(i.jumlah) AS gelas
 FROM pesanan o

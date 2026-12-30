@@ -3,10 +3,10 @@
 /** Contoh animasi pelajaran 6.5. Memakai Trace tersimpan, jadi database tidak dimuat. */
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { totalDobel } from "../../../content/demos/total-dobel";
-import { SqlView } from "../../../stage/SqlView";
-import { Stage } from "../../../stage/Stage";
-import { changesOf, joinSides, tablesOf, watchedTotal, workingRows } from "../../../stage/read";
+import { totalDobel } from "@/content/demos/total-dobel";
+import { SqlView } from "@/stage/SqlView";
+import { Stage } from "@/stage/Stage";
+import { changesOf, joinSides, tablesOf, watchedTotal, workingRows } from "@/stage/read";
 
 const { trace, notes, keep, watch, title, problem } = totalDobel;
 const last = trace.steps.length - 1;

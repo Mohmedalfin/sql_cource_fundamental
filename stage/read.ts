@@ -1,5 +1,5 @@
 /** Pembacaan Trace untuk tampilan. Tidak ada SQL yang dihitung di sini. */
-import type { Step, Trace, TraceRow } from "../engine/trace/types";
+import type { Step, Trace, TraceRow } from "@/engine/trace/types";
 
 /** Satu baris gabungan terdiri dari satu bagian per tabel: `o:(0,1)|i:(0,2)`. */
 export const partsOf = (key: string) =>

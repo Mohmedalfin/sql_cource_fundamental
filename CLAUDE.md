@@ -11,7 +11,7 @@ pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku a
 `docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
 dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
 dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Isi bab "Meringkas penjualan"
-di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: kelima bagiannya selesai. Sebelum bab JOIN, strukturnya dirapikan dulu: `docs/plans/rapikan-struktur.md`, bagian 1 selesai, bagian 2 menunggu persetujuan. Hasil
+di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: kelima bagiannya selesai. Sebelum bab JOIN, strukturnya dirapikan dulu: `docs/plans/rapikan-struktur.md`, bagian 1 dan 2 selesai, bagian 3 menunggu persetujuan. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
@@ -32,8 +32,17 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 ## Struktur folder
 
 ```
-app/              halaman Next.js: landing page, belajar/. coba/ dan contoh/ halaman uji (`page.uji.tsx`), tidak ikut di situs yang dipublikasikan; `next.config.ts`
-  _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
+app/              hanya halaman Next.js dan alamatnya. coba/ dan contoh/ halaman uji (`page.uji.tsx`), tidak ikut di situs yang dipublikasikan (`next.config.ts`), dan masih gaya lama (globals.css)
+  belajar/[bab]/ page.tsx: peta bab. [pelajaran]/page.tsx: Materi, atau halaman pembuka untuk tantangan akhir. [soal]/: layar soal. selesai/: ringkasan. params.ts: alamat pelajaran untuk ketiganya
+features/         satu folder per bagian situs, tampilan dan hitungannya bersebelahan
+  landing/        beranda. data.ts mengambil isinya dari Trace dan seed. lesson-art.tsx: gambar tiap bab
+  chapter-map/    peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
+  lesson/         kerangka layar pelajaran (lesson-frame.module.css, lesson-header.tsx), Materi (material.tsx), pembuka tantangan akhir (opening.tsx, `defineChallenge`), ringkasan (summary.tsx), satu database untuk semua soal (engine-provider.tsx)
+  playground/     "coba sendiri": play.tsx memilih menurut `play` di schema.ts, satu *-playground.tsx per jenis, kerangkanya playground.tsx
+                  hitungannya signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, grouping-choice.ts, function-choice.ts, limit-choice.ts, order-choice.ts; tesnya mencocokkan dengan PostgreSQL
+  exercise/       layar soal: workbench.tsx mengatur semuanya, data-panel.tsx, task-card.tsx, verdict.tsx. messages.ts: kalimat penilaian
+  animation/      panggung baris dan nampan, dipakai landing, lesson, playground, dan exercise
+    living-table.tsx  tabel baris hidup
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
     tray-stage.tsx    panggung GROUP BY: baris naik ke nampan, notanya terisi, lalu nampannya menjadi baris hasil. WHERE dan HAVING membuang ke kolam yang sama. ORDER BY menukar tempat baris hasilnya, LIMIT memotongnya di garis gunting
     sorted-name.tsx   judul kolom dengan panah ORDER BY, dipakai panggung itu dan coba sendiri 5.5
@@ -41,16 +50,12 @@ app/              halaman Next.js: landing page, belajar/. coba/ dan contoh/ hal
     summary-tray.tsx  satu nampan besar untuk hitungan tanpa GROUP BY, dipakai living-stage.tsx
     grouped.ts        kolom pengelompok sebuah query, untuk warna dan sebutan baris hasilnya
     condition-text.ts  kalimat ujian satu baris di gerbang, satu bentuk untuk tiap jenis syarat
-    signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, grouping-choice.ts, function-choice.ts, limit-choice.ts, order-choice.ts  hitungan "coba sendiri", tesnya mencocokkan dengan PostgreSQL
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
-    progress.ts   kemajuan user di localStorage
-    brand.css     huruf dan semua warna desain baru, dinamai menurut perannya; nilai malam di bagian bawah. /contoh dan /coba masih gaya lama
-    theme.ts, theme.css, theme-toggle.tsx  siang dan malam: pilihan user, pergantian warnanya, tombolnya
-  _iso/           dunia isometrik: tokoh baris, pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
-  _landing/       bagian landing page. data.ts mengambil isinya dari Trace dan seed
-  _map/           peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
-  belajar/[modul]/ page.tsx: peta bab. [pelajaran]/page.tsx: Materi, atau opening.tsx untuk tantangan akhir (`defineChallenge`). [soal]/: layar soal. selesai/: ringkasan. Kerangka yang sama di
-                  lesson-frame.module.css, "coba sendiri" di playground.tsx dan satu *-playground.tsx per jenis (`play` di schema.ts), satu database untuk semua soal di engine-provider.tsx
+  progress/       kemajuan user di localStorage
+components/       dipakai bersama dan tidak mengenal features/: logo, editor SQL, pemandangan, tulisan SQL
+  brand.css       huruf dan semua warna, dinamai menurut perannya; nilai malam di bagian bawah
+  theme.ts, theme.css, theme-toggle.tsx  siang dan malam: pilihan user, pergantian warnanya, tombolnya
+  iso/            dunia isometrik: tokoh baris, pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -69,13 +74,13 @@ stage/
   pool.ts         tempat baris dan nampan yang terbuang di kolam panggung nampan, dipakai trays.ts
   read.ts         pembacaan Trace untuk tampilan
   Stage.tsx       menggerakkan hasil layout.ts dengan Motion
-content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
+content/          schema.ts (Zod), seeds/, modules/, demos/. generated/: JSON buatan mesin
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
                   kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts, dan pelajarannya di modules/05-group/ harus sama dengannya
   paths.ts        alamat layar pelajaran, dari alamat pelajarannya
   outline.ts      enam bab dan pelajarannya, dengan alamatnya (`menyaring-baris/where`). Nomor seperti 3.2 hanya untuk pengembang; yang belum ada di modules/ bertanda Segera.
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
-tests/            engine/, stage/, content/, app/, e2e/
+tests/            engine/, stage/, content/, features/, e2e/
 docs/             PRD.md, plans/
 ```
 
@@ -88,9 +93,14 @@ docs/             PRD.md, plans/
   kembalikan coverage `"result_only"`.
 - Jangan memasang akun, pembayaran, atau database server.
 - Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.
-- Kode warna hanya ditulis di `app/_ui/brand.css` dan `app/_iso/colors.ts`. Pilih nama menurut
+- Kode warna hanya ditulis di `components/brand.css` dan `components/iso/colors.ts`. Pilih nama menurut
   perannya, bukan warnanya, karena tiap peran bisa berbeda di mode malam. Nama yang punya nilai malam
-  juga didaftarkan di `app/_ui/theme.css`.
+  juga didaftarkan di `components/theme.css`.
+- Impor ke luar foldernya sendiri ditulis `@/content/...`, bukan `../../`. `app/` tidak diimpor dari mana pun,
+  `components/` tidak mengimpor `features/`, dan `features/` tidak saling mengimpor berputar.
+  `tests/engine/boundary.test.ts` menjaganya.
+- Kalau satu elemen memakai class dari dua berkas CSS, yang harus menang diberi selektor lebih kuat
+  (`div.card h1`), karena urutan berkas CSS berubah saat impornya berubah.
 - Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web contoh.
 
 ## Susunan worker (wajib)
@@ -111,14 +121,14 @@ sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
 
 Satu berkas di `content/modules/`, lalu daftarkan di `content/modules/index.ts`.
 Pulaunya di peta bab langsung terbuka. Pelajaran yang belum terdaftar di `content/outline.ts`
-butuh alamat di sana (kemajuan user disimpan dengan alamat itu, jadi jangan diganti setelah dipublikasikan) dan gambar pulau di `app/_map/island-art.tsx`.
+butuh alamat di sana (kemajuan user disimpan dengan alamat itu, jadi jangan diganti setelah dipublikasikan) dan gambar pulau di `features/chapter-map/island-art.tsx`.
 `tests/content/lessons.test.ts` memeriksa semua pelajaran: solusinya benar dan bisa
 dianimasikan, isi awalnya belum benar. Untuk tiap soal, tambahkan jawaban yang hanya
 cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
 
 ## Trace tersimpan
 
-`content/demos/*.trace.json` serta `content/seeds/*.tables.json`, `*.results.json`, `*.examples.json`, dan `*.demos.json`
+Semua isi `content/generated/` (Trace landing page, isi tabel, hasil yang diminta, contoh aturan, dan Trace Materi)
 dibuat oleh mesin, jangan disunting tangan. Kalau mesin
 atau query contoh berubah, perbarui dengan `npm test -- -u` dan periksa bedanya.
 Peringatan di `content/demos/total-dobel.ts` masih ditulis tangan sampai

@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { kedaiSenjaMinggu } from "../../content/seeds/kedai-senja-minggu";
-import { canStage, momentAt, momentsOf, settled, stageAt, writtenAt } from "../../stage/process";
-import { countTitle, readCall, shownColumn } from "../../stage/summary";
-import { canTray } from "../../stage/trays";
-import { createTestEngine, type TestEngine } from "../engine/setup";
+import { kedaiSenjaMinggu } from "@/content/seeds/kedai-senja-minggu";
+import { canStage, momentAt, momentsOf, settled, stageAt, writtenAt } from "@/stage/process";
+import { countTitle, readCall, shownColumn } from "@/stage/summary";
+import { canTray } from "@/stage/trays";
+import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
 
 let engine: TestEngine;
 beforeAll(async () => { engine = await createTestEngine(kedaiSenjaMinggu); });

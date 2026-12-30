@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
-import { lessons } from "../../content/modules";
-import { addressOf, chapterOf, lessonAt, outline, startPath } from "../../content/outline";
-import { lessonPath, stepOf } from "../../content/paths";
+import { lessons } from "@/content/modules";
+import { addressOf, chapterOf, lessonAt, outline, startPath } from "@/content/outline";
+import { lessonPath, stepOf } from "@/content/paths";
 
 test("bab yang punya pelajaran jadi bisa dibuka, sisanya belum", () => {
   expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5", "6.2", "6.5", "8.3"]);

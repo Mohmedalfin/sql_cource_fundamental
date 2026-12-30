@@ -1,5 +1,5 @@
 /** Posisi setiap benda di panggung untuk satu langkah. Fungsi murni: Trace masuk, koordinat keluar. */
-import type { Trace } from "../engine/trace/types";
+import type { Trace } from "@/engine/trace/types";
 import { groupScene } from "./scenes/group";
 import { joinScene } from "./scenes/join";
 import { listScene } from "./scenes/list";

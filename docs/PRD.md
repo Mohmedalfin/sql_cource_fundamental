@@ -519,11 +519,13 @@ cakupan.
 Mesin, isi pelajaran, dan tampilan dipisah. Pelajaran baru harus bisa
 ditambah tanpa mengubah mesin.
 
-app/  
+app/ hanya halaman dan alamatnya  
 page.tsx beranda  
-belajar/page.tsx peta belajar  
-belajar/\[modul\]/\[pelajaran\]/ layar pelajaran  
-coba/page.tsx tempat coba  
+belajar/\[bab\]/ peta bab  
+belajar/\[bab\]/\[pelajaran\]/ layar pelajaran  
+coba/ tempat coba, hanya saat pengembangan  
+features/ satu folder per bagian situs: beranda, peta, Materi, coba sendiri, soal, animasi, kemajuan  
+components/ yang dipakai bersama: logo, editor SQL, tema, tokoh baris  
 engine/  
 worker.ts PGlite dan parser  
 client.ts kirim query, batas waktu, buat ulang worker  
@@ -536,6 +538,7 @@ scenes/ satu komponen per jenis langkah
 content/  
 schema.ts format pelajaran (Zod)  
 seeds/ data awal tiap modul  
+generated/ JSON buatan mesin  
 modules/06-join/05-fanout.ts  
 tests/  
 engine/ e2e/

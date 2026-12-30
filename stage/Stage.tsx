@@ -3,7 +3,7 @@
 /** Memutar Trace: posisi tiap benda dari layout.ts, perpindahannya oleh Motion. */
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Trace } from "../engine/trace/types";
+import type { Trace } from "@/engine/trace/types";
 import { layoutScene, type Chip, type Header, type Scene, type Seg } from "./layout";
 import { metricsFor } from "./metrics";
 

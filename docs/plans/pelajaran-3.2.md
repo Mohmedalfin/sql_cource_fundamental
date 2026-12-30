@@ -24,7 +24,7 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
 - **Dicoba orang lain** menunggu bab lengkapnya, lihat `bab-menyaring-baris.md` bagian 8.
 
 Peta belajar dibuat saat pelajaran kedua ada. Landing page sudah dibuat lebih dulu atas
-permintaan pemilik proyek; tokoh barisnya di `app/_iso/` dipakai lagi di sini. Sampai
+permintaan pemilik proyek; tokoh barisnya di `components/iso/` dipakai lagi di sini. Sampai
 Peta ada, tombol Mulai Belajar langsung membuka pelajaran 3.2. Tombol “Traktir kopi”
 dipasang setelah alamat donasinya ada.
 
@@ -56,9 +56,9 @@ dipasang setelah alamat donasinya ada.
   dimuat. Temponya lebih pelan dari Hasilmu, dan baru mulai saat panggungnya terlihat.
   Dengan gerak dikurangi, contohnya diam sampai user memilih langkah.
 - Panah kiri dan kanan mengganti langkah, R mengulang, di Materi dan di Hasilmu.
-- Siapa yang ikut di “Ganti tandanya” dihitung `app/_ui/signs.ts`, dan tesnya
+- Siapa yang ikut di “Ganti tandanya” dihitung `features/playground/signs.ts`, dan tesnya
   mencocokkan keenam tanda dengan PostgreSQL.
-- Kemajuan disimpan `app/_ui/progress.ts` di `localStorage`, kunci `barissql:kemajuan`:
+- Kemajuan disimpan `features/progress/progress.ts` di `localStorage`, kunci `barissql:kemajuan`:
   query terakhir dan tanda benar per nomor soal. Kalau browser menolak menyimpan,
   kemajuannya bertahan sampai halaman ditutup.
 - Semua soal terbuka. Setelah soal terakhir, tombolnya menuju soal yang belum benar,

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { kedaiSenjaMinggu } from "../../content/seeds/kedai-senja-minggu";
-import { blamesRows } from "../../engine/diagnose/cause";
-import { checkAnswer } from "../../engine/grade";
+import { kedaiSenjaMinggu } from "@/content/seeds/kedai-senja-minggu";
+import { blamesRows } from "@/engine/diagnose/cause";
+import { checkAnswer } from "@/engine/grade";
 import { createTestEngine, type TestEngine } from "./setup";
 
 let engine: TestEngine;

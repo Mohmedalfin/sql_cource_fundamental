@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
-import { addressOf } from "../../content/outline";
-import { lessonPath } from "../../content/paths";
+import { addressOf } from "@/content/outline";
+import { lessonPath } from "@/content/paths";
 import { recordStage } from "./recorder";
 
 const url = "/belajar/menyaring-baris/where";

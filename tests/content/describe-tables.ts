@@ -1,5 +1,5 @@
-import type { SavedTable } from "../../content/saved";
-import type { Database } from "../../engine/database";
+import type { SavedTable } from "@/content/saved";
+import type { Database } from "@/engine/database";
 
 /** Kolom, tipe, kunci, dan isi setiap tabel di skema public. */
 export async function describeTables(db: Database): Promise<SavedTable[]> {

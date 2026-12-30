@@ -2,7 +2,7 @@
  * Panggung "Hasilmu": letak tiap baris di satu saat, dibaca dari Trace. Fungsi murni.
  * Baris yang terbuang pindah ke kolam dan tetap di sana sampai akhir.
  */
-import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
+import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "@/engine/trace/types";
 import { countTitle, fillTray, findWritten, fitsTray, type SoleTray } from "./summary";
 
 /** `tested`: banyaknya baris yang sudah melewati gerbang WHERE, atau nampan yang sudah melewati gerbang HAVING. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. Tanpa GROUP BY, notanya ditulis satu hitungan demi satu. `asked`: baris yang alasannya sedang dibaca user. */

@@ -39,7 +39,7 @@ terakhir menjadi "+3 lainnya", dan baris yang salah dibuang selalu mendapat temp
 
 **Kalimat gerbang.** Hasil ujian tetap dari PostgreSQL. Yang ditambah di
 `engine/trace/conditions.ts` hanya jenis syarat dan nilainya, lalu kalimatnya disusun di
-`app/_ui/condition-text.ts`. Untuk OR, tiap bagian diuji sendiri, dan gerbang menampilkan
+`features/animation/condition-text.ts`. Untuk OR, tiap bagian diuji sendiri, dan gerbang menampilkan
 jawaban masing-masing. Kalau syaratnya lebih dari dua, hanya yang menentukan yang disebut, supaya
 kalimatnya tetap dua baris. Parser mengubah `!=` menjadi `<>`, jadi tandanya dibaca lagi dari
 teks query lewat posisinya, yang dihitung dalam byte.
@@ -56,7 +56,7 @@ tetap baru dimuat saat Jalankan ditekan.
 Tantangan akhir (3.7) memakai `defineChallenge`: tanpa Materi, hanya halaman pembuka dengan
 `clues`, yaitu catatan kata yang juga dibuka dari setiap soalnya.
 
-**Coba sendiri.** Siapa yang ikut dihitung fungsi murni di `app/_ui/`, dan tesnya
+**Coba sendiri.** Siapa yang ikut dihitung fungsi murni di `features/playground/`, dan tesnya
 mencocokkan semua pilihannya dengan PostgreSQL, seperti `signs.ts` sekarang.
 
 **Kepala pelajaran.** Enam soal, Materi, dan bendera tidak muat di 390 px. Di ponsel

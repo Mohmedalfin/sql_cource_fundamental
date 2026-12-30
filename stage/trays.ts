@@ -3,7 +3,7 @@
  * nampan menjadi satu baris hasil. WHERE membuang baris ke kolam sebelum naik, HAVING membuang nampan
  * bersama isinya. Dibaca dari Trace, fungsi murni.
  */
-import type { Cause, Reason, Test, Trace } from "../engine/trace/types";
+import type { Cause, Reason, Test, Trace } from "@/engine/trace/types";
 import { planPool, type PoolPlan } from "./pool";
 import { bare, decisive, gateOf, isTest, nameOf, settled, sourceColumns, type Cell, type Gate, type Moment } from "./process";
 import { countTitle, shownColumn } from "./summary";

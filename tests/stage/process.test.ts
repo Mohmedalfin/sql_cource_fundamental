@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { askAbout, canStage, follow, momentsOf, settled, stageAt } from "../../stage/process";
-import { kedaiSenjaRamai } from "../../content/seeds/kedai-senja-ramai";
-import { createTestEngine, type TestEngine } from "../engine/setup";
+import { askAbout, canStage, follow, momentsOf, settled, stageAt } from "@/stage/process";
+import { kedaiSenjaRamai } from "@/content/seeds/kedai-senja-ramai";
+import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
 
 let engine: TestEngine;
 beforeAll(async () => { engine = await createTestEngine(); });

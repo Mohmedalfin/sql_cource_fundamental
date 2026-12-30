@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { totalDobel } from "../../content/demos/total-dobel";
-import { layoutScene, type Seg } from "../../stage/layout";
-import type { Trace } from "../../engine/trace/types";
-import { corpus } from "../engine/corpus";
-import { createTestEngine, type TestEngine } from "../engine/setup";
+import { totalDobel } from "@/content/demos/total-dobel";
+import { layoutScene, type Seg } from "@/stage/layout";
+import type { Trace } from "@/engine/trace/types";
+import { corpus } from "@/tests/engine/corpus";
+import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
 
 let engine: TestEngine;
 beforeAll(async () => { engine = await createTestEngine(); });

@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createTestEngine, type TestEngine } from "./setup";
-import type { Trace } from "../../engine/trace/types";
+import type { Trace } from "@/engine/trace/types";
 
 let engine: TestEngine;
 beforeAll(async () => { engine = await createTestEngine(); });

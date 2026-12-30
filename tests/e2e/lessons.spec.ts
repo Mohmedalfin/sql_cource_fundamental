@@ -1,8 +1,8 @@
 /** Soal di semua pelajaran selain 3.2 (progress.spec.ts): kesalahan yang dipancing, lalu keenam jawabannya sampai layar selesai. */
 import { expect, test, type Page } from "@playwright/test";
-import { addressOf } from "../../content/outline";
-import { lessonPath } from "../../content/paths";
-import { lessons } from "../../content/modules";
+import { addressOf } from "@/content/outline";
+import { lessonPath } from "@/content/paths";
+import { lessons } from "@/content/modules";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 

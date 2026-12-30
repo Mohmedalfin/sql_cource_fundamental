@@ -18,16 +18,16 @@ https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-malam dan sudah disetujui
 ## Langkah
 
 1. [x] Contoh landing page dan layar soal, siang dan malam.
-2. [x] Semua warna dikumpulkan di `app/_ui/brand.css` dan `app/_iso/colors.ts`, dinamai menurut
+2. [x] Semua warna dikumpulkan di `components/brand.css` dan `components/iso/colors.ts`, dinamai menurut
    perannya. Tujuh warna yang nyaris kembar digabung; selisihnya paling besar 5 dari 255.
 3. [x] Warna malam, tombol, dan animasinya di semua layar, termasuk ponsel, peta belajar, dan Materi.
 
 ## Cara kerjanya
 
-- Nilai malam ditulis di bagian bawah `app/_ui/brand.css`. Yang tidak ditulis di sana warnanya tetap.
-- `app/_ui/theme.css` menggerakkan warnanya. Setiap nama yang punya nilai malam harus didaftarkan dengan
+- Nilai malam ditulis di bagian bawah `components/brand.css`. Yang tidak ditulis di sana warnanya tetap.
+- `components/theme.css` menggerakkan warnanya. Setiap nama yang punya nilai malam harus didaftarkan dengan
   `@property` dan disebut di `transition-property`; `tests/app/colors.test.ts` menjaganya.
-- `app/_ui/theme.ts` menyimpan pilihan di localStorage. `themeScript` berjalan di `<head>`, sebelum halaman
+- `components/theme.ts` menyimpan pilihan di localStorage. `themeScript` berjalan di `<head>`, sebelum halaman
   tampil, supaya tidak berkedip putih.
 - Tulisan di atas tokoh baris dan tombol kuning memakai `--brand-on-bright` supaya tetap gelap.
 - `/contoh` dan `/coba` tetap bergaya lama dan tidak punya mode malam.

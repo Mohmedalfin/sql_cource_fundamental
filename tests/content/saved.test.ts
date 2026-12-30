@@ -1,10 +1,10 @@
 /** Data yang tampil sebelum database dimuat. Perbarui berkasnya dengan: npm test -- -u */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { lessons, taughtLessons } from "../../content/modules";
-import { savedDemo, savedExamples, savedResults, savedTables } from "../../content/saved";
-import { seeds, type SeedName } from "../../content/seeds";
-import { checkAnswer } from "../../engine/grade";
-import { createTestEngine, type TestEngine } from "../engine/setup";
+import { lessons, taughtLessons } from "@/content/modules";
+import { savedDemo, savedExamples, savedResults, savedTables } from "@/content/saved";
+import { seeds, type SeedName } from "@/content/seeds";
+import { checkAnswer } from "@/engine/grade";
+import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
 import { describeTables } from "./describe-tables";
 
 const toFile = (value: unknown) => JSON.stringify(value, null, 1) + "\n";
@@ -17,7 +17,7 @@ describe.each(Object.keys(seeds) as SeedName[])("data awal %s", (name) => {
   it("isi tabel tersimpan sama dengan database, dan setiap tabel punya keterangan", async () => {
     const tables = await describeTables(engine.db);
 
-    await expect(toFile(tables)).toMatchFileSnapshot(`../../content/seeds/${name}.tables.json`);
+    await expect(toFile(tables)).toMatchFileSnapshot(`../../content/generated/${name}.tables.json`);
     expect(tables.map((table) => table.name).sort()).toEqual(Object.keys(seeds[name].notes).sort());
   });
 
@@ -27,14 +27,14 @@ describe.each(Object.keys(seeds) as SeedName[])("data awal %s", (name) => {
       results[lesson.id] = await Promise.all(lesson.exercises.map(({ solution }) => engine.db.query(solution)));
     }
 
-    await expect(toFile(results)).toMatchFileSnapshot(`../../content/seeds/${name}.results.json`);
+    await expect(toFile(results)).toMatchFileSnapshot(`../../content/generated/${name}.results.json`);
   });
 
   it("Trace contoh di Materi sama dengan keluaran mesin", async () => {
     const demos: Record<string, unknown> = {};
     for (const lesson of taughtLessons.filter((item) => item.seed === name)) demos[lesson.id] = await engine.trace(lesson.demo.sql);
 
-    await expect(toFile(demos)).toMatchFileSnapshot(`../../content/seeds/${name}.demos.json`);
+    await expect(toFile(demos)).toMatchFileSnapshot(`../../content/generated/${name}.demos.json`);
   });
 
   it("contoh aturan dan query yang kelihatannya benar sama dengan hasil database", async () => {
@@ -51,7 +51,7 @@ describe.each(Object.keys(seeds) as SeedName[])("data awal %s", (name) => {
       };
     }
 
-    await expect(toFile(examples)).toMatchFileSnapshot(`../../content/seeds/${name}.examples.json`);
+    await expect(toFile(examples)).toMatchFileSnapshot(`../../content/generated/${name}.examples.json`);
   });
 });
 

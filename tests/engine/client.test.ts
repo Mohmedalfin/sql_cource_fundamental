@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createEngineClient, type WorkerLike } from "../../engine/client";
-import type { AnswerCheck } from "../../engine/grade";
-import type { FromWorker, ToWorker } from "../../engine/protocol";
-import type { Trace } from "../../engine/trace/types";
+import { createEngineClient, type WorkerLike } from "@/engine/client";
+import type { AnswerCheck } from "@/engine/grade";
+import type { FromWorker, ToWorker } from "@/engine/protocol";
+import type { Trace } from "@/engine/trace/types";
 
 class FakeWorker implements WorkerLike {
   received: ToWorker[] = [];

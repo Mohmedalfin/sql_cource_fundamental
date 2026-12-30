@@ -1,10 +1,10 @@
 import { PGlite } from "@electric-sql/pglite";
 import { loadModule, parse, scan } from "libpg-query";
 import { deparse } from "pgsql-deparser";
-import { kedaiSenja } from "../../content/seeds/kedai-senja";
-import { createDatabase } from "../../engine/database";
-import type { SqlParser } from "../../engine/parser";
-import { buildTrace } from "../../engine/trace/build";
+import { kedaiSenja } from "@/content/seeds/kedai-senja";
+import { createDatabase } from "@/engine/database";
+import type { SqlParser } from "@/engine/parser";
+import { buildTrace } from "@/engine/trace/build";
 
 export async function createTestEngine(seed: string = kedaiSenja) {
   await loadModule();

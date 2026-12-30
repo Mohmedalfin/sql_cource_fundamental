@@ -1,6 +1,6 @@
 /** Contoh pelajaran 6.5: Trace dari mesin, ditambah teks dan peringatan buatan penulis. */
-import type { Issue, Trace } from "../../engine/trace/types";
-import saved from "./total-dobel.trace.json";
+import type { Issue, Trace } from "@/engine/trace/types";
+import saved from "../generated/total-dobel.trace.json";
 
 export type Note = { title: string; body: string; idea?: string };
 

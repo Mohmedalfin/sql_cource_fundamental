@@ -1,10 +1,10 @@
 /** Data bab "Meringkas penjualan": tiap soal punya satu hasil, dan jawaban kebetulan ketahuan. */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { seeds } from "../../content/seeds";
-import { checkAnswer } from "../../engine/grade";
-import { createTestEngine, type TestEngine } from "../engine/setup";
-import { lessons } from "../../content/modules";
-import { isTaught } from "../../content/schema";
+import { seeds } from "@/content/seeds";
+import { checkAnswer } from "@/engine/grade";
+import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
+import { lessons } from "@/content/modules";
+import { isTaught } from "@/content/schema";
 import { salesAnswers } from "./sales-answers";
 
 const { data, hiddenData } = seeds["kedai-senja-minggu"];

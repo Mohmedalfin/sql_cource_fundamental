@@ -1,7 +1,7 @@
 "use client";
 
 /** Query dengan sorotan dua arah: langkah menyalakan teksnya, klik teks membuka langkahnya. */
-import type { Trace } from "../engine/trace/types";
+import type { Trace } from "@/engine/trace/types";
 
 type Piece = { text: string; step: number | null; lit: boolean };
 

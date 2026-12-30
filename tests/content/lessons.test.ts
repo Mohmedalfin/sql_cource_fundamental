@@ -1,11 +1,11 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { lessons, taughtLessons } from "../../content/modules";
-import { defineLesson, isTaught } from "../../content/schema";
-import { seeds } from "../../content/seeds";
-import { checkAnswer, type Difference } from "../../engine/grade";
-import { canStage } from "../../stage/process";
-import { canTray } from "../../stage/trays";
-import { createTestEngine, type TestEngine } from "../engine/setup";
+import { lessons, taughtLessons } from "@/content/modules";
+import { defineLesson, isTaught } from "@/content/schema";
+import { seeds } from "@/content/seeds";
+import { checkAnswer, type Difference } from "@/engine/grade";
+import { canStage } from "@/stage/process";
+import { canTray } from "@/stage/trays";
+import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
 import { salesAnswers } from "./sales-answers";
 
 const where = taughtLessons.find((lesson) => lesson.id === "3.2")!;

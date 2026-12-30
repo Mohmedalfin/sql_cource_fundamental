@@ -1,21 +1,21 @@
 /** Data yang tampil sebelum database dimuat. Berkas JSON-nya dibuat tests/content/saved.test.ts. */
-import type { QueryResult } from "../engine/database";
-import type { Difference } from "../engine/grade";
-import type { Trace } from "../engine/trace/types";
+import type { QueryResult } from "@/engine/database";
+import type { Difference } from "@/engine/grade";
+import type { Trace } from "@/engine/trace/types";
 import type { Lesson, TaughtLesson } from "./schema";
 import { seeds, type SeedName } from "./seeds";
-import kedaiDemos from "./seeds/kedai-senja.demos.json";
-import kedaiExamples from "./seeds/kedai-senja.examples.json";
-import kedaiResults from "./seeds/kedai-senja.results.json";
-import kedaiTables from "./seeds/kedai-senja.tables.json";
-import mingguDemos from "./seeds/kedai-senja-minggu.demos.json";
-import mingguExamples from "./seeds/kedai-senja-minggu.examples.json";
-import mingguResults from "./seeds/kedai-senja-minggu.results.json";
-import mingguTables from "./seeds/kedai-senja-minggu.tables.json";
-import ramaiDemos from "./seeds/kedai-senja-ramai.demos.json";
-import ramaiExamples from "./seeds/kedai-senja-ramai.examples.json";
-import ramaiResults from "./seeds/kedai-senja-ramai.results.json";
-import ramaiTables from "./seeds/kedai-senja-ramai.tables.json";
+import kedaiDemos from "./generated/kedai-senja.demos.json";
+import kedaiExamples from "./generated/kedai-senja.examples.json";
+import kedaiResults from "./generated/kedai-senja.results.json";
+import kedaiTables from "./generated/kedai-senja.tables.json";
+import mingguDemos from "./generated/kedai-senja-minggu.demos.json";
+import mingguExamples from "./generated/kedai-senja-minggu.examples.json";
+import mingguResults from "./generated/kedai-senja-minggu.results.json";
+import mingguTables from "./generated/kedai-senja-minggu.tables.json";
+import ramaiDemos from "./generated/kedai-senja-ramai.demos.json";
+import ramaiExamples from "./generated/kedai-senja-ramai.examples.json";
+import ramaiResults from "./generated/kedai-senja-ramai.results.json";
+import ramaiTables from "./generated/kedai-senja-ramai.tables.json";
 
 export type SavedColumn = { name: string; type: string; key: boolean; references: string | null };
 export type SavedTable = { name: string; columns: SavedColumn[]; rows: (string | null)[][] };
