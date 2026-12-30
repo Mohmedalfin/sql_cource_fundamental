@@ -1,6 +1,6 @@
 # Isi bab "Meringkas penjualan"
 
-**Versi kedua, menunggu persetujuan pemilik proyek.** Belum ada yang dibuat di aplikasi. Versi
+**Isinya disetujui pemilik proyek pada 30 Desember 2026.** Belum ada yang dibuat di aplikasi. Versi
 pertama berisi delapan pelajaran. Atas permintaan pemilik proyek, semua fungsi ringkasan menjadi satu
 pelajaran, dan GROUP BY satu kolom digabung dengan beberapa kolom.
 
@@ -76,6 +76,18 @@ sama, lalu tiap nampan menjadi satu baris hasil.
 | WHERE | Baris masuk kolam sebelum sempat naik nampan |
 | HAVING | Satu nampan utuh, beserta barisnya, masuk kolam |
 | ORDER BY, LIMIT | Nampan yang sudah menjadi baris bertukar tempat, sisanya dipotong |
+
+Contohnya, siang dan malam, ada di halaman "Meringkas penjualan" pada
+[kanvas desain](https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6). Bentuknya menunggu persetujuan:
+
+- Nampan kayu bertumpuk ke bawah, karena tiap nampan nanti menjadi satu baris hasil. Nilai kelompoknya
+  di kiri, barisnya di tengah, dan layar angkanya di kanan.
+- Baris yang nilainya sama berwarna sama sejak langkah FROM. Kalau kolomnya dua, warnanya ikut kolom pertama.
+- Angka dihitung di langkah GROUP BY, setelah semua baris naik. Di SELECT, nampannya menjadi baris.
+- Di HAVING, gerbang biru mengelilingi satu nampan. Yang tidak lolos mengecil dan masuk kolam bersama isinya.
+- Query dengan empat langkah memakai tombol "Data kedai, Yang diminta, Hasilmu" yang lebih rapat, supaya
+  barisan langkahnya tetap muat di sampingnya.
+- Tujuh nampan tanpa kolam muat di laptop kecil. Yang lebih padat digulir, sama seperti baris sekarang.
 
 Semua hasil di bawah keluar dari database, bukan ditulis dengan tangan. Kalau query-nya tidak memakai
 ORDER BY, urutan baris di dokumen ini dirapikan supaya mudah dibaca. Hasil aslinya bisa berbeda urutan.
@@ -308,9 +320,9 @@ FROM pesanan
 GROUP BY tanggal
 ```
 
-1. `FROM pesanan`: Sepuluh pesanan datang, tanggalnya masih bercampur.
-2. `GROUP BY tanggal`: Tiap tanggal punya nampan sendiri. Sepuluh baris berkumpul di empat nampan.
-3. `SELECT tanggal, SUM(total)`: Totalnya dihitung di tiap nampan. Empat nampan menjadi empat baris.
+1. `FROM pesanan`: Sepuluh pesanan datang, satu baris satu pesanan.
+2. `GROUP BY tanggal`: Sepuluh baris berkumpul di empat nampan, satu untuk tiap tanggal. Totalnya dihitung di tiap nampan.
+3. `SELECT tanggal, SUM(total)`: Empat nampan menjadi empat baris.
 
 Hasil: 4 baris (tanggal, penjualan): 4 Jan · 140.000; 5 Jan · 100.000; 6 Jan · 83.000; 7 Jan · 90.000.
 
@@ -535,8 +547,8 @@ GROUP BY tanggal
 
 1. `FROM pesanan`: Sepuluh pesanan datang.
 2. `WHERE total >= 30000`: Empat pesanan kecil terbuang ke kolam. Mereka tidak sempat naik nampan.
-3. `GROUP BY tanggal`: Enam yang tersisa berkumpul menurut tanggalnya.
-4. `SELECT tanggal, COUNT(*)`: Yang dihitung hanya baris yang ada di nampan.
+3. `GROUP BY tanggal`: Enam yang tersisa berkumpul menurut tanggalnya, lalu dihitung.
+4. `SELECT tanggal, COUNT(*)`: Empat nampan menjadi empat baris.
 
 Hasil: 4 baris (tanggal, pesanan_besar): 4 Jan · 2; 5 Jan · 2; 6 Jan · 1; 7 Jan · 1.
 
