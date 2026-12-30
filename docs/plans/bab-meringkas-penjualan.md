@@ -22,6 +22,9 @@ bagian menghasilkan sesuatu yang bisa dicoba di browser.
   pelajarannya selesai dibuat 30 Desember 2026. Materi dengan empat langkah tidak menulis kalimat
   "Nomornya urutan kerja", dan judulnya satu baris, supaya tetap muat di layar laptop kecil.
 - [ ] **5. Pelajaran 5.5 dan 5.6.** Baris hasil yang bertukar tempat, LIMIT, dan tantangan akhir.
+  Gambarnya di kanvas desain, papan 12 sampai 16, menunggu persetujuan. Kolom pengurut mendapat tanda
+  panah di judulnya. Baris yang terpotong LIMIT tidak masuk kolam, karena kolam hanya untuk yang
+  tidak lolos WHERE atau HAVING; tempatnya tinggal garis putus-putus.
 
 Pemeriksaan akhir digabung dengan bagian 8 di `bab-menyaring-baris.md`, di akhir proyek. Ukuran
 layar, ponsel, keyboard, dan mode malam tetap diperiksa di tiap bagian.
