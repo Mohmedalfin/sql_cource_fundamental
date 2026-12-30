@@ -19,6 +19,9 @@ describe("panggung nampan", () => {
     [daily, true],
     [`${daily} ORDER BY penjualan DESC`, true],
     ["SELECT kategori FROM menu GROUP BY kategori", true],
+    [`${daily.replace("GROUP", "WHERE total >= 30000 GROUP")}`, true],
+    [`${daily} HAVING COUNT(*) > 1`, true],
+    [`${daily.replace("GROUP", "WHERE total > 999999 GROUP")}`, true],
     ["SELECT COUNT(*) FROM menu", false],
     ["SELECT tanggal, COUNT(*), SUM(total), MIN(total), MAX(total) FROM pesanan GROUP BY tanggal", false],
     ["SELECT nama FROM menu", false],
@@ -43,7 +46,7 @@ describe("panggung nampan", () => {
       [0, 0, "40000"], [0, 1, "75000"], [0, 2, "25000"], [1, 0, "60000"], [1, 1, "40000"],
       [2, 0, "15000"], [2, 1, "20000"], [2, 2, "30000"], [2, 3, "18000"], [3, 0, "90000"],
     ]);
-    for (const row of rows) expect(row.color).toBe(trays[row.group]!.color);
+    for (const row of rows) expect(row.color).toBe(trays[row.group!]!.color);
     expect(new Set(trays.map((tray) => tray.color)).size).toBe(4);
   });
 
@@ -64,7 +67,7 @@ describe("panggung nampan", () => {
   it("nampan yang salah ditandai, dan baris hilang mendapat tempat kosong", async () => {
     const trace = await engine.trace("SELECT kota, COUNT(kota) AS banyak FROM pelanggan GROUP BY kota");
     const cause = { step: 1, missing: [], extra: ["group:4"] };
-    expect(trayStageAt(trace, settled(trace, 1), { cause }).trays.map((tray) => tray.problem)).toEqual([false, false, false, true]);
+    expect(trayStageAt(trace, settled(trace, 1), { cause }).trays.map((tray) => tray.problem)).toEqual([null, null, null, "extra"]);
     expect(trayStageAt(trace, { step: 1, tested: 0 }, { cause }).trays.some((tray) => tray.problem)).toBe(false);
     const ended = trayStageAt(trace, settled(trace, 2), { gaps: [1], extra: [2] });
     expect(ended.results.map((row) => [row.slot, row.problem])).toEqual([[0, false], [2, true], [3, false], [4, false]]);
@@ -76,6 +79,73 @@ describe("panggung nampan", () => {
       const { wide, narrow, trays } = await at(`SELECT ${by}, SUM(total) FROM pesanan GROUP BY ${by}`, 1);
       for (const { across, lines } of [wide, narrow]) expect(across * lines, by).toBeGreaterThanOrEqual(Math.max(...trays.map((tray) => tray.size)));
     }
+  });
+});
+
+describe("WHERE dan HAVING di panggung nampan", () => {
+  const cash = "SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan WHERE bayar = 'tunai' GROUP BY pelanggan_id HAVING SUM(total) >= 40000";
+  const filtered = "SELECT tanggal, COUNT(*) AS banyak FROM pesanan WHERE total >= 50000 GROUP BY tanggal";
+
+  it("semua yang diuji mendapat satu saat: baris di WHERE, nampan di HAVING", async () => {
+    const trace = await engine.trace(cash);
+    const moments = momentsOf(trace);
+    expect(moments.reduce((sum, moment) => sum + moment.hold, 0)).toBeLessThan(8500);
+    const count = (step: number) => moments.filter((moment) => moment.step === step).length;
+    expect([0, 1, 2, 3, 4].map(count)).toEqual([1, 11, 2, 5, 1]);
+    const gates = moments.map((moment) => trayStageAt(trace, moment).gate);
+    expect(gates.filter((gate) => gate?.of === "row")).toHaveLength(10);
+    expect(gates.filter((gate) => gate?.of === "tray").map((gate) => [gate!.name, gate!.verdict])).toEqual([
+      ["pelanggan 1", "true"], ["pelanggan 2", "true"], ["pelanggan 3", "true"], ["pelanggan 4", "false"],
+    ]);
+  });
+
+  it("baris yang terbuang di WHERE masuk kolam dengan alasannya, dan tidak pernah naik nampan", async () => {
+    const trace = await engine.trace(cash);
+    const [during, gathered] = [trayStageAt(trace, { step: 1, tested: 2 }), trayStageAt(trace, { step: 2, tested: 0 })];
+    expect(during.rows.slice(0, 3).map((row) => row.state)).toEqual(["passed", "dropped", "testing"]);
+    expect([during.pool!.rows, during.askable]).toEqual([1, "rows"]);
+    const pooled = gathered.rows.filter((row) => row.state === "dropped");
+    expect(pooled.map((row) => [row.group, row.floats.name, row.floats.value])).toEqual([
+      [null, "10", "qris"], [null, "12", "qris"], [null, "13", "qris"], [null, "16", "qris"], [null, "17", null],
+    ]);
+    for (const row of pooled) expect(gathered.pool!.wide.places[row.key]).toBeDefined();
+  });
+
+  it("nampan yang tidak lolos menyusul ke kolam yang sama, dan tempat yang lain tidak bergeser", async () => {
+    const trace = await engine.trace(cash);
+    const [before, after] = [trayStageAt(trace, settled(trace, 1)), trayStageAt(trace, settled(trace, 3))];
+    expect(after.trays.map((tray) => tray.state)).toEqual(["passed", "passed", "passed", "dropped"]);
+    expect([after.pool!.rows, after.pool!.trays, after.phase]).toEqual([5, 1, "counted"]);
+    expect(after.pool!.wide).toEqual(before.pool!.wide);
+    const ended = trayStageAt(trace, settled(trace, 4));
+    expect(ended.results.map((row) => row.cells)).toEqual([["1", "40000"], ["2", "90000"], ["3", "45000"]]);
+  });
+
+  it("tanpa WHERE, kolamnya baru ada saat HAVING", async () => {
+    const trace = await engine.trace(`${daily} HAVING SUM(total) >= 100000`);
+    expect(trace.steps.map((_, step) => trayStageAt(trace, settled(trace, step)).pool!.open)).toEqual([false, false, true, true]);
+  });
+
+  it("kelompok yang semua barisnya terbuang tidak punya nampan", async () => {
+    const { vanished, trays } = await at(filtered, 2);
+    expect(vanished).toEqual(["2027-01-06"]);
+    expect(trays).toHaveLength(3);
+  });
+
+  it("semua baris terbuang: tidak ada nampan dan hasilnya kosong", async () => {
+    const trace = await engine.trace(filtered.replace("50000", "999999"));
+    expect(momentsOf(trace).filter((moment) => moment.step === 2)).toHaveLength(1);
+    for (const moment of momentsOf(trace)) expect(trayStageAt(trace, moment).trays).toEqual([]);
+    expect(trayStageAt(trace, settled(trace, 3)).results).toEqual([]);
+  });
+
+  it("yang salah dibuang ditandai setelah langkahnya selesai", async () => {
+    const trace = await engine.trace(filtered);
+    const key = trace.steps[1]!.dropped[0]!.key;
+    const cause = { step: 1, missing: [key], extra: [] };
+    const problemAt = (step: number, tested?: number) => trayStageAt(trace, tested === undefined ? settled(trace, step) : { step, tested }, { cause }).rows.find((row) => row.key === key)!.problem;
+    expect([problemAt(0), problemAt(1, 1), problemAt(1), problemAt(2)]).toEqual([null, null, "missing", "missing"]);
+    expect(trayStageAt(trace, settled(trace, 1), { cause }).gate).toMatchObject({ key, asking: false });
   });
 });
 

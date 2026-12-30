@@ -65,10 +65,11 @@ export function Explainer({ heading, request, trace, steps }: Props) {
     <main className={styles.main}>
       <section aria-label="Cara kerjanya" className={styles.left}>
         <CatSpeech><p>{request}</p></CatSpeech>
-        <div className={styles.card}>
+        <div className={styles.card} data-many={steps.length > 3 || undefined}>
           <Heading text={heading} />
           <Query trace={trace} moment={moment} />
-          <p>Nomornya urutan kerja, beda dengan urutan menulisnya.</p>
+          {/* Dengan empat langkah tempatnya kurang. Kalimat ini sudah dibaca di pelajaran sebelumnya. */}
+          {steps.length < 4 && <p>Nomornya urutan kerja, beda dengan urutan menulisnya.</p>}
           <ol className={styles.steps}>
             {steps.map(({ title, detail }, index) => (
               <li key={index}>
@@ -91,12 +92,13 @@ export function Explainer({ heading, request, trace, steps }: Props) {
             <span>Putar ulang</span>
           </button>
         </div>
-        <p className={styles.caption} aria-live={view?.askable && !view.gate?.asking ? "polite" : "off"}>
-          {gathering?.phase === "gathered" ? <Highlighted text={gatherCaption(gathering)} />
+        <p className={styles.caption} aria-live={(view ?? gathering)?.askable && !(view ?? gathering)?.gate?.asking ? "polite" : "off"}>
+          {gathering?.gate ? testCaption(gathering.gate)
+            : gathering?.phase === "gathered" ? <Highlighted text={gatherCaption(gathering)} />
             : view?.gate ? testCaption(view.gate)
             : <Highlighted text={(view && countingText(view)) ?? steps[moment.step]!.note} />}
         </p>
-        {gathering && <TrayStage label={EXAMPLE} step={moment.step} view={gathering} />}
+        {gathering && <TrayStage label={EXAMPLE} step={moment.step} view={gathering} asked={moment.asked} onAsk={ask} />}
         {view && <LivingStage label={EXAMPLE} step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} asked={moment.asked} onAsk={ask} />}
       </section>
     </main>

@@ -135,6 +135,34 @@ const functions = z.strictObject({
   start: z.int().min(0),
 }).refine(({ choices, start }) => start < choices.length, "Pilihan pertamanya tidak ada");
 
+/** Coba sendiri: batas WHERE digeser, barisnya terbuang sebelum naik nampan. `by` kolom tanggal, dan kedua kolomnya tidak boleh berisi NULL. */
+const limit = z.strictObject({
+  kind: z.literal("limit"),
+  heading: text,
+  intro: text,
+  table: text,
+  by: text,
+  /** Kolom angka yang diuji. */
+  column: text,
+  min: z.int(),
+  max: z.int(),
+  step: z.int().positive(),
+  start: z.int(),
+}).refine(({ min, max, step, start }) => [max, start].every((value) => value >= min && value <= max && (value - min) % step === 0), "Batas harus tepat di salah satu langkah garisnya");
+
+/** Coba sendiri: satu batas diuji di WHERE atau di HAVING, dan hasil keduanya berdampingan. */
+const places = z.strictObject({
+  kind: z.literal("places"),
+  heading: text,
+  intro: text,
+  table: text,
+  by: text,
+  /** Kolom angka yang diuji di WHERE dan dijumlahkan di HAVING. */
+  column: text,
+  limits: z.array(z.int()).min(2).max(3),
+  start: z.strictObject({ limit: z.int(), place: z.enum(["WHERE", "HAVING"]) }),
+}).refine(({ limits, start }) => limits.includes(start.limit), "Batas pertamanya harus salah satu pilihannya");
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -176,7 +204,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -204,6 +232,8 @@ export type PatternPlay = z.infer<typeof pattern>;
 export type NullPlay = z.infer<typeof nulls>;
 export type GroupPlay = z.infer<typeof groups>;
 export type FunctionPlay = z.infer<typeof functions>;
+export type LimitPlay = z.infer<typeof limit>;
+export type PlacesPlay = z.infer<typeof places>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

@@ -53,6 +53,20 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Harga tiap kategori": [["SELECT kategori, MAX(harga) AS termurah, MIN(harga) AS termahal FROM menu GROUP BY kategori", "isi kolom termurah"]],
   "Kebiasaan bayar": [["SELECT pelanggan_id, bayar, SUM(total) AS belanja FROM pesanan WHERE bayar IS NOT NULL GROUP BY pelanggan_id, bayar", "1 baris hilang: pelanggan 8 · NULL."]],
   "5.2 Kota yang kosong": [["SELECT kota, COUNT(kota) AS banyak_pelanggan FROM pelanggan GROUP BY kota", "Di baris NULL harusnya 2, bukan 0."]],
+  "Laci tiap hari": [
+    ["SELECT tanggal, SUM(total) AS uang_tunai FROM pesanan GROUP BY tanggal", "5 baris ikut dihitung, padahal tidak diminta."],
+    ["SELECT tanggal, SUM(total) AS uang_tunai FROM pesanan WHERE bayar = 'Tunai' GROUP BY tanggal", "5 baris terbuang di WHERE, padahal harus ikut dihitung."],
+  ],
+  "5.3 Menu untuk promo": [["SELECT kategori, COUNT(*) AS banyak_menu FROM menu WHERE harga > 16000 GROUP BY kategori", "Di baris non-kopi harusnya 2, bukan 1."]],
+  "Kota yang jelas": [["SELECT kota, COUNT(*) AS banyak_pelanggan FROM pelanggan WHERE kota != NULL GROUP BY kota", "6 baris terbuang di WHERE"]],
+  "Urutan yang salah": [["SELECT kategori, COUNT(*) AS banyak_menu FROM menu GROUP BY kategori WHERE kategori != 'makanan'", "WHERE"]],
+  "Pelanggan setia": [
+    ["SELECT pelanggan_id, COUNT(*) AS banyak_pesanan FROM pesanan GROUP BY pelanggan_id HAVING COUNT(*) > 9", "3 baris hilang: pelanggan 3, pelanggan 2, pelanggan 1."],
+    ["SELECT pelanggan_id, COUNT(*) AS banyak_pesanan FROM pesanan GROUP BY pelanggan_id HAVING COUNT(*) >= 1", "3 baris tidak diminta: pelanggan 5, pelanggan 4, pelanggan 8."],
+  ],
+  "Belanja 100 ribu": [["SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan WHERE total >= 40000 GROUP BY pelanggan_id", "Syarat untuk hitungan tiap kelompok ditulis di HAVING."]],
+  "Salah tempat": [["SELECT tanggal, COUNT(*) AS banyak_pesanan FROM pesanan WHERE COUNT(*) >= 3 GROUP BY tanggal", "HAVING"]],
+  "Hadiah tunai": [["SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan GROUP BY pelanggan_id HAVING SUM(total) >= 40000", "Di baris 1 harusnya 40.000, bukan 110.000."]],
   "Lembar setoran": [["SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS setoran, AVG(jumlah) AS rata_rata FROM pesanan GROUP BY tanggal, bayar", "Kolom jumlah tidak ada."]],
 };
 
@@ -91,3 +105,22 @@ for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.i
     });
   }
 }
+
+test("nampan yang salah di HAVING: penyebabnya disebut, dan tiap nampan bisa ditanyai", async ({ page }) => {
+  await page.goto("/belajar/5/4/6");
+  await page.getByRole("textbox", { name: "Tulis query SQL" }).fill("SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan WHERE bayar = 'tunai' GROUP BY pelanggan_id HAVING SUM(total) > 40000");
+  await page.getByRole("button", { name: "Jalankan" }).click();
+  await page.getByRole("button", { name: "Lihat penyebabnya" }).click();
+  await expect(page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: "HAVING" })).toHaveAttribute("aria-current", "step");
+  await expect(page.getByText("Pelanggan 1 SUM(total)-nya tepat 40.000. Tanda > tidak menghitung angka yang sama, jadi nampannya terbuang.")).toBeVisible();
+  const pooled = page.locator("[data-tray][data-pooled=pool]");
+  await expect(pooled).toHaveCount(2);
+  await expect(pooled.filter({ hasText: "padahal diminta" })).toHaveAttribute("data-tray", "1");
+  await page.getByRole("button", { name: "Alasan pelanggan 4" }).click();
+  await expect(page.getByText("Pelanggan 4, SUM(total)-nya 15.000. Tidak cocok, jadi nampannya masuk kolam bersama isinya.")).toBeVisible();
+  // Setelah semua diuji, nampan yang lolos terlihat walau layarnya pendek.
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.getByRole("button", { name: "Langkah sebelumnya" }).click();
+  await page.getByRole("button", { name: "Langkah berikutnya" }).click();
+  await expect(page.locator("[data-tray][data-state=passed]").first()).toBeInViewport();
+});

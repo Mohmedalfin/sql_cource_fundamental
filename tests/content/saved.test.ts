@@ -69,15 +69,18 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     const columns = table.columns.map((column) => column.name);
     const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
     const used = play.kind === "columns" ? play.start : play.kind === "groups" ? [...play.columns, play.sum] : play.kind === "combine" ? play.conditions.map(({ column }) => column)
-      : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : [play.column];
-    expect(columns).toEqual(expect.arrayContaining(play.kind === "groups" || play.kind === "functions" ? used : ["nama", ...used]));
+      : play.kind === "limit" || play.kind === "places" ? [play.by, play.column] : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : [play.column];
+    expect(columns).toEqual(expect.arrayContaining(["groups", "functions", "limit", "places"].includes(play.kind) ? used : ["nama", ...used]));
+    if (play.kind === "limit" || play.kind === "places") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     if (play.kind === "groups") expect(cellsOf(play.sum)).not.toContain(null);
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
     if (play.kind === "range") for (const value of cellsOf(play.column).map(Number)) expect(value >= play.min && value <= play.max).toBe(true);
     if (play.kind === "nulls") expect(cellsOf(play.column)).toEqual(expect.arrayContaining([null, play.value]));
     if (play.kind === "combine" || play.kind === "pattern") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     const trace = savedDemo(lesson);
-    const dropped = new Set(trace.steps.flatMap((step) => step.dropped.map((item) => item.key)));
+    // Nampan yang dibuang HAVING membawa semua barisnya.
+    const members = new Map(trace.steps.flatMap((step) => step.groups ?? []).map((group) => [group.key, group.members]));
+    const dropped = new Set(trace.steps.flatMap((step) => step.dropped.flatMap((item) => members.get(item.key) ?? [item.key])));
     const row = trace.steps[0]!.rowsOut.find((item) => Object.values(item.cells).includes(aside.row));
     expect(row).toBeDefined();
     if (dropped.size > 0) expect(dropped).toContain(row!.key);
@@ -152,6 +155,15 @@ it("isi contoh di Materi 5.2 sama dengan dokumennya", () => {
   ]);
   expect(trap.wrong.rows).toHaveLength(10);
   expect(lines(trap.right.rows as (string | null)[][])).toEqual(["4 140000", "5 100000", "6 83000", "7 90000"]);
+});
+
+it("isi contoh di Materi 5.3 dan 5.4 sama dengan dokumennya", () => {
+  const lines = (result: { rows: unknown[][] }) => result.rows.map((row) => row.map((cell) => String(cell ?? "NULL").replace("2027-01-0", "")).join(" ")).sort();
+  const [where, having] = [examplesOf("5.3"), examplesOf("5.4")];
+  expect(where.rules.map(lines)).toEqual([["kopi 2", "makanan 2", "non-kopi 2"], ["4 1", "5 1", "7 1"], ["qris 205000", "tunai 190000"]]);
+  expect([lines(where.trap.wrong), lines(where.trap.right)]).toEqual([["4 75000", "5 100000", "6 30000"], ["4 75000", "5 100000", "6 48000"]]);
+  expect(having.rules.map(lines)).toEqual([["kopi 4"], ["6 83000", "7 90000"], ["1 110000", "2 165000", "3 45000"], ["4 65000", "7 90000"]]);
+  expect([lines(having.trap.wrong), lines(having.trap.right)]).toEqual([["7 90000"], ["4 140000", "5 100000", "7 90000"]]);
 });
 
 it("isi contoh di Materi 3.2 sama dengan dokumennya", () => {

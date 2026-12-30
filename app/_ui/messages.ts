@@ -2,10 +2,11 @@
 import type { SqlValue } from "../../engine/database";
 import type { AnswerCheck } from "../../engine/grade";
 import type { QueryError } from "../../engine/protocol";
-import type { Cause, Step } from "../../engine/trace/types";
+import type { Cause, Step, Trace } from "../../engine/trace/types";
+import { blamesRows } from "../../engine/diagnose/cause";
 import { isSole } from "../../stage/process";
 import { groupedColumns } from "./grouped";
-import { groupingText } from "./process-text";
+import { groupingText, tooEarlyText } from "./process-text";
 import { formatCell, rowName, type Cells } from "./table-rows";
 
 export type Message = {
@@ -41,12 +42,14 @@ export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, s
   const lost = grouping ? [] : names(missing, expected, table, wanted);
   const unwanted = grouping ? [] : names(extra, { columns: trace?.result.columns ?? [], rows }, read, groupedColumns(sql));
   const single = trace?.steps.find(isSole);
+  const miscounted = trace && cause && !single && countedInGroups(cause, trace);
   const parts = [
     columns === "reordered" && missing.length + extra.length + values.length === 0 && "Isinya sudah benar, urutan kolomnya belum.",
     columns !== "same" && `Kolomnya harus ${expected.columns.join(", lalu ")}.`,
     columns === "different" && `Yang muncul: ${shown.map((name) => (name === "?column?" ? "kolom tanpa judul" : name)).join(", lalu ")}.`,
     single && countedRows(cause, single),
-    values.length > 0 && wrongValue(values, expected, { columns: shown, rows }, wanted),
+    miscounted,
+    values.length > 0 && wrongValue(values, expected, { columns: shown, rows }, wanted, !miscounted && missing.length + extra.length === 0),
     grouping && groupingText(grouping),
     !grouping && missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
     !grouping && extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
@@ -56,7 +59,8 @@ export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, s
   return {
     tone: "problem",
     title: "Belum cocok",
-    detail: parts.filter(Boolean).join(" "),
+    // Syarat yang salah tempat menjelaskan semua bedanya.
+    detail: cause?.tooEarly ? tooEarlyText : parts.filter(Boolean).join(" "),
     names: [...lost, ...unwanted],
   };
 }
@@ -72,9 +76,9 @@ function listRows(names: string[], total: number): string {
 }
 
 /** Kolom yang isinya salah, dengan contoh dari baris pertama yang berbeda. */
-function wrongValue(values: string[], expected: Cells, result: Cells, grouped: string[]): string {
+function wrongValue(values: string[], expected: Cells, result: Cells, grouped: string[], rowsRight: boolean): string {
   const list = new Intl.ListFormat("id").format(values);
-  const told = `Barisnya sudah benar, isi kolom ${list} belum.`;
+  const told = rowsRight ? `Barisnya sudah benar, isi kolom ${list} belum.` : `Isi kolom ${list} belum benar.`;
   const column = values[0]!;
   // Barisnya dipasangkan lewat kolom pengelompoknya, atau kolom pertama yang isinya sudah benar.
   const right = expected.columns.filter((name) => !values.includes(name));
@@ -98,6 +102,14 @@ function countedRows(cause: Cause | null, { rowsIn }: Step): string | false {
   if (!cause || cause.counts || cause.grouping || cause.missing.length + cause.extra.length === 0) return false;
   const wanted = rowsIn.length - cause.extra.length + cause.missing.length;
   return rowsIn.length === wanted ? "Baris yang dihitung belum tepat." : `Yang dihitung ${rowsIn.length} baris, padahal seharusnya ${wanted}.`;
+}
+
+/** Dengan GROUP BY, yang salah bisa baris yang ikut dihitung di tiap kelompoknya. */
+function countedInGroups(cause: Cause, trace: Trace): string | false {
+  if (!trace.steps.some((step) => step.kind === "group") || !blamesRows(trace, cause)) return false;
+  const [lost, added] = [cause.missing.length, cause.extra.length];
+  if (lost > 0 && added > 0) return "Baris yang dihitung belum tepat.";
+  return lost > 0 ? `${lost} baris terbuang di WHERE, padahal harus ikut dihitung.` : `${added} baris ikut dihitung, padahal tidak diminta.`;
 }
 
 const readable = (value: SqlValue) => formatCell(value, /^-?\d+(\.\d+)?$/.test(value ?? ""));

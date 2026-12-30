@@ -535,7 +535,7 @@ Hasil: 7 baris (tanggal, bayar, banyak_pesanan, setoran, rata_rata): 4 Jan · qr
 
 ### Materi
 
-**Permintaan.** Pemilik kedai mau tahu hari apa pesanan besar datang. Yang dihitung hanya pesanan 30.000 ke atas.
+**Permintaan.** Pemilik kedai mau tahu hari apa pesanan besar datang, yaitu yang 30.000 ke atas.
 
 **Contoh yang bergerak.**
 
@@ -547,7 +547,7 @@ GROUP BY tanggal
 ```
 
 1. `FROM pesanan`: Sepuluh pesanan datang.
-2. `WHERE total >= 30000`: Empat pesanan kecil terbuang ke kolam. Mereka tidak sempat naik nampan.
+2. `WHERE total >= 30000`: Empat pesanan kecil masuk kolam, tidak sempat naik nampan.
 3. `GROUP BY tanggal`: Enam yang tersisa berkumpul menurut tanggalnya, lalu dihitung.
 4. `SELECT tanggal, COUNT(*)`: Empat nampan menjadi empat baris.
 

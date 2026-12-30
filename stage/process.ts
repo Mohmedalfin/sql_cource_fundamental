@@ -5,7 +5,7 @@
 import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "../engine/trace/types";
 import { countTitle, fillTray, findWritten, fitsTray, type SoleTray } from "./summary";
 
-/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. Tanpa GROUP BY, notanya ditulis satu hitungan demi satu. `asked`: baris yang alasannya sedang dibaca user. */
+/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE, atau nampan yang sudah melewati gerbang HAVING. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. Tanpa GROUP BY, notanya ditulis satu hitungan demi satu. `asked`: baris yang alasannya sedang dibaca user. */
 export type Moment = { step: number; tested: number; asked?: string };
 
 export type Cell = TraceRow["cells"][string];
@@ -28,6 +28,8 @@ export type StagedRow = {
 };
 
 export type Gate = {
+  /** Yang diuji: satu baris di WHERE, atau satu nampan di HAVING. */
+  of: "row" | "tray";
   key: string; slot: number; name: string; verdict: Verdict;
   /** Syarat AND satu per satu. */
   tests: Test[];
@@ -57,6 +59,9 @@ export type StageView = {
 const kinds = ["scan", "filter", "project", "sort", "limit"];
 const soleKinds = ["scan", "filter", "group", "project", "sort"];
 
+/** WHERE menguji baris, HAVING menguji nampan. */
+export const isTest = (step: Step) => step.kind === "filter" || step.kind === "having";
+
 /** Langkah yang menghitung semua baris menjadi satu, tanpa GROUP BY. */
 export const isSole = (step: Step) => step.kind === "group" && step.by!.length === 0;
 const labelsOf = (step: Step) => Object.keys(step.rowsOut[0]?.cells ?? {});
@@ -80,21 +85,25 @@ const MOST_TESTED = 12;
 /** Lama satu langkah dan satu ujian baris, dalam milidetik. */
 export type Pace = { step: number; row: number };
 const quick: Pace = { step: 800, row: 420 };
+/** Paling lama untuk semua ujian di satu query. Lebih dari ini, ujiannya dipercepat supaya penilaiannya tidak terlambat. */
+const LONGEST_TEST = 4200;
 
 export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: number })[] {
+  const tests = trace.steps.filter((step) => isTest(step) && step.rowsIn.length <= MOST_TESTED).reduce((sum, step) => sum + step.rowsIn.length, 0);
+  const row = pace === quick ? Math.min(pace.row, LONGEST_TEST / tests) : pace.row;
   return trace.steps.flatMap((step, index) => {
     const end = { ...settled(trace, index), hold: index === trace.steps.length - 1 ? 0 : pace.step };
     if (isSole(step)) return Array.from({ length: labelsOf(step).length + 1 }, (_, tested) => ({ step: index, tested, hold: pace.step }));
-    if (step.kind === "group") return [{ step: index, tested: 0, hold: pace.step }, end];
-    if (step.kind !== "filter" || step.rowsIn.length > MOST_TESTED) return [end];
-    return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: pace.row })), end];
+    if (step.kind === "group") return step.rowsOut.length > 0 ? [{ step: index, tested: 0, hold: pace.step }, end] : [end];
+    if (!isTest(step) || step.rowsIn.length > MOST_TESTED) return [end];
+    return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: row })), end];
   });
 }
 
 /** Keadaan akhir satu langkah. */
 export const settled = (trace: Trace, index: number): Moment => {
   const step = trace.steps[index]!;
-  return { step: index, tested: step.kind === "filter" ? step.rowsIn.length : isSole(step) ? labelsOf(step).length : step.kind === "group" ? 1 : 0 };
+  return { step: index, tested: isTest(step) ? step.rowsIn.length : isSole(step) ? labelsOf(step).length : step.kind === "group" ? 1 : 0 };
 };
 
 /** Saat yang memperlihatkan penyebabnya: hitungan pertama yang salah, atau barisnya saat baru naik ke nampan. */
@@ -194,7 +203,7 @@ export function stageAt(trace: Trace, { step: index, tested, asked }: Moment, { 
     pool: hasPool ? { count: pooled.length, capacity: Math.min(capacity, POOL_SEATS), more } : null,
     tray,
     askable: step.kind === "filter",
-    gate: gateOf(step, testing ? step.rowsIn[tested]!.key : asked ?? suspectOf(step, index === cause?.step ? cause : null), testing, rows),
+    gate: gateOf(step, { step: index, tested, asked }, cause, (key) => rows.find((row) => row.key === key)!.name),
   };
 }
 
@@ -226,15 +235,20 @@ const poolOrder = (trace: Trace, index: number) =>
 /** Selama WHERE, tempat baris yang terbuang dibiarkan kosong. */
 const keysInTable = (step: Step) => (step.kind === "filter" ? step.rowsIn : step.rowsOut).map((row) => row.key);
 
-function gateOf(step: Step, key: string | undefined, testing: boolean, rows: StagedRow[]): Gate | null {
-  if (step.kind !== "filter" || !key) return null;
+/** Gerbangnya berdiri di yang sedang diuji. Setelah selesai, ia pindah ke yang ditanyakan user atau ke penyebabnya. */
+export function gateOf(step: Step, { step: index, tested, asked }: Moment, cause: Cause | null, nameOf: (key: string) => string): Gate | null {
+  if (!isTest(step)) return null;
+  const testing = tested < step.rowsIn.length;
+  const key = testing ? step.rowsIn[tested]!.key : asked ?? suspectOf(step, index === cause?.step ? cause : null);
+  if (!key) return null;
   const reason = step.dropped.find((item) => item.key === key)?.reason;
   const verdict: Verdict = !reason ? "true" : reason === "unknown" ? "unknown" : "false";
   const tests = step.tests?.[key] ?? [];
   return {
+    of: step.kind === "having" ? "tray" : "row",
     key,
     slot: step.rowsIn.findIndex((row) => row.key === key),
-    name: rows.find((row) => row.key === key)!.name,
+    name: nameOf(key),
     verdict,
     tests,
     whole: wholeTest(tests, verdict),

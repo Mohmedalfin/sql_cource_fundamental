@@ -129,6 +129,7 @@ describe("keterangan tiap langkah", () => {
 it("angka di gerbang memakai titik, teks tidak diubah", () => {
   expect(prettyTest("15000 > 15000")).toBe("15.000 > 15.000");
   expect(prettyTest("'20000' = 'kopi 15000' AND 1500 < 900")).toBe("'20000' = 'kopi 15000' AND 1.500 < 900");
+  expect(prettyTest("46666.666666666667 < 50000")).toBe("46.666,67 < 50.000");
 });
 
 it("syarat gabungan yang panjang diringkas menjadi jawaban tiap bagiannya", async () => {
@@ -186,7 +187,54 @@ describe("GROUP BY", () => {
       explainCheck(await checkAnswer(sql, { solution, ordered: false, hiddenData: "SELECT 1" }, week), sql, { takeaway: "", table: "pesanan", solution }).detail;
     expect(await judge(`${daily}, id`, daily)).toBe("Kelompoknya terlalu kecil: ada 10, padahal yang diminta 4. Kolom id tidak perlu ada di GROUP BY.");
     expect(await judge(pairs.replace("COUNT(*)", "COUNT(bayar)"), pairs)).toBe("Barisnya sudah benar, isi kolom banyak belum. Di baris 2027-01-06 · NULL harusnya 1, bukan 0.");
-    expect(await judge(pairs.replace("GROUP", "WHERE bayar IS NOT NULL GROUP"), pairs)).toBe("1 baris hilang: 2027-01-06 · NULL.");
+    expect(await judge(pairs.replace("GROUP", "WHERE bayar IS NOT NULL GROUP"), pairs)).toBe("1 baris terbuang di WHERE, padahal harus ikut dihitung. 1 baris hilang: 2027-01-06 · NULL.");
+  });
+});
+
+describe("WHERE dan HAVING bersama GROUP BY", () => {
+  let week: TestEngine;
+  beforeAll(async () => { week = await createTestEngine(kedaiSenjaMinggu); });
+  afterAll(async () => { await week.close(); });
+  const daily = "SELECT tanggal, SUM(total) AS uang FROM pesanan";
+  const cash = `${daily} WHERE bayar = 'tunai' GROUP BY tanggal`;
+  const rich = `${daily} GROUP BY tanggal HAVING SUM(total) >= 90000`;
+  const checked = (sql: string, solution: string) => checkAnswer(sql, { solution, ordered: false, hiddenData: "SELECT 1" }, week);
+  const tell = async (sql: string, step: number, solution = sql, tested?: number) => {
+    const check = await checked(sql, solution);
+    return captionOf(check, tested === undefined ? settled(check.trace!, step) : { step, tested }).text;
+  };
+  const judge = async (sql: string, solution: string) => explainCheck(await checked(sql, solution), sql, { takeaway: "", table: "pesanan", solution }).detail;
+
+  it("yang benar: baris diuji dulu, sisanya naik nampan, lalu nampannya diuji", async () => {
+    expect(await tell(cash, 1)).toBe("Setiap baris diuji. 5 lolos, 5 terbuang.");
+    expect(await tell(cash, 2, cash, 0)).toBe("Hanya baris yang lolos yang naik ke nampan, satu nampan untuk tiap tanggal. Tanggal 2027-01-05 tidak punya nampan, karena semua barisnya di kolam.");
+    expect(await tell(rich, 2, rich, 2)).toBe("Tanggal 2027-01-06, SUM(total)-nya 83.000. Tidak cocok, jadi nampannya masuk kolam bersama isinya.");
+    expect(await tell(rich, 2)).toBe("`HAVING` menguji nampannya, bukan barisnya. Tiga lolos, satu terbuang bersama isinya.");
+    expect(await tell(rich.replace("90000", "999999"), 2)).toBe("`HAVING` menguji nampannya, bukan barisnya. Tidak ada nampan yang lolos.");
+    expect(await tell(rich, 3)).toBe("Tiga nampan menjadi tiga baris hasil, sama dengan yang diminta.");
+  });
+
+  it("lupa WHERE: baris yang berlebih disebut, di panggung dan di penilaian", async () => {
+    const forgotten = `${daily} GROUP BY tanggal`;
+    expect(await tell(forgotten, 1, cash)).toBe("Pesanan 10, pesanan 12, pesanan 13, dan 2 lainnya ikut naik ke nampan, padahal tidak diminta soal.");
+    expect(await judge(forgotten, cash)).toBe("5 baris ikut dihitung, padahal tidak diminta. Isi kolom uang belum benar. Di baris 2027-01-04 harusnya 65.000, bukan 140.000. 1 baris tidak diminta: 2027-01-05.");
+  });
+
+  it("syarat untuk total ditulis di WHERE", async () => {
+    const early = `${daily} WHERE total >= 90000 GROUP BY tanggal`;
+    const why = "WHERE menguji barisnya satu per satu, sebelum ada yang dihitung. Syarat untuk hitungan tiap kelompok ditulis di HAVING.";
+    expect(await tell(early, 1, rich)).toBe(why);
+    expect(await judge(early, rich)).toBe(why);
+  });
+
+  it("nampan yang salah: tepat di batas, atau belum diuji sama sekali", async () => {
+    expect(await tell(rich.replace(">=", ">"), 2, rich)).toBe("Tanggal 2027-01-07 SUM(total)-nya tepat 90.000. Tanda > tidak menghitung angka yang sama, jadi nampannya terbuang.");
+    expect(await tell(`${daily} GROUP BY tanggal`, 1, rich)).toBe("Tanggal 2027-01-06 tidak diminta soal. Belum ada HAVING yang mengujinya.");
+  });
+
+  it("nampan yang ditanyakan dijelaskan sendiri", async () => {
+    const check = await checked(rich, rich);
+    expect(captionOf(check, askAbout(check.trace!, settled(check.trace!, 2), "group:1")).text).toBe("Tanggal 2027-01-04, SUM(total)-nya 140.000. Cocok, jadi nampannya lolos.");
   });
 });
 

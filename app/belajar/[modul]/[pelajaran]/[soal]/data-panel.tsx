@@ -82,7 +82,7 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
           <Finish arrived={[]} />
         </>
       )}
-      {view === "yours" && check && staged && canTray(staged) && <Gathering check={check} table={exercise.table} moment={moment} results={yourRows} />}
+      {view === "yours" && check && staged && canTray(staged) && <Gathering check={check} table={exercise.table} moment={moment} results={yourRows} onAsk={onAsk} />}
       {view === "yours" && check && staged && !canTray(staged) && <Process check={check} table={exercise.table} moment={moment} results={yourRows} onAsk={onAsk} />}
       {view === "yours" && check && yours && !staged && (
         <>
@@ -127,20 +127,23 @@ function Process({ check, table, moment, results, onAsk }: ProcessProps) {
 }
 
 /** Query dengan GROUP BY. Warna dan tempat barisnya dari stage/trays.ts. */
-function Gathering({ check, table, moment, results }: Omit<ProcessProps, "onAsk">) {
+function Gathering({ check, table, moment, results, onAsk }: ProcessProps) {
   const trace = check.trace!;
   const ended = moment.step === trace.steps.length - 1;
   const slotsOf = (state: TableRow["state"]) => (ended ? results.flatMap((row, slot) => (row.state === state ? [slot] : [])) : []);
   const gaps = slotsOf("missing");
   const solved = check.verdict.status === "correct";
   const grouped = groupedColumns(trace.sql);
+  const view = trayStageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") });
   return (
     <>
-      <p className={`${styles.note} ${styles.caption}`} aria-live="polite"><Highlighted {...captionOf(check, moment)} /></p>
+      <p className={`${styles.note} ${styles.caption}`} aria-live={view.gate?.asking ? "off" : "polite"}><Highlighted {...captionOf(check, moment)} /></p>
       <TrayStage
         label="Hasilmu"
         step={moment.step}
-        view={trayStageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") })}
+        view={view}
+        asked={moment.asked}
+        onAsk={onAsk}
         ghosts={gaps.map((slot) => ({ slot, name: rowName(trace.result.columns, results[slot]!.cells, table, grouped) }))}
         celebrates={solved}
         finish={solved && ended ? <Finish arrived={results.map((row) => row.color)} /> : undefined}

@@ -159,6 +159,43 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
+  test("5.3, geser batasnya: yang tidak lolos masuk kolam sebelum naik nampan", async ({ page }) => {
+    await page.goto("/belajar/5/3");
+    const play = page.getByRole("region", { name: "Geser batasnya, lihat siapa yang naik nampan" });
+    const [says, pool, gone] = [play.getByRole("status"), play.locator("[data-pooled=pool]:not([data-tray])"), play.locator("[data-vacant]")];
+    await expect(says).toContainText("5 pesanan terbuang lebih dulu. 5 sisanya naik ke 3 nampan. Tanggal 6 hilang.");
+    await expect(gone).toHaveText([/2027-01-06.*semua barisnya di kolam/]);
+    const height = (await play.boundingBox())!.height;
+    await play.getByRole("button", { name: "Tambah batasnya" }).click();
+    await expect(pool).toHaveCount(7);
+    const slider = play.getByRole("slider", { name: "Batas, geser" });
+    await slider.press("End");
+    await expect(says).toContainText("Semua pesanan terbuang.");
+    await expect(gone).toHaveCount(4);
+    await expect(play.getByRole("button", { name: "Tambah batasnya" })).toHaveAttribute("aria-disabled", "true");
+    await slider.press("Home");
+    await expect(pool).toHaveCount(0);
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
+  test("5.4, satu batas di dua tempat: WHERE membuang baris, HAVING membuang nampan", async ({ page }) => {
+    await page.goto("/belajar/5/4");
+    const play = page.getByRole("region", { name: "Satu syarat, dua tempat" });
+    const [where, having] = [play.getByRole("button", { name: /^WHERE/ }), play.getByRole("button", { name: /^HAVING/ })];
+    await expect(having).toHaveAttribute("aria-pressed", "true");
+    await expect(where).toContainText("1 hari tanggal 7");
+    await expect(having).toContainText("3 hari tanggal 4, 5, dan 7");
+    await expect(play.locator("[data-tray][data-pooled=pool]")).toHaveCount(1);
+    const height = (await play.boundingBox())!.height;
+    await where.click();
+    await expect(play.getByRole("status")).toContainText("Hanya satu pesanan yang sampai 90.000.");
+    await expect(play.locator("[data-pooled=pool]:not([data-tray])")).toHaveCount(9);
+    await play.getByRole("button", { name: "100.000" }).click();
+    await expect(where).toContainText("0 hari tidak ada yang lolos");
+    await expect(having).toContainText("2 hari tanggal 4 dan 5");
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
   test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
     await page.goto("/belajar/3/3");
     const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
@@ -292,13 +329,13 @@ test.describe("dengan gerak dikurangi", () => {
     });
   }
 
-  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2"]) {
+  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4"]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await page.goto(`/belajar/${lesson.replace(".", "/")}`);
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
-        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|Hitung|SELECT)$/ }).all()) {
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|HAVING|Hitung|SELECT)$/ }).all()) {
           await button.click();
           const { sky, hidden } = await page.evaluate(() => {
             const stage = document.querySelector<HTMLElement>("[role=table]")!;

@@ -291,5 +291,224 @@
     ]
    ]
   }
+ ],
+ "5.3": [
+  {
+   "columns": [
+    "tanggal",
+    "uang_tunai"
+   ],
+   "rows": [
+    [
+     "2027-01-04",
+     "65000"
+    ],
+    [
+     "2027-01-06",
+     "35000"
+    ],
+    [
+     "2027-01-07",
+     "90000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "kategori",
+    "banyak_menu"
+   ],
+   "rows": [
+    [
+     "makanan",
+     "2"
+    ],
+    [
+     "non-kopi",
+     "2"
+    ],
+    [
+     "kopi",
+     "3"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "kota",
+    "banyak_pelanggan"
+   ],
+   "rows": [
+    [
+     "Bantul",
+     "2"
+    ],
+    [
+     "Yogyakarta",
+     "1"
+    ],
+    [
+     "Sleman",
+     "3"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "bayar",
+    "terbesar"
+   ],
+   "rows": [
+    [
+     "qris",
+     "75000"
+    ],
+    [
+     "tunai",
+     "40000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "kategori",
+    "banyak_menu"
+   ],
+   "rows": [
+    [
+     "non-kopi",
+     "3"
+    ],
+    [
+     "kopi",
+     "4"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "pelanggan_id",
+    "banyak_pesanan",
+    "belanja"
+   ],
+   "rows": [
+    [
+     "1",
+     "3",
+     "110000"
+    ],
+    [
+     "2",
+     "2",
+     "165000"
+    ]
+   ]
+  }
+ ],
+ "5.4": [
+  {
+   "columns": [
+    "pelanggan_id",
+    "banyak_pesanan"
+   ],
+   "rows": [
+    [
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "2"
+    ],
+    [
+     "1",
+     "3"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "menu_id",
+    "porsi"
+   ],
+   "rows": [
+    [
+     "2",
+     "7"
+    ],
+    [
+     "1",
+     "5"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "tanggal",
+    "rata_rata"
+   ],
+   "rows": [
+    [
+     "2027-01-06",
+     "20750"
+    ],
+    [
+     "2027-01-04",
+     "46667"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "pelanggan_id",
+    "belanja"
+   ],
+   "rows": [
+    [
+     "2",
+     "165000"
+    ],
+    [
+     "1",
+     "110000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "tanggal",
+    "banyak_pesanan"
+   ],
+   "rows": [
+    [
+     "2027-01-06",
+     "4"
+    ],
+    [
+     "2027-01-04",
+     "3"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "pelanggan_id",
+    "belanja"
+   ],
+   "rows": [
+    [
+     "1",
+     "40000"
+    ],
+    [
+     "2",
+     "90000"
+    ],
+    [
+     "3",
+     "45000"
+    ]
+   ]
+  }
  ]
 }

@@ -24,16 +24,16 @@ export function gatherRows({ columns, rows }: Cells, chosen: string[], sum: stri
   const color = groupColors(first ? rows.map((row) => at(row, first)) : []);
   const colorOf = (index: number) => (first ? color(at(rows[index]!, first)) : index);
   const trays = gathered.map(({ values, members }) => ({
-    key: JSON.stringify(values), color: colorOf(members[0]!), values, size: members.length, problem: false,
+    key: JSON.stringify(values), color: colorOf(members[0]!), values, size: members.length, name: "", state: "waiting" as const, problem: null,
     counts: [String(members.reduce((total, index) => total + Number(at(rows[index]!, sum)), 0))],
   }));
   const seated = rows.map((cells, index) => {
     const group = gathered.findIndex(({ members }) => members.includes(index));
-    return { key: String(index), name: "", cells, color: colorOf(index), group, seat: gathered[group]!.members.indexOf(index), shown: at(cells, sum) };
+    return { key: String(index), name: "", cells, color: colorOf(index), group, seat: gathered[group]!.members.indexOf(index), shown: at(cells, sum), floats: { name: "", value: undefined }, state: "waiting" as const, problem: null };
   });
   return {
-    phase: "counted", columns, by: chosen, counts: [`SUM(${sum})`], shown: sum, rows: seated, trays,
-    resultColumns: [], results: [], filled: 0, ...seating(trays, seated, 1),
+    phase: "counted", columns, by: chosen, counts: [`SUM(${sum})`], shown: sum, rows: seated, trays, vanished: [],
+    resultColumns: [], results: [], filled: 0, ...seating(trays, seated, 1), pool: null, gate: null, askable: null,
   };
 }
 

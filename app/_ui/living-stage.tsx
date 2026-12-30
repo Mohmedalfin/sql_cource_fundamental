@@ -5,7 +5,7 @@
  * Hitungan tanpa GROUP BY menaikkan sisanya ke satu nampan (summary-tray.tsx), lalu nampan itu menjadi satu baris hasil.
  * Kalau barisnya tidak muat, yang terlihat mengikuti baris yang diuji dan ukurannya tetap.
  */
-import { useRef, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { SqlValue } from "../../engine/database";
 import { POOL_SEATS, type Gate, type StagedRow, type StageView } from "../../stage/process";
 import { Eyes, rowColor } from "./living-table";
@@ -14,6 +14,7 @@ import styles from "./living-stage.module.css";
 import { gateText } from "./condition-text";
 import { SeatCells, seated, SeatHeader, seatOf as trayStyle, served, SummaryTray, traySize, trayStage } from "./summary-tray";
 import { columnTracks, formatCell } from "./table-rows";
+import { useAsking } from "./use-asking";
 import { useRowWindow } from "./use-row-window";
 
 const PER_LINE = 3;
@@ -50,21 +51,7 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
   const below = taken.filter((slot) => slot >= until).length;
   const askable = view.askable && onAsk !== undefined;
   const reachable = (row: StagedRow) => (row.place === "pool" ? !row.tucked : row.slot >= from && row.slot < until);
-  // Satu perhentian Tab untuk semua baris. Setelah itu pindah dengan panah.
-  const stop = asked ?? rows.find(reachable)?.key;
-  const floor = useRef<HTMLDivElement>(null);
-  const askNext = (event: KeyboardEvent, index: number) => {
-    const next = index + (event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0);
-    if (next === index || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-    event.preventDefault();
-    if (!rows[next]) return;
-    floor.current!.querySelectorAll<HTMLElement>("[data-ask]")[next]!.focus({ preventScroll: true });
-    onAsk!(rows[next].key);
-  };
-  const askTucked = () => {
-    const tucked = rows.filter((row) => row.tucked);
-    onAsk!(tucked[(tucked.findIndex((row) => row.key === asked) + 1) % tucked.length]!.key);
-  };
+  const { floor, button, rest } = useAsking(rows.map((row) => ({ key: row.key, name: row.name, reachable: reachable(row), tucked: row.tucked })), asked, askable ? onAsk : undefined);
   const inTable = rows.filter((row) => row.place === "table");
   const named = columns.map((name) => ({ name }));
   const { template, minimum, numeric, tail } = columnTracks(named, [...rows.map(valuesOf), ...ghosts.map((ghost) => ghost.cells)].filter((cells) => cells.length > 0));
@@ -114,22 +101,9 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
                 </div>
               ))}
               {tray && <SummaryTray tray={tray} />}
-              {rows.map((row, index) => (
+              {rows.map((row) => (
                 <Actor key={row.key} row={row} numeric={numeric} tray={tray} done={finish !== undefined} asked={row.key === asked} pointed={row.key === gate?.key && !gate.asking}>
-                  {askable && (
-                    <span role="cell">
-                      <button
-                        type="button"
-                        data-ask
-                        aria-label={`Alasan ${row.name}`}
-                        aria-pressed={row.key === asked}
-                        tabIndex={row.key === stop ? 0 : -1}
-                        className={`${styles.ask} ${reachable(row) ? "" : styles.away}`}
-                        onClick={() => onAsk(row.key)}
-                        onKeyDown={(event) => askNext(event, index)}
-                      />
-                    </span>
-                  )}
+                  {button(row.key)}
                 </Actor>
               ))}
               {pool && pool.more > 0 && !finish && (
@@ -139,11 +113,7 @@ export function LivingStage({ label, step, view, counting, ghosts, celebrates, f
                   {...(askable ? { role: "row" } : { "aria-hidden": true })}
                 >
                   <span role="cell">+{pool.more} lainnya</span>
-                  {askable && (
-                    <span role="cell">
-                      <button type="button" className={styles.ask} aria-label={`Alasan ${pool.more} baris lainnya di kolam, satu per satu`} onClick={askTucked} />
-                    </span>
-                  )}
+                  {rest("baris")}
                 </div>
               )}
               {gate && <GateFrame gate={gate} asked={gate.key === asked} />}
@@ -222,7 +192,8 @@ function Actor({ row, numeric, tray, done, asked, pointed, children }: ActorProp
 
 const answers = { true: "ya", false: "tidak", unknown: "tidak diketahui" };
 
-function GateFrame({ gate, asked }: { gate: Gate; asked: boolean }) {
+/** Gerbang di baris atau nampan yang sedang diuji. Dipakai juga oleh tray-stage.tsx. */
+export function GateFrame({ gate, asked }: { gate: Gate; asked: boolean }) {
   const question = gate.test ? gateText(gate.test) : "cocok";
   const emptied = !gate.asking && gate.verdict !== "true";
   return (

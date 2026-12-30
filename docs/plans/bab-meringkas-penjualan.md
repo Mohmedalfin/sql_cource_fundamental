@@ -17,9 +17,10 @@ bagian menghasilkan sesuatu yang bisa dicoba di browser.
 - [x] **3. Pelajaran 5.1.** Satu nampan besar untuk lima fungsi. Peta enam pulaunya sudah dibuat
   lebih dulu bersama bagian 2, supaya kartu GROUP BY di beranda bisa dibuka. Pulau yang
   pelajarannya belum ada bertanda Segera. Selesai dibuat 30 Desember 2026, dari gambar yang disetujui.
-- [ ] **4. Pelajaran 5.3 dan 5.4.** WHERE dengan kolam, lalu HAVING dengan gerbang untuk satu nampan.
-  Gambarnya di kanvas desain, papan 2, 3, dan 8 sampai 11. Papan 8 sampai 11 (dibuat 30 Desember 2026)
-  menunggu persetujuan: coba sendiri 5.3 dan 5.4, WHERE dan HAVING bersama, dan enam nampan.
+- [x] **4. Pelajaran 5.3 dan 5.4.** WHERE dengan kolam, lalu HAVING dengan gerbang untuk satu nampan.
+  Gambarnya di kanvas desain, papan 2, 3, dan 8 sampai 11. Semuanya disetujui, dan
+  pelajarannya selesai dibuat 30 Desember 2026. Materi dengan empat langkah tidak menulis kalimat
+  "Nomornya urutan kerja", dan judulnya satu baris, supaya tetap muat di layar laptop kecil.
 - [ ] **5. Pelajaran 5.5 dan 5.6.** Baris hasil yang bertukar tempat, LIMIT, dan tantangan akhir.
 
 Pemeriksaan akhir digabung dengan bagian 8 di `bab-menyaring-baris.md`, di akhir proyek. Ukuran

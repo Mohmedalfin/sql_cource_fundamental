@@ -3,7 +3,7 @@
  * pada data yang terlihat user dan pada data tersembunyi.
  */
 import type { QueryResult, SqlValue } from "./database";
-import { findCause, findWrongCounts, pairRows } from "./diagnose/cause";
+import { findCause, findWrongCounts, pairGroups, pairRows } from "./diagnose/cause";
 import type { Context } from "./trace/helpers";
 import { buildTrace } from "./trace/build";
 import type { Cause, Trace, TraceRow } from "./trace/types";
@@ -24,7 +24,7 @@ export type Difference = {
   /** Nomor baris di hasil user yang tidak diminta. */
   extra: number[];
   order: "same" | "different";
-  /** Kolom yang isinya salah, padahal barisnya benar. `missing` dan `extra` kosong. */
+  /** Kolom yang isinya salah, padahal barisnya benar. Barisnya tidak ikut disebut di `missing` dan `extra`. */
   values?: string[];
 };
 
@@ -74,10 +74,10 @@ export async function checkAnswer(sql: string, key: AnswerKey, context: Context)
   if (difference) {
     const rowsDiffer = difference.missing.length > 0 || difference.extra.length > 0;
     const wanted = rowsDiffer ? await buildTrace(key.solution, context) : null;
-    const wrong = wanted ? wrongValues(trace, wanted, expected.columns) : [];
+    const { wrong, unpaired } = wanted ? wrongValues(trace, wanted, expected.columns, difference) : { wrong: [], unpaired: {} };
     if (wrong.length > 0) {
       const values = expected.columns.filter((name) => wrong.some(({ column }) => column === name));
-      return { verdict: { status: "wrong", difference: { ...difference, missing: [], extra: [], values } }, trace, expected, cause: findCause(trace, wanted!) ?? findWrongCounts(trace, wrong) };
+      return { verdict: { status: "wrong", difference: { ...difference, ...unpaired, values } }, trace, expected, cause: findCause(trace, wanted!) ?? findWrongCounts(trace, wrong) };
     }
     return { verdict: { status: "wrong", difference }, trace, expected, cause: wanted && findCause(trace, wanted) };
   }
@@ -144,10 +144,26 @@ function compare(actual: QueryResult, expected: QueryResult, ordered: boolean): 
   return sameRows && difference.columns === "same" && difference.order === "same" ? null : difference;
 }
 
-/** Sel yang isinya berbeda di baris asal yang sama. Kosong kalau barisnya sendiri sudah berbeda. */
-function wrongValues(trace: Trace, wanted: Trace, columns: string[]): { row: TraceRow; column: string }[] {
-  return (pairRows(trace, wanted) ?? []).flatMap(([row, target]) =>
+type Wrong = { row: TraceRow; column: string }[];
+
+/**
+ * Sel yang isinya berbeda di baris yang sama, dan baris yang memang tidak punya pasangan.
+ * Barisnya sama kalau asalnya sama, atau kalau nama kelompoknya sama.
+ */
+function wrongValues(trace: Trace, wanted: Trace, columns: string[], { missing, extra }: Difference): { wrong: Wrong; unpaired: Pick<Difference, "missing" | "extra"> } {
+  const compared = (pairs: [TraceRow, TraceRow][]): Wrong => pairs.flatMap(([row, target]) =>
     columns.filter((name) => plain(row.cells[name] as SqlValue) !== plain(target.cells[name] as SqlValue)).map((column) => ({ row, column })));
+  const rows = pairRows(trace, wanted);
+  if (rows) return { wrong: compared(rows), unpaired: { missing: [], extra: [] } };
+  const groups = pairGroups(trace, wanted) ?? [];
+  const [mine, theirs] = [trace, wanted].map((item) => item.steps.at(-1)?.rowsOut ?? []) as [TraceRow[], TraceRow[]];
+  return {
+    wrong: compared(groups.map((pair) => [mine[pair.mine]!, theirs[pair.theirs]!])),
+    unpaired: {
+      missing: missing.filter((index) => !groups.some((pair) => pair.theirs === index)),
+      extra: extra.filter((index) => !groups.some((pair) => pair.mine === index)),
+    },
+  };
 }
 
 /** Letak tiap kolom yang diminta di hasil user. Null kalau kolomnya memang lain. */

@@ -313,5 +313,227 @@
     "order": "same"
    }
   }
+ },
+ "5.3": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "makanan",
+      "2"
+     ],
+     [
+      "non-kopi",
+      "2"
+     ],
+     [
+      "kopi",
+      "2"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "banyak_pesanan"
+    ],
+    "rows": [
+     [
+      "2027-01-07",
+      "1"
+     ],
+     [
+      "2027-01-05",
+      "1"
+     ],
+     [
+      "2027-01-04",
+      "1"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "bayar",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "qris",
+      "205000"
+     ],
+     [
+      "tunai",
+      "190000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "30000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "75000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "48000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "75000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [],
+    "extra": [],
+    "order": "same",
+    "values": [
+     "penjualan"
+    ]
+   }
+  }
+ },
+ "5.4": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "kopi",
+      "4"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "83000"
+     ],
+     [
+      "2027-01-07",
+      "90000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "pelanggan_id",
+     "belanja"
+    ],
+    "rows": [
+     [
+      "3",
+      "45000"
+     ],
+     [
+      "2",
+      "165000"
+     ],
+     [
+      "1",
+      "110000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "uang_tunai"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "65000"
+     ],
+     [
+      "2027-01-07",
+      "90000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-07",
+      "90000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-07",
+      "90000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "140000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     1,
+     2
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
  }
 }

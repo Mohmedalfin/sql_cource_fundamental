@@ -37,7 +37,7 @@ export function StepBar({ trace, current, onStep, onReplay }: Props) {
   return (
     <div role="group" aria-label="Langkah query" className={styles.bar} style={{ "--count": trace.steps.length } as CSSProperties}>
       <Arrow label="Langkah sebelumnya" path="M11 3 5 9l6 6" off={current === 0} onClick={() => onStep(current - 1, false)} />
-      <ol className={styles.steps} style={{ "--done": last ? current / last : 1 } as CSSProperties}>
+      <ol className={styles.steps} data-many={trace.steps.length > 3 || undefined} style={{ "--done": last ? current / last : 1 } as CSSProperties}>
         {trace.steps.map((step, index) => (
           <li key={step.id}>
             <button

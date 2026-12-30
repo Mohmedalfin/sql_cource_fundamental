@@ -25,15 +25,15 @@ test("ketujuh pelajarannya terbuka", async ({ page }) => {
   await expect(page).toHaveURL("/belajar/3/1");
 });
 
-test("dari kartu GROUP BY ke petanya: dua pelajaran terbuka, empat masih Segera", async ({ page }) => {
+test("dari kartu GROUP BY ke petanya: empat pelajaran terbuka, dua masih Segera", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Meringkas penjualan/ }).click();
   await expect(page).toHaveURL("/belajar/5");
   await expect(page.getByRole("heading", { name: "Meringkas penjualan", exact: true })).toBeVisible();
   await expect(page.getByRole("listitem")).toHaveCount(6);
-  await expect(page.getByText("Segera")).toHaveCount(4);
-  await expect(links(page)).toHaveCount(2);
-  await lesson(page, "GROUP BY").click();
+  await expect(page.getByText("Segera")).toHaveCount(2);
+  await expect(links(page)).toHaveCount(4);
+  await lesson(page, "2. GROUP BY").click();
   await expect(page).toHaveURL("/belajar/5/2");
   await page.getByRole("link", { name: "Meringkas penjualan", exact: true }).click();
   await expect(page).toHaveURL("/belajar/5");

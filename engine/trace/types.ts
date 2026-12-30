@@ -71,6 +71,8 @@ export type Cause = {
   missing: string[];
   /** Kunci baris yang lolos dari langkah itu, padahal tidak diminta. Di GROUP BY: kelompok yang salah. */
   extra: string[];
+  /** Barisnya terbuang di WHERE, padahal soal menyaring kelompoknya di HAVING. */
+  tooEarly?: boolean;
   /** Hitungan yang salah, dengan kolom hasil tempatnya tampil. Hanya kalau isi kelompoknya sudah benar. */
   counts?: { label: string; column: string }[];
   /** Kelompoknya dibuat dari kolom yang lain. Tidak ada kalau kelompoknya sudah benar dan hanya hitungannya yang salah. */

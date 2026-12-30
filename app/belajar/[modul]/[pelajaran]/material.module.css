@@ -28,6 +28,11 @@
 .query[data-tall] .clause { line-height: 1.2; }
 .query span[data-current] { background: var(--brand-mark); }
 
+/* Empat langkah: jarak dan huruf query-nya tumbuh lebih pelan mengikuti tinggi layar. */
+.card[data-many] { --extra: calc(clamp(0px, 100svh - 650px, 400px) * 0.6); }
+.card[data-many] .query { padding-inline: 11px; font-size: clamp(16px, 2.1svh, 20px); }
+.card[data-many] .query > div { gap: 7px; }
+
 .steps { display: flex; flex-direction: column; gap: calc(2px + var(--extra) * 0.03); margin: 0 -8px; list-style: none; }
 .steps button {
   display: flex; align-items: center; gap: 14px; width: 100%; padding: calc(4px + var(--extra) * 0.038) 12px; text-align: left; line-height: 1.32;
@@ -66,6 +71,7 @@
   .card { gap: 6px; }
   .query { line-height: 25px; }
   .steps { gap: 0; }
+  .card[data-many] .steps button { padding-block: 1px; }
 }
 
 @media (max-width: 900px) {

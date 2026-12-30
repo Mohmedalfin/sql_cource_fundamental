@@ -16,7 +16,8 @@ const MOST_NAMED = 3;
 export function captionOf(check: AnswerCheck, moment: Moment): Caption {
   const trace = check.trace!;
   const step = trace.steps[moment.step]!;
-  if (step.kind !== "scan" && canTray(trace)) return trayCaption(check, moment);
+  // Sampai WHERE, barisnya belum naik nampan, jadi kalimatnya sama dengan query tanpa GROUP BY.
+  if (step.kind !== "scan" && step.kind !== "filter" && canTray(trace)) return trayCaption(check, moment);
   const view = stageAt(trace, moment, { cause: check.cause });
   const { rows, gate } = view;
   const blamed = moment.step === check.cause?.step;
@@ -33,6 +34,7 @@ export function captionOf(check: AnswerCheck, moment: Moment): Caption {
       const row = rows.filter((item) => item.key === gate.key);
       return row[0]?.problem ? explainGate(gate, row, true) : plain(testCaption(gate));
     }
+    if (blamed && check.cause!.tooEarly) return plain(tooEarlyText);
     if (blamed && gate) return explainGate(gate, rows);
     return plain(`Setiap baris diuji. ${step.stats.rowsOut} lolos, ${step.dropped.length} terbuang.`);
   }
@@ -96,14 +98,19 @@ const extremes = (value: unknown) => {
 /** Baris yang berkumpul di nampan, notanya, lalu hasilnya. */
 function trayCaption(check: AnswerCheck, moment: Moment): Caption {
   const trace = check.trace!;
-  const view = trayStageAt(trace, moment, { cause: check.cause });
+  const { cause } = check;
+  const view = trayStageAt(trace, moment, { cause });
   if (view.phase === "gathered") return plain(gatherCaption(view));
+  if (trace.steps[moment.step]!.kind === "having") return havingCaption(view, moment, moment.step === cause?.step);
   if (view.phase === "counted") {
-    const { cause } = check;
+    const strays = view.rows.filter((row) => row.problem === "extra");
+    if (moment.step === cause?.step && strays.length > 0) return listed(strays, "extra", "ikut naik ke nampan, padahal tidak diminta soal.");
+    if (moment.step === cause?.step && !cause.grouping && !cause.counts) return listed(view.trays, "extra", "tidak diminta soal. Belum ada HAVING yang mengujinya.");
     if (moment.step !== cause?.step) return plain(view.counts.length > 0 ? countCaption(view) : gatherCaption(view));
     return cause.grouping ? plain(groupingText(cause.grouping)) : wrongNotes(view);
   }
-  const trays = view.trays.length;
+  const trays = view.results.length;
+  if (check.verdict.status === "correct" && trays === 0) return plain("Tidak ada baris hasil, sama dengan yang diminta.");
   const became = `${sentenceStart(inWords(trays))} nampan menjadi ${inWords(trays)} baris hasil`;
   if (moment.step < trace.steps.length - 1) return plain(`${became}.`);
   if (check.verdict.status === "correct") return plain(trace.steps[moment.step]!.kind === "sort" ? "Baris hasilnya diurutkan, dan semuanya sama dengan yang diminta." : `${became}, sama dengan yang diminta.`);
@@ -116,8 +123,30 @@ const inWords = (count: number) => words[count] ?? String(count);
 /** Isi nampan seperti yang tertulis di labelnya. */
 const labelOf = ({ values }: TrayView["trays"][number]) => values.map((value) => value ?? "NULL").join(" · ");
 
+/** Nampan diuji satu per satu, lalu nasib semuanya. */
+function havingCaption(view: TrayView, { asked }: Moment, blamed: boolean): Caption {
+  const { gate, trays } = view;
+  if (gate?.asking) return plain(testCaption(gate));
+  if (gate && asked) {
+    const tray = trays.filter((item) => item.key === gate.key);
+    return tray[0]?.problem ? explainGate(gate, tray, true) : plain(testCaption(gate));
+  }
+  if (gate && blamed) return explainGate(gate, trays);
+  const lost = trays.filter((tray) => tray.state === "dropped").length;
+  if (lost === 0) return plain("`HAVING` menguji nampannya, bukan barisnya. Semua nampan lolos.");
+  if (lost === trays.length) return plain("`HAVING` menguji nampannya, bukan barisnya. Tidak ada nampan yang lolos.");
+  return plain(`\`HAVING\` menguji nampannya, bukan barisnya. ${sentenceStart(inWords(trays.length - lost))} lolos, ${inWords(lost)} terbuang bersama isinya.`);
+}
+
 /** Baris baru saja naik ke nampannya. Dipakai di Materi dan Hasilmu. */
-export function gatherCaption({ by, trays }: TrayView): string {
+export function gatherCaption({ by, trays, pool, vanished }: TrayView): string {
+  if (trays.length === 0) return "Tidak ada baris yang lolos, jadi tidak ada nampan.";
+  if (pool && pool.rows > 0) {
+    const told = `Hanya baris yang lolos yang naik ke nampan, satu nampan untuk tiap ${by.length === 1 ? by[0] : `pasangan ${list.format(by)}`}.`;
+    const names = vanished.map((value) => String(value ?? "NULL"));
+    if (names.length === 0 || names.length > MOST_NAMED) return told;
+    return `${told} ${sentenceStart(by[0]!.replace(/_id$/i, ""))} ${list.format(names)} tidak punya nampan, karena semua barisnya di kolam.`;
+  }
   const told = by.length === 1
     ? `Tiap ${by[0]} punya nampan sendiri. Baris yang ${ownedBy(by[0]!)} sama naik ke nampan yang sama.`
     : `Satu nampan untuk tiap pasangan ${list.format(by)}.`;
@@ -169,13 +198,18 @@ function wrongNotes({ trays, counts }: TrayView): Caption {
 const plain = (text: string): Caption => ({ text, names: [] });
 
 /** Satu baris di gerbang: isinya, lalu kenapa ia lolos atau masuk kolam. Dipakai di Materi dan Hasilmu. */
-export function testCaption({ name, verdict, whole }: Gate): string {
+export function testCaption({ of, name, verdict, whole }: Gate): string {
   const { facts, judgement } = tellRow(sentenceStart(name), whole, verdict);
+  if (of === "tray") return `${facts} ${judgement}, jadi nampannya ${verdict === "true" ? "lolos" : "masuk kolam bersama isinya"}.`;
   return `${facts} ${judgement}, jadi ${verdict === "true" ? "lolos" : "masuk kolam"}.`;
 }
 
+/** Syarat untuk hitungan yang ditulis di WHERE. Dipakai juga di penilaian. */
+export const tooEarlyText = "WHERE menguji barisnya satu per satu, sebelum ada yang dihitung. Syarat untuk hitungan tiap kelompok ditulis di HAVING.";
+
 /** Kenapa baris di gerbang ini lolos atau terbuang, padahal soal meminta sebaliknya. `asked`: hanya baris ini yang dibahas. */
-function explainGate(gate: Gate, rows: StagedRow[], asked = false): Caption {
+function explainGate(gate: Gate, rows: Judged[], asked = false): Caption {
+  const [subject, clause] = gate.of === "tray" ? ["nampannya", "HAVING"] : ["barisnya", "WHERE"];
   const lost = gate.verdict !== "true";
   const name = sentenceStart(gate.name);
   const names = [name];
@@ -185,10 +219,10 @@ function explainGate(gate: Gate, rows: StagedRow[], asked = false): Caption {
   if (reason && "left" in reason) {
     const owned = ownedBy(reason.column);
     if (reason.kind === "compare" && reason.right === "NULL") {
-      return plain("Dibandingkan dengan NULL, jawabannya selalu tidak diketahui. Jadi tidak ada baris yang lolos.");
+      return plain(`Dibandingkan dengan NULL, jawabannya selalu tidak diketahui. Jadi tidak ada ${gate.of === "tray" ? "nampan" : "baris"} yang lolos.`);
     }
     if (gate.verdict === "unknown" && reason.left === "NULL") {
-      return { text: `${name} terbuang karena ${owned} belum diisi (NULL). Jawaban syaratnya tidak diketahui, dan WHERE hanya meloloskan yang pasti cocok.`, names };
+      return { text: `${name} terbuang karena ${owned} belum diisi (NULL). Jawaban syaratnya tidak diketahui, dan ${clause} hanya meloloskan yang pasti cocok.`, names };
     }
     if (reason.kind === "between" && lost && !reason.negated && reversed(reason)) {
       const noun = nounOf(reason.low);
@@ -197,7 +231,7 @@ function explainGate(gate: Gate, rows: StagedRow[], asked = false): Caption {
     if (touchesLimit(reason)) {
       const sign = reason.kind === "compare" ? `Tanda ${reason.operator}` : reason.negated ? "NOT BETWEEN" : "BETWEEN";
       const same = reason.kind === "compare" ? `${nounOf(reason.left)} yang sama` : `${nounOf(reason.left)} batasnya`;
-      const effect = lost ? `tidak menghitung ${same}, jadi barisnya terbuang.` : `ikut menghitung ${same}, jadi barisnya lolos, padahal tidak diminta.`;
+      const effect = lost ? `tidak menghitung ${same}, jadi ${subject} terbuang.` : `ikut menghitung ${same}, jadi ${subject} lolos, padahal tidak diminta.`;
       return { text: `${name} ${owned} tepat ${plainValue(reason.left)}. ${sign} ${effect}`, names };
     }
   }
@@ -213,7 +247,9 @@ function explainGate(gate: Gate, rows: StagedRow[], asked = false): Caption {
     : listed(rows, "extra", "lolos di sini, padahal tidak diminta soal.");
 }
 
-function listed(rows: StagedRow[], problem: "missing" | "extra", ending: string): Caption {
+type Judged = Pick<StagedRow, "name" | "problem">;
+
+function listed(rows: Judged[], problem: "missing" | "extra", ending: string): Caption {
   const all = rows.filter((row) => row.problem === problem).map((row) => row.name);
   const names = all.slice(0, MOST_NAMED).map((name, index) => (index === 0 ? sentenceStart(name) : name));
   const rest = all.length - names.length;

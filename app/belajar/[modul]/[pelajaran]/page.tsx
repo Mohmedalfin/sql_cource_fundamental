@@ -22,9 +22,11 @@ import { LessonHeader } from "./lesson-header";
 import { infoOf } from "./lesson-info";
 import { LessonSky } from "./lesson-sky";
 import styles from "./material.module.css";
+import { LimitPlayground } from "./limit-playground";
 import { NullPlayground, type Asked } from "./null-playground";
 import { Opening } from "./opening";
 import { PatternPlayground, type Named } from "./pattern-playground";
+import { PlacePlayground } from "./place-playground";
 import { RangePlayground, type Priced } from "./range-playground";
 import { RecapList } from "./recap-list";
 import { RuleBook, type RuleExample } from "./rule-book";
@@ -132,6 +134,8 @@ function Play({ lesson: { seed, play } }: { lesson: TaughtLesson }) {
     case "columns": return <ColumnPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "groups": return <GroupPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "functions": return <FunctionPlayground play={play} source={{ columns, rows: table.rows }} />;
+    case "limit": return <LimitPlayground play={play} source={{ columns, rows: table.rows }} />;
+    case "places": return <PlacePlayground play={play} source={{ columns, rows: table.rows }} />;
     case "combine": {
       const [first, second] = play.conditions;
       const players = table.rows.map((_, row): Tested => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));

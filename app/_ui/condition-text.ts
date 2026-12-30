@@ -1,6 +1,8 @@
 /** Kalimat tentang satu baris yang diuji WHERE: apa isinya, dan kenapa syaratnya cocok atau tidak. */
 import type { Reason, Test, Verdict } from "../../engine/trace/types";
 import { reversed, touchesLimit } from "../../stage/process";
+import { countTitle } from "../../stage/summary";
+import { formatCell } from "./table-rows";
 
 type Of<Kind extends Reason["kind"]> = Extract<Reason, { kind: Kind }>;
 
@@ -131,8 +133,8 @@ export function onlyCaseDiffers(reason: Reason): boolean {
   return fits("si") && !fits("s");
 }
 
-/** "harganya", tetapi "menu_id-nya". */
-export const ownedBy = (column: string) => (/^[a-z]+$/.test(column) ? `${column}nya` : `${column}-nya`);
+/** "harganya", tetapi "menu_id-nya" dan "SUM(total)-nya". */
+export const ownedBy = (column: string) => (/^[a-z]+$/.test(column) ? `${column}nya` : `${column.includes("(") ? countTitle(column) : column}-nya`);
 export const sentenceStart = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** Teks yang ditulis di tempat yang keliru, sehingga artinya lain dari yang dimaksud. Dipakai kalau barisnya terbuang. */
@@ -180,7 +182,6 @@ function answersOnly(test: Test, outermost = false): string {
   return outermost ? joined : `(${joined})`;
 }
 
-/** Angka ditulis seperti di tabel, misalnya 15.000. Teks di dalam petik tidak diubah. */
+/** Angka ditulis seperti di tabel, misalnya 15.000. Hasil AVG yang panjang ikut dibulatkan. Teks di dalam petik tidak diubah. */
 export const prettyTest = (text: string) =>
-  text.replace(/'(?:[^']|'')*'|(?<![\w.])\d{4,}(?![\w.])/g, (part) =>
-    part.startsWith("'") ? part : part.replace(/\B(?=(\d{3})+$)/g, "."));
+  text.replace(/'(?:[^']|'')*'|(?<![\w.])(?:\d{4,}|\d+\.\d{4,})(?![\w.])/g, (part) => (part.startsWith("'") ? part : formatCell(part, true)));

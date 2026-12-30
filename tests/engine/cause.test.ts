@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { kedaiSenjaMinggu } from "../../content/seeds/kedai-senja-minggu";
+import { blamesRows } from "../../engine/diagnose/cause";
 import { checkAnswer } from "../../engine/grade";
 import { createTestEngine, type TestEngine } from "./setup";
 
@@ -114,5 +116,55 @@ describe("hitungan tanpa GROUP BY", () => {
   it("GROUP BY yang tidak diminta ditunjuk sebagai kelompok yang terlalu kecil", async () => {
     const { cause } = await causeIn("SELECT SUM(total) AS uang FROM pesanan GROUP BY pelanggan_id", "SELECT SUM(total) AS uang FROM pesanan");
     expect(cause!.grouping).toMatchObject({ wanted: 1, needless: ["pelanggan_id"], lacking: [] });
+  });
+});
+
+describe("WHERE dan HAVING bersama GROUP BY", () => {
+  let week: TestEngine;
+  beforeAll(async () => { week = await createTestEngine(kedaiSenjaMinggu); });
+  afterAll(async () => { await week.close(); });
+  const daily = "SELECT tanggal, SUM(total) AS uang FROM pesanan";
+  const causeIn = async (sql: string, key: string) => {
+    const { cause, trace, verdict } = await checkAnswer(sql, { solution: key, ordered: false, hiddenData: "SELECT 1" }, week);
+    const step = cause && trace!.steps[cause.step]!;
+    const named = (keys: string[]) => keys.map((item) => step!.rowsIn.concat(step!.rowsOut).find((row) => row.key === item)!.cells).map((cells) => cells["pesanan.id"] ?? cells["pesanan.tanggal"] ?? cells["tanggal"]);
+    return {
+      step: step?.kind, missing: cause && named(cause.missing), extra: cause && named(cause.extra), tooEarly: cause?.tooEarly, rows: cause && blamesRows(trace!, cause),
+      difference: verdict.status === "wrong" ? verdict.difference : null,
+    };
+  };
+
+  it("lupa WHERE: baris yang berlebih baru ketahuan saat naik ke nampan", async () => {
+    const result = await causeIn(`${daily} GROUP BY tanggal`, `${daily} WHERE bayar = 'tunai' GROUP BY tanggal`);
+    expect(result).toMatchObject({ step: "group", rows: true, missing: [], extra: ["10", "12", "13", "16", "17"] });
+    // Tanggal 5 tidak diminta sama sekali. Tanggal lain ada, tetapi uangnya salah.
+    expect(result.difference).toMatchObject({ missing: [], values: ["uang"] });
+    expect(result.difference!.extra).toHaveLength(1);
+  });
+
+  it("WHERE yang salah ditunjuk lebih dulu dari kelompoknya", async () => {
+    expect(await causeIn(`${daily} WHERE total > 30000 GROUP BY tanggal`, `${daily} WHERE total >= 30000 GROUP BY tanggal`))
+      .toMatchObject({ step: "filter", rows: true, missing: ["16"], extra: [], tooEarly: undefined });
+  });
+
+  it("kelompok yang dibuang di HAVING tidak disalahkan barisnya", async () => {
+    const key = "SELECT bayar, SUM(total) AS uang FROM pesanan WHERE bayar IS NOT NULL GROUP BY bayar";
+    const result = await causeIn("SELECT bayar, SUM(total) AS uang FROM pesanan GROUP BY bayar HAVING bayar = 'qris'", key);
+    expect(result).toMatchObject({ step: "having", rows: false, extra: [] });
+    expect(result.missing).toHaveLength(1);
+  });
+
+  it("syarat total yang ditulis di WHERE", async () => {
+    const result = await causeIn(`${daily} WHERE total >= 90000 GROUP BY tanggal`, `${daily} GROUP BY tanggal HAVING SUM(total) >= 90000`);
+    expect(result).toMatchObject({ step: "filter", tooEarly: true, rows: true });
+    // Isi tanggal 6 tidak diminta, jadi hanya baris tanggal 4 dan 5 yang masih dibutuhkan.
+    expect(result.missing).toEqual(["9", "10", "11", "12", "13"]);
+  });
+
+  it("nampan yang salah: di HAVING, atau di GROUP BY kalau belum ada HAVING", async () => {
+    const key = `${daily} GROUP BY tanggal HAVING SUM(total) >= 90000`;
+    expect(await causeIn(key.replace(">=", ">"), key)).toMatchObject({ step: "having", rows: false, missing: ["2027-01-07"], extra: [] });
+    expect(await causeIn(key.replace("90000", "80000"), key)).toMatchObject({ step: "having", missing: [], extra: ["2027-01-06"] });
+    expect(await causeIn(`${daily} GROUP BY tanggal`, key)).toMatchObject({ step: "group", rows: false, extra: ["2027-01-06"], difference: { missing: [] } });
   });
 });

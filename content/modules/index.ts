@@ -9,8 +9,10 @@ import nulls from "./03-select/06-null";
 import challenge from "./03-select/07-challenge";
 import functions from "./05-group/01-functions";
 import groups from "./05-group/02-group-by";
+import filteredGroups from "./05-group/03-where";
+import testedGroups from "./05-group/04-having";
 
-export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge, functions, groups];
+export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge, functions, groups, filteredGroups, testedGroups];
 
 /** Yang punya Materi. */
 export const taughtLessons = lessons.filter(isTaught);

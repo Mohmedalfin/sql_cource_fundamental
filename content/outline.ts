@@ -34,7 +34,7 @@ export const outline: Chapter[] = [
     ["5.1", "COUNT, SUM, AVG, MIN, dan MAX", "Hitung semua baris sekaligus."],
     ["5.2", "GROUP BY", "Satu nampan untuk tiap nilai."],
     ["5.3", "WHERE sebelum GROUP BY", "Pilih baris yang ikut dihitung."],
-    ["5.4", "HAVING", "Saring nampannya, bukan barisnya."],
+    ["5.4", "HAVING, dan bedanya dengan WHERE", "Saring nampannya, bukan barisnya."],
     ["5.5", "ORDER BY dan LIMIT", "Urutkan, lalu ambil yang teratas."],
     ["5.6", "Tantangan akhir", "Susun laporan untuk pemilik kedai."],
   ]),
