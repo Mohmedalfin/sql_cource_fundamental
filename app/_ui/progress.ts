@@ -9,7 +9,7 @@ const KEY = "barissql:kemajuan";
 export type ExerciseProgress = { sql?: string; solved?: true };
 /** Kuncinya nomor soal. */
 export type LessonProgress = Record<number, ExerciseProgress>;
-/** Kuncinya nomor pelajaran. */
+/** Kuncinya alamat pelajaran, misalnya "menyaring-baris/where". */
 export type Progress = Record<string, LessonProgress>;
 type Storage = { getItem(key: string): string | null; setItem(key: string, value: string): void };
 
@@ -17,6 +17,23 @@ const nothing: LessonProgress = {};
 const nowhere: Progress = {};
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Dulu kuncinya nomor pelajaran. Daftar ini tidak perlu ditambah. */
+const oldKeys: Record<string, string> = {
+  "3.1": "menyaring-baris/select-from",
+  "3.2": "menyaring-baris/where",
+  "3.3": "menyaring-baris/and-or-not",
+  "3.4": "menyaring-baris/between-in",
+  "3.5": "menyaring-baris/like",
+  "3.6": "menyaring-baris/null",
+  "3.7": "menyaring-baris/tantangan-akhir",
+  "5.1": "meringkas-penjualan/count-sum-avg",
+  "5.2": "meringkas-penjualan/group-by",
+  "5.3": "meringkas-penjualan/where-sebelum-group-by",
+  "5.4": "meringkas-penjualan/having",
+  "5.5": "meringkas-penjualan/order-by-limit",
+  "5.6": "meringkas-penjualan/tantangan-akhir",
+};
 
 /** Isi penyimpanan bisa diubah siapa saja, jadi yang tidak dikenal dibuang. */
 export function readProgress(text: string | null): Progress {
@@ -27,15 +44,18 @@ export function readProgress(text: string | null): Progress {
     return {};
   }
   const progress: Progress = {};
-  for (const [id, lesson] of Object.entries(isRecord(parsed) ? parsed : {})) {
+  // Yang kuncinya masih nomor dibaca dulu, supaya yang lebih baru menimpanya.
+  const entries = Object.entries(isRecord(parsed) ? parsed : {}).sort(([a], [b]) => Number(b in oldKeys) - Number(a in oldKeys));
+  for (const [key, lesson] of entries) {
     if (!isRecord(lesson)) continue;
-    const known: LessonProgress = {};
+    const address = oldKeys[key] ?? key;
+    const known: LessonProgress = { ...progress[address] };
     for (const [number, exercise] of Object.entries(lesson)) {
       if (!/^\d+$/.test(number) || !isRecord(exercise)) continue;
       const { sql, solved } = exercise;
-      known[Number(number)] = { ...(typeof sql === "string" && { sql }), ...(solved === true && { solved }) };
+      known[Number(number)] = { ...known[Number(number)], ...(typeof sql === "string" && { sql }), ...(solved === true && { solved }) };
     }
-    progress[id] = known;
+    progress[address] = known;
   }
   return progress;
 }
@@ -57,12 +77,12 @@ export function createProgress(storage: () => Storage) {
     }
   };
 
-  const update = (id: string, number: number, change: (now: ExerciseProgress) => ExerciseProgress) => {
+  const update = (address: string, number: number, change: (now: ExerciseProgress) => ExerciseProgress) => {
     load();
-    const now = progress[id]?.[number] ?? {};
+    const now = progress[address]?.[number] ?? {};
     const next = change(now);
     if (next.sql === now.sql && next.solved === now.solved) return;
-    progress = { ...progress, [id]: { ...progress[id], [number]: next } };
+    progress = { ...progress, [address]: { ...progress[address], [number]: next } };
     try {
       const saved = JSON.stringify(progress);
       storage().setItem(KEY, saved);
@@ -80,13 +100,13 @@ export function createProgress(storage: () => Storage) {
       loaded = true;
       return progress;
     },
-    lesson(id: string): LessonProgress {
-      return this.all()[id] ?? nothing;
+    lesson(address: string): LessonProgress {
+      return this.all()[address] ?? nothing;
     },
     /** `null` kembali ke isi awal soal. */
-    saveQuery: (id: string, number: number, sql: string | null) =>
-      update(id, number, ({ solved }) => ({ ...(sql !== null && { sql }), ...(solved && { solved }) })),
-    markSolved: (id: string, number: number) => update(id, number, (now) => ({ ...now, solved: true })),
+    saveQuery: (address: string, number: number, sql: string | null) =>
+      update(address, number, ({ solved }) => ({ ...(sql !== null && { sql }), ...(solved && { solved }) })),
+    markSolved: (address: string, number: number) => update(address, number, (now) => ({ ...now, solved: true })),
     /** Dipanggil saat tab lain menyimpan. */
     refresh() {
       load();
@@ -112,8 +132,8 @@ function subscribe(listener: () => void) {
 }
 
 /** Di server dan saat halaman baru hidup, kemajuannya belum diketahui dan dianggap kosong. */
-export const useLessonProgress = (id: string) =>
-  useSyncExternalStore(subscribe, useCallback(() => progress.lesson(id), [id]), () => nothing);
+export const useLessonProgress = (address: string) =>
+  useSyncExternalStore(subscribe, useCallback(() => progress.lesson(address), [address]), () => nothing);
 
 /** Kemajuan semua pelajaran. */
 export const useProgress = () => useSyncExternalStore(subscribe, () => progress.all(), () => nowhere);

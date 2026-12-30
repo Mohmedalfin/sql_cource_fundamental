@@ -21,8 +21,8 @@ const colorOrder = [3, 0, 2, 1];
 
 type Props = { lesson: LessonInfo; heading: string; recap: string[] };
 
-export function Achievement({ lesson: { id, exercises }, heading, recap }: Props) {
-  const solved = solvedOf(useLessonProgress(id));
+export function Achievement({ lesson: { address, exercises }, heading, recap }: Props) {
+  const solved = solvedOf(useLessonProgress(address));
   const numbers = exercises.map((_, index) => index + 1);
   const left = numbers.filter((number) => !solved.includes(number));
   return (
@@ -30,7 +30,7 @@ export function Achievement({ lesson: { id, exercises }, heading, recap }: Props
       <div className={styles.told}>
         <h1>{left.length === 0 ? heading : left.length === exercises.length ? "Belum ada soal yang selesai" : `Tinggal Soal ${list.format(left.map(String))}`}</h1>
         <RecapList notes={recap} />
-        {left.length > 0 && <Link href={lessonPath(id, left[0]!)} className={frame.primary}>Kerjakan Soal {left[0]}</Link>}
+        {left.length > 0 && <Link href={lessonPath(address, left[0]!)} className={frame.primary}>Kerjakan Soal {left[0]}</Link>}
       </div>
       <div className={styles.party} aria-hidden="true">
         <Stand numbers={numbers} solved={solved} />

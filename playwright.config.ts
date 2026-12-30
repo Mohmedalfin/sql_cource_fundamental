@@ -16,7 +16,8 @@ export default defineConfig({
   // Selalu terhadap build produksi: di sana susunan worker yang biasa gagal.
   webServer: {
     command: "npm run build && npm run start -- --port 3100",
-    url: "http://localhost:3100/coba",
+    env: { TEST_PAGES: "1" },
+    url: "http://localhost:3100",
     timeout: 300_000,
     reuseExistingServer: false,
   },

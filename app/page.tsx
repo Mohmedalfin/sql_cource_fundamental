@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { chapterPath, outline, startPath, type Chapter } from "../content/outline";
+import { outline, startPath, type Chapter } from "../content/outline";
 import { ChapterBadge } from "./_landing/chapter-badge";
 import { CreatorLink } from "./_landing/creator";
 import { doubleTotal, landingMenu } from "./_landing/data";
@@ -64,7 +64,7 @@ export default function Home() {
   );
 }
 
-function ChapterCard({ chapter: { id, title, command, summary, lessons, open } }: { chapter: Chapter }) {
+function ChapterCard({ chapter: { id, path, title, command, summary, lessons, open } }: { chapter: Chapter }) {
   const text = (
     <span className={styles.cardText}>
       <span className={styles.command}>{command}</span>
@@ -76,8 +76,8 @@ function ChapterCard({ chapter: { id, title, command, summary, lessons, open } }
     return <div className={styles.card}><LessonArt id={id}><span className={styles.soon}>Segera</span></LessonArt>{text}</div>;
   }
   return (
-    <Link href={chapterPath(id)} className={styles.card}>
-      <LessonArt id={id}><ChapterBadge lessons={lessons.map((lesson) => ({ id: lesson.id, exercises: lesson.exercises }))} first={chapterPath(id) === startPath} /></LessonArt>
+    <Link href={path} className={styles.card}>
+      <LessonArt id={id}><ChapterBadge lessons={lessons.map((lesson) => ({ address: lesson.address, exercises: lesson.exercises }))} first={path === startPath} /></LessonArt>
       {text}
     </Link>
   );

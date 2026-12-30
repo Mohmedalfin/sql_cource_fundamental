@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const lesson = "/belajar/3/2";
+const lesson = "/belajar/menyaring-baris/where";
 const editor = (page: Page) => page.getByRole("textbox", { name: "Tulis query SQL" });
 const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });
 const steps = (page: Page) => page.getByRole("navigation", { name: "Langkah pelajaran" });
@@ -45,7 +45,7 @@ const exercises = [
 /** Kemajuan yang sudah tersimpan sebelum halamannya dibuka. */
 const remember = (page: Page, solved: number[]) =>
   page.addInitScript((numbers) => {
-    localStorage.setItem("barissql:kemajuan", JSON.stringify({ "3.2": Object.fromEntries(numbers.map((number) => [number, { solved: true }])) }));
+    localStorage.setItem("barissql:kemajuan", JSON.stringify({ "menyaring-baris/where": Object.fromEntries(numbers.map((number) => [number, { solved: true }])) }));
   }, solved);
 
 for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]] as const) {
@@ -53,7 +53,7 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]
     const downloads: string[] = [];
     page.on("request", (request) => { if (/\.data(\.gz)?$/.test(new URL(request.url()).pathname)) downloads.push(request.url()); });
     await page.setViewportSize({ width, height });
-    await page.goto(`${lesson}/1`);
+    await page.goto(`${lesson}/soal-1`);
     const fits = async (state: string) => {
       const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight] as const);
       expect.soft(size[0], state).toBeLessThanOrEqual(width);
@@ -87,14 +87,14 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]
     await fits("Selesai");
     await follow(page, "Lanjut ke pelajaran ini");
     await expect(page.getByRole("heading", { name: /^AND butuh semuanya cocok/ })).toBeVisible();
-    await page.goto("/belajar/3");
+    await page.goto("/belajar/menyaring-baris");
     await expect(page.getByText("1 dari 7 pelajaran selesai")).toBeVisible();
     expect(downloads).toHaveLength(1);
   });
 }
 
 test("query terakhir dan soal yang benar masih ada setelah halaman dimuat ulang", async ({ page }) => {
-  await page.goto(`${lesson}/1`);
+  await page.goto(`${lesson}/soal-1`);
   await answer(page, exercises[0]!.right);
   await expect(verdict(page)).toContainText("Benar");
   await editor(page).fill("SELECT nama");
@@ -112,7 +112,7 @@ test("query terakhir dan soal yang benar masih ada setelah halaman dimuat ulang"
 
 test("setelah soal terakhir, kembali ke soal yang dilewati", async ({ page }) => {
   await remember(page, [1, 3, 4, 5]);
-  await page.goto(`${lesson}/6`);
+  await page.goto(`${lesson}/soal-6`);
   await answer(page, exercises[5]!.right);
   await follow(page, "Kerjakan Soal 2");
   await expect(page.getByRole("heading", { name: "Menu hemat" })).toBeVisible();
@@ -120,7 +120,7 @@ test("setelah soal terakhir, kembali ke soal yang dilewati", async ({ page }) =>
 
 test("pergi sebelum prosesnya selesai diputar, jawabannya tetap tercatat", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto(`${lesson}/1`);
+  await page.goto(`${lesson}/soal-1`);
   await answer(page, exercises[0]!.right);
   await expect(page.getByRole("group", { name: "Langkah query" })).toBeVisible({ timeout: 20_000 });
   await expect(steps(page).getByRole("link", { name: /^Soal 1$/ })).toBeVisible();
@@ -133,13 +133,13 @@ test("ringkasan sebelum semua soal benar menunjuk soal yang tersisa", async ({ p
   await page.goto(`${lesson}/selesai`);
   await expect(page.getByRole("heading", { name: "Tinggal Soal 3, 4, 5, dan 6" })).toBeVisible();
   await follow(page, "Kerjakan Soal 3");
-  await expect(page).toHaveURL(`${lesson}/3`);
+  await expect(page).toHaveURL(`${lesson}/soal-3`);
 });
 
 test("di ponsel, daftar langkah menutup dengan Escape, tekan di luar, atau setelah memilih", async ({ page }) => {
   await remember(page, [1]);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${lesson}/2`);
+  await page.goto(`${lesson}/soal-2`);
   const opener = steps(page).getByRole("button", { name: "Soal 2 dari 6" });
   const links = steps(page).getByRole("link");
   await expect(links).toHaveCount(0);

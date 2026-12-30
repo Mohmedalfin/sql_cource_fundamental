@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { lessons } from "../../../../../content/modules";
+import { addressOf, lessonAt } from "../../../../../content/outline";
+import { exerciseSlug, stepOf } from "../../../../../content/paths";
 import { savedResults, savedTables } from "../../../../../content/saved";
 import { seeds } from "../../../../../content/seeds";
 import { infoOf } from "../lesson-info";
@@ -10,14 +12,14 @@ type Props = { params: Promise<{ modul: string; pelajaran: string; soal: string 
 export const dynamicParams = false;
 export const generateStaticParams = () =>
   lessons.flatMap((lesson) => {
-    const [modul, pelajaran] = lesson.id.split(".");
-    return lesson.exercises.map((_, index) => ({ modul: modul!, pelajaran: pelajaran!, soal: String(index + 1) }));
+    const [modul, pelajaran] = addressOf(lesson.id).split("/");
+    return lesson.exercises.map((_, index) => ({ modul: modul!, pelajaran: pelajaran!, soal: exerciseSlug(index + 1) }));
   });
 
 async function exerciseOf({ params }: Props) {
   const { modul, pelajaran, soal } = await params;
-  const lesson = lessons.find((item) => item.id === `${modul}.${pelajaran}`)!;
-  const number = Number(soal);
+  const lesson = lessonAt(`${modul}/${pelajaran}`)!;
+  const number = stepOf(soal);
   return { lesson, number, exercise: lesson.exercises[number - 1]! };
 }
 

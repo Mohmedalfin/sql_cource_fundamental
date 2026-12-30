@@ -4,7 +4,7 @@ import { recordStage } from "./recorder";
 // Tanpa gerak, panggung langsung sampai di langkah terakhir. Prosesnya diuji sendiri di bawah.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const url = "/belajar/3/2/1";
+const url = "/belajar/menyaring-baris/where/soal-1";
 const editor = (page: Page) => page.getByRole("textbox", { name: "Tulis query SQL" });
 /** Di ponsel penilaiannya juga muncul di tab Data; hanya satu yang terlihat. */
 const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });

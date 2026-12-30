@@ -16,7 +16,7 @@ type Props = { title: string; summary: string; lessons: OutlineLesson[] };
 
 export function ChapterMap({ title, summary, lessons }: Props) {
   const progress = useProgress();
-  const steps = lessons.map(({ id, exercises }) => exercises > 0 ? resumeStep(progress[id], exercises) : null);
+  const steps = lessons.map(({ address, exercises }) => exercises > 0 ? resumeStep(progress[address], exercises) : null);
   const done = steps.map((step) => step === "selesai");
   // Yang sudah mulai dikerjakan didahulukan, lalu pelajaran pertama yang belum dibuka.
   const started = steps.findIndex((step) => typeof step === "number" && step > 0);
@@ -54,7 +54,7 @@ export function ChapterMap({ title, summary, lessons }: Props) {
 
 type StopProps = { lesson: OutlineLesson; number: number; /** `null` berarti belum jadi. */ step: LessonStep | null; suggested: boolean };
 
-function Stop({ lesson: { id, title, summary, exercises }, number, step, suggested }: StopProps) {
+function Stop({ lesson: { id, address, title, summary, exercises }, number, step, suggested }: StopProps) {
   const inside = (
     <>
       <IslandArt id={id} awake={step !== null} className={styles.art} />
@@ -67,7 +67,7 @@ function Stop({ lesson: { id, title, summary, exercises }, number, step, suggest
   );
   return step === null
     ? <div className={styles.stop}>{inside}</div>
-    : <Link href={lessonPath(id, step)} className={styles.stop}>{inside}</Link>;
+    : <Link href={lessonPath(address, step)} className={styles.stop}>{inside}</Link>;
 }
 
 /** Tombol pelajaran: putih, biru untuk yang disarankan, hijau bercentang setelah selesai. */

@@ -1,5 +1,7 @@
 /** Soal di semua pelajaran selain 3.2 (progress.spec.ts): kesalahan yang dipancing, lalu keenam jawabannya sampai layar selesai. */
 import { expect, test, type Page } from "@playwright/test";
+import { addressOf } from "../../content/outline";
+import { lessonPath } from "../../content/paths";
 import { lessons } from "../../content/modules";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
@@ -89,8 +91,8 @@ for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.i
   for (const [width, height] of [[1280, 600], [390, 844]] as const) {
     test(`${id}, keenam soal sampai Selesai: ${width} × ${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      const path = `/belajar/${id.replace(".", "/")}`;
-      await page.goto(`${path}/1`);
+      const path = lessonPath(addressOf(id));
+      await page.goto(`${path}/soal-1`);
       const answer = async (sql: string) => {
         const tab = page.getByRole("button", { name: "Soal dan query" });
         if (await tab.isVisible()) await tab.click();
@@ -122,7 +124,7 @@ for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.i
 }
 
 test("LIMIT memotong di bawah garisnya, dan yang diminta tetapi terpotong ditandai", async ({ page }) => {
-  await page.goto("/belajar/5/5/4");
+  await page.goto("/belajar/meringkas-penjualan/order-by-limit/soal-4");
   const run = async (sql: string) => {
     await page.getByRole("textbox", { name: "Tulis query SQL" }).fill(sql);
     await page.getByRole("button", { name: "Jalankan" }).click();
@@ -144,7 +146,7 @@ test("LIMIT memotong di bawah garisnya, dan yang diminta tetapi terpotong ditand
 });
 
 test("nampan yang salah di HAVING: penyebabnya disebut, dan tiap nampan bisa ditanyai", async ({ page }) => {
-  await page.goto("/belajar/5/4/6");
+  await page.goto("/belajar/meringkas-penjualan/having/soal-6");
   await page.getByRole("textbox", { name: "Tulis query SQL" }).fill("SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan WHERE bayar = 'tunai' GROUP BY pelanggan_id HAVING SUM(total) > 40000");
   await page.getByRole("button", { name: "Jalankan" }).click();
   await page.getByRole("button", { name: "Lihat penyebabnya" }).click();

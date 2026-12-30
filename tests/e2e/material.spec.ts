@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import { addressOf } from "../../content/outline";
+import { lessonPath } from "../../content/paths";
 import { recordStage } from "./recorder";
 
-const url = "/belajar/3/2";
+const url = "/belajar/menyaring-baris/where";
 const step = (page: Page, name: string) => page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name, exact: true });
 const stage = (page: Page) => page.getByRole("table", { name: "Contoh query, langkah demi langkah" });
 const isCurrent = (page: Page, name: string) => expect(step(page, name)).toHaveAttribute("aria-current", "step");
@@ -15,7 +17,7 @@ test("dari landing page ke peta, Materi, lalu ke Soal 1 dan kembali, tanpa memua
   await expect(page.getByRole("heading", { name: "WHERE membuang baris yang tidak kamu minta" })).toBeVisible();
 
   await page.getByRole("link", { name: "Kerjakan Soal 1" }).click();
-  await expect(page).toHaveURL("/belajar/3/2/1");
+  await expect(page).toHaveURL("/belajar/menyaring-baris/where/soal-1");
   await expect(page.getByRole("heading", { name: "Menu untuk promo" })).toBeVisible();
   await page.getByRole("link", { name: "Materi" }).click();
   await expect(page).toHaveURL(url);
@@ -55,7 +57,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("baris contoh bisa ditekan untuk membaca alasannya", async ({ page }) => {
-    await page.goto("/belajar/3/2");
+    await page.goto("/belajar/menyaring-baris/where");
     const steps = page.getByRole("group", { name: "Langkah query" });
     await steps.getByRole("button", { name: "WHERE", exact: true }).click();
     await page.getByRole("button", { name: "Alasan Matcha", exact: true }).click();
@@ -106,7 +108,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("3.1, nyalakan kolomnya: tabelnya mengikuti urutan menekan", async ({ page }) => {
-    await page.goto("/belajar/3/1");
+    await page.goto("/belajar/menyaring-baris/select-from");
     const play = page.getByRole("region", { name: "Nyalakan kolomnya, lihat tabelnya berubah" });
     const table = play.getByRole("table");
     await expect(table.getByRole("columnheader")).toHaveText(["nama"]);
@@ -125,7 +127,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("5.1, ganti fungsinya: baris yang tidak dipakai tertidur", async ({ page }) => {
-    await page.goto("/belajar/5/1");
+    await page.goto("/belajar/meringkas-penjualan/count-sum-avg");
     const play = page.getByRole("region", { name: "Ganti fungsinya, lihat baris mana yang dipakai" });
     const asleep = play.locator("[data-asleep]");
     const height = (await play.boundingBox())!.height;
@@ -142,7 +144,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("5.2, nyalakan kolomnya: barisnya pindah nampan", async ({ page }) => {
-    await page.goto("/belajar/5/2");
+    await page.goto("/belajar/meringkas-penjualan/group-by");
     const play = page.getByRole("region", { name: "Nyalakan kolomnya, barisnya pindah nampan" });
     const trays = play.locator("[data-tray]");
     await expect(play.getByRole("status")).toContainText("4 nampan, satu untuk tiap tanggal. Hasilnya 4 baris.");
@@ -160,7 +162,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("5.3, geser batasnya: yang tidak lolos masuk kolam sebelum naik nampan", async ({ page }) => {
-    await page.goto("/belajar/5/3");
+    await page.goto("/belajar/meringkas-penjualan/where-sebelum-group-by");
     const play = page.getByRole("region", { name: "Geser batasnya, lihat siapa yang naik nampan" });
     const [says, pool, gone] = [play.getByRole("status"), play.locator("[data-pooled=pool]:not([data-tray])"), play.locator("[data-vacant]")];
     await expect(says).toContainText("5 pesanan terbuang lebih dulu. 5 sisanya naik ke 3 nampan. Tanggal 6 hilang.");
@@ -178,13 +180,13 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
-  for (const [path, step, name] of [
-    ["3/2", "WHERE", "Alasan Americano"],
-    ["5/3", "WHERE", "Alasan pesanan 10"],
-    ["5/4", "HAVING", "Alasan tanggal 2027-01-05"],
+  for (const [id, step, name] of [
+    ["3.2", "WHERE", "Alasan Americano"],
+    ["5.3", "WHERE", "Alasan pesanan 10"],
+    ["5.4", "HAVING", "Alasan tanggal 2027-01-05"],
   ] as const) {
-    test(`${path}, gerbangnya memagari seluruh baris atau nampan yang diuji`, async ({ page }) => {
-      await page.goto(`/belajar/${path}`);
+    test(`${id}, gerbangnya memagari seluruh baris atau nampan yang diuji`, async ({ page }) => {
+      await page.goto(lessonPath(addressOf(id)));
       await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: step, exact: true }).click();
       const item = page.getByRole("button", { name });
       await item.click();
@@ -199,7 +201,7 @@ test.describe("dengan gerak dikurangi", () => {
 
   test("5.4, nampannya tidak berubah ukuran saat ada yang gagal", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 600 });
-    await page.goto("/belajar/5/4");
+    await page.goto("/belajar/meringkas-penjualan/having");
     await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: "HAVING", exact: true }).click();
     const first = page.locator('[data-tray="2027-01-04"]').first();
     const sizes: (number | undefined)[] = [];
@@ -212,7 +214,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("5.4, satu batas di dua tempat: WHERE membuang baris, HAVING membuang nampan", async ({ page }) => {
-    await page.goto("/belajar/5/4");
+    await page.goto("/belajar/meringkas-penjualan/having");
     const play = page.getByRole("region", { name: "Satu syarat, dua tempat" });
     const [where, having] = [play.getByRole("button", { name: /^WHERE/ }), play.getByRole("button", { name: /^HAVING/ })];
     await expect(having).toHaveAttribute("aria-pressed", "true");
@@ -230,7 +232,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("5.5, pilih kolomnya lalu arahnya: barisnya bertukar tempat", async ({ page }) => {
-    await page.goto("/belajar/5/5");
+    await page.goto("/belajar/meringkas-penjualan/order-by-limit");
     const play = page.getByRole("region", { name: "Pilih kolomnya, lalu arahnya" });
     const press = (name: string) => play.getByRole("button", { name }).click();
     const days = async () => {
@@ -253,7 +255,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
-    await page.goto("/belajar/3/3");
+    await page.goto("/belajar/menyaring-baris/and-or-not");
     const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
     const joining = play.locator("[data-joins=true]");
     await expect(joining).toHaveText([/^Americano/, /^Es Kopi Hitam/]);
@@ -275,7 +277,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("3.4, geser batasnya: kedua batas ikut, dan batas terbalik tidak memilih siapa pun", async ({ page }) => {
-    await page.goto("/belajar/3/4");
+    await page.goto("/belajar/menyaring-baris/between-in");
     const play = page.getByRole("region", { name: "Geser batasnya, lihat siapa yang menyala" });
     const joining = play.locator("[data-joins=true]");
     await expect(joining).toHaveText([/^Americano/, /^Teh Susu/, /^Es Kopi Hitam/, /^Roti Bakar/, /^Kopi Susu/]);
@@ -300,7 +302,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("3.4, kedua bulatan bisa ditarik, juga setelah bertemu", async ({ page }) => {
-    await page.goto("/belajar/3/4");
+    await page.goto("/belajar/menyaring-baris/between-in");
     const play = page.getByRole("region", { name: "Geser batasnya, lihat siapa yang menyala" });
     const [first, second] = [play.getByRole("slider", { name: "Batas pertama, geser" }), play.getByRole("slider", { name: "Batas kedua, geser" })];
     const drag = async (from: number, to: number) => {
@@ -321,7 +323,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("3.5, susun polanya: kata yang ditemukan ditandai, letaknya menentukan siapa yang ikut", async ({ page }) => {
-    await page.goto("/belajar/3/5");
+    await page.goto("/belajar/menyaring-baris/like");
     const play = page.getByRole("region", { name: "Susun polanya, lihat nama yang cocok" });
     const joining = play.locator("[data-joins=true]");
     await expect(joining).toHaveText([/^Kopi Susu/, /^Kopi Susu Gula Aren/]);
@@ -338,7 +340,7 @@ test.describe("dengan gerak dikurangi", () => {
   });
 
   test("3.6, tanya kotanya: yang NULL tidak bisa menjawab, kecuali ditanya dengan IS NULL", async ({ page }) => {
-    await page.goto("/belajar/3/6");
+    await page.goto("/belajar/menyaring-baris/null");
     const play = page.getByRole("region", { name: "Tanya kotanya, lihat siapa yang bisa menjawab" });
     const joining = play.locator("[data-joins=true]");
     const unknown = play.getByRole("listitem").filter({ hasText: "tidak diketahui" });
@@ -360,7 +362,7 @@ test.describe("dengan gerak dikurangi", () => {
   for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [1920, 1080], [390, 844]] as const) {
     test(`${id}, halaman pembuka dan catatan kata di ${width} × ${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      await page.goto(`/belajar/${id.replace(".", "/")}`);
+      await page.goto(lessonPath(addressOf(id)));
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
       const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight] as const);
       expect(size[0]).toBe(width);
@@ -390,7 +392,7 @@ test.describe("dengan gerak dikurangi", () => {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
-        await page.goto(`/belajar/${lesson.replace(".", "/")}`);
+        await page.goto(lessonPath(addressOf(lesson)));
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
         for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|HAVING|Hitung|SELECT|ORDER BY)$/ }).all()) {
           await button.click();
@@ -417,7 +419,7 @@ test.describe("dengan gerak dikurangi", () => {
 
     test(`${lesson}, di ponsel 390 px tidak ada yang keluar layar`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
-      await page.goto(`/belajar/${lesson.replace(".", "/")}`);
+      await page.goto(lessonPath(addressOf(lesson)));
       for (const rule of await page.getByRole("region", { name: "Aturan menulisnya" }).getByRole("button").all()) {
         await rule.click();
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);

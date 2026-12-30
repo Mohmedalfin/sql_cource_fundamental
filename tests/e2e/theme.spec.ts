@@ -15,11 +15,11 @@ test("kunjungan pertama siang, lalu pilihannya diingat di layar lain", async ({ 
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   expect(await sky(page)).not.toBe(day);
 
-  await page.goto("/belajar/3/2/1");
+  await page.goto("/belajar/menyaring-baris/where/soal-1");
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
   await toggle(page).press("Enter");
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
-  await page.goto("/belajar/3");
+  await page.goto("/belajar/menyaring-baris");
   await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
   expect(await sky(page)).toBe(day);
 });
@@ -27,7 +27,7 @@ test("kunjungan pertama siang, lalu pilihannya diingat di layar lain", async ({ 
 test("malamnya terpasang sebelum halaman hidup, jadi tidak berkedip putih", async ({ page }) => {
   await night(page);
   await page.route("**/_next/static/**/*.js", (route) => route.abort());
-  await page.goto("/belajar/3/2");
+  await page.goto("/belajar/menyaring-baris/where");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
 });
 
@@ -39,7 +39,7 @@ test("isi penyimpanan yang tidak dikenal dianggap siang", async ({ page }) => {
 });
 
 test("tab lain ikut berganti", async ({ page, context }) => {
-  await page.goto("/belajar/3");
+  await page.goto("/belajar/menyaring-baris");
   const other = await context.newPage();
   await other.goto("/");
   await toggle(other).click();
@@ -75,7 +75,7 @@ test.describe("dengan gerakan", () => {
 for (const [width, height] of [[390, 844], [1024, 768], [1366, 650]] as const) {
   test(`tombolnya selalu terlihat dan kepalanya tidak berdesakan, ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    for (const url of ["/", "/belajar/3", "/belajar/3/2", "/belajar/3/2/1", "/belajar/3/2/selesai", "/belajar/3/7"]) {
+    for (const url of ["/", "/belajar/menyaring-baris", "/belajar/menyaring-baris/where", "/belajar/menyaring-baris/where/soal-1", "/belajar/menyaring-baris/where/selesai", "/belajar/menyaring-baris/tantangan-akhir"]) {
       await page.goto(url);
       await expect(toggle(page), url).toBeInViewport({ ratio: 1 });
       const clash = await page.evaluate(() => {

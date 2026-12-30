@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const url = "/belajar/3/2";
+const url = "/belajar/menyaring-baris/where";
 const verdict = (page: Page) => page.getByRole("status").filter({ visible: true });
 const focused = (page: Page) => page.locator(":focus");
 
@@ -54,7 +54,7 @@ for (const [width, height] of [[1280, 600], [390, 844]] as const) {
     let release = () => {};
     const held = new Promise<void>((resolve) => { release = resolve; });
     await page.route("**/pglite.data.gz", async (route) => { await held; await route.continue(); });
-    await page.goto(`${url}/1`);
+    await page.goto(`${url}/soal-1`);
     await page.getByRole("button", { name: "Jalankan" }).click();
     await expect(page.getByRole("button", { name: "Memuat…" })).toBeVisible();
     await expect(verdict(page)).toContainText("Menyiapkan database");
@@ -67,7 +67,7 @@ for (const [width, height] of [[1280, 600], [390, 844]] as const) {
 
 test("internet putus saat memuat, lalu berhasil setelah dijalankan lagi", async ({ page }) => {
   await page.route(/\.wasm$/, (route) => route.abort());
-  await page.goto(`${url}/1`);
+  await page.goto(`${url}/soal-1`);
   await page.getByRole("button", { name: "Jalankan" }).click();
   await expect(verdict(page)).toContainText("Database tidak bisa dimuat");
   await expect(verdict(page)).toContainText("Periksa koneksi internetmu, lalu jalankan lagi.");
@@ -79,7 +79,7 @@ test("internet putus saat memuat, lalu berhasil setelah dijalankan lagi", async 
 test("unduhan databasenya tetap kecil walau hosting tidak mengompresinya", async ({ page }) => {
   const files: string[] = [];
   page.on("request", (request) => files.push(new URL(request.url()).pathname));
-  await page.goto(`${url}/1`);
+  await page.goto(`${url}/soal-1`);
   await page.getByRole("button", { name: "Jalankan" }).click();
   await expect(verdict(page)).toContainText("Belum cocok");
   expect(files).toContain("/pglite.data.gz");

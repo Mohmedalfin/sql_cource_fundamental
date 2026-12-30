@@ -1,5 +1,6 @@
 /** Halaman pembuka tantangan akhir: pertanyaannya bercampur, jadi yang dibawa hanya catatan. */
 import Link from "next/link";
+import { addressOf } from "../../../../content/outline";
 import { lessonPath } from "../../../../content/paths";
 import type { Challenge } from "../../../../content/schema";
 import { RowCharacter } from "../../../_iso/row-character";
@@ -24,7 +25,7 @@ export const Opening = ({ lesson }: { lesson: Challenge }) => (
         <div className={styles.told}>
           <h1>{lesson.heading}</h1>
           <RecapList notes={lesson.recap} />
-          <Link href={lessonPath(lesson.id, 1)} className={frame.primary}>Kerjakan Soal 1</Link>
+          <Link href={lessonPath(addressOf(lesson.id), 1)} className={frame.primary}>Kerjakan Soal 1</Link>
         </div>
         {/* Kalau semua pertanyaannya diringkas, barisnya menunggu di nampan yang notanya belum diisi. */}
         <div className={styles.crowd} data-tray={lesson.exercises.every(({ solution }) => summarizes(solution)) || undefined} aria-hidden="true">

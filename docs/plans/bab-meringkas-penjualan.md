@@ -11,7 +11,7 @@ bagian menghasilkan sesuatu yang bisa dicoba di browser.
   Belum ada layar yang berubah. Hasilnya: jawaban semua soal bisa dibaca langkah demi langkah.
 - [x] **2. Panggung nampan dan pelajaran 5.2.** GROUP BY dengan satu dan beberapa kolom: Materi,
   coba sendiri, dan enam soal. Pelajaran ini menjadi contoh, jadi tampilannya disetujui dulu
-  sebelum lanjut. Dibuka dari peta bab di `/belajar/5`.
+  sebelum lanjut. Dibuka dari peta bab, sekarang di `/belajar/meringkas-penjualan`.
   Selesai dibuat 30 Desember 2026, tampilannya menunggu persetujuan. WHERE, HAVING, dan LIMIT belum
   punya bentuk di panggung nampan, dan menyusul di bagian 4 dan 5.
 - [x] **3. Pelajaran 5.1.** Satu nampan besar untuk lima fungsi. Peta enam pulaunya sudah dibuat
@@ -76,7 +76,7 @@ angka aslinya, jadi soal yang meminta dibulatkan tetap butuh ROUND.
 **Coba sendiri.** Lima jenis baru, satu untuk tiap pelajaran. Hitungannya fungsi murni, dan tesnya
 mencocokkan semua pilihannya dengan PostgreSQL, sama seperti bab sebelumnya.
 
-**Nomor bab.** Alamatnya `/belajar/5`, jadi nomor bab di `content/outline.ts` berubah dari 5.2 menjadi 5.
+**Nomor bab.** Alamatnya dulu `/belajar/5` (sekarang memakai nama, lihat `rapikan-struktur.md`), jadi nomor bab di `content/outline.ts` berubah dari 5.2 menjadi 5.
 
 ## Tes di tiap bagian
 

@@ -10,8 +10,8 @@ import styles from "./lesson-frame.module.css";
 import type { LessonInfo } from "./lesson-info";
 
 /** `current` 0 adalah Materi atau halaman pembuka. Di ponsel nomornya tidak muat, jadi langkahnya dibuka lewat satu tombol. */
-export function LessonHeader({ lesson: { id, title, chapter, opening, exercises }, current }: { lesson: LessonInfo; current: LessonStep }) {
-  const solved = solvedOf(useLessonProgress(id));
+export function LessonHeader({ lesson: { address, title, chapter, opening, exercises }, current }: { lesson: LessonInfo; current: LessonStep }) {
+  const solved = solvedOf(useLessonProgress(address));
   const finished = exercises.every((_, index) => solved.includes(index + 1));
   const marker = (step: LessonStep) => (step === current ? "page" : undefined);
   const { open, setOpen, menu } = useMenu();
@@ -29,14 +29,14 @@ export function LessonHeader({ lesson: { id, title, chapter, opening, exercises 
         </button>
         <div id="langkah-pelajaran" className={styles.links} data-open={open || undefined}>
           <Link href={chapter.href} className={styles.up}>Peta {chapter.title}</Link>
-          <Link href={lessonPath(id)} aria-current={marker(0)}>{opening}</Link>
+          <Link href={lessonPath(address)} aria-current={marker(0)}>{opening}</Link>
           {exercises.map((name, index) => {
             const number = index + 1;
             const done = solved.includes(number);
             return (
               <Link
                 key={number}
-                href={lessonPath(id, number)}
+                href={lessonPath(address, number)}
                 title={name}
                 aria-current={marker(number)}
                 data-done={done || undefined}
@@ -49,7 +49,7 @@ export function LessonHeader({ lesson: { id, title, chapter, opening, exercises 
             );
           })}
           {(finished || current === "selesai") && (
-            <Link href={lessonPath(id, "selesai")} aria-label="Ringkasan pelajaran" aria-current={marker("selesai")}>
+            <Link href={lessonPath(address, "selesai")} aria-label="Ringkasan pelajaran" aria-current={marker("selesai")}>
               <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
                 <path d="M2 1.500v15" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
                 <path d="M3.5 2.500q3-1.5 5.5 0t5.5 0v7.500q-3 1.5-5.5 0t-5.5 0z" fill="currentColor" />

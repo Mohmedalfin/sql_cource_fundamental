@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { lessons } from "../../../../content/modules";
+import { addressOf, lessonAt } from "../../../../content/outline";
 import { lessonPath } from "../../../../content/paths";
 import { savedDemo, savedExamples, savedTables, type SavedExamples } from "../../../../content/saved";
 import { isTaught, type TaughtLesson } from "../../../../content/schema";
@@ -40,13 +41,13 @@ type Props = { params: Promise<{ modul: string; pelajaran: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () =>
   lessons.map((lesson) => {
-    const [modul, pelajaran] = lesson.id.split(".");
+    const [modul, pelajaran] = addressOf(lesson.id).split("/");
     return { modul: modul!, pelajaran: pelajaran! };
   });
 
 async function lessonOf({ params }: Props) {
   const { modul, pelajaran } = await params;
-  return lessons.find((lesson) => lesson.id === `${modul}.${pelajaran}`)!;
+  return lessonAt(`${modul}/${pelajaran}`)!;
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -81,7 +82,7 @@ export default async function Page(props: Props) {
         </div>
         <div className={styles.turn}>
           <h2>{lesson.closing}</h2>
-          <Link href={lessonPath(lesson.id, 1)} className={styles.start}>Kerjakan Soal 1</Link>
+          <Link href={lessonPath(addressOf(lesson.id), 1)} className={styles.start}>Kerjakan Soal 1</Link>
           <div className={styles.crowd} aria-hidden="true">
             {[3, 0, 2].map((color) => (
               <svg key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={paletteColor(color)} legs /></svg>

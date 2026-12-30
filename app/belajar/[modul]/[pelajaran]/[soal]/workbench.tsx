@@ -42,9 +42,9 @@ const start: Moment & { hold: number } = { step: 0, tested: 0, hold: 0 };
 export function Workbench({ lesson, number, exercise, clues, expected, tables, hiddenData }: Props) {
   const engine = useEngine();
   const verdict = useRef<HTMLDivElement>(null);
-  const saved = useLessonProgress(lesson.id);
+  const saved = useLessonProgress(lesson.address);
   const sql = saved[number]?.sql ?? exercise.starter;
-  const setSql = (text: string) => progress.saveQuery(lesson.id, number, text === exercise.starter ? null : text);
+  const setSql = (text: string) => progress.saveQuery(lesson.address, number, text === exercise.starter ? null : text);
   const [attempt, setAttempt] = useState<{ sql: string; result: CheckResult } | null>(null);
   const [busy, setBusy] = useState<"loading" | "running" | null>(null);
   const [view, setView] = useState<DataView>("tables");
@@ -116,13 +116,13 @@ export function Workbench({ lesson, number, exercise, clues, expected, tables, h
   const solved = check?.verdict.status === "correct";
   useEffect(() => {
     if (!solved) return;
-    const mark = () => progress.markSolved(lesson.id, number);
+    const mark = () => progress.markSolved(lesson.address, number);
     if (!told) return mark;
     mark();
-  }, [solved, told, lesson.id, number]);
+  }, [solved, told, lesson.address, number]);
   const next = nextStep(number, [...solvedOf(saved), number], lesson.exercises.length);
   const onward = solved ? {
-    href: lessonPath(lesson.id, next),
+    href: lessonPath(lesson.address, next),
     label: next === "selesai" ? "Lihat ringkasan" : next > number ? "Soal berikutnya" : `Kerjakan Soal ${next}`,
   } : undefined;
 

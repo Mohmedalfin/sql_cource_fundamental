@@ -18,6 +18,7 @@ itu. Tiap bagian dimulai setelah pemilik proyek setuju.
   di `/belajar/3/2/1`.
 - [x] **6. Soal 2 sampai 4 dan layar Selesai.** Pindah antarsoal. Soal yang
   sudah benar dan query terakhir disimpan di browser. Selesai di `/belajar/3/2/selesai`.
+  Alamatnya sekarang memakai nama, lihat `rapikan-struktur.md`.
 - [x] **7. Pemeriksaan.** 390 px, laptop 1280 × 720 sampai 1920 × 1080, keyboard,
   internet pelan dan putus, build produksi, semua tes. Hasilnya di bawah.
 - **Dicoba orang lain** menunggu bab lengkapnya, lihat `bab-menyaring-baris.md` bagian 8.

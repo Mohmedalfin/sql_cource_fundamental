@@ -1,6 +1,6 @@
 /** Kaki halaman: satu baris tautan, lalu nama besar yang tenggelam di tepi bawah. */
 import Link from "next/link";
-import { chapterPath, outline } from "../../content/outline";
+import { outline } from "../../content/outline";
 import { Eye, rowStyles } from "../_iso/row-character";
 import { INK, rowColors, shade, WHITE } from "../_iso/colors";
 import { creator } from "./creator";
@@ -13,7 +13,7 @@ export const Footer = () => (
         <p>Dibuat oleh <a href={creator.href} target="_blank" rel="noreferrer">{creator.handle}</a></p>
         <nav aria-label="Kaki halaman">
           <a href="#bab">Semua bab</a>
-          {outline.filter((chapter) => chapter.open).map(({ id, title }) => <Link key={id} href={chapterPath(id)}>{title}</Link>)}
+          {outline.filter((chapter) => chapter.open).map(({ path, title }) => <Link key={path} href={path}>{title}</Link>)}
           <a href="#dobel">Kenapa totalnya dobel?</a>
         </nav>
       </div>

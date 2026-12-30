@@ -1,12 +1,26 @@
 import { expect, test } from "vitest";
 import { lessons } from "../../content/modules";
-import { chapterOf, chapterPath, outline, startPath } from "../../content/outline";
+import { addressOf, chapterOf, lessonAt, outline, startPath } from "../../content/outline";
+import { lessonPath, stepOf } from "../../content/paths";
 
 test("bab yang punya pelajaran jadi bisa dibuka, sisanya belum", () => {
   expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5", "6.2", "6.5", "8.3"]);
   expect(outline.filter((chapter) => chapter.open).map((chapter) => chapter.id)).toEqual(["3", "5"]);
-  expect(startPath).toBe("/belajar/3");
-  expect(chapterPath("3")).toBe("/belajar/3");
+  expect(startPath).toBe("/belajar/menyaring-baris");
+  expect(chapterOf("5.2").path).toBe("/belajar/meringkas-penjualan");
+});
+
+test("alamatnya memakai nama bab dan pelajaran, tanpa nomor, dan tidak ada yang sama", () => {
+  const addresses = outline.flatMap(({ path, lessons: listed }) => [path, ...listed.map(({ address }) => lessonPath(address))]);
+  for (const address of addresses) expect(address).toMatch(/^\/belajar(\/[a-z]+(-[a-z]+)*){1,2}$/);
+  expect(new Set(addresses).size).toBe(addresses.length);
+  for (const lesson of lessons) expect(lessonAt(addressOf(lesson.id))).toBe(lesson);
+  expect(lessonAt("menyaring-baris/tidak-ada")).toBeUndefined();
+
+  expect(lessonPath(addressOf("3.2"))).toBe("/belajar/menyaring-baris/where");
+  expect(lessonPath(addressOf("5.5"), 4)).toBe("/belajar/meringkas-penjualan/order-by-limit/soal-4");
+  expect(lessonPath(addressOf("5.6"), "selesai")).toBe("/belajar/meringkas-penjualan/tantangan-akhir/selesai");
+  expect(stepOf("soal-4")).toBe(4);
 });
 
 test("bab Menyaring baris berisi tujuh pelajaran, dan yang belum ada isinya tidak punya soal", () => {

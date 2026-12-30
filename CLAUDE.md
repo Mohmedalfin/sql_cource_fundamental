@@ -11,7 +11,7 @@ pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku a
 `docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
 dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
 dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Isi bab "Meringkas penjualan"
-di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: kelima bagiannya selesai. Hasil
+di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md`: kelima bagiannya selesai. Sebelum bab JOIN, strukturnya dirapikan dulu: `docs/plans/rapikan-struktur.md`, bagian 1 selesai, bagian 2 menunggu persetujuan. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek
@@ -32,7 +32,7 @@ Di luar lingkungan cloud, jalankan `npx playwright install chromium` sekali sebe
 ## Struktur folder
 
 ```
-app/              halaman Next.js: landing page, belajar/, coba/, contoh/
+app/              halaman Next.js: landing page, belajar/. coba/ dan contoh/ halaman uji (`page.uji.tsx`), tidak ikut di situs yang dipublikasikan; `next.config.ts`
   _ui/            editor SQL, tabel baris hidup, pemandangan, logo, kalimat penilaian
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
     tray-stage.tsx    panggung GROUP BY: baris naik ke nampan, notanya terisi, lalu nampannya menjadi baris hasil. WHERE dan HAVING membuang ke kolam yang sama. ORDER BY menukar tempat baris hasilnya, LIMIT memotongnya di garis gunting
@@ -72,8 +72,8 @@ stage/
 content/          schema.ts (Zod), seeds/, modules/, demos/ (Trace tersimpan)
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
                   kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts, dan pelajarannya di modules/05-group/ harus sama dengannya
-  paths.ts        alamat layar pelajaran
-  outline.ts      enam bab dan pelajarannya; yang belum ada di modules/ bertanda Segera.
+  paths.ts        alamat layar pelajaran, dari alamat pelajarannya
+  outline.ts      enam bab dan pelajarannya, dengan alamatnya (`menyaring-baris/where`). Nomor seperti 3.2 hanya untuk pengembang; yang belum ada di modules/ bertanda Segera.
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
 tests/            engine/, stage/, content/, app/, e2e/
 docs/             PRD.md, plans/
@@ -111,7 +111,7 @@ sambungkan di `build.ts`, longgarkan `coverage.ts`, lalu tambahkan query-nya ke
 
 Satu berkas di `content/modules/`, lalu daftarkan di `content/modules/index.ts`.
 Pulaunya di peta bab langsung terbuka. Pelajaran yang belum terdaftar di `content/outline.ts`
-juga butuh gambar pulau di `app/_map/island-art.tsx`.
+butuh alamat di sana (kemajuan user disimpan dengan alamat itu, jadi jangan diganti setelah dipublikasikan) dan gambar pulau di `app/_map/island-art.tsx`.
 `tests/content/lessons.test.ts` memeriksa semua pelajaran: solusinya benar dan bisa
 dianimasikan, isi awalnya belum benar. Untuk tiap soal, tambahkan jawaban yang hanya
 cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.

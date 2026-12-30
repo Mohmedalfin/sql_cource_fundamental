@@ -1,9 +1,9 @@
-import { chapterOf, chapterPath } from "../../../../content/outline";
+import { addressOf, chapterOf } from "../../../../content/outline";
 import { isTaught, type Lesson } from "../../../../content/schema";
 
 /** Bagian pelajaran yang dibutuhkan kepala halaman, supaya isinya tidak ikut dikirim ke browser. */
 export type LessonInfo = {
-  id: string;
+  address: string;
   title: string;
   /** Bab yang memuat pelajaran ini. */
   chapter: { title: string; href: string };
@@ -16,5 +16,5 @@ export type LessonInfo = {
 export function infoOf(lesson: Lesson): LessonInfo {
   const { id, title, exercises } = lesson;
   const chapter = chapterOf(id);
-  return { id, title, chapter: { title: chapter.title, href: chapterPath(chapter.id) }, opening: isTaught(lesson) ? "Materi" : "Pembuka", exercises: exercises.map((exercise) => exercise.title) };
+  return { address: addressOf(id), title, chapter: { title: chapter.title, href: chapter.path }, opening: isTaught(lesson) ? "Materi" : "Pembuka", exercises: exercises.map((exercise) => exercise.title) };
 }

@@ -11,11 +11,11 @@ import { LessonSky } from "./[pelajaran]/lesson-sky";
 type Props = { params: Promise<{ modul: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () => outline.filter((chapter) => chapter.open).map(({ id }) => ({ modul: id }));
+export const generateStaticParams = () => outline.filter((chapter) => chapter.open).map(({ path }) => ({ modul: path.split("/").at(-1)! }));
 
 const chapterFrom = async ({ params }: Props) => {
   const { modul } = await params;
-  return outline.find((chapter) => chapter.id === modul)!;
+  return outline.find((chapter) => chapter.path === `/belajar/${modul}`)!;
 };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
