@@ -18,6 +18,8 @@ bagian menghasilkan sesuatu yang bisa dicoba di browser.
   lebih dulu bersama bagian 2, supaya kartu GROUP BY di beranda bisa dibuka. Pulau yang
   pelajarannya belum ada bertanda Segera. Selesai dibuat 30 Desember 2026, dari gambar yang disetujui.
 - [ ] **4. Pelajaran 5.3 dan 5.4.** WHERE dengan kolam, lalu HAVING dengan gerbang untuk satu nampan.
+  Gambarnya di kanvas desain, papan 2, 3, dan 8 sampai 11. Papan 8 sampai 11 (dibuat 30 Desember 2026)
+  menunggu persetujuan: coba sendiri 5.3 dan 5.4, WHERE dan HAVING bersama, dan enam nampan.
 - [ ] **5. Pelajaran 5.5 dan 5.6.** Baris hasil yang bertukar tempat, LIMIT, dan tantangan akhir.
 
 Pemeriksaan akhir digabung dengan bagian 8 di `bab-menyaring-baris.md`, di akhir proyek. Ukuran
