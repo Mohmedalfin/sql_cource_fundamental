@@ -11,7 +11,7 @@ pelajaran 3.2 sudah jadi (`docs/plans/pelajaran-3.2.md`). Rencana yang berlaku a
 `docs/plans/bab-menyaring-baris.md`, isinya di `docs/plans/isi-menyaring-data.md`; tiap bagian
 dimulai setelah pemilik proyek setuju. Desain yang disetujui ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6,
 dan aturannya di bagian Layar PRD. Mode malam di `docs/plans/mode-malam.md`. Garis besar bab lain di `docs/plans/isi-belajar.md`. Isi bab "Meringkas penjualan"
-di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain. Hasil
+di `docs/plans/isi-meringkas-penjualan.md`, sudah disetujui; gambar nampannya di kanvas desain, dan rencananya di `docs/plans/bab-meringkas-penjualan.md` menunggu persetujuan. Hasil
 pembuatan mesin di `docs/plans/fase-0.md`.
 
 ## Perintah proyek

@@ -78,10 +78,11 @@ sama, lalu tiap nampan menjadi satu baris hasil.
 | ORDER BY, LIMIT | Nampan yang sudah menjadi baris bertukar tempat, sisanya dipotong |
 
 Contohnya, siang dan malam, ada di halaman "Meringkas penjualan" pada
-[kanvas desain](https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6). Bentuknya menunggu persetujuan:
+[kanvas desain](https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6). Bentuknya disetujui, dengan nota
+putih menggantikan layar hitam. Rencana pembuatannya di `bab-meringkas-penjualan.md`.
 
 - Nampan kayu bertumpuk ke bawah, karena tiap nampan nanti menjadi satu baris hasil. Nilai kelompoknya
-  di kiri, barisnya di tengah, dan layar angkanya di kanan.
+  di kiri, barisnya di tengah, dan hitungannya di nota kasir sebelah kanan.
 - Baris yang nilainya sama berwarna sama sejak langkah FROM. Kalau kolomnya dua, warnanya ikut kolom pertama.
 - Angka dihitung di langkah GROUP BY, setelah semua baris naik. Di SELECT, nampannya menjadi baris.
 - Di HAVING, gerbang biru mengelilingi satu nampan. Yang tidak lolos mengecil dan masuk kolam bersama isinya.
