@@ -47,7 +47,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
               </button>
               <div id={`aturan-${index + 1}`} role="group" aria-label={`Contoh: ${title}`} data-closed={!active || undefined} className={styles.example}>
                 <div className={styles.query}><SqlText sql={sql} /></div>
-                <p className={styles.count}>{grouped ? /\bWHERE\b/.test(sql) ? `Hasilnya ${rows.length} baris.` : `${total} baris diringkas menjadi ${rows.length}.` : rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`}</p>
+                <p className={styles.count}>{/\bLIMIT\b/.test(sql) ? `Hanya ${rows.length} baris teratas yang diambil.` : grouped ? /\bWHERE\b/.test(sql) ? `Hasilnya ${rows.length} baris.` : `${total} baris diringkas menjadi ${rows.length}.` : rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`}</p>
                 <LivingTable label={`Hasil: ${title}`} columns={columns.map((name) => ({ name }))} rows={rows} most={rows.length > MOST ? SHOWN : undefined} />
                 {values.length > 0 && (
                   <ul className={styles.values}>

@@ -39,7 +39,7 @@ export function limitRows({ columns, rows }: Cells, { by, sum, count }: LimitPla
   const [lostRows, lostTrays] = [seated.filter((row) => row.state === "dropped"), trays.filter((tray) => tray.state === "dropped" && tray.size > 0)];
   return {
     phase: "counted", columns, by: [by], counts: [title], shown: sum, rows: seated, trays, vanished: [],
-    resultColumns: [], results: [], filled: 0, ...seating(trays.map((_, group) => ({ size: rows.filter((row) => cell(row, by) === values[group]).length })), seated, 1),
+    resultColumns: [], results: [], sorted: [], limit: null, filled: 0, ...seating(trays.map((_, group) => ({ size: rows.filter((row) => cell(row, by) === values[group]).length })), seated, 1),
     pool: poolOf(seated, lostRows, lostTrays), gate: null, askable: null,
   };
 }

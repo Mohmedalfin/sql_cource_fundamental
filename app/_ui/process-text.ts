@@ -91,7 +91,7 @@ export function countingText({ tray, rows }: StageView): string | null {
 /** Tanggal tidak punya yang terkecil, tetapi punya yang paling awal. */
 const extremes = (value: unknown) => {
   const text = String(value);
-  if (/^\d{4}-\d\d-\d\d/.test(text)) return { MIN: "paling awal", MAX: "paling akhir" };
+  if (isDay(text)) return { MIN: "paling awal", MAX: "paling akhir" };
   return /^-?\d/.test(text) ? { MIN: "terkecil", MAX: "terbesar" } : { MIN: "pertama menurut abjad", MAX: "terakhir menurut abjad" };
 };
 
@@ -109,17 +109,53 @@ function trayCaption(check: AnswerCheck, moment: Moment): Caption {
     if (moment.step !== cause?.step) return plain(view.counts.length > 0 ? countCaption(view) : gatherCaption(view));
     return cause.grouping ? plain(groupingText(cause.grouping)) : wrongNotes(view);
   }
+  if (trace.steps[moment.step]!.kind === "limit" && view.limit!.at !== null) return limitCaption(check, view, moment.step === cause?.step);
   const trays = view.results.length;
   if (check.verdict.status === "correct" && trays === 0) return plain("Tidak ada baris hasil, sama dengan yang diminta.");
   const became = `${sentenceStart(inWords(trays))} nampan menjadi ${inWords(trays)} baris hasil`;
-  if (moment.step < trace.steps.length - 1) return plain(`${became}.`);
-  if (check.verdict.status === "correct") return plain(trace.steps[moment.step]!.kind === "sort" ? "Baris hasilnya diurutkan, dan semuanya sama dengan yang diminta." : `${became}, sama dengan yang diminta.`);
+  const sorting = trace.steps[moment.step]!.kind === "sort";
+  const order = sorting ? orderText(view) : "";
+  if (moment.step < trace.steps.length - 1) {
+    if (sorting) return plain(`\`ORDER BY\` menukar tempat barisnya${order && `: ${order}`}.`);
+    return plain(trace.steps.some((step) => step.kind === "sort") ? `${became}. Urutannya belum diatur.` : `${became}.`);
+  }
+  if (check.verdict.status === "correct") {
+    if (sorting) return plain(order ? `Urutannya ${order}. Sama dengan yang diminta.` : "Baris hasilnya diurutkan, dan semuanya sama dengan yang diminta.");
+    return plain(`${became}, sama dengan yang diminta.`);
+  }
   return plain(describeResult(check));
 }
 
 const list = new Intl.ListFormat("id");
 const words = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
 const inWords = (count: number) => words[count] ?? String(count);
+/** "penjualan terbesar dulu, lalu kategori dari A". Kosong kalau kolomnya tidak ditampilkan. */
+function orderText({ sorted, resultColumns, results }: TrayView): string {
+  return sorted.map(({ column, descending }) => {
+    const value = String(results.map((row) => row.cells[column]).find((cell) => cell !== null) ?? "");
+    const way = isDay(value) ? (descending ? "paling akhir dulu" : "paling awal dulu") : /^-?\d/.test(value) ? (descending ? "terbesar dulu" : "terkecil dulu") : descending ? "dari Z" : "dari A";
+    return `${resultColumns[column]} ${way}`;
+  }).join(", lalu ");
+}
+const isDay = (text: string) => /^\d{4}-\d\d-\d\d/.test(text);
+
+/** Baris yang diambil LIMIT, atau kenapa yang diminta terpotong. */
+function limitCaption({ expected }: AnswerCheck, { results, trays, limit }: TrayView, blamed: boolean): Caption {
+  const [taken, cut] = [results.filter((row) => !row.cut), results.filter((row) => row.cut)];
+  const text = `\`${limit!.text}\``;
+  if (blamed) {
+    const judged = results.filter((row) => row.problem).map((row): Judged => ({ name: trays.find((tray) => tray.key === row.key)!.name, problem: row.cut ? "missing" : "extra" }));
+    const missing = judged.some((row) => row.problem === "missing");
+    const why = taken.length === expected.rows.length ? "Periksa urutannya." : `LIMIT-nya terlalu ${taken.length < expected.rows.length ? "kecil" : "besar"}.`;
+    return missing ? listed(judged, "missing", `terpotong, padahal diminta soal. ${why}`) : listed(judged, "extra", `ikut diambil, padahal tidak diminta soal. ${why}`);
+  }
+  if (cut.length === 0) return plain(`Barisnya hanya ${inWords(taken.length)}, jadi ${text} tidak memotong apa pun.`);
+  if (taken.length === 0) return plain(`${text} tidak mengambil satu baris pun.`);
+  const rest = sentenceStart(inWords(cut.length));
+  if (/\bOFFSET\b/i.test(limit!.text)) return plain(`${text} mengambil ${inWords(taken.length)} baris. ${rest} lainnya tidak ikut ke hasil.`);
+  return plain(`${text} mengambil ${inWords(taken.length)} baris teratas. ${rest} di bawahnya tidak ikut ke hasil.`);
+}
+
 /** Isi nampan seperti yang tertulis di labelnya. */
 const labelOf = ({ values }: TrayView["trays"][number]) => values.map((value) => value ?? "NULL").join(" · ");
 
@@ -268,6 +304,7 @@ export function describeResult({ trace, verdict }: AnswerCheck): string {
     difference?.values && `Isi kolom ${new Intl.ListFormat("id").format(difference.values)} belum sama dengan yang diminta.`,
     !difference?.values && difference?.columns === "different" && "Kolomnya belum sama dengan yang diminta.",
     difference?.columns === "reordered" && "Urutan kolomnya belum sama dengan yang diminta.",
+    difference?.order === "different" && "Isinya sudah sama dengan yang diminta, urutannya belum.",
     difference?.missing.length && "Yang bergaris putus-putus diminta soal, tetapi tidak ada di hasilmu.",
     difference?.extra.length && "Yang bertanda merah ikut tampil, padahal tidak diminta.",
   ];

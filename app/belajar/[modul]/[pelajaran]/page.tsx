@@ -25,6 +25,7 @@ import styles from "./material.module.css";
 import { LimitPlayground } from "./limit-playground";
 import { NullPlayground, type Asked } from "./null-playground";
 import { Opening } from "./opening";
+import { OrderPlayground } from "./order-playground";
 import { PatternPlayground, type Named } from "./pattern-playground";
 import { PlacePlayground } from "./place-playground";
 import { RangePlayground, type Priced } from "./range-playground";
@@ -97,7 +98,7 @@ function trapRows(lesson: TaughtLesson, saved: SavedExamples["trap"]) {
   const shownOf = shownIn(lesson);
   const { wrong, right } = lesson.trap;
   const [before, after] = [shownOf(wrong, saved.wrong, saved), shownOf(right, saved.right)];
-  if (!before.grouped) return { before, after };
+  if (!before.grouped || /\bORDER BY\b/.test(wrong)) return { before, after };
   const ordered = ({ rows }: RuleExample) => rows.filter((row) => row.state !== "missing").sort((a, b) => inOrder(a.cells[0]!, b.cells[0]!));
   return { before: { ...before, rows: ordered(before) }, after: { ...after, rows: ordered(after) } };
 }
@@ -136,6 +137,7 @@ function Play({ lesson: { seed, play } }: { lesson: TaughtLesson }) {
     case "functions": return <FunctionPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "limit": return <LimitPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "places": return <PlacePlayground play={play} source={{ columns, rows: table.rows }} />;
+    case "order": return <OrderPlayground play={play} source={{ columns, rows: table.rows }} />;
     case "combine": {
       const [first, second] = play.conditions;
       const players = table.rows.map((_, row): Tested => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));

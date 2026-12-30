@@ -8,7 +8,7 @@ import type { Cause, Step, Trace, TraceRow } from "../trace/types";
 export function findCause(trace: Trace, wanted: Trace): Cause | null {
   const [mine, theirs] = [groupingOf(trace), groupingOf(wanted)];
   if (mine && theirs && mine.by!.length + theirs.by!.length > 0) {
-    // Urutannya sama dengan urutan kerjanya: WHERE, GROUP BY, lalu HAVING.
+    // Urutannya sama dengan urutan kerjanya: WHERE, GROUP BY, HAVING, lalu LIMIT.
     return compareRows(trace, wanted, mine, theirs) ?? compareGroups(trace, mine, theirs) ?? compareKept(trace, wanted, mine);
   }
   return compareRows(trace, wanted, mine, theirs);
@@ -54,22 +54,29 @@ function keptRows(trace: Trace, group: Step): TraceRow[] {
 
 const hasHaving = (trace: Trace) => trace.steps.some((step) => step.kind === "having");
 
-/** Kelompoknya sudah benar, tetapi HAVING-nya membuang atau meloloskan kelompok yang salah. */
+/** Kelompoknya sudah benar, tetapi HAVING atau LIMIT membuang atau meloloskan kelompok yang salah. */
 function compareKept(trace: Trace, wanted: Trace, mine: Step): Cause | null {
-  const having = trace.steps.find((step) => step.kind === "having");
-  const kept = new Set(wanted.steps.at(-1)!.rowsOut.map(originOf));
-  const left = (having ?? mine).rowsOut;
-  const missing = having?.rowsIn.filter((row) => kept.has(originOf(row)) && !left.includes(row)) ?? [];
-  const extra = left.filter((row) => !kept.has(originOf(row)));
-  if (missing.length + extra.length === 0) return null;
-  // Kalau tidak ada HAVING, nampan yang berlebih sudah ada sejak GROUP BY.
-  return { step: trace.steps.indexOf(having ?? mine), missing: missing.map((row) => row.key), extra: extra.map((row) => row.key) };
+  const originsOf = (rows: TraceRow[] | undefined) => new Set((rows ?? []).map(originOf));
+  const [having, limit] = [trace.steps.find((step) => step.kind === "having"), limitOf(trace)];
+  const asked = wanted.steps.at(-1)!.rowsOut;
+  const final = originsOf(asked);
+  const blame = (step: Step, allowed: Set<string>): Cause | null => {
+    const lost = new Set(step.dropped.map((item) => item.key));
+    const missing = step.rowsIn.filter((row) => lost.has(row.key) && final.has(originOf(row)));
+    const extra = step.rowsOut.filter((row) => !allowed.has(originOf(row)));
+    if (missing.length + extra.length === 0) return null;
+    return { step: trace.steps.indexOf(step), missing: missing.map((row) => row.key), extra: extra.map((row) => row.key) };
+  };
+  // Kalau tidak ada HAVING, nampan yang berlebih sudah ada sejak GROUP BY. Yang nanti dipotong LIMIT belum berlebih.
+  return blame(having ?? mine, originsOf(limitOf(wanted)?.rowsIn ?? asked)) ?? (limit ? blame(limit, final) : null);
 }
+
+const limitOf = (trace: Trace) => trace.steps.find((step) => step.kind === "limit");
 
 /** Yang salah baris asalnya, bukan kelompok atau hitungannya. */
 export function blamesRows(trace: Trace, { step: index, missing, extra, counts, grouping }: Cause): boolean {
   const step = trace.steps[index]!;
-  if (step.kind !== "group") return step.kind !== "having";
+  if (step.kind !== "group") return !(step.kind === "having" || (step.kind === "limit" && groupingOf(trace)));
   return !counts && !grouping && [...missing, ...extra].every((key) => step.rowsIn.some((row) => row.key === key));
 }
 

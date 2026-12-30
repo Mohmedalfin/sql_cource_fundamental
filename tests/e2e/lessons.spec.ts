@@ -34,7 +34,7 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Bantul atau belum diisi": [[people("kota IN ('Bantul', NULL)"), "2 baris hilang: Dimas, Fitri."]],
   "Di luar dua kota": [[people("kota NOT IN ('Sleman', 'Bantul', NULL)"), "3 baris hilang: Dimas, Eka, Fitri."]],
   "Promo sore": [[menu("harga BETWEEN 15000 AND 20000"), "1 baris tidak diminta: Roti Bakar."]],
-  "Dua kesalahan": [[menu("nama NOT LIKE '%susu%' AND kategori != 'makanan' AND harga <= 18000"), "1 baris tidak diminta: Teh Susu."]],
+  "3.7 Dua kesalahan": [[menu("nama NOT LIKE '%susu%' AND kategori != 'makanan' AND harga <= 18000"), "1 baris tidak diminta: Teh Susu."]],
   "Undangan": [[people("kota != 'Sleman' OR kota IS NULL AND nama != 'Citra'"), "1 baris tidak diminta: Citra."]],
   "Harga mulai besok": [["SELECT nama, harga, harga + 2000 AS harga_baru FROM menu WHERE harga_baru > 20000", "harga_baru baru dibuat di SELECT"]],
   "Uang satu minggu": [["SELECT COUNT(total) AS penjualan FROM pesanan", "Harusnya 413.000, bukan 10."]],
@@ -67,6 +67,21 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Belanja 100 ribu": [["SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan WHERE total >= 40000 GROUP BY pelanggan_id", "Syarat untuk hitungan tiap kelompok ditulis di HAVING."]],
   "Salah tempat": [["SELECT tanggal, COUNT(*) AS banyak_pesanan FROM pesanan WHERE COUNT(*) >= 3 GROUP BY tanggal", "HAVING"]],
   "Hadiah tunai": [["SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan GROUP BY pelanggan_id HAVING SUM(total) >= 40000", "Di baris 1 harusnya 40.000, bukan 110.000."]],
+  "Pelanggan terbaik": [["SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan GROUP BY pelanggan_id ORDER BY belanja", "urutan barisnya belum. Yang paling atas harusnya pelanggan 2."]],
+  "Kategori terbanyak": [["SELECT kategori, COUNT(*) AS banyak_menu FROM menu GROUP BY kategori ORDER BY banyak_menu DESC, kategori DESC", "Di tempat kedua harusnya makanan."]],
+  "Hari paling ramai": [["SELECT tanggal, COUNT(*) AS banyak_pesanan FROM pesanan GROUP BY tanggal ORDER BY SUM(total) DESC", "Yang paling atas harusnya 2027-01-06."]],
+  "Tiga terlaris": [
+    ["SELECT menu_id, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id ORDER BY porsi LIMIT 3", "2 baris hilang: menu 2, menu 1."],
+    ["SELECT menu_id, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id ORDER BY porsi DESC", "Soal hanya meminta 3 baris."],
+  ],
+  "Urutan tertutup tanggal": [["SELECT tanggal, SUM(total) AS penjualan FROM pesanan GROUP BY tanggal ORDER BY COUNT(*) DESC", "Yang paling atas harusnya 2027-01-04."]],
+  "Jawara QRIS": [["SELECT pelanggan_id, SUM(total) AS belanja FROM pesanan WHERE bayar = 'qris' GROUP BY pelanggan_id HAVING SUM(total) > 70000 ORDER BY belanja DESC", "1 baris hilang: pelanggan 1."]],
+  "Lama tidak datang": [["SELECT pelanggan_id, MAX(tanggal) AS terakhir FROM pesanan GROUP BY pelanggan_id ORDER BY terakhir DESC, pelanggan_id", "Yang paling atas harusnya pelanggan 5."]],
+  "Tujuan kurir": [["SELECT kota, COUNT(*) AS banyak_pelanggan FROM pelanggan GROUP BY kota HAVING COUNT(*) > 1", "1 baris tidak diminta: NULL."]],
+  "Jajan kecil": [["SELECT pelanggan_id, COUNT(*) AS banyak_pesanan FROM pesanan WHERE total <= 30000 GROUP BY pelanggan_id", "1 baris tidak diminta: pelanggan 1."]],
+  "5.6 Dua kesalahan": [["SELECT tanggal, ROUND(AVG(total)) AS rata_rata FROM pesanan WHERE total > 45000 GROUP BY tanggal ORDER BY rata_rata DESC", "Syarat untuk hitungan tiap kelompok ditulis di HAVING."]],
+  "Dua menu andalan": [["SELECT menu_id, COUNT(*) AS kali, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id ORDER BY porsi DESC LIMIT 3", "1 baris tidak diminta: menu 4."]],
+  "Laporan minggu ini": [["SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS uang FROM pesanan WHERE total >= 20000 GROUP BY tanggal, bayar HAVING SUM(total) > 30000 ORDER BY uang DESC", "1 baris hilang: 2027-01-06 · qris."]],
   "Lembar setoran": [["SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS setoran, AVG(jumlah) AS rata_rata FROM pesanan GROUP BY tanggal, bayar", "Kolom jumlah tidak ada."]],
 };
 
@@ -105,6 +120,28 @@ for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.i
     });
   }
 }
+
+test("LIMIT memotong di bawah garisnya, dan yang diminta tetapi terpotong ditandai", async ({ page }) => {
+  await page.goto("/belajar/5/5/4");
+  const run = async (sql: string) => {
+    await page.getByRole("textbox", { name: "Tulis query SQL" }).fill(sql);
+    await page.getByRole("button", { name: "Jalankan" }).click();
+  };
+  const portions = "SELECT menu_id, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id";
+  const result = page.getByRole("table", { name: "Hasilmu" });
+  await run(`${portions} ORDER BY porsi LIMIT 3`);
+  await expect(result.getByRole("row", { name: "terpotong, padahal diminta" })).toHaveCount(2);
+  await expect(result.getByRole("row", { name: "tidak diminta" })).toHaveCount(2);
+  await expect(page.getByText("tidak ada di hasilmu")).toHaveCount(0);
+  await page.getByRole("button", { name: "Lihat penyebabnya" }).click();
+  await expect(page.getByText("Menu 1 dan menu 2 terpotong, padahal diminta soal. Periksa urutannya.")).toBeVisible();
+  await run(`${portions} ORDER BY porsi DESC LIMIT 3`);
+  await expect(verdict(page)).toContainText("Benar, semua baris cocok");
+  await expect(result.getByRole("row", { name: /terpotong$/ })).toHaveCount(2);
+  await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: "ORDER BY" }).click();
+  await expect(result.getByRole("columnheader", { name: "porsi" })).toHaveAttribute("aria-sort", "descending");
+  await expect(result.getByRole("row", { name: /terpotong$/ })).toHaveCount(0);
+});
 
 test("nampan yang salah di HAVING: penyebabnya disebut, dan tiap nampan bisa ditanyai", async ({ page }) => {
   await page.goto("/belajar/5/4/6");

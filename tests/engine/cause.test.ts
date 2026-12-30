@@ -167,4 +167,37 @@ describe("WHERE dan HAVING bersama GROUP BY", () => {
     expect(await causeIn(key.replace("90000", "80000"), key)).toMatchObject({ step: "having", missing: [], extra: ["2027-01-06"] });
     expect(await causeIn(`${daily} GROUP BY tanggal`, key)).toMatchObject({ step: "group", rows: false, extra: ["2027-01-06"], difference: { missing: [] } });
   });
+
+  describe("LIMIT", () => {
+    const portions = "SELECT menu_id, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id";
+    const top = `${portions} ORDER BY porsi DESC LIMIT 3`;
+    const blamed = async (sql: string, key = top) => {
+      const { cause, trace } = await checkAnswer(sql, { solution: key, ordered: true, hiddenData: "SELECT 1" }, week);
+      const step = cause && trace!.steps[cause.step]!;
+      const named = (keys: string[]) => keys.map((item) => step!.rowsIn.find((row) => row.key === item)!.cells["menu_id"]);
+      return cause && { step: step!.kind, missing: named(cause.missing), extra: named(cause.extra), rows: blamesRows(trace!, cause) };
+    };
+
+    it("arahnya terbalik: yang diminta terpotong, dan yang tersisa tidak diminta", async () => {
+      expect(await blamed(`${portions} ORDER BY porsi LIMIT 3`)).toEqual({ step: "limit", missing: ["1", "2"], extra: ["3", "8"], rows: false });
+    });
+
+    it("jumlahnya kurang atau lebih", async () => {
+      expect(await blamed(top.replace("3", "2"))).toEqual({ step: "limit", missing: ["4"], extra: [], rows: false });
+      expect(await blamed(top.replace("3", "4"))).toMatchObject({ step: "limit", missing: [], extra: [expect.any(String)] });
+    });
+
+    it("lupa LIMIT tidak menyalahkan kelompoknya", async () => {
+      expect(await blamed(`${portions} ORDER BY porsi DESC`)).toBeNull();
+      expect(await blamed(`${portions} HAVING SUM(jumlah) > 0 ORDER BY porsi DESC`)).toBeNull();
+    });
+
+    it("HAVING yang membuang tiga teratas tetap disalahkan lebih dulu", async () => {
+      expect(await blamed(`${portions} HAVING SUM(jumlah) > 5 ORDER BY porsi DESC LIMIT 3`)).toMatchObject({ step: "having", extra: [] });
+    });
+
+    it("LIMIT yang tidak diminta", async () => {
+      expect(await blamed(`${portions} ORDER BY porsi DESC LIMIT 4`, `${portions} ORDER BY porsi DESC`)).toMatchObject({ step: "limit", extra: [] });
+    });
+  });
 });

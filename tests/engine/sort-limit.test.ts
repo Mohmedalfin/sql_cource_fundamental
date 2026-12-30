@@ -40,6 +40,23 @@ describe("ORDER BY", () => {
   });
 });
 
+describe("kolom yang diurutkan", () => {
+  const daily = "SELECT kategori, count(*) AS banyak FROM menu GROUP BY kategori";
+
+  it.each([
+    [`${daily} ORDER BY banyak DESC, kategori`, [[1, true], [0, false]]],
+    [`${daily} ORDER BY count(*) DESC`, [[1, true]]],
+    [`${daily} ORDER BY 2, 1 DESC`, [[1, false], [0, true]]],
+    [`${daily} ORDER BY menu.kategori`, [[0, false]]],
+    [`${daily} ORDER BY sum(harga) DESC`, [[null, true]]],
+    ["SELECT m.nama, m.harga AS uang FROM menu m ORDER BY harga", [[1, false]]],
+    ["SELECT nama FROM menu ORDER BY harga DESC", [[null, true]]],
+  ])("%s", async (sql, expected) => {
+    const { steps } = await engine.trace(sql);
+    expect(steps.at(-1)!.order!.map(({ column, descending }) => [column, descending])).toEqual(expected);
+  });
+});
+
 describe("LIMIT", () => {
   it("memotong setelah urut dan menandai baris yang terbuang", async () => {
     const sql = "SELECT nama FROM menu ORDER BY harga LIMIT 2 OFFSET 1";

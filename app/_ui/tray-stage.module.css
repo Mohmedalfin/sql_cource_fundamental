@@ -28,7 +28,7 @@
   --glide: cubic-bezier(0.45, 0.05, 0.3, 1);
   position: relative; height: 100%;
 }
-.body { --more-room: max(0px, var(--reserve) - var(--pool-room)); --trial: 0px; }
+.body { --more-room: calc(max(0px, var(--reserve) - var(--pool-room)) + var(--rip)); --trial: 0px; }
 .body[data-pool] { --pool-room: calc(var(--pool) + 26px); }
 /* Tanda "lolos" berdiri di sebelah label nampannya. */
 .body[data-trial] { --trial: 58px; }
@@ -45,7 +45,6 @@
 .header { position: absolute; inset: 0; opacity: 0; font-weight: 600; transition: opacity 0.3s; }
 .header[data-shown] { opacity: 1; }
 .headers + .floor { margin-top: 12px; }
-.header wbr { display: none; }
 /* Judul yang pas selebar kolomnya tidak ikut terpotong karena pembulatan piksel. */
 .header.cells > span { margin-right: -1px; }
 .trayHeader { display: flex; justify-content: space-between; padding: 0 14px 0 20px; }
@@ -86,7 +85,7 @@
 .body[data-snug] .actor[data-seated] svg { left: 6px; top: -8px; width: 26px; height: 14px; }
 .body[data-snug] .chip { padding-right: 9px; }
 .body[data-snug] .worded { padding-left: 38px; }
-.body[data-phase="result"] .actor { left: 80%; top: calc((var(--result) - var(--from)) * var(--result-step) + 4px); width: 60px; height: 28px; opacity: 0; }
+.body[data-phase="result"] .actor { left: 80%; top: calc((var(--result) - var(--from)) * var(--result-step) + 4px); width: 60px; height: 28px; opacity: 0; overflow: hidden; }
 .body[data-phase="result"] .actor .cells { opacity: 0; }
 
 .tray {
@@ -178,7 +177,30 @@
   position: absolute; left: 0; right: 0; top: calc(var(--place) * var(--result-step)); height: var(--result-height); margin: 0;
   opacity: min(1, max(0, min(var(--result) - var(--from) + 1, var(--from) + var(--window) - var(--result))));
 }
-.finish { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--result-window) * var(--result-step) + 4px); display: flex; flex-direction: column; }
+/* ORDER BY: nama kolomnya melebar untuk panahnya, dan nilainya ditebalkan. */
+.header.cells > [data-sorted] { overflow: visible; }
+.summary [data-sorted] { font-weight: 700; }
+
+/* LIMIT: garisnya di bawah baris terakhir yang diambil. Yang di bawahnya jatuh, dan tempatnya tetap kelihatan. */
+.rip, .cut {
+  --place: clamp(-1, var(--result) - var(--from), var(--window));
+  position: absolute; left: 0; right: 0; transition: top 0.35s, opacity 0.3s;
+}
+.rip { transition-duration: 0s, 0.3s; z-index: 6; top: calc(var(--place) * var(--result-step) + 9px); border-top: 3px dashed var(--brand-blue); color: var(--brand-blue); opacity: 0; pointer-events: none; }
+.rip[data-on] { opacity: min(1, max(0, min(var(--result) - var(--from) + 1, var(--from) + var(--window) - var(--result) + 1))); }
+.rip svg { position: absolute; left: -10px; top: -15px; width: 31px; height: 27px; }
+.rip b { position: absolute; right: 16px; top: -15px; padding: 1px 14px; background: var(--brand-blue); border-radius: 10px; color: var(--brand-on-blue); font: 600 16px/24px var(--brand-code); white-space: nowrap; }
+.summary[data-cut] { z-index: 1; top: calc(var(--place) * var(--result-step) + 48px); opacity: 0; pointer-events: none; }
+.cut {
+  z-index: 0; top: calc(var(--place) * var(--result-step) + var(--rip)); height: var(--result-height); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 16px 0 74px; border: 2px dashed var(--brand-dash); border-radius: 13px; font: 500 16px var(--brand-body); white-space: nowrap; animation: appear 0.4s 0.35s both;
+}
+.cut b { font: 500 16px var(--brand-code); }
+.cut[data-state="missing"] { border-color: var(--brand-bad); color: var(--brand-bad); font-weight: 600; }
+/* Animasi `appear` menahan opacity, jadi yang di luar layar disembunyikan. */
+.cut[aria-hidden="true"] { visibility: hidden; }
+
+.finish { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--result-window) * var(--result-step) + var(--rip) + 4px); display: flex; flex-direction: column; }
 
 @keyframes appear { from { opacity: 0; } }
 
@@ -202,10 +224,10 @@
   .actor, .tray { --x: var(--slim-x); --w: var(--slim-w); --y: var(--slim-y); --h: var(--slim-h); --seen: var(--slim-seen); }
   .body .more[data-size="wide"] { display: none; }
   .body .more[data-size="narrow"] { display: block; }
-  .headers + .floor { margin-top: 18px; }
+  .headers { height: 32px; }
+  .headers + .floor { margin-top: 14px; }
   .stage .cells { grid-template-columns: var(--slim-tracks); font-size: var(--slim-font); }
-  .header wbr { display: inline; }
-  .header.cells { align-items: end; line-height: 1.15; }
+  .header.cells { align-items: end; align-content: end; line-height: 1.15; }
   .header.cells > span { white-space: normal; overflow: visible; }
   .trayHeader { align-items: flex-end; padding: 0 12px 0 14px; }
   .noteTitles { grid-template-columns: var(--slim-note-tracks); font-size: 13px; line-height: 20px; }
@@ -232,5 +254,8 @@
   .body[data-beside] .actor[data-seated] svg { left: 4px; width: 22px; height: 12px; }
   .body[data-beside] .chip { padding: 0 6px 0 0; font-size: 12px; }
   .worded { padding-left: 42px; }
+  .cut { padding: 0 12px 0 14px; font-size: 14px; }
+  .cut b { font-size: 14px; }
+  .rip b { right: 10px; font-size: 14px; }
   .tag { left: auto; right: 10px; top: -14px; transform: none; }
 }

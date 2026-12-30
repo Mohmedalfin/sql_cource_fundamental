@@ -4,6 +4,7 @@ import { seeds } from "../../content/seeds";
 import { checkAnswer } from "../../engine/grade";
 import { createTestEngine, type TestEngine } from "../engine/setup";
 import { lessons } from "../../content/modules";
+import { isTaught } from "../../content/schema";
 import { salesAnswers } from "./sales-answers";
 
 const { data, hiddenData } = seeds["kedai-senja-minggu"];
@@ -70,6 +71,8 @@ describe.each(lessons.filter((lesson) => salesAnswers[lesson.id]))("soal di pela
   });
 
   it("susunan jenis soalnya sama dengan bab lain", () => {
-    expect(lesson.exercises.map((exercise) => exercise.kind)).toEqual(["complete", "complete", "write", "write", "fix", "challenge"]);
+    expect(lesson.exercises.map((exercise) => exercise.kind)).toEqual(isTaught(lesson)
+      ? ["complete", "complete", "write", "write", "fix", "challenge"]
+      : ["write", "write", "write", "fix", "write", "write"]);
   });
 });

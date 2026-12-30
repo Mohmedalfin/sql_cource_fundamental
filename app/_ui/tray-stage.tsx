@@ -13,6 +13,7 @@ import { GateFrame, More } from "./living-stage";
 import stage from "./living-stage.module.css";
 import { Eyes, rowColor } from "./living-table";
 import table from "./living-table.module.css";
+import { ariaSort, SortedName } from "./sorted-name";
 import { columnTracks, formatCell } from "./table-rows";
 import styles from "./tray-stage.module.css";
 import { useAsking } from "./use-asking";
@@ -42,7 +43,7 @@ const longest = (texts: string[]) => Math.max(0, ...texts.map((text) => text.len
 const short = (title: string) => title.replace(/\(.*$/, "");
 
 export function TrayStage({ label, step, view, ghosts = [], celebrates = false, finish, vacant = [], asked, onAsk }: Props) {
-  const { phase, by, counts, rows, trays, results, wide, narrow, pool, gate, askable } = view;
+  const { phase, by, counts, rows, trays, results, sorted, limit, wide, narrow, pool, gate, askable } = view;
   const gathered = phase === "gathered" || phase === "counted";
   const filled = phase === "rows" ? rows.length : gathered ? trays.length : view.filled;
   const troubled = gathered
@@ -55,8 +56,9 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
     step, focus, asked: asked ?? null, filled,
   });
   const seen = (slot: number) => slot >= from && slot < until;
-  // Tempat kosong milik yang sudah di kolam tidak dihitung.
-  const taken = (phase === "rows" ? rows : gathered ? trays : null)?.flatMap((item, slot) => (item.state === "dropped" ? [] : [slot])) ?? Array.from({ length: filled }, (_, slot) => slot);
+  // Tempat kosong milik yang sudah di kolam tidak dihitung. Yang terpotong LIMIT dihitung, karena tempatnya masih berisi keterangan.
+  const taken = (phase === "rows" ? rows : gathered ? trays : null)?.flatMap((item, slot) => (item.state === "dropped" ? [] : [slot]))
+    ?? [...results, ...ghosts].map((row) => row.slot);
   const [above, below] = [taken.filter((slot) => slot < from).length, taken.filter((slot) => slot >= until).length];
 
   const tested = askable === "trays" ? trays : rows;
@@ -94,6 +96,10 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
     "--wide-pool": `${pool?.wide.height ?? 0}px`,
     "--slim-pool": `${pool?.narrow.height ?? 0}px`,
     "--results": vacant.length > 0 ? 1 : Math.max(1, view.filled),
+    // Garis LIMIT butuh tempat di antara dua baris.
+    "--rip": limit ? "22px" : "0px",
+    // Garis LIMIT mendorong tempat di bawahnya turun.
+    "--lower": limit && limit.at !== null ? "var(--rip)" : "0px",
     "--filled": filled,
     "--from": from,
     "--across": wide.across,
@@ -113,7 +119,7 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
       <div className={`${styles.body} ${celebrates ? styles.celebrating : ""}`} data-phase={phase} data-pool={pool?.open || undefined} data-dry={!pool || undefined} data-trial={trial} data-snug={trays.length > 5 || (trial && letters > 8) || undefined} data-beside={beside || undefined} style={size}>
         <div
           ref={port}
-          className={`${table.scroller} ${stage.port} ${styles.port}`}
+          className={`${table.scroller} ${stage.port}`}
           onScroll={onScroll}
           onWheel={hold}
           onTouchMove={hold}
@@ -131,7 +137,7 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
                   ))}
                 </span>
               </div>
-              <Header shown={phase === "result"} tracks={summary} names={view.resultColumns} />
+              <Header shown={phase === "result"} tracks={summary} names={view.resultColumns} sorted={sorted} />
             </div>
             <div ref={floor} className={`${stage.floor} ${styles.floor}`} role="rowgroup">
               <div ref={ruler} className={stage.ruler} aria-hidden="true"><div /></div>
@@ -233,19 +239,27 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
                   <div
                     key={row.key}
                     role="row"
-                    aria-hidden={phase !== "result" || !seen(row.slot)}
+                    aria-hidden={phase !== "result" || row.cut || !seen(row.slot)}
                     data-state={row.problem ? "extra" : "normal"}
-                    className={[table.row, styles.summary, row.problem && styles.problem, finish && table.cheering].filter(Boolean).join(" ")}
+                    data-cut={row.cut || undefined}
+                    className={[table.row, styles.summary, row.problem && styles.problem, finish && !row.cut && table.cheering].filter(Boolean).join(" ")}
                     style={{ ...rowColor(row.color), "--group": slot, "--result": row.slot } as CSSProperties}
                   >
                     <div className={table.block}>
                       <Eyes mood={row.problem ? "sad" : "awake"} />
-                      <Cells tracks={summary} cells={row.cells as SqlValue[]} />
+                      <Cells tracks={summary} cells={row.cells as SqlValue[]} sorted={sorted} />
                     </div>
-                    {row.problem && <span role="cell" className={styles.tag}>tidak diminta</span>}
+                    {row.problem && !row.cut && <span role="cell" className={styles.tag}>tidak diminta</span>}
                   </div>
                 );
               })}
+              {results.filter((row) => row.cut).map((row) => (
+                <div key={`terpotong ${row.key}`} role="row" aria-hidden={!seen(row.slot)} data-state={row.problem ? "missing" : "cut"} className={styles.cut} style={{ "--result": row.slot } as CSSProperties}>
+                  <b role="cell">{labels[trays.findIndex((tray) => tray.key === row.key)]}</b>
+                  <span role="cell">{row.problem ? "terpotong, padahal diminta" : "terpotong"}</span>
+                </div>
+              ))}
+              {limit && <CutLine text={limit.text} at={limit.at} />}
               {ghosts.map(({ slot, name }) => (
                 <div key={slot} role="row" data-state="missing" className={`${table.missing} ${styles.ghost}`} style={{ "--result": slot } as CSSProperties}>
                   <span role="cell">{name}</span>
@@ -309,20 +323,35 @@ function tracksOf(names: string[], rows: SqlValue[][]) {
   return { numeric, tail, style: { "--tracks": template, "--slim-tracks": folded.template, "--slim-font": `${font}px` } as CSSProperties };
 }
 
-const Header = ({ shown, tracks, names }: { shown: boolean; tracks: Tracks; names: string[] }) => (
+type Sorted = TrayView["sorted"];
+
+const Header = ({ shown, tracks, names, sorted = [] }: { shown: boolean; tracks: Tracks; names: string[]; sorted?: Sorted }) => (
   <div role="row" aria-hidden={!shown} data-shown={shown || undefined} className={`${table.cells} ${styles.header} ${styles.cells}`} style={tracks.style}>
-    {names.map((name, i) => (
-      <span key={i} role="columnheader" className={tracks.numeric[i] ? table.number : undefined}>
-        {name.split(/(?<=_)/).map((part, at) => <span key={at}>{at > 0 && <wbr />}{part}</span>)}
-      </span>
-    ))}
+    {names.map((name, i) => {
+      const mark = sorted.find((item) => item.column === i);
+      return (
+        <span key={i} role="columnheader" aria-sort={ariaSort(mark)} data-sorted={mark !== undefined || undefined} className={tracks.numeric[i] ? table.number : undefined}>
+          <SortedName name={name} mark={mark} />
+        </span>
+      );
+    })}
   </div>
 );
 
-const Cells = ({ tracks: { numeric, style }, cells }: { tracks: Tracks; cells: SqlValue[] }) => (
+/** Garis gunting di bawah baris terakhir yang diambil LIMIT. Sebelum memotong, ia menunggu tanpa terlihat. */
+const CutLine = ({ text, at }: { text: string; at: number | null }) => (
+  <div aria-hidden="true" className={styles.rip} data-on={at !== null || undefined} style={{ "--result": at ?? 0 } as CSSProperties}>
+    <svg viewBox="0 0 30 26" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+      <path d="M10.5 9 28 19M10.5 17 28 7" /><circle cx="6.5" cy="6.5" r="4.3" /><circle cx="6.5" cy="19.5" r="4.3" />
+    </svg>
+    <b>{text}</b>
+  </div>
+);
+
+const Cells = ({ tracks: { numeric, style }, cells, sorted = [] }: { tracks: Tracks; cells: SqlValue[]; sorted?: Sorted }) => (
   <div className={`${table.cells} ${styles.cells}`} style={style}>
     {cells.map((value, i) => (
-      <span key={i} role="cell" className={numeric[i] ? table.number : undefined}>
+      <span key={i} role="cell" data-sorted={sorted.some((item) => item.column === i) || undefined} className={numeric[i] ? table.number : undefined}>
         {value === null ? <i>NULL</i> : formatCell(value, numeric[i] ?? false)}
       </span>
     ))}

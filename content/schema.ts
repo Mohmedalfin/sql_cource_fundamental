@@ -163,6 +163,20 @@ const places = z.strictObject({
   start: z.strictObject({ limit: z.int(), place: z.enum(["WHERE", "HAVING"]) }),
 }).refine(({ limits, start }) => limits.includes(start.limit), "Batas pertamanya harus salah satu pilihannya");
 
+/** Coba sendiri: baris ringkasan diurutkan menurut satu kolom, dengan atau tanpa DESC. Nilai tiap kolomnya tidak boleh ada yang sama. */
+const order = z.strictObject({
+  kind: z.literal("order"),
+  heading: text,
+  intro: text,
+  table: text,
+  /** Kolom tanggal pengelompoknya, dan kolom angka yang dijumlahkan. */
+  by: text,
+  sum: text,
+  /** Kolom hasilnya: tanggalnya, banyaknya baris, dan jumlahnya. */
+  columns: z.array(z.strictObject({ title: text, from: z.enum(["by", "count", "sum"]), says: z.strictObject({ ascending: text, descending: text }) })).length(3),
+  start: z.strictObject({ column: text, descending: z.boolean() }),
+}).refine(({ columns, start }) => columns.some(({ title }) => title === start.column), "Kolom pertamanya harus salah satu pilihannya");
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -204,7 +218,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places, order]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -234,6 +248,7 @@ export type GroupPlay = z.infer<typeof groups>;
 export type FunctionPlay = z.infer<typeof functions>;
 export type LimitPlay = z.infer<typeof limit>;
 export type PlacesPlay = z.infer<typeof places>;
+export type OrderPlay = z.infer<typeof order>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

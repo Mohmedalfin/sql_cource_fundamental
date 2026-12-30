@@ -59,7 +59,7 @@ export async function analyze(context: Context, statement: SelectStmt): Promise<
   };
 }
 
-async function labelOf(context: Context, node: Node, relations: Relation[]): Promise<string> {
+export async function labelOf(context: Context, node: Node, relations: Relation[]): Promise<string> {
   const qualified =
     "ColumnRef" in node ? qualifiedName(stringsOf(node.ColumnRef.fields), relations) : undefined;
   return qualified ?? context.parser.deparse(node);

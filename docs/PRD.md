@@ -116,7 +116,7 @@ sudah dipakai orang.
 
 | Modul                    | Pelajaran                                                                                           | Hasil akhir user                          |
 |--------------------------|-----------------------------------------------------------------------------------------------------|-------------------------------------------|
-| 5\. Meringkas data       | 5.1 COUNT, SUM, AVG · 5.2 GROUP BY · 5.3 GROUP BY beberapa kolom · 5.4 HAVING                       | Laporan penjualan per kategori            |
+| 5\. Meringkas data       | 5.1 COUNT, SUM, AVG, MIN, MAX · 5.2 GROUP BY · 5.3 WHERE sebelum GROUP BY · 5.4 HAVING · 5.5 ORDER BY dan LIMIT · 5.6 Tantangan akhir | Laporan penjualan per kategori            |
 | 6\. Menggabungkan tabel  | 6.1 FOREIGN KEY · 6.2 INNER JOIN · 6.3 LEFT JOIN · 6.4 JOIN tiga tabel · 6.5 Kenapa totalnya dobel? | Laporan per kota yang angkanya benar      |
 | 7\. Query di dalam query | 7.1 Subquery satu nilai · 7.2 IN dan EXISTS · 7.3 UNION, INTERSECT, EXCEPT                          | Mencari pelanggan yang belum pernah pesan |
 | 8\. CTE                  | 8.1 CTE pertama · 8.2 CTE berantai · 8.3 Memperbaiki total dobel dengan CTE                         | Query panjang yang mudah dibaca           |

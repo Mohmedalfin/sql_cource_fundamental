@@ -11,6 +11,7 @@ import { cut, limitStep, limitWindow } from "./limit";
 import { projectRows } from "./project";
 import { clauseRanges } from "./ranges";
 import { scanRows } from "./scan";
+import { sortedColumns } from "./sort";
 import type { Step, Trace, TraceRow } from "./types";
 import { Unsupported } from "./unsupported";
 
@@ -132,7 +133,7 @@ async function buildSteps(
   // Langkah SELECT masih memakai urutan baris masuk; ORDER BY yang menukarnya.
   const projected = sorted ? inOrderOf(current, aligned) : aligned;
   steps.push(step("project", ranges.select, { in: current, out: projected }));
-  if (sorted) steps.push(step("sort", ranges.order, { in: projected, out: aligned }));
+  if (sorted) steps.push(step("sort", ranges.order, { in: projected, out: aligned }, { order: await sortedColumns(context, plan, original.columns) }));
   if (plan.statement.limitCount || plan.statement.limitOffset) {
     steps.push(limitStep(aligned, window, ranges.limit));
   }

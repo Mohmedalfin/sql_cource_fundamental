@@ -1,0 +1,38 @@
+/* Lebar tiga tombolnya mengikuti panjang tulisannya. */
+.columns.columns { display: grid; grid-template-columns: 1fr 1.55fr 1.1fr; }
+.columns p { grid-column: 1 / -1; }
+.columns ~ .way.way { gap: 2px; }
+.columns ~ .way.way b { font-size: 18px; }
+.way.way span { min-height: 0; }
+.way svg { width: 100%; max-width: 120px; margin-top: 10px; }
+.way rect { fill: var(--brand-blue); stroke: var(--brand-line); stroke-width: 2; }
+.way[aria-pressed="true"] rect { stroke: var(--brand-on-bright); }
+
+/* Tiap tempat bernomor dan diam. Barisnya yang pindah di atasnya. */
+.stage {
+  --number: 26px; --indent: calc(var(--number) + 14px); --step: 62px; --height: 46px; --start: 70px; --end: 20px;
+  padding: 18px clamp(18px, 2.2vw, 32px) 20px; font-family: var(--brand-code); font-variant-ligatures: none;
+}
+.cells { display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: center; gap: 14px; padding: 0 var(--end) 0 var(--start); font-size: 17px; }
+.cells > :not(:first-child) { text-align: right; }
+.cells [data-sorted] { font-weight: 700; }
+.header { margin-left: var(--indent); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.floor { position: relative; height: calc(var(--count) * var(--step)); margin-top: 14px; }
+.place, .row { position: absolute; top: calc(var(--place) * var(--step)); height: var(--height); }
+.place { left: 0; right: 0; display: flex; align-items: center; }
+.place b { width: var(--number); color: var(--brand-label); font-size: 19px; font-weight: 600; text-align: center; }
+.place::after { content: ""; flex: 1; align-self: stretch; margin-left: 14px; border: 2px dashed var(--brand-dash); border-radius: 16px; }
+.row { left: var(--indent); right: 0; transition: top 0.6s cubic-bezier(0.45, 0.05, 0.3, 1); }
+.row .cells { height: 100%; padding-bottom: 4px; }
+
+@media (max-width: 900px) {
+  .columns.columns { gap: 8px; }
+  .columns.columns > button[type] { font-size: 15px; }
+  .columns ~ .way.way b { font-size: 16px; }
+  .stage { --number: 20px; --indent: calc(var(--number) + 8px); --start: 12px; --end: 12px; padding: 12px 16px 16px; }
+  .place::after { margin-left: 8px; }
+  .cells { grid-template-columns: 60px 1fr 86px; gap: 8px; font-size: 15px; }
+  .header { align-items: end; font-size: 13px; line-height: 1.15; white-space: normal; }
+  .floor { margin-top: 18px; }
+  .row svg { left: 9px; top: -13px; width: 34px; height: 19px; }
+}

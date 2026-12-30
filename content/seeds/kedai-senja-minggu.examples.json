@@ -535,5 +535,149 @@
     "order": "same"
    }
   }
+ },
+ "5.5": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "kopi",
+      "4"
+     ],
+     [
+      "makanan",
+      "3"
+     ],
+     [
+      "non-kopi",
+      "3"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "menu_id",
+     "porsi"
+    ],
+    "rows": [
+     [
+      "2",
+      "7"
+     ],
+     [
+      "1",
+      "5"
+     ],
+     [
+      "4",
+      "4"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "8",
+      "1"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "kategori",
+     "rata_rata"
+    ],
+    "rows": [
+     [
+      "non-kopi",
+      "19333"
+     ],
+     [
+      "kopi",
+      "19000"
+     ],
+     [
+      "makanan",
+      "19000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "kopi",
+      "4"
+     ],
+     [
+      "makanan",
+      "3"
+     ],
+     [
+      "non-kopi",
+      "3"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "140000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "83000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "140000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0
+    ],
+    "extra": [
+     0
+    ],
+    "order": "same"
+   }
+  }
  }
 }

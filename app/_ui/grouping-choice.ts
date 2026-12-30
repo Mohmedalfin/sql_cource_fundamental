@@ -33,7 +33,7 @@ export function gatherRows({ columns, rows }: Cells, chosen: string[], sum: stri
   });
   return {
     phase: "counted", columns, by: chosen, counts: [`SUM(${sum})`], shown: sum, rows: seated, trays, vanished: [],
-    resultColumns: [], results: [], filled: 0, ...seating(trays, seated, 1), pool: null, gate: null, askable: null,
+    resultColumns: [], results: [], sorted: [], limit: null, filled: 0, ...seating(trays, seated, 1), pool: null, gate: null, askable: null,
   };
 }
 

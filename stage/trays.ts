@@ -25,7 +25,8 @@ export type SeatedRow = {
   problem: Problem;
 };
 export type Tray = { key: string; name: string; color: number; values: Cell[]; counts: Cell[]; size: number; /** Keadaannya di HAVING. "dropped" berarti sudah di kolam. */ state: Trial; problem: Problem };
-export type SummaryRow = { key: string; color: number; cells: Cell[]; slot: number; problem: boolean };
+/** `cut`: terpotong LIMIT. Yang terpotong bermasalah kalau diminta, yang tersisa kalau tidak diminta. */
+export type SummaryRow = { key: string; color: number; cells: Cell[]; slot: number; problem: boolean; cut: boolean };
 
 /** Banyaknya baris ke samping dan ke bawah di atas satu nampan. */
 export type Seating = { across: number; lines: number };
@@ -47,7 +48,11 @@ export type TrayView = {
   vanished: Cell[];
   resultColumns: string[];
   results: SummaryRow[];
-  /** Tempat di hasil, termasuk yang kosong karena barisnya hilang. */
+  /** Kolom hasil yang dipakai ORDER BY. Kosong sebelum barisnya diurutkan. */
+  sorted: { column: number; descending: boolean }[];
+  /** Ada sejak langkah pertama, supaya tempatnya bisa disiapkan. `at`: garisnya di atas tempat ini, atau null sebelum memotong. */
+  limit: { text: string; at: number | null; cut: number } | null;
+  /** Tempat di hasil, termasuk yang kosong karena barisnya hilang atau terpotong. */
   filled: number;
   wide: Seating;
   narrow: Seating;
@@ -60,7 +65,7 @@ export type TrayView = {
 
 /** Nota yang lebih lebar dari ini tidak menyisakan tempat untuk barisnya. */
 const MOST_COUNTS = 3;
-const kinds = ["scan", "filter", "group", "having", "project", "sort"];
+const kinds = ["scan", "filter", "group", "having", "project", "sort", "limit"];
 
 export const canTray = (trace: Trace) => {
   const group = trace.steps.find((step) => step.kind === "group");
@@ -130,28 +135,41 @@ export function trayStageAt(trace: Trace, moment: Moment, { cause = null, gaps =
     };
   });
 
+  const [sort, limit] = [trace.steps.find((step) => step.kind === "sort"), trace.steps.find((step) => step.kind === "limit")];
   const final = trace.steps[Math.max(index, projected)]!.rowsOut;
-  const free = Array.from({ length: final.length + gaps.length }, (_, slot) => slot).filter((slot) => !gaps.includes(slot));
-  const results = final.map((row, place): SummaryRow => ({
-    key: row.key,
-    color: trays.find((tray) => tray.key === row.key)!.color,
-    cells: Object.values(row.cells),
-    slot: free[place]!,
-    problem: extra.includes(free[place]!),
-  }));
+  const lost = current === limit ? limit.rowsIn.filter((row) => limit.dropped.some((item) => item.key === row.key)) : [];
+  const kept = final.length + gaps.length;
+  const free = Array.from({ length: kept }, (_, slot) => slot).filter((slot) => !gaps.includes(slot));
+  const results = [...final, ...lost].map((row, place): SummaryRow => {
+    const slot = free[place] ?? kept + place - final.length;
+    return {
+      key: row.key,
+      color: trays.find((tray) => tray.key === row.key)!.color,
+      cells: Object.values(row.cells),
+      slot,
+      problem: extra.includes(slot) || (current === limit && problemOf(row.key) !== null),
+      cut: place >= final.length,
+    };
+  });
 
   const [cutRows, cutTrays] = [rows, trays].map((items) => items.filter((item) => item.state === "dropped").length) as [number, number];
   const nameIn = (key: string) => [...rows, ...trays].find((item) => item.key === key)!.name;
   return {
     phase, columns, by: by!.map(bare), counts: counts.map(countTitle), shown, rows, trays,
     vanished: known && by!.length === 1 ? [...new Set(source.map((row) => row.cells[first]))].filter((value) => !trays.some((tray) => tray.values[0] === value)) : [],
-    resultColumns: trace.result.columns, results, filled: final.length + gaps.length,
+    resultColumns: trace.result.columns, results, filled: kept + lost.length,
+    sorted: sort && index >= trace.steps.indexOf(sort) ? marksOf(sort.order ?? []) : [],
+    limit: limit ? { text: trace.sql.slice(...limit.sqlRange).replace(/\s+/g, " "), at: current === limit ? kept : null, cut: limit.dropped.length } : null,
     ...seating(trays, rows, counts.length),
     pool: where || having ? { open: where !== undefined || index >= trace.steps.indexOf(having!), rows: cutRows, trays: cutTrays, ...planPool(floatersOf(trace, rows, trays, cause)) } : null,
     gate: gateOf(current, moment, cause, nameIn),
     askable: !isTest(current) ? null : current === where ? "rows" : "trays",
   };
 }
+
+/** Satu kolom ditandai sekali. Urutan yang kolomnya tidak ditampilkan tidak punya tanda. */
+const marksOf = (order: NonNullable<Trace["steps"][number]["order"]>): TrayView["sorted"] =>
+  order.flatMap(({ column, descending }, place) => (column === null || order.findIndex((item) => item.column === column) < place ? [] : [{ column, descending }]));
 
 /** Semua yang akan masuk kolam sampai query selesai. Yang salah dibuang mendapat tempat lebih dulu. */
 function floatersOf(trace: Trace, rows: SeatedRow[], trays: Tray[], cause: Cause | null) {

@@ -18,6 +18,7 @@ describe("panggung nampan", () => {
   it.each([
     [daily, true],
     [`${daily} ORDER BY penjualan DESC`, true],
+    [`${daily} ORDER BY penjualan DESC LIMIT 2`, true],
     ["SELECT kategori FROM menu GROUP BY kategori", true],
     [`${daily.replace("GROUP", "WHERE total >= 30000 GROUP")}`, true],
     [`${daily} HAVING COUNT(*) > 1`, true],
@@ -62,6 +63,38 @@ describe("panggung nampan", () => {
     expect(after.resultColumns).toEqual(["tanggal", "penjualan"]);
     expect(after.results.map((row) => [row.slot, row.cells[1]])).toEqual([[0, "140000"], [1, "100000"], [2, "90000"], [3, "83000"]]);
     expect(new Set(before.results.map((row) => row.key))).toEqual(new Set(after.results.map((row) => row.key)));
+  });
+
+  it("kolom yang diurutkan baru ditandai saat ORDER BY", async () => {
+    const sql = `${daily} ORDER BY penjualan DESC, COUNT(*), 1 LIMIT 2`;
+    expect((await at(sql, 2)).sorted).toEqual([]);
+    const marks = [{ column: 1, descending: true }, { column: 0, descending: false }];
+    expect((await at(sql, 3)).sorted).toEqual(marks);
+    expect((await at(sql, 4)).sorted).toEqual(marks);
+  });
+
+  it("LIMIT memotong di bawah baris terakhir yang diambil, dan yang terpotong tetap punya tempat", async () => {
+    const sql = `${daily} ORDER BY penjualan DESC LIMIT 2`;
+    const [before, after] = [await at(sql, 3), await at(sql, 4)];
+    expect(before.limit).toEqual({ text: "LIMIT 2", at: null, cut: 2 });
+    expect(after.limit).toEqual({ text: "LIMIT 2", at: 2, cut: 2 });
+    expect(after.results.map((row) => [row.slot, row.cells[1], row.cut])).toEqual([[0, "140000", false], [1, "100000", false], [2, "90000", true], [3, "83000", true]]);
+    expect([before.filled, after.filled]).toEqual([4, 4]);
+    expect((await at(daily, 2)).limit).toBeNull();
+  });
+
+  it("OFFSET: yang dilewati juga di bawah garisnya", async () => {
+    const { results, limit } = await at(`${daily} ORDER BY tanggal LIMIT 2 OFFSET 1`, 4);
+    expect(results.map((row) => [row.slot, row.cells[0], row.cut])).toEqual([[0, "2027-01-05", false], [1, "2027-01-06", false], [2, "2027-01-04", true], [3, "2027-01-07", true]]);
+    expect(limit).toEqual({ text: "LIMIT 2 OFFSET 1", at: 2, cut: 2 });
+  });
+
+  it("yang diminta tetapi terpotong ditandai, dan yang tersisa padahal tidak diminta juga", async () => {
+    const trace = await engine.trace(`${daily} ORDER BY penjualan LIMIT 1`);
+    const [cheapest, , , richest] = trace.steps[3]!.rowsOut.map((row) => row.key);
+    const cause = { step: 4, missing: [richest!], extra: [cheapest!] };
+    expect(trayStageAt(trace, settled(trace, 3), { cause }).results.some((row) => row.problem)).toBe(false);
+    expect(trayStageAt(trace, settled(trace, 4), { cause }).results.map((row) => row.problem)).toEqual([true, false, false, true]);
   });
 
   it("nampan yang salah ditandai, dan baris hilang mendapat tempat kosong", async () => {

@@ -49,6 +49,8 @@ export type Step = {
   groups?: Group[];
   /** Khusus GROUP BY: nama kolom pengelompoknya di `cells`. Sisanya hitungan. Kosong kalau semua baris satu kelompok. */
   by?: string[];
+  /** Khusus ORDER BY: kolom hasil yang diurutkan, atau null kalau tidak ditampilkan. */
+  order?: { column: number | null; descending: boolean }[];
   /** Khusus WHERE dan HAVING: ujian tiap baris atau kelompok menurut kuncinya. Syarat AND diuji sendiri-sendiri. */
   tests?: Record<string, Test[]>;
   stats: { rowsIn: number; rowsOut: number; groups?: number };

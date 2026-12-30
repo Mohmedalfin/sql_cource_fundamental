@@ -238,6 +238,54 @@ describe("WHERE dan HAVING bersama GROUP BY", () => {
   });
 });
 
+describe("ORDER BY dan LIMIT setelah GROUP BY", () => {
+  let week: TestEngine;
+  beforeAll(async () => { week = await createTestEngine(kedaiSenjaMinggu); });
+  afterAll(async () => { await week.close(); });
+  const checked = (sql: string, solution = sql) => checkAnswer(sql, { solution, ordered: true, hiddenData: "SELECT 1" }, week);
+  const tell = async (sql: string, step: number, solution = sql) => {
+    const check = await checked(sql, solution);
+    return captionOf(check, settled(check.trace!, step)).text;
+  };
+  const judge = async (sql: string, solution: string) => explainCheck(await checked(sql, solution), sql, { takeaway: "", table: "pesanan", solution }).detail;
+  const daily = "SELECT tanggal, SUM(total) AS penjualan FROM pesanan GROUP BY tanggal";
+  const best = `${daily} ORDER BY penjualan DESC`;
+  const portions = "SELECT menu_id, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id";
+  const top = `${portions} ORDER BY porsi DESC LIMIT 3`;
+
+  it("hasilnya belum urut, lalu ORDER BY menukar tempatnya", async () => {
+    expect(await tell(best, 2)).toBe("Empat nampan menjadi empat baris hasil. Urutannya belum diatur.");
+    expect(await tell(best, 3)).toBe("Urutannya penjualan terbesar dulu. Sama dengan yang diminta.");
+    expect(await tell(top, 3)).toBe("`ORDER BY` menukar tempat barisnya: porsi terbesar dulu.");
+    expect(await tell(`${daily} ORDER BY tanggal DESC LIMIT 1`, 3)).toBe("`ORDER BY` menukar tempat barisnya: tanggal paling akhir dulu.");
+    expect(await tell("SELECT kategori, COUNT(*) AS banyak FROM menu GROUP BY kategori ORDER BY banyak DESC, kategori", 3))
+      .toBe("Urutannya banyak terbesar dulu, lalu kategori dari A. Sama dengan yang diminta.");
+    expect(await tell(`${daily} ORDER BY COUNT(*) LIMIT 1`, 3)).toBe("`ORDER BY` menukar tempat barisnya.");
+  });
+
+  it("LIMIT mengambil yang teratas", async () => {
+    expect(await tell(top, 4)).toBe("`LIMIT 3` mengambil tiga baris teratas. Dua di bawahnya tidak ikut ke hasil.");
+    expect(await tell(`${best} LIMIT 9`, 4)).toBe("Barisnya hanya empat, jadi `LIMIT 9` tidak memotong apa pun.");
+    expect(await tell(`${best} LIMIT 2 OFFSET 1`, 4)).toBe("`LIMIT 2 OFFSET 1` mengambil dua baris. Dua lainnya tidak ikut ke hasil.");
+    expect(await tell(`${best} LIMIT 0`, 4)).toBe("`LIMIT 0` tidak mengambil satu baris pun.");
+  });
+
+  it("LIMIT yang memotong baris yang diminta: arahnya, atau jumlahnya", async () => {
+    expect(await tell(`${portions} ORDER BY porsi LIMIT 3`, 4, top)).toBe("Menu 1 dan menu 2 terpotong, padahal diminta soal. Periksa urutannya.");
+    expect(await tell(top.replace("3", "2"), 4, top)).toBe("Menu 4 terpotong, padahal diminta soal. LIMIT-nya terlalu kecil.");
+    expect(await tell(top.replace("3", "4"), 4, top)).toMatch(/^Menu [38] ikut diambil, padahal tidak diminta soal\. LIMIT-nya terlalu besar\.$/);
+  });
+
+  it("penilaiannya", async () => {
+    expect(await judge(daily, best)).toBe("Isinya sudah sama, urutan barisnya belum. Belum ada ORDER BY yang mengaturnya.");
+    expect(await judge(best.replace(" DESC", ""), best)).toBe("Isinya sudah sama, urutan barisnya belum. Yang paling atas harusnya 2027-01-04.");
+    expect(await judge(`${daily} ORDER BY COUNT(*) = 3 DESC, penjualan`, best)).toBe("Isinya sudah sama, urutan barisnya belum. Di tempat kedua harusnya 2027-01-05.");
+    expect(await judge(top.replace(" LIMIT 3", ""), top)).toMatch(/^2 baris tidak diminta: .+\. Soal hanya meminta 3 baris\.$/);
+    expect(await judge(`${portions} ORDER BY porsi LIMIT 3`, top)).toMatch(/^2 baris hilang: menu 2, menu 1\. 2 baris tidak diminta: /);
+    expect(await tell(best.replace(" DESC", ""), 3, best)).toBe("Hasilmu 4 baris. Isinya sudah sama dengan yang diminta, urutannya belum.");
+  });
+});
+
 describe("hitungan tanpa GROUP BY", () => {
   let week: TestEngine;
   beforeAll(async () => { week = await createTestEngine(kedaiSenjaMinggu); });

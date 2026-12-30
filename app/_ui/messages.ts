@@ -53,7 +53,9 @@ export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, s
     grouping && groupingText(grouping),
     !grouping && missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
     !grouping && extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
+    !grouping && missing.length === 0 && extra.length > 0 && /\bLIMIT\b/i.test(solution) && !/\bLIMIT\b/i.test(sql) && `Soal hanya meminta ${expected.rows.length} baris.`,
     order === "different" && "Isinya sudah sama, urutan barisnya belum.",
+    order === "different" && misplaced(trace, expected, { columns: shown, rows }, (index) => names([index], expected, table, wanted)[0]!),
     dottedNumber(sql),
   ];
   return {
@@ -95,6 +97,16 @@ function wrongValue(values: string[], expected: Cells, result: Cells, grouped: s
     if (twins.length === 1 && wanted !== got) return `${told} Di baris ${labels.map((label) => cell(expected, row, label) ?? "NULL").join(" · ")} harusnya ${readable(wanted)}, bukan ${readable(got)}.`;
   }
   return told;
+}
+
+const places = ["Yang paling atas", "Di tempat kedua", "Di tempat ketiga"];
+
+/** Baris pertama yang salah tempat. Tanpa ORDER BY, belum ada yang bisa ditunjuk. */
+function misplaced(trace: Trace | null, expected: Cells, { columns, rows }: Cells, nameOf: (index: number) => string): string | false {
+  if (!trace || trace.steps.length === 0) return false;
+  if (!trace.steps.some((step) => step.kind === "sort")) return "Belum ada ORDER BY yang mengaturnya.";
+  const at = expected.rows.findIndex((row, index) => expected.columns.some((name, i) => row[i] !== rows[index]?.[columns.indexOf(name)]));
+  return at >= 0 && `${places[at] ?? `Di tempat ke-${at + 1}`} harusnya ${nameOf(at)}.`;
 }
 
 /** Tanpa GROUP BY, hitungannya bisa salah karena barisnya yang salah. */

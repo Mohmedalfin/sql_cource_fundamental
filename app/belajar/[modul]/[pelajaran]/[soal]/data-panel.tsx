@@ -127,8 +127,10 @@ function Process({ check, table, moment, results, onAsk }: ProcessProps) {
 }
 
 /** Query dengan GROUP BY. Warna dan tempat barisnya dari stage/trays.ts. */
-function Gathering({ check, table, moment, results, onAsk }: ProcessProps) {
+function Gathering({ check, table, moment, results: all, onAsk }: ProcessProps) {
   const trace = check.trace!;
+  // Yang terpotong LIMIT sudah punya tempat di bawah garisnya, jadi tidak ditulis dua kali.
+  const results = trace.steps[check.cause?.step ?? -1]?.kind === "limit" ? all.filter((row) => row.state !== "missing") : all;
   const ended = moment.step === trace.steps.length - 1;
   const slotsOf = (state: TableRow["state"]) => (ended ? results.flatMap((row, slot) => (row.state === state ? [slot] : [])) : []);
   const gaps = slotsOf("missing");

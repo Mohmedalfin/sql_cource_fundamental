@@ -229,6 +229,29 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
+  test("5.5, pilih kolomnya lalu arahnya: barisnya bertukar tempat", async ({ page }) => {
+    await page.goto("/belajar/5/5");
+    const play = page.getByRole("region", { name: "Pilih kolomnya, lalu arahnya" });
+    const press = (name: string) => play.getByRole("button", { name }).click();
+    const days = async () => {
+      const rows = await Promise.all((await play.locator("[data-day]").all()).map(async (row) => [(await row.boundingBox())!.y, await row.getAttribute("data-day")] as const));
+      return rows.sort((a, b) => a[0] - b[0]).map(([, day]) => Number(day!.slice(-2)));
+    };
+    await expect.poll(days).toEqual([4, 5, 7, 6]);
+    await expect(play.getByRole("columnheader", { name: "penjualan" })).toHaveAttribute("aria-sort", "descending");
+    const height = (await play.boundingBox())!.height;
+    await press("Tanpa DESC");
+    await expect.poll(days).toEqual([6, 7, 5, 4]);
+    await press("banyak_pesanan");
+    await expect.poll(days).toEqual([7, 5, 4, 6]);
+    await expect(play.getByRole("status")).toContainText("ORDER BY banyak_pesanan");
+    await expect(play.getByRole("status")).toContainText("Hari paling sepi di atas: tanggal 7, hanya 1 pesanan.");
+    await press("tanggal");
+    await expect.poll(days).toEqual([4, 5, 6, 7]);
+    await expect(play.getByRole("columnheader", { name: "tanggal" })).toHaveAttribute("aria-sort", "ascending");
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
   test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
     await page.goto("/belajar/3/3");
     const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
@@ -333,11 +356,12 @@ test.describe("dengan gerak dikurangi", () => {
     await expect(play.getByRole("status")).toContainText("WHERE kota IS NULL");
   });
 
+  for (const [id, title] of [["3.7", "Enam pertanyaan dari pemilik kedai"], ["5.6", "Enam pertanyaan tentang minggu ini"]] as const)
   for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [1920, 1080], [390, 844]] as const) {
-    test(`3.7, halaman pembuka dan catatan kata di ${width} × ${height}`, async ({ page }) => {
+    test(`${id}, halaman pembuka dan catatan kata di ${width} × ${height}`, async ({ page }) => {
       await page.setViewportSize({ width, height });
-      await page.goto("/belajar/3/7");
-      await expect(page.getByRole("heading", { level: 1 })).toHaveText("Enam pertanyaan dari pemilik kedai");
+      await page.goto(`/belajar/${id.replace(".", "/")}`);
+      await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
       const size = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.scrollHeight] as const);
       expect(size[0]).toBe(width);
       if (width > 900) expect(size[1]).toBe(height);
@@ -362,13 +386,13 @@ test.describe("dengan gerak dikurangi", () => {
     });
   }
 
-  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4"]) {
+  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4", "5.5"]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await page.goto(`/belajar/${lesson.replace(".", "/")}`);
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
-        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|HAVING|Hitung|SELECT)$/ }).all()) {
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|HAVING|Hitung|SELECT|ORDER BY)$/ }).all()) {
           await button.click();
           const { sky, hidden } = await page.evaluate(() => {
             const stage = document.querySelector<HTMLElement>("[role=table]")!;

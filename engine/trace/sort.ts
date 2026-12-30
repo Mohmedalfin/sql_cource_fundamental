@@ -1,6 +1,8 @@
 import type { Node, SortBy } from "libpg-query";
-import type { Plan } from "./analyze";
+import { labelOf, type Plan } from "./analyze";
+import type { Context } from "./helpers";
 import { stringsOf } from "./nodes";
+import type { Step } from "./types";
 import { Unsupported } from "./unsupported";
 
 /**
@@ -22,4 +24,14 @@ export function resolvedSortClause(plan: Plan, columns: string[]): Node[] {
     }
     return { SortBy: { ...sort, node } };
   });
+}
+
+/** Kolom hasil yang diurutkan, dan arahnya. Dicocokkan lewat isinya, jadi `SUM(total)` sama dengan judul AS-nya. */
+export async function sortedColumns(context: Context, plan: Plan, columns: string[]): Promise<NonNullable<Step["order"]>> {
+  const shown = await Promise.all(plan.outputs.map(({ expr }) => labelOf(context, expr, plan.relations)));
+  return Promise.all(resolvedSortClause(plan, columns).map(async (item) => {
+    const { node, sortby_dir } = (item as { SortBy: SortBy }).SortBy;
+    const column = shown.indexOf(await labelOf(context, node!, plan.relations));
+    return { column: column < 0 ? null : column, descending: sortby_dir === "SORTBY_DESC" };
+  }));
 }

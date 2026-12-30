@@ -3,6 +3,7 @@ import Link from "next/link";
 import { lessonPath } from "../../../../content/paths";
 import type { Challenge } from "../../../../content/schema";
 import { RowCharacter } from "../../../_iso/row-character";
+import { summarizes } from "../../../_ui/grouped";
 import { paletteColor } from "../../../_ui/living-table";
 import { ClueList } from "./clue-list";
 import frame from "./lesson-frame.module.css";
@@ -25,10 +26,12 @@ export const Opening = ({ lesson }: { lesson: Challenge }) => (
           <RecapList notes={lesson.recap} />
           <Link href={lessonPath(lesson.id, 1)} className={frame.primary}>Kerjakan Soal 1</Link>
         </div>
-        <div className={styles.crowd} aria-hidden="true">
+        {/* Kalau semua pertanyaannya diringkas, barisnya menunggu di nampan yang notanya belum diisi. */}
+        <div className={styles.crowd} data-tray={lesson.exercises.every(({ solution }) => summarizes(solution)) || undefined} aria-hidden="true">
           {lesson.exercises.map(({ title }, index) => (
             <svg key={title} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={paletteColor(index)} legs /></svg>
           ))}
+          <b>?</b>
         </div>
       </div>
       <section className={styles.notes} aria-labelledby="catatan-kata">
