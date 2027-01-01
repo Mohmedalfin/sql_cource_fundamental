@@ -340,7 +340,8 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 ### Siang dan malam
 
-Siang atau malam dipilih di menu Pengaturan, di kanan atas setiap layar. Saat berganti, dalam
+Siang atau malam dipilih di menu Pengaturan, di kanan atas setiap layar. Di
+beranda tombolnya tetap terlihat saat halaman digulir. Saat berganti, dalam
 sekitar satu detik matahari berganti bulan, langit melewati senja, dan lentera
 di meja kedai menyala. Kunjungan pertama selalu siang, dan pilihan user
 diingat di browser. Rinciannya di docs/plans/mode-malam.md.
@@ -420,7 +421,8 @@ dari 6”, yang membuka daftar langkahnya.
   landing page: gambarnya tidak boleh dipipihkan supaya muat.
 
 - Bagian atas landing page selalu setinggi layar, dan bagian di bawahnya tidak
-  mengintip.
+  mengintip. Di ponsel dan tablet bagian itu menjadi dua layar penuh: judul dan
+  tombol Mulai Belajar, lalu contoh query dengan barisnya.
 
 - Di layar soal, aturan itu berlaku juga saat jawaban salah, benar, error,
   dan saat semua petunjuk terbuka. Kerangka layarnya diam: query dan tabel yang

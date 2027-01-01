@@ -1,12 +1,13 @@
 "use client";
 
 /** “Kenapa totalnya dobel?”: tiga langkah yang diputar saat bagiannya mulai terlihat. */
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect } from "react";
 import { formatValue } from "@/stage/read";
 import type { DoubleTotalData } from "./data";
 import { doubleTotalFrames } from "./double-total";
 import { DoubleTotalScene } from "./double-total-scene";
 import styles from "./landing.module.css";
+import { useSeen } from "./use-seen";
 import { usePlayback } from "@/features/animation/use-playback";
 
 const steps = ["FROM", "JOIN", "SUM"];
@@ -15,18 +16,12 @@ const money = (value: number) => formatValue("total", value);
 export function DoubleTotalSection({ data }: { data: DoubleTotalData }) {
   const { rows, actual, reported } = data;
   const { frame, play } = usePlayback(doubleTotalFrames(rows.length)[0]!);
-  const scene = useRef<HTMLDivElement>(null);
+  const [scene, seen] = useSeen<HTMLDivElement>();
   const replay = useCallback(() => play(doubleTotalFrames(rows.length)), [play, rows.length]);
 
   useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      observer.disconnect();
-      play(doubleTotalFrames(rows.length), 500);
-    }, { threshold: 0.35 });
-    observer.observe(scene.current!);
-    return () => observer.disconnect();
-  }, [play, rows.length]);
+    if (seen) play(doubleTotalFrames(rows.length), 500);
+  }, [seen, play, rows.length]);
 
   const orders = rows.filter((row) => !row.copy);
   const repeated = rows.find((row) => row.copy)!;

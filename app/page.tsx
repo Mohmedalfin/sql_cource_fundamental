@@ -15,8 +15,8 @@ import { Logo } from "@/components/logo";
 import { CafeCompanion } from "@/components/scenery";
 
 export const metadata: Metadata = {
-  title: "BarisSQL | Belajar SQL sambil melihat datanya bergerak",
-  description: "Tulis query, lalu ikuti tiap barisnya sampai kamu tahu dari mana angka itu datang. Gratis dan tanpa akun.",
+  title: "BarisSQL | Belajar SQL. Lihat prosesnya. Pahami logikanya.",
+  description: "Pelajari SQL secara interaktif, visualisasikan setiap query, dan pahami bagaimana data bekerja. Gratis, tanpa perlu akun.",
 };
 
 export default function Home() {
@@ -27,17 +27,14 @@ export default function Home() {
         <header className={styles.header}>
           <Logo className={styles.logo} />
           <div className={styles.headerEnd}>
-            <a href="#bab" className={styles.navLink}>
-              <span className={styles.longLabel}>Lihat semua bab</span><span className={styles.shortLabel}>Semua bab</span>
-            </a>
             <CreatorLink />
-            <SettingsMenu />
+            <SettingsMenu floating />
           </div>
         </header>
         <main className={styles.heroInner}>
           <section className={styles.words}>
-            <h1 className={styles.title}>Belajar SQL sambil melihat datanya bergerak</h1>
-            <p>Tulis query, lalu ikuti tiap barisnya sampai kamu tahu dari mana angka itu datang. Gratis dan tanpa akun.</p>
+            <h1 className={styles.title}><span>Belajar SQL.</span> <span>Lihat prosesnya.</span> <span>Pahami logikanya.</span></h1>
+            <p>Pelajari SQL secara interaktif, visualisasikan setiap query, dan pahami bagaimana data bekerja. Gratis, tanpa perlu akun.</p>
             <Link href={startPath} className={styles.primary}>Mulai Belajar</Link>
           </section>
           <FilterPlayground menu={landingMenu} />
