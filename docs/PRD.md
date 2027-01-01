@@ -340,7 +340,8 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 ### Siang dan malam
 
-Siang atau malam dipilih di menu Pengaturan, di kanan atas setiap layar. Saat berganti, dalam
+Siang atau malam dipilih di menu Pengaturan, di kanan atas setiap layar. Di
+beranda tombolnya tetap terlihat saat halaman digulir. Saat berganti, dalam
 sekitar satu detik matahari berganti bulan, langit melewati senja, dan lentera
 di meja kedai menyala. Kunjungan pertama selalu siang, dan pilihan user
 diingat di browser. Rinciannya di docs/plans/mode-malam.md.

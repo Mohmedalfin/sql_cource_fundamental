@@ -27,18 +27,17 @@
   background: var(--brand-sky);
 }
 .sky, .hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
+/* Di atas semua isi halaman, karena tombol Pengaturan di dalamnya tetap di tempat saat halaman digulir. */
 .header {
-  position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   width: 100%; max-width: 1360px; margin: 0 auto; padding: 12px clamp(16px, 2.8vw, 40px);
 }
 .headerEnd { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
-.shortLabel { display: none; }
-@media (max-width: 559px) { .longLabel { display: none; } .shortLabel { display: inline; } }
-.navLink { display: flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
 .heroInner { position: relative; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 620px; margin: auto; padding: 4px 16px 44px; }
 .words { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .words p { max-width: 440px; }
 .title { font-size: 37px; line-height: 1.02; letter-spacing: -0.025em; }
+.unbroken { white-space: nowrap; }
 .companion { display: none; }
 
 .queryCard {

@@ -103,3 +103,23 @@ test("pembuatnya ada di kepala dan kaki halaman, menuju Instagram", async ({ pag
   await page.getByRole("contentinfo").getByRole("link", { name: "Menyaring baris" }).click();
   await expect(page).toHaveURL("/belajar/menyaring-baris");
 });
+
+test("tombol Pengaturan tetap di tempatnya saat halaman digulir, dan menunya terbuka di bawahnya", async ({ page }) => {
+  const opener = page.getByRole("button", { name: "Pengaturan", exact: true });
+  for (const [width, height] of [[390, 844], [1366, 650], [1920, 950]] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const before = (await opener.boundingBox())!;
+    const creator = (await page.getByRole("banner").getByRole("link", { name: /@mohmedalfin_/ }).boundingBox())!;
+    expect(creator.x + creator.width).toBeLessThanOrEqual(before.x);
+    for (const name of [/^Enam bab/, "Kenapa totalnya dobel?", /^Barisnya sudah siap/]) {
+      await page.getByRole("heading", { name }).evaluate((heading) => heading.scrollIntoView());
+      expect(await opener.boundingBox(), `${width}, ${name}`).toEqual(before);
+    }
+    // Klik sungguhan: gagal kalau ada yang menutupi tombolnya.
+    await opener.click();
+    const menu = page.getByRole("dialog", { name: "Pengaturan" });
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    if (width > 559) expect((await menu.boundingBox())!.y).toBeGreaterThan(before.y + before.height);
+  }
+});

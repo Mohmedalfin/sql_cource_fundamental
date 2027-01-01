@@ -1,6 +1,6 @@
 # BarisSQL
 
-Belajar SQL sambil melihat datanya bergerak. Kamu menulis query, lalu tiap baris datanya berjalan
+Belajar SQL, datanya ikut jalan-jalan. Kamu menulis query, lalu tiap baris datanya berjalan
 melewati `FROM`, `WHERE`, `GROUP BY`, dan seterusnya, sampai menjadi hasil. Kalau jawabannya salah,
 kamu bisa melihat di langkah mana barisnya mulai berbeda.
 

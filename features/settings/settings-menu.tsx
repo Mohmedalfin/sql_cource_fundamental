@@ -1,4 +1,7 @@
-/** Tombol Pengaturan di kepala tiap layar, dan menunya. Dibuka tutup oleh browser lewat popover, tanpa JavaScript. */
+/**
+ * Tombol Pengaturan di kepala tiap layar, dan menunya. Dibuka tutup oleh browser lewat popover, tanpa JavaScript.
+ * `floating`: tombolnya tetap di tempat saat halaman yang panjang digulir.
+ */
 import type { ReactNode } from "react";
 import { companions } from "@/components/companion";
 import { rowColors } from "@/components/iso/colors";
@@ -10,8 +13,8 @@ import styles from "./settings-menu.module.css";
 
 const MENU = "pengaturan";
 
-export const SettingsMenu = () => (
-  <>
+export const SettingsMenu = ({ floating = false }: { floating?: boolean }) => (
+  <div className={styles.settings} data-floating={floating || undefined}>
     <button type="button" className={styles.opener} aria-label="Pengaturan" popoverTarget={MENU}>
       <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
@@ -58,7 +61,7 @@ export const SettingsMenu = () => (
       </div>
       <p className={styles.still}>Perangkatmu meminta gerakan dikurangi, jadi animasinya dimatikan.</p>
     </div>
-  </>
+  </div>
 );
 
 /** Contoh satu tokoh, memakai tokohnya sendiri walaupun user memilih yang lain. */
