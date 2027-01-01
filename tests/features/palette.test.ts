@@ -33,6 +33,6 @@ test("tiap tokoh baris punya aturan yang menampilkannya", () => {
   const css = read("components/characters/characters.css");
   for (const name of settings.character.choices) {
     expect(css, name).toMatch(new RegExp(`\\[data-character="${name}"\\] \\{[^}]*--on-${name}: inline;`));
-    expect(css, name).toContain(`--on-${name}: none;`);
+    expect(css, name).toContain(`--on-${name}: initial;`);
   }
 });

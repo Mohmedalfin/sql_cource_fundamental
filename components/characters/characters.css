@@ -1,7 +1,7 @@
 /* Tokoh yang dipilih user. Pilihannya ada di <html>, atau di satu elemen untuk contoh di menu Pengaturan.
    Lewat nama warna dan ukuran, bukan selektor, karena hanya itu yang diteruskan ke gambar di dalam <use>. */
 :root, [data-character] {
-  --on-block: none; --on-cat: none; --on-duck: none; --on-bread: none; --on-robot: none;
+  --on-block: initial; --on-cat: initial; --on-duck: initial; --on-bread: initial; --on-robot: initial;
   /* Sisi badan balok miring. Kosong berarti mengikuti warna barisnya. */
   --body-front: initial; --body-side: initial;
   /* Nama di atas balok bergeser sejauh ini, dalam satuan balok, supaya tidak tertutup kepalanya. */
@@ -14,7 +14,7 @@
 [data-character="cat"] { --on-cat: inline; --head-room: 0.2; --row-beside: 8px; }
 [data-character="duck"] { --on-duck: inline; --foot: var(--world-beak); }
 [data-character="bread"] {
-  --on-bread: inline; --head-room: 0.22; --body-front: var(--world-toast); --body-side: var(--world-crust);
+  --on-bread: inline; --head-room: 0.13; --body-front: var(--world-toast); --body-side: var(--world-crust);
   /* Kulit roti, lalu roti panggang yang tepi atasnya tertutup lelehan glasir. */
   --row-crust: linear-gradient(var(--world-crust) 0 0) 0 100% / 100% 3px no-repeat,
     linear-gradient(var(--world-toast) 0 0) 0 calc(100% - 3px) / 100% 2px no-repeat,

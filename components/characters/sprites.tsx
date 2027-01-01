@@ -11,7 +11,7 @@ import { cat } from "./cat";
 import { moods, type Character } from "./character";
 import { duck } from "./duck";
 import type { PartName } from "./part";
-import { EDGE, SIZE, Sunglasses } from "./parts";
+import { EDGE, SIZE, sunglasses } from "./parts";
 import { robot } from "./robot";
 
 const characters: Record<Choice<"character">, Character> = { block, cat, duck, bread, robot };
@@ -19,10 +19,17 @@ const all = Object.entries(characters) as [Choice<"character">, Character][];
 
 type Draw = (character: Character) => ReactNode;
 
-const Variants = ({ draw }: { draw: Draw }) => all.map(([name, character]) => {
-  const drawing = draw(character);
-  return drawing ? <g key={name} style={{ display: `var(--on-${name})` }}>{drawing}</g> : null;
-});
+/** Tokoh yang gambarnya sama berbagi satu potongan, karena potongan yang tersembunyi pun dihitung browser di tiap baris. */
+function Variants({ draw }: { draw: Draw }) {
+  const users = new Map<ReactNode, string[]>();
+  for (const [name, character] of all) {
+    const drawing = draw(character);
+    if (drawing) users.set(drawing, [...(users.get(drawing) ?? []), name]);
+  }
+  return [...users].map(([drawing, names]) => (
+    <g key={names[0]} style={{ display: names.reduceRight((rest, name) => `var(--on-${name}, ${rest})`, "none") }}>{drawing}</g>
+  ));
+}
 
 const Shape = ({ id, draw }: { id: PartName; draw: Draw }) => <g id={`row-${id}`}><Variants draw={draw} /></g>;
 
@@ -37,7 +44,7 @@ export const CharacterSprites = () => (
       <symbol id={"row-front" satisfies `row-${PartName}`}><g transform={`translate(${EDGE} ${EDGE})`}><Variants draw={({ iso }) => iso.front} /></g></symbol>
       <Shape id="leg" draw={({ iso }) => iso.leg ?? plainLeg} />
       <Shape id="gear" draw={({ iso }) => iso.gear} />
-      <g id="row-sunglasses"><Sunglasses /></g>
+      <g id="row-sunglasses">{sunglasses}</g>
       {moods.map((mood) => (
         <Fragment key={mood}>
           <Shape id={`head-${mood}`} draw={({ iso }) => iso.head(mood)} />

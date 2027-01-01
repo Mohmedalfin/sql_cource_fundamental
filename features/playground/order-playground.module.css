@@ -34,5 +34,5 @@
   .cells { grid-template-columns: 60px 1fr 86px; gap: 8px; font-size: 15px; }
   .header { align-items: end; font-size: 13px; line-height: 1.15; white-space: normal; }
   .floor { margin-top: 18px; }
-  .row [data-head] { left: 9px; top: -13px; width: 34px; height: 19px; }
+  div.row [data-head] { left: 9px; top: -13px; width: 34px; height: 19px; }
 }

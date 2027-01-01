@@ -141,7 +141,7 @@
 .actor[data-pooled] .chip { opacity: 1; padding: 0 9px 0 0; font-size: 13.5px; }
 /* Kecil dan rapat, jadi tanpa ekor, dan bannya di ujung kiri supaya isinya tetap terbaca. */
 .actor:is([data-seated], [data-pooled]) [data-tail] { display: none; }
-.actor[data-pooled] [data-around] { left: -3px; width: 8px; }
+.floor .actor[data-pooled] [data-around] { left: -3px; width: 8px; }
 .floor .actor[data-pooled] [data-head] { left: 5px; top: -8px; width: 26px; height: 14px; }
 .actor[data-pooled] > :first-child { border-radius: 11px; }
 .floats { font-family: var(--brand-body); font-weight: 600; }

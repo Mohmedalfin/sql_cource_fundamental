@@ -40,7 +40,7 @@ export const bread: Character = {
     eyes: roundEyes,
   },
   flat: {
-    eyes: (mood) => flatEyes(mood === "pool" ? "awake" : mood),
+    eyes: flatEyes,
     around: (
       <>
         <rect width={17} height={44} rx={8} fill={ring[0]} />

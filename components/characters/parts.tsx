@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { INK, WHITE } from "@/components/iso/colors";
 import { createSpace } from "@/components/iso/space";
-import type { Face } from "./character";
+import { moods, type Face, type Mood } from "./character";
 
 /** Ukuran gambarnya. Pemakainya memperbesar atau memperkecil dari sini. */
 export const SIZE = 31;
@@ -37,12 +37,18 @@ export const Eye = ({ at: [x, y], radius: r, look = 1 }: { at: readonly [number,
   </g>
 );
 
-export const roundEyes: Face = (mood) => eyesAt.map(([x, y]) => (mood === "asleep"
+/** Digambar sekali saja, supaya sprites.tsx tahu tokoh mana yang memakai gambar yang sama. */
+const once = (draw: Face): Face => {
+  const drawings = Object.fromEntries(moods.map((mood) => [mood, draw(mood)])) as Record<Mood, ReactNode>;
+  return (mood) => drawings[mood];
+};
+
+export const roundEyes = once((mood) => eyesAt.map(([x, y]) => (mood === "asleep"
   ? <Line key={x} d={`M${x - RADIUS * 0.8} ${y - RADIUS * 0.7}q${RADIUS * 0.8} ${RADIUS * 0.8} ${RADIUS * 1.6} 0`} width={RADIUS * 0.36} />
   : <Eye key={x} at={[x, y]} radius={RADIUS} />
-));
+)));
 
-export const Sunglasses = () => (
+export const sunglasses = (
   <>
     {eyesAt.map(([x, y]) => (
       <g key={x} transform={`translate(${x} ${y}) scale(${RADIUS})`}>
@@ -57,8 +63,8 @@ export const Sunglasses = () => (
 const flatAt = [11, 33];
 export const FlatWhites = ({ radius = 10 }: { radius?: number }) => <>{flatAt.map((x) => <circle key={x} cx={x} cy={12} r={radius} fill={WHITE} />)}</>;
 
-/** Mata bulat di baris tabel, tanpa gaya kolamnya. */
-export const flatEyes = (mood: "awake" | "sad" | "asleep", radius = 10) => (
+/** Mata bulat di baris tabel. Di kolam tetap terjaga. */
+export const drawFlatEyes = (mood: Mood, radius = 10) => (
   <>
     <FlatWhites radius={radius} />
     {mood === "asleep" ? flatAt.map((x) => <Line key={x} d={`M${x - 5} 12q5 5 10 0`} />) : mood === "sad" ? (
@@ -75,7 +81,9 @@ export const flatEyes = (mood: "awake" | "sad" | "asleep", radius = 10) => (
   </>
 );
 
-export const FlatSunglasses = () => (
+export const flatEyes = once(drawFlatEyes);
+
+export const flatSunglasses = (
   <>
     <path d="M16 9h12v4H16z" fill={INK} />
     {[1, 24].map((x) => <rect key={x} x={x} y={5} width={19} height={15} rx={6} fill={INK} />)}

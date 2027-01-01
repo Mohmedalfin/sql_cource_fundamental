@@ -45,7 +45,7 @@ const Buddy = ({ x, y, color, delay = 0 }: { x: number; y: number; color: string
       <rect y={-17} width={36} height={14} rx={4} fill={color} />
       <path d="M0 -8H36V-7a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="var(--body-front, transparent)" />
       <path d="M4 -15.2h28" stroke={WHITE} strokeOpacity={0.5} strokeWidth={1} strokeLinecap="round" />
-      <g style={{ display: "var(--on-block)" }}>
+      <g style={{ display: "var(--on-block, none)" }}>
         <g className={rowStyles.eyes} style={{ animationDelay: `${delay * 2}s` }}><Eye at={[8, -7.5]} radius={3.2} /><Eye at={[16, -7.5]} radius={3.2} /></g>
         <path d="M10.2 -6q1.8 2 3.6 0" fill="none" stroke={INK} strokeWidth={0.9} strokeLinecap="round" />
       </g>

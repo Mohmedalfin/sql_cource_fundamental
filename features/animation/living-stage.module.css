@@ -137,10 +137,10 @@
   .pool span { left: 2px; font-size: 14px; }
   .pool .hint { left: auto; right: 2px; }
   .frame .swimming, .more { left: calc(14px + var(--seat) * (100% - 22px) / 3); width: calc((100% - 22px) / 3 - 7px); }
-  .swimming [data-tail] { display: none; }
-  .swimming [data-around] { left: -4px; width: 9px; }
+  .frame .swimming [data-tail] { display: none; }
+  .frame .swimming [data-around] { left: -4px; width: 9px; }
   .swimmer { padding: 0 8px; font-size: 14px; }
-  .swimming [data-head] { left: 4px; top: -16px; }
+  .frame .swimming [data-head] { left: 4px; top: -16px; }
   .gate { left: -6px; right: -6px; padding-left: 12px; }
   .gate b { max-width: 96%; font-size: 14px; }
   /* Namanya lengkap di kalimat, jadi syaratnya yang didahulukan. */

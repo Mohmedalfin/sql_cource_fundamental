@@ -1,7 +1,7 @@
 /** Kucing: telinga, kumis, dan ekor. Di kolam telinganya turun dan cemberut, karena tidak suka air. */
 import { characterColors } from "@/components/iso/colors";
 import type { Character } from "./character";
-import { Cheeks, eyesAt, flatEyes, FlatSunglasses, Front, Line, RADIUS, roundEyes, Smile, space, SIZE, Sunglasses, WIDTH } from "./parts";
+import { Cheeks, eyesAt, drawFlatEyes, flatSunglasses, Front, Line, RADIUS, roundEyes, Smile, space, SIZE, sunglasses, WIDTH } from "./parts";
 
 const { ear, nose } = characterColors;
 
@@ -42,7 +42,7 @@ export const cat: Character = {
       );
     },
     eyes: roundEyes,
-    gear: <Sunglasses />,
+    gear: sunglasses,
   },
   flat: {
     head: (mood) => {
@@ -60,7 +60,7 @@ export const cat: Character = {
         </>
       );
     },
-    eyes: (mood) => (mood === "pool" ? <FlatSunglasses /> : flatEyes(mood, 9)),
+    eyes: (mood) => (mood === "pool" ? flatSunglasses : drawFlatEyes(mood, 9)),
     tail: (
       <>
         <Line d="M6 23Q20 24 19 13T21 4" width={8} color="var(--row-shade)" />
