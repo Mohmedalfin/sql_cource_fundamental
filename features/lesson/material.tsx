@@ -8,6 +8,7 @@ import type { Difference } from "@/engine/grade";
 import type { Trace, TraceRow } from "@/engine/trace/types";
 import { settled } from "@/stage/process";
 import { canTray, inOrder, trayStageAt } from "@/stage/trays";
+import { Drawing } from "@/components/drawing";
 import { RowCharacter } from "@/components/iso/row-character";
 import { joinsTables, resultTint, summarizes } from "@/features/animation/grouped";
 import { tintColor } from "@/features/animation/living-table";
@@ -53,7 +54,7 @@ export function Material({ lesson }: { lesson: Lesson }) {
           <Link href={lessonPath(addressOf(lesson.id), 1)} className={styles.start}>Kerjakan Soal 1</Link>
           <div className={styles.crowd} aria-hidden="true">
             {[3, 0, 2].map((color) => (
-              <svg key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={tintColor(color)} legs /></svg>
+              <Drawing key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={tintColor(color)} legs /></Drawing>
             ))}
           </div>
         </div>

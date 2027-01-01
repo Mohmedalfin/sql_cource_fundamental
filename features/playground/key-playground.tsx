@@ -78,8 +78,10 @@ export function KeyPlayground({ play, left, right }: Props) {
           {pairs.map(([a, b], place) => (
             <div key={`${chosen} ${a} ${b}`} role="row" className={styles.merged} style={{ "--place": place } as CSSProperties}>
               <RowHead mood="awake" />
-              <span role="cell" style={rowColor(play.table)}>{cell(left, a, label)}</span>
-              <span role="cell" style={rowColor(other.table)} className={parts.seam}>{cell(right, b, other.shows)}</span>
+              <div>
+                <span role="cell" style={rowColor(play.table)}>{cell(left, a, label)}</span>
+                <span role="cell" style={rowColor(other.table)} className={parts.seam}>{cell(right, b, other.shows)}</span>
+              </div>
             </div>
           ))}
           {pairs.length === 0 && <p className={styles.empty}>kosong</p>}

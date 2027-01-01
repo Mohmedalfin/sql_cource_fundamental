@@ -63,6 +63,7 @@ components/       dipakai bersama dan tidak mengenal features/: logo, editor SQL
   brand.css       huruf dan semua warna, dinamai menurut perannya; nilai malam di bagian bawah
   settings/       pilihan user: settings.ts (daftar setelan dan penyimpanannya), use-setting.ts, animation-speed.tsx
   characters/     tokoh baris pilihan user: satu berkas per tokoh, digambar sekali di sprites.tsx dan ditunjuk part.tsx. row-head.tsx: kepala di baris tabel. characters.css: tokoh yang tampil
+  drawing.tsx     gambar tokoh yang bergerak terus (berkedip, mengibas ekor) di dalam flex atau grid
   companion.tsx   teman di kedai: satu gambar per pilihan
   theme.ts, theme.css  pergantian warna siang dan malam
   iso/            dunia isometrik: badan baris (row-character.tsx, kepalanya dari characters/), pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
@@ -134,6 +135,9 @@ docs/             PRD.md, plans/
   `tests/engine/boundary.test.ts` menjaganya.
 - Kalau satu elemen memakai class dari dua berkas CSS, yang harus menang diberi selektor lebih kuat
   (`div.card h1`), karena urutan berkas CSS berubah saat impornya berubah.
+- Yang bergerak hanya boleh membuat tempatnya sendiri dihitung ulang, bukan seluruh halaman. Gambar tokoh yang bergerak
+  terus dan berdiri di flex atau grid memakai `components/drawing.tsx`, dan isi panggung selalu anak `.frame` di
+  `living-stage.module.css` (`contain: layout size`). `tests/e2e/smooth.spec.ts` menjaganya.
 - Buat gaya visual sendiri. Jangan menyalin kode atau aset dari web contoh.
 
 ## Susunan worker (wajib)

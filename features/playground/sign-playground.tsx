@@ -3,6 +3,7 @@
 /** "Ganti tandanya": papan tiap baris membuka kalau syaratnya tidak cocok. */
 import { useState } from "react";
 import type { SignPlay } from "@/content/schema";
+import { Drawing } from "@/components/drawing";
 import { RowCharacter, rowStyles } from "@/components/iso/row-character";
 import { joins, meaningOf, signs, type Sign } from "./signs";
 import { formatCell } from "@/features/animation/table-rows";
@@ -33,9 +34,9 @@ export function SignPlayground({ play: { heading, intro, column, limit, start },
               <span className={styles.value} data-limit={value === limit || undefined}>{formatCell(String(value), true)}</span>
               <span className={styles.fate}>{stays ? "ikut" : "tidak ikut"}</span>
               <span className={styles.plank} />
-              <svg className={stays ? rowStyles.cheering : undefined} viewBox="-87 -52 119 120" aria-hidden="true">
+              <Drawing className={stays ? rowStyles.cheering : undefined} viewBox="-87 -52 119 120">
                 <RowCharacter unit={31} length={3} color={color} legs pool={stays ? "ready" : "on"} />
-              </svg>
+              </Drawing>
             </li>
           );
         })}

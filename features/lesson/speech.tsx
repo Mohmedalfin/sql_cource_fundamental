@@ -1,5 +1,6 @@
 /** Balon bicara, diucapkan satu tokoh baris. */
 import type { ReactNode } from "react";
+import { Drawing } from "@/components/drawing";
 import { RowCharacter, rowStyles } from "@/components/iso/row-character";
 import { CafeCompanion } from "@/components/scenery";
 import styles from "./speech.module.css";
@@ -17,11 +18,11 @@ type SpeechProps = {
 export const Speech = ({ tone, color, mood, cheering = false, sunglasses = false, children }: SpeechProps) => (
   <div className={styles.spoken}>
     <Bubble tone={tone}>{children}<Tail /></Bubble>
-    <svg className={styles.speaker} viewBox="-87 -52 119 120" aria-hidden="true">
+    <Drawing className={styles.speaker} viewBox="-87 -52 119 120">
       <g className={cheering ? rowStyles.cheering : undefined}>
         <RowCharacter unit={31} length={3} color={color} legs mood={mood} sunglasses={sunglasses} />
       </g>
-    </svg>
+    </Drawing>
   </div>
 );
 

@@ -29,7 +29,8 @@ button.choice[type] { flex-direction: column; align-items: flex-start; justify-c
 .stage [data-head] { left: 12px; top: -9px; width: 29px; height: 16px; }
 
 /* Baris hasil: nomornya dari tabel kiri, namanya dari tabel kanan. */
-.merged { position: absolute; left: 0; top: calc(var(--head) + var(--place) * var(--step)); width: 100%; height: var(--height); display: grid; grid-template-columns: 38px 1fr; animation: arrive 0.4s calc(0.4s + var(--place) * 0.06s) both; }
+.merged { position: absolute; left: 0; top: calc(var(--head) + var(--place) * var(--step)); width: 100%; height: var(--height); animation: arrive 0.4s calc(0.4s + var(--place) * 0.06s) both; }
+.merged > div { display: grid; grid-template-columns: 38px 1fr; height: 100%; }
 .merged span { display: flex; align-items: center; padding: 0 0 4px 14px; background: var(--row); border-radius: 11px 0 0 11px; box-shadow: inset 0 -5px 0 var(--row-shade), inset 0 2px 0 var(--world-shine); color: var(--brand-on-bright); }
 .merged span + span { padding-left: 10px; border-radius: 0 11px 11px 0; }
 .empty { position: absolute; top: var(--head); width: 100%; height: 70px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--brand-dash); border-radius: 13px; font: 600 16px var(--brand-body); }

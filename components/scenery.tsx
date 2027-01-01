@@ -1,5 +1,6 @@
 /** Pemandangan yang dipakai beberapa layar: gunung, matahari dan bulan, dan meja kedai dengan teman yang menunggu kopi. */
 import { Companion } from "./companion";
+import { Drawing } from "./drawing";
 import { WHITE } from "./iso/colors";
 import styles from "./scenery.module.css";
 
@@ -59,7 +60,7 @@ const Lantern = () => (
 
 /** Meja kedai, dan teman pilihan user yang menunggu kopi di sebelahnya. */
 export const CafeCompanion = ({ className, viewBox = "0 0 520 190" }: { className?: string; viewBox?: string }) => (
-  <svg className={className} viewBox={viewBox} overflow="visible" aria-hidden="true">
+  <Drawing className={className} viewBox={viewBox}>
     <ellipse cx="190" cy="176" rx="170" ry="9" fill="var(--sky-shadow)" />
     <path d="M92 104h70v9H92zM100 113h8l-6 62h-7zM146 113h8l5 62h-7z" fill="var(--sky-furniture)" />
     <g transform="translate(26 0)">
@@ -70,5 +71,5 @@ export const CafeCompanion = ({ className, viewBox = "0 0 520 190" }: { classNam
     </g>
     <Lantern />
     <Companion />
-  </svg>
+  </Drawing>
 );

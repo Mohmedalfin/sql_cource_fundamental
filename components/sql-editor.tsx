@@ -10,7 +10,8 @@ import { tags } from "@lezer/highlight";
 import { useEffect, useRef, useState } from "react";
 
 const theme = EditorView.theme({
-  "&": { color: "var(--brand-ink)", fontSize: "17px", height: "100%" },
+  // Ukurannya dari wadahnya, jadi satu huruf baru tidak membuat seluruh halaman dihitung ulang.
+  "&": { color: "var(--brand-ink)", fontSize: "17px", height: "100%", contain: "layout size" },
   "&.cm-focused": { outline: "none" },
   ".cm-scroller": { fontFamily: "var(--brand-code)", fontVariantLigatures: "none", lineHeight: "1.6", overflow: "auto", scrollbarWidth: "thin", scrollbarColor: "var(--brand-scroll) transparent" },
   ".cm-content": { padding: "11px 0", caretColor: "var(--brand-blue)" },

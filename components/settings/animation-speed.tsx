@@ -18,7 +18,8 @@ function follow(animations: Animation[]) {
 }
 
 function onStart(event: AnimationEvent | TransitionEvent) {
-  if (turning()) return;
+  // Gerakan baru selalu mulai dengan kecepatan biasa.
+  if (turning() || animationRate() === 1) return;
   // Gerakan ::before dan ::after hanya ikut terdaftar dengan `subtree`.
   follow((event.target as Element).getAnimations({ subtree: event.pseudoElement !== "" }));
 }

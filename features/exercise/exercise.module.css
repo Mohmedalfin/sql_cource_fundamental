@@ -5,12 +5,12 @@
 .main {
   /* Tempat teman di kedai atau penilaian. Makin lega di layar yang lebih tinggi. */
   --spot: calc(122px + max(0px, 100svh - 650px) * 0.2);
-  position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 52px);
+  position: relative; flex: 1; display: grid; grid-template: auto / minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 52px);
   width: 100%; max-width: 1680px; margin: 0 auto; padding: clamp(4px, 1.2svh, 28px) clamp(16px, 2.6vw, 38px) clamp(8px, 5svh - 25px, 30px);
 }
 .left { display: flex; flex-direction: column; gap: 14px; }
-/* Tinggi panel data mengikuti panel kiri, bukan banyaknya baris. */
-.right { contain: size; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+/* Tinggi panel data mengikuti panel kiri, bukan banyaknya baris, jadi letaknya cukup dihitung sekali tiap langkah. */
+.right { position: absolute; inset: 0; grid-area: 1 / 2 / 2 / 3; display: flex; flex-direction: column; gap: 10px; }
 
 /* Kartu soal */
 .task { flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 22px 13px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-line); }
@@ -100,7 +100,7 @@ a.onward { margin-top: 8px; min-width: 0; min-height: 44px; padding: 0 18px 3px;
   .hints button { position: static; min-height: 44px; font-size: 17px; }
   .spot { flex: 1; }
   .companion { width: 290px; max-width: 100%; height: auto; }
-  .right { contain: none; }
+  .right { position: static; }
   .finish { height: 160px; flex: none; }
   .ground { margin: 0 -8px; }
   .flag { height: 128px; margin: 0 -10px; }
