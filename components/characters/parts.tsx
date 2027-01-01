@@ -12,6 +12,9 @@ export const HEIGHT = 0.72;
 /** Tebal tepi balok yang membulat, di luar ukurannya. */
 export const EDGE = 0.07;
 
+/** Atas kaki, di balik badannya. */
+export const LEG_TOP = SIZE * -0.7;
+
 export const space = createSpace(SIZE);
 /** Letak mata yang dekat dan yang jauh, dari sudut depan. */
 export const eyesAt = [-0.42, -1.06].map((y) => space.at([WIDTH - 0.2, y])) as [[number, number], [number, number]];

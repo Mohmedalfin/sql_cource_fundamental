@@ -6,11 +6,17 @@ import { EDGE, HEIGHT as ROW_HEIGHT, SIZE, WIDTH as ROW_WIDTH } from "@/componen
 import styles from "./row-character.module.css";
 import { Box, Face, slab } from "./shapes";
 import { INK, shade, WHITE } from "./colors";
-import { createSpace } from "./space";
+import { COS, createSpace, SIN } from "./space";
 
 export { ROW_HEIGHT, ROW_WIDTH };
 /** Tinggi kaki. Baris tanpa kaki langsung menempel di pulaunya. */
-const LEG_HEIGHT = 0.26;
+const LEG_HEIGHT = 0.36;
+
+/** Kaki yang jauh digambar lebih dulu. Yang melangkah bersama selalu bersilangan, seperti hewan berjalan. */
+const steps = [
+  { part: 0.2, far: true, odd: true }, { part: 0.78, far: true, odd: false },
+  { part: 0.2, far: false, odd: false }, { part: 0.78, far: false, odd: true },
+];
 
 type Props = {
   unit: number;
@@ -38,12 +44,17 @@ export function RowCharacter({ unit: u, length, color, name, price, legs = false
 
   return (
     <g style={colors}>
-      {legs &&
-        [0.2, 0.5, 0.8].map((part, index) => (
-          <g key={part} className={`${styles.leg} ${index % 2 ? styles.legOdd : ""}`}>
-            <g transform={`translate(${space.at([ROW_WIDTH, length * part]).join(" ")}) scale(${u / SIZE})`}><Part name="leg" /></g>
+      {legs && steps.map(({ part, far, odd }) => {
+        const [x, y] = space.at(far ? [ROW_WIDTH - 0.13, length * part + 0.34] : [ROW_WIDTH, length * part]);
+        const inward = (part < 0.5 ? 1 : -1) * length * u;
+        return (
+          <g key={`${part} ${far}`} className={`${styles.leg} ${odd ? styles.legOdd : ""}`}>
+            <g style={{ transform: `translate(calc(var(--stance) * ${-inward * COS}px), calc(var(--stance) * ${inward * SIN}px))` }}>
+              <g transform={`translate(${x} ${y}) scale(${u / SIZE})`}><Part name={far ? "far-leg" : "leg"} /></g>
+            </g>
           </g>
-        ))}
+        );
+      })}
       <g className={styles.body}>
         <g transform={place(0)}><Part name="back" /></g>
         <Box

@@ -145,3 +145,15 @@ for (const name of ["Kucing", "Bebek", "Roti", "Robot"]) {
     }
   });
 }
+
+test("jumlah kakinya masuk akal: kucing empat, bebek dua, robot beroda dua di sisi yang terlihat", async ({ page }) => {
+  await page.goto("/");
+  const legs = () => page.locator("[data-row]").first().locator('use[href="#row-leg"], use[href="#row-far-leg"]')
+    .evaluateAll((all) => all.filter((leg) => leg.getBoundingClientRect().height > 0).length);
+  for (const [name, count] of [["Balok", 4], ["Kucing", 4], ["Bebek", 2], ["Roti", 4], ["Robot", 2]] as const) {
+    await opener(page).click();
+    await radio(page, name).check();
+    expect(await legs(), name).toBe(count);
+    await page.keyboard.press("Escape");
+  }
+});

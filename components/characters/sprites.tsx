@@ -4,14 +4,14 @@
  */
 import { Fragment, type ReactNode } from "react";
 import type { Choice } from "@/components/settings/settings";
-import { INK } from "@/components/iso/colors";
+import { characterColors, INK } from "@/components/iso/colors";
 import { block } from "./block";
 import { bread } from "./bread";
 import { cat } from "./cat";
 import { moods, type Character } from "./character";
 import { duck } from "./duck";
 import type { PartName } from "./part";
-import { EDGE, SIZE, sunglasses } from "./parts";
+import { EDGE, LEG_TOP, SIZE, sunglasses } from "./parts";
 import { robot } from "./robot";
 
 const characters: Record<Choice<"character">, Character> = { block, cat, duck, bread, robot };
@@ -33,7 +33,8 @@ function Variants({ draw }: { draw: Draw }) {
 
 const Shape = ({ id, draw }: { id: PartName; draw: Draw }) => <g id={`row-${id}`}><Variants draw={draw} /></g>;
 
-const plainLeg = <rect x={SIZE * -0.09} y={SIZE * -0.3} width={SIZE * 0.18} height={SIZE * 0.38} rx={SIZE * 0.09} fill={INK} />;
+const plainLeg = (color: string) => <rect x={SIZE * -0.09} y={LEG_TOP} width={SIZE * 0.18} height={SIZE * 0.08 - LEG_TOP} rx={SIZE * 0.09} fill={color} />;
+const [nearLeg, farLeg] = [plainLeg(INK), plainLeg(characterColors.farLeg)];
 
 export const CharacterSprites = () => (
   <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
@@ -42,7 +43,8 @@ export const CharacterSprites = () => (
       <Shape id="top" draw={({ iso }) => iso.top} />
       {/* <symbol> memotong isinya sepanjang baloknya. */}
       <symbol id={"row-front" satisfies `row-${PartName}`}><g transform={`translate(${EDGE} ${EDGE})`}><Variants draw={({ iso }) => iso.front} /></g></symbol>
-      <Shape id="leg" draw={({ iso }) => iso.leg ?? plainLeg} />
+      <Shape id="leg" draw={({ iso }) => iso.leg ?? nearLeg} />
+      <Shape id="far-leg" draw={({ iso }) => (iso.leg ? null : farLeg)} />
       <Shape id="gear" draw={({ iso }) => iso.gear} />
       <g id="row-sunglasses">{sunglasses}</g>
       {moods.map((mood) => (

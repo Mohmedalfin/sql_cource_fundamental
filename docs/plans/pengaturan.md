@@ -37,3 +37,9 @@ https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-pengaturan dan sudah dise
 Balok berkacamata hitam. Kucing berkacamata tetapi cemberut. Bebek tersenyum dengan mata terpejam. Roti memakai ban renang.
 Robot memakai kacamata dan pipa selam. Di tempat sempit ban Roti pindah ke ujung kiri dan ekornya disembunyikan, supaya
 isi barisnya terbaca. Di darat, baris yang santai memakai kacamata hitam untuk semua tokoh.
+
+## Kaki
+
+Balok, Kucing, dan Roti berkaki empat: dua di sisi dekat, dua lebih redup di sisi jauh. Bebek berkaki dua dan merapat ke
+tengah (`--stance`). Robot berdiri di atas roda, dan yang terlihat dua roda di sisi dekat. Saat berjalan, kaki yang bersilangan
+melangkah bersama. Di tabel, kakinya di sebelah dalam kepala supaya tidak tertutup baris di bawahnya.

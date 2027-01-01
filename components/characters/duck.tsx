@@ -1,7 +1,7 @@
 /** Bebek: jambul, paruh, dan kaki oranye. Di kolam paling senang. */
 import { characterColors, WHITE } from "@/components/iso/colors";
 import type { Character } from "./character";
-import { between, Cheeks, eyesAt, flatEyes, FlatWhites, Front, Line, RADIUS, roundEyes, SIZE, space, WIDTH } from "./parts";
+import { between, Cheeks, eyesAt, flatEyes, FlatWhites, Front, LEG_TOP, Line, RADIUS, roundEyes, SIZE, space, WIDTH } from "./parts";
 
 const { beak, beakLine } = characterColors;
 const [tailX, tailY] = space.at([WIDTH / 2, 0.12]);
@@ -18,7 +18,7 @@ export const duck: Character = {
     ),
     leg: (
       <>
-        <rect x={u * -0.09} y={u * -0.3} width={u * 0.18} height={u * 0.38} rx={u * 0.09} fill={beak} />
+        <rect x={u * -0.09} y={LEG_TOP} width={u * 0.18} height={u * 0.08 - LEG_TOP} rx={u * 0.09} fill={beak} />
         <ellipse cx={2} cy={u * 0.1} rx={u * 0.2} ry={u * 0.09} fill={beak} />
       </>
     ),

@@ -45,6 +45,7 @@ export const companionColors = {
 
 /** Bagian tokoh baris yang tidak ikut warna barisnya. Yang dipakai CSS juga ada di brand.css. */
 export const characterColors = {
+  farLeg: "#434A6E",
   ear: "#F58BAA", nose: "#D9466F",
   beak: "var(--world-beak)", beakLine: "#B9500A",
   ring: ["#FF7A5C", "#E8623D", "#C4482A"] satisfies [string, string, string], sprinkles: [WHITE, "#D9466F", BLUE],

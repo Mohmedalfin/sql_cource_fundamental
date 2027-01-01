@@ -18,7 +18,7 @@ const Antenna = ({ x, y, length, radius, mood }: { x: number; y: number; length:
 
 export const robot: Character = {
   iso: {
-    leg: <><circle r={SIZE * 0.2} fill={INK} /><circle r={SIZE * 0.07} fill={frame} /></>,
+    leg: <><rect x={SIZE * -0.05} y={SIZE * -0.7} width={SIZE * 0.1} height={SIZE * 0.7} fill={INK} /><circle r={SIZE * 0.25} cy={SIZE * -0.04} fill={INK} /><circle r={SIZE * 0.09} cy={SIZE * -0.04} fill={frame} /></>,
     head: (mood) => (
       <>
         <Front>

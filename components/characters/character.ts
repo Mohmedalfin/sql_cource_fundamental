@@ -19,7 +19,10 @@ export type Character = {
     top?: ReactNode;
     /** Di sisi depan badan, dalam satuan balok. Dibuat sepanjang MOST_LENGTH, lalu dipotong sepanjang baloknya. */
     front?: ReactNode;
-    /** Satu kaki, dari tempatnya menginjak. */
+    /**
+     * Satu kaki dari tempatnya menginjak, dipasang dua di sisi yang terlihat. Tanpa ini tokohnya berkaki empat.
+     * Atasnya masuk ke balik badan, supaya tidak terlepas saat badannya melompat.
+     */
     leg?: ReactNode;
     /** Dari sudut depan, di bawah mata. */
     head: Face;

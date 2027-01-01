@@ -20,9 +20,13 @@
 .row { position: relative; height: var(--height); margin-bottom: var(--space); isolation: isolate; }
 .row::before, .row::after {
   content: ""; position: absolute; z-index: -1; bottom: -6px; width: var(--foot-width, 8px); height: 14px; border-radius: var(--foot-round, 4px); background: var(--foot, var(--brand-line));
+  /* Kaki di sisi yang jauh, sedikit di belakang yang dekat. */
+  box-shadow: var(--foot-far, -13px -2px 0 color-mix(in srgb, var(--brand-line) 62%, var(--brand-sky)));
 }
-.row::before { left: 30px; }
-.row::after { right: 30px; }
+/* Di sebelah dalam kepala, supaya kaki kirinya tidak tertutup kepala baris di bawahnya.
+   Di baris yang pendek, kedua kakinya tetap tidak bersilangan. */
+.row::before { left: min(84px + var(--stance) * 100%, 32%); }
+.row::after { right: min(70px + var(--stance) * 100%, 32%); }
 .block { position: relative; height: 100%; border-radius: 13px; background: var(--row-crust,) var(--row); color: var(--brand-on-bright); box-shadow: var(--row-edge, inset 0 -6px 0 var(--row-shade)), inset 0 3px 0 var(--world-shine); }
 .block > .cells { height: 100%; padding-top: 2px; padding-bottom: 4px; }
 .row:nth-child(3n) { --blink-delay: -1.7s; }

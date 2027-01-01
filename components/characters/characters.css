@@ -8,11 +8,13 @@
   --head-room: 0;
   /* Baris tabel: tepi bawah dan pinggirannya, ruang tambahan untuk ban dan kepala di kolam, lalu kakinya. Kosong berarti seperti Balok. */
   --row-edge: initial; --row-crust: initial; --row-around: initial; --row-beside: initial;
-  --foot: initial; --foot-width: initial; --foot-round: initial;
+  --foot: initial; --foot-width: initial; --foot-round: initial; --foot-far: initial;
+  /* Kedua kakinya merapat ke tengah sejauh ini, bagian dari panjang badannya. */
+  --stance: 0;
 }
 :root:not([data-character]), [data-character="block"] { --on-block: inline; }
 [data-character="cat"] { --on-cat: inline; --head-room: 0.2; --row-beside: 8px; }
-[data-character="duck"] { --on-duck: inline; --foot: var(--world-beak); }
+[data-character="duck"] { --on-duck: inline; --stance: 0.16; --foot: var(--world-beak); --foot-width: 16px; --foot-round: 4px 4px 8px 8px; --foot-far: 0 0 transparent; }
 [data-character="bread"] {
   --on-bread: inline; --head-room: 0.13; --body-front: var(--world-toast); --body-side: var(--world-crust);
   /* Kulit roti, lalu roti panggang yang tepi atasnya tertutup lelehan glasir. */
@@ -21,4 +23,4 @@
     radial-gradient(7px 5px at 50% 0, transparent 96%, var(--world-toast)) 0 calc(100% - 5px) / 17px 5px repeat-x;
   --row-edge: 0 0 transparent; --row-around: 30px;
 }
-[data-character="robot"] { --on-robot: inline; --row-beside: 5px; --head-room: 0.24; --foot-width: 14px; --foot-round: 50%; }
+[data-character="robot"] { --on-robot: inline; --row-beside: 5px; --head-room: 0.24; --foot-width: 14px; --foot-round: 50%; --foot-far: 0 0 transparent; }

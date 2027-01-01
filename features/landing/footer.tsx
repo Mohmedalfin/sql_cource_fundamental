@@ -40,7 +40,12 @@ const Wordmark = () => (
 /** Baris dari depan, berdiri di atas huruf. Titik nolnya di telapak kaki kiri. */
 const Buddy = ({ x, y, color, delay = 0 }: { x: number; y: number; color: string; delay?: number }) => (
   <g transform={`translate(${x} ${y})`} style={{ "--row": color, "--row-shade": shade(color, 0.8) } as CSSProperties}>
-    {[5, 13, 21, 29].map((leg) => <rect key={leg} x={leg} y={-5} width={1.8} height={5} rx={0.9} fill={shade(color, 0.72)} />)}
+    <g style={{ display: "var(--on-block, var(--on-cat, var(--on-bread, none)))" }}>
+      {[5, 13, 21, 29].map((leg) => <rect key={leg} x={leg} y={-5} width={1.8} height={5} rx={0.9} fill={shade(color, 0.72)} />)}
+    </g>
+    <g style={{ display: "var(--on-duck, var(--on-robot, none))" }}>
+      {[12, 24].map((leg) => <g key={leg} transform={`translate(${leg} -1) scale(.34)`}><Part name="leg" /></g>)}
+    </g>
     <g className={styles.breathe} style={{ animationDelay: `${delay}s` }}>
       <rect y={-17} width={36} height={14} rx={4} fill={color} />
       <path d="M0 -8H36V-7a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="var(--body-front, transparent)" />
