@@ -95,7 +95,7 @@ isinya tujuh pelajaran. Lima bab lain bertanda Segera.
 | 1.2 CREATE TABLE                    | Membuat tabel kedai sendiri                |
 | 3 Menyaring baris                   | Menjawab pertanyaan dari satu tabel        |
 | 5.2 GROUP BY                        | Meringkas penjualan                        |
-| 6.2 INNER JOIN                      | Menggabungkan tabel                        |
+| 6 Menggabungkan tabel (JOIN)        | Menggabungkan tabel                        |
 | 6.5 Kenapa totalnya dobel?          | Menemukan laporan yang salah dan sebabnya  |
 | 8.3 Memperbaiki total dobel dengan CTE | Memperbaiki laporan itu                 |
 
@@ -117,7 +117,7 @@ sudah dipakai orang.
 | Modul                    | Pelajaran                                                                                           | Hasil akhir user                          |
 |--------------------------|-----------------------------------------------------------------------------------------------------|-------------------------------------------|
 | 5\. Meringkas data       | 5.1 COUNT, SUM, AVG, MIN, MAX · 5.2 GROUP BY · 5.3 WHERE sebelum GROUP BY · 5.4 HAVING · 5.5 ORDER BY dan LIMIT · 5.6 Tantangan akhir | Laporan penjualan per kategori            |
-| 6\. Menggabungkan tabel  | 6.1 FOREIGN KEY · 6.2 INNER JOIN · 6.3 LEFT JOIN · 6.4 JOIN tiga tabel · 6.5 Kenapa totalnya dobel? | Laporan per kota yang angkanya benar      |
+| 6\. Menggabungkan tabel  | 6.1 INNER JOIN dan ON · 6.2 Alias dan JOIN banyak tabel · 6.3 LEFT JOIN dan RIGHT JOIN · 6.4 JOIN dengan WHERE dan GROUP BY · 6.5 FULL, CROSS, dan SELF JOIN · 6.6 Tantangan akhir · lalu bab Kenapa totalnya dobel? | Laporan per kota yang angkanya benar      |
 | 7\. Query di dalam query | 7.1 Subquery satu nilai · 7.2 IN dan EXISTS · 7.3 UNION, INTERSECT, EXCEPT                          | Mencari pelanggan yang belum pernah pesan |
 | 8\. CTE                  | 8.1 CTE pertama · 8.2 CTE berantai · 8.3 Memperbaiki total dobel dengan CTE                         | Query panjang yang mudah dibaca           |
 | 9\. Window function      | 9.1 ROW_NUMBER dan RANK · 9.2 PARTITION BY · 9.3 Total berjalan · 9.4 LAG untuk pertumbuhan         | Menu terlaris per kota dan tren harian    |
