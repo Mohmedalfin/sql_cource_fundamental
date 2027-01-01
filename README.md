@@ -26,7 +26,7 @@ langsung dinilai. Tiap bab ditutup dengan tantangan akhir. Tersedia untuk laptop
 
 ## Menjalankannya
 
-Butuh Node.js 22.12 atau lebih baru di versi 22, atau Node.js 24.
+Butuh Node.js 22.19 atau lebih baru di versi 22, atau Node.js 24.
 
 ```bash
 npm install
@@ -40,8 +40,8 @@ Lalu buka http://localhost:3000.
 
 | Perintah | Gunanya |
 | --- | --- |
-| `npm run build` | build produksi |
-| `npm run start` | menjalankan hasil build |
+| `npm run build` | build produksi, hasilnya berkas biasa di `out/` |
+| `npm run start` | menjalankan `out/` seperti di Cloudflare |
 | `npm run typecheck` | memeriksa tipe |
 | `npm test` | tes mesin, isi pelajaran, dan hitungan tampilan (Vitest) |
 | `npm run test:e2e` | tes di browser, terhadap build produksi (Playwright) |
@@ -57,6 +57,9 @@ Sebelum `npm run test:e2e` yang pertama, pasang browsernya dengan `npx playwrigh
 3. `stage/` menghitung letak tiap baris dari Trace, lalu `features/animation/` menggerakkannya.
 4. Jawaban dinilai dengan membandingkan hasilnya dengan hasil solusi, juga pada data kedua yang tidak
    ditampilkan, supaya jawaban yang cocok karena kebetulan tetap ketahuan.
+
+Situsnya hanya berkas biasa, tanpa kode server, dan dilayani Cloudflare Workers. Caranya di
+[docs/plans/publikasi.md](docs/plans/publikasi.md).
 
 Dibuat dengan Next.js, React, TypeScript, PGlite, libpg-query, CodeMirror, dan Motion.
 

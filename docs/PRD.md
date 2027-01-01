@@ -480,6 +480,7 @@ Desember 2026.
 | State                    | Zustand 5                                | Cukup untuk langkah, query, dan progres                                                |
 | Validasi isi             | Zod 4                                    | Pelajaran yang formatnya salah gagal saat build                                        |
 | Tes                      | Vitest 5 dan Playwright 1.66             | Vitest untuk mesin, Playwright untuk alur belajar                                      |
+| Hosting                  | Cloudflare Workers, berkas biasa         | Gratis tanpa batas kunjungan. Caranya di docs/plans/publikasi.md                       |
 
 **Kenapa PostgreSQL, bukan SQLite:** PGlite lebih besar, tetapi tipe
 data, error, EXPLAIN, dan ON CONFLICT-nya langsung sesuai dengan materi

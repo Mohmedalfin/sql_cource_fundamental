@@ -1,5 +1,7 @@
 node_modules/
 .next/
+out/
+.cloudflare/
 next-env.d.ts
 *.tsbuildinfo
 public/libpg-query.wasm

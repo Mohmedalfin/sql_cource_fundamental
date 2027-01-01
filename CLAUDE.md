@@ -16,6 +16,7 @@ Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 - Menyaring baris: isi di `docs/plans/isi-menyaring-data.md`, rencana di `docs/plans/bab-menyaring-baris.md`.
 - Meringkas penjualan: isi di `docs/plans/isi-meringkas-penjualan.md`, rencana di `docs/plans/bab-meringkas-penjualan.md`.
 - Menggabungkan tabel: isi di `docs/plans/isi-menggabungkan-tabel.md`, rencana di `docs/plans/bab-menggabungkan-tabel.md`.
+- Hosting di Cloudflare: `docs/plans/publikasi.md`.
 - Menu Pengaturan: `docs/plans/pengaturan.md`. Mode malam: `docs/plans/mode-malam.md`. Mesin: `docs/plans/fase-0.md`. Susunan folder: `docs/plans/rapikan-struktur.md`.
 
 ## Perintah proyek
@@ -23,8 +24,8 @@ Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 ```bash
 npm install          # pasang dependensi
 npm run dev          # server pengembangan
-npm run build        # build produksi
-npm run start        # jalankan hasil build
+npm run build        # build produksi ke out/, berkas biasa tanpa server
+npm run start        # jalankan out/ dengan pelayan berkas Cloudflare (scripts/serve.mjs)
 npm run typecheck    # cek tipe
 npm test             # Vitest (mesin)
 npm run test:e2e     # Playwright, membangun lalu menguji build produksi
@@ -126,6 +127,7 @@ docs/             PRD.md, plans/
 - Langkah terakhir Trace harus sama dengan hasil query asli. Kalau berbeda,
   kembalikan coverage `"result_only"`.
 - Jangan memasang akun, pembayaran, atau database server.
+- Situsnya diekspor sebagai berkas biasa (`output: "export"`), jadi tidak boleh ada halaman yang butuh kode server.
 - Teks untuk user berbahasa Indonesia. Nama kode berbahasa Inggris.
 - Kode warna hanya ditulis di `components/brand.css` dan `components/iso/colors.ts`. Pilih nama menurut
   perannya, bukan warnanya, karena tiap peran bisa berbeda di mode malam. Nama yang punya nilai malam

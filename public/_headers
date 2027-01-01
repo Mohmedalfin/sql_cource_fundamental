@@ -1,0 +1,4 @@
+# Dibaca Cloudflare, tidak ikut tampil sebagai berkas. Nama berkas di sini berubah kalau isinya berubah,
+# jadi browser boleh menyimpannya selamanya. Yang lain tetap ditanyakan dulu, supaya perubahan langsung terlihat.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
