@@ -22,10 +22,7 @@
 .sunny:hover { background: var(--brand-sun-hover); }
 
 /* Bagian atas */
-.hero {
-  position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden;
-  background: var(--brand-sky);
-}
+.hero { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--brand-sky); }
 .sky, .hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
 /* Di atas semua isi halaman, karena tombol Pengaturan di dalamnya tetap di tempat saat halaman digulir. */
 .header {
@@ -33,12 +30,10 @@
   width: 100%; max-width: 1360px; margin: 0 auto; padding: 12px clamp(16px, 2.8vw, 40px);
 }
 .headerEnd { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
-.heroInner { position: relative; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 620px; margin: auto; padding: 4px 16px 44px; }
 .words { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .words p { max-width: 440px; }
-.title { font-size: 37px; line-height: 1.02; letter-spacing: -0.025em; }
-.unbroken { white-space: nowrap; }
-.companion { display: none; }
+.title { font-size: clamp(37px, 11.6vw, 46px); line-height: 1.02; letter-spacing: -0.025em; }
+.title span { display: block; white-space: nowrap; }
 
 .queryCard {
   padding: 14px 16px; margin-bottom: 6px; background: var(--brand-surface);
@@ -70,11 +65,36 @@
   font-size: 14px; font-weight: 600;
 }
 
-/* Di ponsel bulannya di sebelah tombol, karena di bawahnya sudah ada pulau. */
-@media (max-width: 559px) { .moon { transform: translate(-6px, -176px) scale(0.78); transform-box: fill-box; transform-origin: center; } }
+/* Ponsel dan tablet: tulisannya mengisi layar pertama, query dan pulaunya mengisi layar kedua di atas tanah. */
 @media (max-width: 1240px) {
+  /* --first: tinggi layar pertama. Batas bawahnya untuk ponsel yang dimiringkan. */
+  .hero { --first: max(100svh, 520px); }
   .hero .cloud, .double .cloud { display: none; }
-  .sky { left: -330px; }
+  .sky { left: calc(50% - 540px); top: calc(var(--first) - 860px); bottom: auto; }
+  .heroInner { position: relative; width: 100%; max-width: 620px; margin: 0 auto; padding: 0 16px; }
+  .words { justify-content: center; min-height: calc(var(--first) - 68px); padding-bottom: 236px; }
+  .companion { position: absolute; left: calc(50% - 120px); top: calc(var(--first) - 168px); width: 300px; }
+  .world { display: flex; flex-direction: column; justify-content: space-evenly; min-height: 100svh; padding: 76px 0 28px; }
+  .sun, .moon { transform-box: fill-box; transform-origin: center; }
+  .moon { transform: translate(22px, 150px) scale(0.72); }
+}
+/* Ponsel pendek dan ponsel yang dimiringkan: semuanya lebih rapat, dan mataharinya menyingkir dari tulisan. */
+@media (max-width: 1240px) and (max-height: 720px) {
+  .sky { top: calc(var(--first) - 820px); }
+  .words { gap: 11px; padding-bottom: 166px; }
+  .companion { top: calc(var(--first) - 128px); }
+  .hero .title { font-size: min(10.6vw, 41px); }
+  .sun { transform: translate(var(--aside, 68px), 32px) scale(0.68); }
+  .moon { transform: translate(var(--aside, 22px), 190px) scale(0.6); }
+  .world { padding-bottom: 14px; }
+}
+@media (min-width: 560px) and (max-width: 1240px) and (max-height: 720px) { .hero { --aside: 260px; } .hero .narrowOnly { zoom: 1; } }
+@media (max-width: 559px) and (max-height: 640px) { .narrowOnly { zoom: 0.86; } }
+/* Di ponsel sempit syaratnya tetap satu baris. */
+@media (max-width: 389px) {
+  .queryCard { padding-inline: 12px; }
+  .query { font-size: 14.5px; }
+  .amount { width: 56px; }
 }
 @media (min-width: 560px) and (max-width: 1240px) {
   .narrowOnly { zoom: 1.5; }
@@ -82,13 +102,13 @@
 }
 @media (min-width: 1241px) {
   /* --rest: tinggi layar yang tersisa. Sebagian mengangkat isi dan pemandangannya. */
-  .hero { --scale: 1; --inner: 582px; --rest: max(0px, 100svh - 68px - var(--inner) * var(--scale)); }
+  .hero { min-height: 100svh; --scale: 1; --inner: 582px; --rest: max(0px, 100svh - 68px - var(--inner) * var(--scale)); }
   .header { max-width: calc(1360px * var(--scale)); }
-  .heroInner { display: block; flex: none; max-width: 1360px; height: var(--inner); margin: calc(var(--rest) * 0.45 / var(--scale)) auto 0; padding: 0; zoom: var(--scale); }
+  .heroInner { position: relative; flex: none; width: 100%; max-width: 1360px; height: var(--inner); margin: calc(var(--rest) * 0.45 / var(--scale)) auto 0; padding: 0; zoom: var(--scale); }
   .sky { bottom: calc(var(--rest) * 0.35 / var(--scale)); zoom: var(--scale); }
   .words { position: absolute; z-index: 4; left: 40px; top: 30px; width: 500px; gap: 20px; font-size: 20px; }
   .title { font-size: 60px; }
-  .companion { display: block; position: absolute; left: calc(50% - 440px); bottom: calc(58px + var(--rest) * 0.35 / var(--scale)); width: 310px; zoom: var(--scale); }
+  .companion { position: absolute; left: calc(50% - 440px); bottom: calc(58px + var(--rest) * 0.35 / var(--scale)); width: 310px; zoom: var(--scale); }
 
   .world { position: absolute; right: 40px; top: 4px; width: 629px; }
   .queryCard { position: relative; z-index: 70; margin: 0; padding: 9px 9px 9px 15px; }

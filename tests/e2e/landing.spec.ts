@@ -70,6 +70,24 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1440, 780], [1536, 730
   });
 }
 
+for (const [width, height] of [[360, 640], [375, 553], [390, 664], [390, 844], [820, 1180]] as const) {
+  test(`di ${width} × ${height} tulisan dan contoh query masing-masing satu layar, dan barisnya baru jalan saat terlihat`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("link", { name: "Mulai Belajar" }).first()).toBeInViewport({ ratio: 1 });
+    const world = (await scene(page).boundingBox())!;
+    expect([Math.round(world.y), Math.round(world.height)]).toEqual([height, height]);
+    await page.waitForTimeout(1200);
+    await expect(rows(page, "table")).toHaveCount(4);
+
+    await scene(page).evaluate((section) => section.scrollIntoView());
+    await expect(scene(page).getByText("SELECT")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText(/^hasil: \d baris$/).filter({ visible: true })).toBeInViewport({ ratio: 1 });
+    await expect(rows(page, "result")).toHaveCount(3);
+  });
+}
+
 test("gambar kartu pelajaran tidak gepeng", async ({ page }) => {
   for (const width of [390, 820, 1280, 1920]) {
     await page.setViewportSize({ width, height: 700 });
@@ -85,6 +103,7 @@ test("halaman tidak melebar dan tidak error, dari ponsel sampai laptop", async (
   for (const width of [360, 390, 600, 820, 1024, 1240, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
+    await scene(page).scrollIntoViewIfNeeded();
     await expect(rows(page, "gate")).toHaveCount(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   }

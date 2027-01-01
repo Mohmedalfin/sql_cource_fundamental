@@ -1,12 +1,13 @@
 "use client";
 
-/** Query contoh yang syaratnya bisa diubah, dan barisnya langsung ikut. */
+/** Query contoh yang syaratnya bisa diubah, dan barisnya langsung ikut. Diputar saat mulai terlihat, karena di ponsel letaknya di layar kedua. */
 import { useEffect, useState } from "react";
 import { formatValue } from "@/stage/read";
 import type { MenuRow } from "./data";
 import { LIMITS, paradeFrames, passes, restingPlaces, worlds, type Condition, type WorldSize } from "./filter";
 import { FilterWorld } from "./filter-world";
 import styles from "./landing.module.css";
+import { useSeen } from "./use-seen";
 import { usePlayback } from "@/features/animation/use-playback";
 
 /** Sama dengan batas di landing.module.css. */
@@ -15,6 +16,7 @@ const WIDE = "(min-width: 1241px)";
 export function FilterPlayground({ menu }: { menu: MenuRow[] }) {
   const [condition, setCondition] = useState<Condition>({ sign: ">=", amount: 20000 });
   const [size, setSize] = useState<WorldSize>("wide");
+  const [section, seen] = useSeen<HTMLElement>();
   const { frame, play } = usePlayback(paradeFrames(restingPlaces(menu, condition))[0]!);
   const shown = menu.slice(0, worlds[size].rows);
   const rest = restingPlaces(shown, condition);
@@ -24,12 +26,12 @@ export function FilterPlayground({ menu }: { menu: MenuRow[] }) {
     const start = () => {
       const next: WorldSize = query.matches ? "wide" : "narrow";
       setSize(next);
-      play(paradeFrames(restingPlaces(menu.slice(0, worlds[next].rows), condition)));
+      if (seen) play(paradeFrames(restingPlaces(menu.slice(0, worlds[next].rows), condition)));
     };
     start();
     query.addEventListener("change", start);
     return () => query.removeEventListener("change", start);
-  }, [menu, condition, play]);
+  }, [menu, condition, play, seen]);
 
   const amount = formatValue("harga", condition.amount);
   const change = (difference: number) =>
@@ -38,7 +40,7 @@ export function FilterPlayground({ menu }: { menu: MenuRow[] }) {
   const scene = { menu: shown, frame, rest, condition: `WHERE harga ${condition.sign} ${amount}` };
 
   return (
-    <section className={styles.world} aria-label="Contoh query yang bisa diubah">
+    <section ref={section} className={styles.world} aria-label="Contoh query yang bisa diubah">
       <div className={styles.queryCard}>
         <div className={styles.query}>
           <div><b>SELECT</b> nama, harga</div>

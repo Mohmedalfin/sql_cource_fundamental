@@ -14,11 +14,11 @@ const stars: [number, number, number][] = [
 export const Sky = () => (
   <svg className={styles.sky} viewBox="0 0 1440 860" width="1440" height="860" aria-hidden="true">
     <Stars at={stars} />
-    <Sun x={566} y={630} r={78} />
+    <g className={styles.sun}><Sun x={566} y={630} r={78} /></g>
     <g className={styles.moon}><Moon x={630} y={432} r={46} /></g>
     <Mountain x={168} y={524} />
     <path d="M-900 780V740C-500 690-200 700 60 712S420 750 700 728s560 20 800 4 600-30 900 10v60z" fill="var(--sky-hill)" />
-    <rect x="-900" y="763" width="3300" height="600" fill="var(--sky-ground)" />
+    <rect x="-900" y="763" width="3300" height="1800" fill="var(--sky-ground)" />
     <Cloud className={`${sceneryStyles.cloud} ${styles.cloud}`} x={505} y={262} scale={0.6} />
     <Cloud className={`${sceneryStyles.cloud} ${sceneryStyles.slowCloud} ${styles.cloud}`} x={1310} y={330} scale={0.55} fill="var(--sky-cloud-soft)" />
   </svg>

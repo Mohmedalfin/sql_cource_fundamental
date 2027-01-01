@@ -421,7 +421,8 @@ dari 6”, yang membuka daftar langkahnya.
   landing page: gambarnya tidak boleh dipipihkan supaya muat.
 
 - Bagian atas landing page selalu setinggi layar, dan bagian di bawahnya tidak
-  mengintip.
+  mengintip. Di ponsel dan tablet bagian itu menjadi dua layar penuh: judul dan
+  tombol Mulai Belajar, lalu contoh query dengan barisnya.
 
 - Di layar soal, aturan itu berlaku juga saat jawaban salah, benar, error,
   dan saat semua petunjuk terbuka. Kerangka layarnya diam: query dan tabel yang
