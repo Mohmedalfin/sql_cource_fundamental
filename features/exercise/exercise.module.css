@@ -3,7 +3,7 @@
    Ponsel (900 px ke bawah) bebas digulir. */
 .panels { display: none; }
 .main {
-  /* Tempat kucing atau penilaian. Makin lega di layar yang lebih tinggi. */
+  /* Tempat teman di kedai atau penilaian. Makin lega di layar yang lebih tinggi. */
   --spot: calc(122px + max(0px, 100svh - 650px) * 0.2);
   position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 52px);
   width: 100%; max-width: 1680px; margin: 0 auto; padding: clamp(4px, 1.2svh, 28px) clamp(16px, 2.6vw, 38px) clamp(8px, 5svh - 25px, 30px);
@@ -40,7 +40,7 @@ a.onward { margin-top: 8px; min-width: 0; min-height: 44px; padding: 0 18px 3px;
 .cause:hover { background: var(--brand-picked); }
 .original { margin-top: 4px; font: 14px/1.4 var(--brand-code); color: var(--brand-muted); overflow-wrap: anywhere; }
 .phoneVerdict { display: none; }
-.cat { align-self: center; height: min(var(--spot), 190px); }
+.companion { align-self: center; height: min(var(--spot), 190px); }
 
 /* Data */
 .controls { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 12px; }
@@ -99,7 +99,7 @@ a.onward { margin-top: 8px; min-width: 0; min-height: 44px; padding: 0 18px 3px;
   .hints { margin-top: -6px; }
   .hints button { position: static; min-height: 44px; font-size: 17px; }
   .spot { flex: 1; }
-  .cat { width: 290px; max-width: 100%; height: auto; }
+  .companion { width: 290px; max-width: 100%; height: auto; }
   .right { contain: none; }
   .finish { height: 160px; flex: none; }
   .ground { margin: 0 -8px; }

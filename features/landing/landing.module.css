@@ -39,7 +39,7 @@
 .words { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .words p { max-width: 440px; }
 .title { font-size: 37px; line-height: 1.02; letter-spacing: -0.025em; }
-.cat { display: none; }
+.companion { display: none; }
 
 .queryCard {
   padding: 14px 16px; margin-bottom: 6px; background: var(--brand-surface);
@@ -89,7 +89,7 @@
   .sky { bottom: calc(var(--rest) * 0.35 / var(--scale)); zoom: var(--scale); }
   .words { position: absolute; z-index: 4; left: 40px; top: 30px; width: 500px; gap: 20px; font-size: 20px; }
   .title { font-size: 60px; }
-  .cat { display: block; position: absolute; left: calc(50% - 440px); bottom: calc(58px + var(--rest) * 0.35 / var(--scale)); width: 310px; zoom: var(--scale); }
+  .companion { display: block; position: absolute; left: calc(50% - 440px); bottom: calc(58px + var(--rest) * 0.35 / var(--scale)); width: 310px; zoom: var(--scale); }
 
   .world { position: absolute; right: 40px; top: 4px; width: 629px; }
   .queryCard { position: relative; z-index: 70; margin: 0; padding: 9px 9px 9px 15px; }
@@ -112,7 +112,7 @@
   .title { font-size: 56px; }
   .wideOnly { zoom: 0.92; margin-left: 50px; }
   .sky { bottom: -40px; }
-  .cat { bottom: 8px; width: 270px; }
+  .companion { bottom: 8px; width: 270px; }
 }
 
 /* Enam bab */

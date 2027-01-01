@@ -2,7 +2,14 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const toggle = (page: Page) => page.getByRole("button", { name: "Mode malam" });
+const settings = (page: Page) => page.getByRole("button", { name: "Pengaturan", exact: true });
+const html = (page: Page) => page.locator("html");
+/** Membuka menu Pengaturan, memilih suasananya, lalu menutupnya. */
+async function pick(page: Page, name: "Siang" | "Malam") {
+  await settings(page).click();
+  await page.getByRole("radio", { name }).check();
+  await page.keyboard.press("Escape");
+}
 const sky = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--brand-sky").trim());
 const night = (page: Page) => page.addInitScript(() => localStorage.setItem("barissql:suasana", "night"));
 
@@ -10,17 +17,17 @@ test("kunjungan pertama siang, lalu pilihannya diingat di layar lain", async ({ 
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   const day = await sky(page);
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
-  await toggle(page).click();
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(html(page)).not.toHaveAttribute("data-theme");
+  await pick(page, "Malam");
+  await expect(html(page)).toHaveAttribute("data-theme", "night");
   expect(await sky(page)).not.toBe(day);
 
   await page.goto("/belajar/menyaring-baris/where/soal-1");
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
-  await toggle(page).press("Enter");
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+  await expect(html(page)).toHaveAttribute("data-theme", "night");
+  await pick(page, "Siang");
+  await expect(html(page)).not.toHaveAttribute("data-theme");
   await page.goto("/belajar/menyaring-baris");
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+  await expect(html(page)).not.toHaveAttribute("data-theme");
   expect(await sky(page)).toBe(day);
 });
 
@@ -34,29 +41,30 @@ test("malamnya terpasang sebelum halaman hidup, jadi tidak berkedip putih", asyn
 test("isi penyimpanan yang tidak dikenal dianggap siang", async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("barissql:suasana", "ungu"));
   await page.goto("/");
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator("html")).not.toHaveAttribute("data-theme");
+  await expect(html(page)).not.toHaveAttribute("data-theme");
+  await settings(page).click();
+  await expect(page.getByRole("radio", { name: "Siang" })).toBeChecked();
 });
 
 test("tab lain ikut berganti", async ({ page, context }) => {
   await page.goto("/belajar/menyaring-baris");
   const other = await context.newPage();
   await other.goto("/");
-  await toggle(other).click();
-  await expect(toggle(page)).toHaveAttribute("aria-pressed", "true");
+  await pick(other, "Malam");
+  await expect(html(page)).toHaveAttribute("data-theme", "night");
 });
 
 test.describe("dengan gerakan", () => {
   test.use({ contextOptions: { reducedMotion: "no-preference" } });
   test("langitnya lewat senja, tulisannya ikut perlahan, lalu berhenti sekitar satu detik kemudian", async ({ page }) => {
     await page.goto("/");
-    await expect(toggle(page)).toHaveAttribute("aria-pressed", "false");
+    await settings(page).click();
     const [colors, skyColors] = await page.evaluate(async () => {
       const readSky = () => getComputedStyle(document.documentElement).getPropertyValue("--brand-sky");
       const skies: string[] = [];
       const read = () => getComputedStyle(document.querySelector("h1")!).color;
       const seen = [read()];
-      document.querySelector<HTMLButtonElement>("button[aria-pressed]")!.click();
+      document.querySelectorAll<HTMLInputElement>("input[name=theme]")[1]!.click();
       const start = performance.now();
       while (performance.now() - start < 1600) {
         await new Promise(requestAnimationFrame);
@@ -77,7 +85,7 @@ for (const [width, height] of [[390, 844], [1024, 768], [1366, 650]] as const) {
     await page.setViewportSize({ width, height });
     for (const url of ["/", "/belajar/menyaring-baris", "/belajar/menyaring-baris/where", "/belajar/menyaring-baris/where/soal-1", "/belajar/menyaring-baris/where/selesai", "/belajar/menyaring-baris/tantangan-akhir"]) {
       await page.goto(url);
-      await expect(toggle(page), url).toBeInViewport({ ratio: 1 });
+      await expect(settings(page), url).toBeInViewport({ ratio: 1 });
       const clash = await page.evaluate(() => {
         const header = document.querySelector("header")!;
         const parts = [...header.querySelectorAll("a, button, p")].filter((part) => part.checkVisibility()).map((part) => part.getBoundingClientRect());

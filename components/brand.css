@@ -101,6 +101,8 @@
   --sky-island-shadow: #a9bcf0;
   --sky-road: #fff;
   --sky-furniture: #1d2033;
+  --sky-dark-fur: #343954;
+  --sky-dark-fur-line: #5b628a;
   /* Dilewati saat berganti; siang ke malam, lalu malam ke siang. */
   --sky-noon: #c9daff;
   --sky-dusk: #a48bdc;
@@ -214,4 +216,6 @@
   --sky-island-shadow: #111638;
   --sky-road: #6474c4;
   --sky-furniture: #6272ba;
+  --sky-dark-fur: #4d5688;
+  --sky-dark-fur-line: #8a95cc;
 }

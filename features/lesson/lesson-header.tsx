@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { lessonPath, type LessonStep } from "@/content/paths";
 import { Logo } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { solvedOf, useLessonProgress } from "@/features/progress/progress";
+import { SettingsMenu } from "@/features/settings/settings-menu";
 import styles from "./lesson-frame.module.css";
 import type { LessonInfo } from "./lesson-info";
 
@@ -59,7 +59,7 @@ export function LessonHeader({ lesson: { address, title, chapter, opening, exerc
           )}
         </div>
       </nav>
-      <ThemeToggle />
+      <SettingsMenu />
     </header>
   );
 }

@@ -45,8 +45,8 @@ a.stop:hover .go:not([data-look="done"]) .sign { transform: translateX(3px); }
 .road .straight { display: block; }
 li:nth-child(n + 5) > .road { left: -50%; }
 
-/* Kucingnya menunggu di bukit, di bawah tempat yang kosong. */
-.cat { position: absolute; left: 40px; bottom: clamp(14px, 3svh, 34px); height: clamp(92px, 15svh, 150px); }
+/* Teman di kedai menunggu di bukit, di bawah tempat yang kosong. */
+.companion { position: absolute; left: 40px; bottom: clamp(14px, 3svh, 34px); height: clamp(92px, 15svh, 150px); }
 
 @media (min-width: 901px) {
   li:nth-child(4) > .road { top: var(--road-y); width: 50%; height: calc(100% + var(--row-gap)); }
@@ -78,5 +78,5 @@ li:nth-child(n + 5) > .road { left: -50%; }
   .islands > li:nth-child(even) > .road { transform: scaleX(-1); }
   .road .straight { display: none; }
   .road .slant { display: block; }
-  .cat { position: static; align-self: center; width: 210px; height: auto; margin-top: 34px; }
+  .companion { position: static; align-self: center; width: 210px; height: auto; margin-top: 34px; }
 }

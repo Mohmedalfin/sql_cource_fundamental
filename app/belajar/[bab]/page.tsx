@@ -4,9 +4,9 @@ import { outline } from "@/content/outline";
 import { ChapterMap } from "@/features/chapter-map/chapter-map";
 import map from "@/features/chapter-map/map.module.css";
 import { Logo } from "@/components/logo";
-import { ThemeToggle } from "@/components/theme-toggle";
 import frame from "@/features/lesson/lesson-frame.module.css";
 import { LessonSky } from "@/features/lesson/lesson-sky";
+import { SettingsMenu } from "@/features/settings/settings-menu";
 
 type Props = { params: Promise<{ bab: string }> };
 
@@ -31,7 +31,7 @@ export default async function Page(props: Props) {
       <header className={`${frame.header} ${map.header}`}>
         <Logo className={frame.logo} />
         <Link href="/#bab" className={frame.away}>Semua bab</Link>
-        <ThemeToggle />
+        <SettingsMenu />
       </header>
       <ChapterMap title={title} summary={goal} lessons={lessons} />
     </div>

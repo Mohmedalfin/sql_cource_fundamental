@@ -5,7 +5,7 @@ import { lessonPath } from "@/content/paths";
 import type { Lesson } from "@/content/schema";
 import { artBackground, LessonArt } from "@/features/landing/lesson-art";
 import { IslandArt } from "@/features/chapter-map/island-art";
-import { CafeCat } from "@/components/scenery";
+import { CafeCompanion } from "@/components/scenery";
 import frame from "./lesson-frame.module.css";
 import { LessonHeader } from "./lesson-header";
 import { infoOf } from "./lesson-info";
@@ -58,7 +58,7 @@ export function Summary({ lesson }: { lesson: Lesson }) {
             <p>Semua soal tetap terbuka, dan query terakhirmu tersimpan di browser ini.</p>
             <Link href={lessonPath(addressOf(lesson.id), 1)} className={frame.secondary}>Buka lagi Soal 1</Link>
           </div>
-          <CafeCat className={styles.cat} viewBox="20 24 340 164" />
+          <CafeCompanion className={styles.companion} viewBox="20 24 340 164" />
         </section>
       </div>
     </div>

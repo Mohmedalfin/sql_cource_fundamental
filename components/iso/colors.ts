@@ -35,7 +35,13 @@ export const treeColors = { trunk: "#8A4B2A", leaf: "#2E9E63", light: "#58C086" 
 export const lampColors = { wait: "#FFC02E", result: "#4FD08A", pool: "#FF7A5C" };
 /** Angka di layar mesin SUM. */
 export const screenColors = { right: "#8FE3B0", doubled: "#FF9C8F" };
-export const catColors = { fur: "#F26B3A", stripe: "#B9420F" };
+/** Teman di kedai. Bulu kucing hitam ada di brand.css karena malamnya lebih terang. */
+export const companionColors = {
+  orange: { fur: "#F26B3A", line: "#B9420F" },
+  darkEyes: "#FFD35C",
+  calico: { fur: "#FFF6E8", line: "#C9B8A0", patch: "#F0A030", dark: "#343954" },
+  dog: { fur: "#D9A066", ear: "#8A5A2B", muzzle: "#FFF1DC", collar: BLUE, tag: "#FFC83D" },
+};
 
 /** Warna yang sama, lebih gelap untuk sisi yang tidak kena cahaya. */
 export function shade(color: string, factor: number): string {

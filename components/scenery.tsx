@@ -1,5 +1,6 @@
-/** Pemandangan yang dipakai beberapa layar: gunung, matahari dan bulan, dan kucing yang menunggu kopi. */
-import { catColors, INK, WHITE } from "./iso/colors";
+/** Pemandangan yang dipakai beberapa layar: gunung, matahari dan bulan, dan meja kedai dengan teman yang menunggu kopi. */
+import { Companion } from "./companion";
+import { WHITE } from "./iso/colors";
 import styles from "./scenery.module.css";
 
 export { styles as sceneryStyles };
@@ -42,7 +43,7 @@ export const Stars = ({ at }: { at: [x: number, y: number, size: number][] }) =>
   </g>
 );
 
-/** Lentera di meja kucing: padam di siang hari. */
+/** Lentera di meja kedai: padam di siang hari. */
 const Lantern = () => (
   <g>
     <g className={styles.glow} fill="var(--sky-sun)"><circle cx="311" cy="60" r="62" opacity=".1" /><circle cx="311" cy="60" r="38" opacity=".16" /></g>
@@ -56,7 +57,8 @@ const Lantern = () => (
   </g>
 );
 
-export const CafeCat = ({ className, viewBox = "0 0 520 190" }: { className?: string; viewBox?: string }) => (
+/** Meja kedai, dan teman pilihan user yang menunggu kopi di sebelahnya. */
+export const CafeCompanion = ({ className, viewBox = "0 0 520 190" }: { className?: string; viewBox?: string }) => (
   <svg className={className} viewBox={viewBox} overflow="visible" aria-hidden="true">
     <ellipse cx="190" cy="176" rx="170" ry="9" fill="var(--sky-shadow)" />
     <path d="M92 104h70v9H92zM100 113h8l-6 62h-7zM146 113h8l5 62h-7z" fill="var(--sky-furniture)" />
@@ -67,11 +69,6 @@ export const CafeCat = ({ className, viewBox = "0 0 520 190" }: { className?: st
       <path className={styles.steam} d="M217 48q-6-7 0-14t0-14M230 48q-6-7 0-14t0-14" fill="none" stroke={WHITE} strokeWidth="4" strokeLinecap="round" />
     </g>
     <Lantern />
-    <g fill={catColors.fur}>
-      <path className={styles.tail} d="M143 100c22 0 24-16 18-26-3-6 5-10 9-3 9 18 0 37-22 37z" />
-      <path d="M98 104c-3-22 4-34 12-40-5-8-5-16-3-27l9 8q7-2 14 0l9-8c2 12 1 20-4 27 12 7 17 22 16 40z" />
-    </g>
-    <path d="M116 53h.1M129 53h.1" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-    <path d="M119 104V84M130 104V84" stroke={catColors.stripe} strokeWidth="3" strokeLinecap="round" />
+    <Companion />
   </svg>
 );

@@ -14,7 +14,7 @@ import { labelOf, StepBar } from "@/features/animation/step-bar";
 import { TrayStage } from "@/features/animation/tray-stage";
 import { usePlayback } from "@/features/animation/use-playback";
 import styles from "./material.module.css";
-import { CatSpeech } from "./speech";
+import { RequestSpeech } from "./speech";
 
 const EXAMPLE = "Contoh query, langkah demi langkah";
 /** Lebih pelan dari Hasilmu, karena ini pertama kalinya user melihat gerbang atau nampannya. */
@@ -64,7 +64,7 @@ export function Explainer({ heading, request, trace, steps }: Props) {
   return (
     <main className={styles.main}>
       <section aria-label="Cara kerjanya" className={styles.left}>
-        <CatSpeech><p>{request}</p></CatSpeech>
+        <RequestSpeech><p>{request}</p></RequestSpeech>
         <div className={styles.card} data-many={steps.length > 3 || undefined}>
           <Heading text={heading} />
           <Query trace={trace} moment={moment} />

@@ -231,7 +231,7 @@ for (const [width, height] of [[1280, 600], [1366, 650], [1920, 950], [390, 844]
     await page.goto(url);
     await expect(editor(page)).toBeVisible();
     const places = () => page.evaluate(() =>
-      ["[class*=cat]", "[class*=hills]", "[class*=task]", "[class*=actions]"].map((name) => {
+      ["svg[class*=companion]", "[class*=hills]", "[class*=task]", "[class*=actions]"].map((name) => {
         const box = document.querySelector(name)!.getBoundingClientRect();
         return [Math.round(box.top), Math.round(box.height)];
       }).concat([[document.documentElement.scrollHeight]]));

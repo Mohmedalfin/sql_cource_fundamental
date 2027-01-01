@@ -340,10 +340,16 @@ Tempat coba dan Rangkuman modul dibuat setelah versi pertama.
 
 ### Siang dan malam
 
-Tombol matahari dan bulan ada di kanan atas setiap layar. Saat ditekan, dalam
+Siang atau malam dipilih di menu Pengaturan, di kanan atas setiap layar. Saat berganti, dalam
 sekitar satu detik matahari berganti bulan, langit melewati senja, dan lentera
-di meja kucing menyala. Kunjungan pertama selalu siang, dan pilihan user
+di meja kedai menyala. Kunjungan pertama selalu siang, dan pilihan user
 diingat di browser. Rinciannya di docs/plans/mode-malam.md.
+
+### Pengaturan
+
+Menu Pengaturan mengatur teman di kedai, kecepatan animasi, dan suasana. Nanti
+juga bentuk dan warna tokoh baris. Semua pilihan gratis dan terbuka sejak awal,
+karena tidak memengaruhi pelajaran. Rinciannya di docs/plans/pengaturan.md.
 
 ### Susunan peta bab
 

@@ -13,7 +13,7 @@ import { infoOf } from "./lesson-info";
 import { LessonSky } from "./lesson-sky";
 import styles from "./opening.module.css";
 import { RecapList } from "./recap-list";
-import { CatSpeech } from "./speech";
+import { RequestSpeech } from "./speech";
 
 export const Opening = ({ lesson }: { lesson: Challenge }) => (
   <div className={`${frame.base} ${frame.sky}`}>
@@ -21,7 +21,7 @@ export const Opening = ({ lesson }: { lesson: Challenge }) => (
     <LessonHeader lesson={infoOf(lesson)} current={0} />
     <main className={styles.main}>
       <div className={styles.left}>
-        <CatSpeech><p>{lesson.request}</p></CatSpeech>
+        <RequestSpeech><p>{lesson.request}</p></RequestSpeech>
         <div className={styles.told}>
           <h1>{lesson.heading}</h1>
           <RecapList notes={lesson.recap} />

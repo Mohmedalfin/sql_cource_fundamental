@@ -1,6 +1,5 @@
 .cloud { animation: drift 16s ease-in-out infinite; }
 .slowCloud { animation-duration: 23s; animation-direction: reverse; }
-.tail { transform-box: fill-box; transform-origin: 0 100%; animation: wag 3.2s ease-in-out infinite; }
 .steam { animation: steam 3.4s ease-in-out infinite; }
 
 /* Matahari dan bulan bergantian dari balik bukit. */
@@ -13,6 +12,5 @@
 :global([data-theme="night"]) :is(.stars, .glow) { opacity: 1; }
 
 @keyframes drift { 50% { transform: translateX(26px); } }
-@keyframes wag { 50% { transform: rotate(9deg); } }
 @keyframes steam { 0%, 100% { opacity: 0.2; transform: translateY(5px); } 50% { opacity: 1; } }
 @keyframes twinkle { 50% { opacity: 0.35; } }

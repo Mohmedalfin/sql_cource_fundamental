@@ -10,9 +10,9 @@ import { Footer } from "@/features/landing/footer";
 import styles from "@/features/landing/landing.module.css";
 import { LessonArt } from "@/features/landing/lesson-art";
 import { Sky, WaitingRows } from "@/features/landing/scenery";
+import { SettingsMenu } from "@/features/settings/settings-menu";
 import { Logo } from "@/components/logo";
-import { CafeCat } from "@/components/scenery";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { CafeCompanion } from "@/components/scenery";
 
 export const metadata: Metadata = {
   title: "BarisSQL | Belajar SQL sambil melihat datanya bergerak",
@@ -31,7 +31,7 @@ export default function Home() {
               <span className={styles.longLabel}>Lihat semua bab</span><span className={styles.shortLabel}>Semua bab</span>
             </a>
             <CreatorLink />
-            <ThemeToggle />
+            <SettingsMenu />
           </div>
         </header>
         <main className={styles.heroInner}>
@@ -42,7 +42,7 @@ export default function Home() {
           </section>
           <FilterPlayground menu={landingMenu} />
         </main>
-        <CafeCat className={styles.cat} />
+        <CafeCompanion className={styles.companion} />
       </div>
 
       <section className={styles.lessons} aria-labelledby="bab">

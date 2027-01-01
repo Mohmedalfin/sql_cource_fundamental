@@ -1,7 +1,7 @@
 /** Balon bicara, diucapkan satu tokoh baris. */
 import type { ReactNode } from "react";
 import { RowCharacter, rowStyles } from "@/components/iso/row-character";
-import { CafeCat } from "@/components/scenery";
+import { CafeCompanion } from "@/components/scenery";
 import styles from "./speech.module.css";
 
 type Tone = "pass" | "problem" | "note";
@@ -25,11 +25,11 @@ export const Speech = ({ tone, color, mood, cheering = false, sunglasses = false
   </div>
 );
 
-/** Kucing kedai yang menyampaikan permintaan. */
-export const CatSpeech = ({ children }: { children: ReactNode }) => (
+/** Permintaan pelanggan, disampaikan teman di kedai. */
+export const RequestSpeech = ({ children }: { children: ReactNode }) => (
   <div className={styles.spoken}>
     <Bubble tone="note">{children}<Tail /></Bubble>
-    <CafeCat className={styles.cat} viewBox="84 20 88 158" />
+    <CafeCompanion className={styles.companion} viewBox="84 20 88 158" />
   </div>
 );
 

@@ -20,7 +20,7 @@
       --brand-tile-blue, --brand-tile-peach, --brand-tile-yellow, --brand-tile-pink, --brand-tile-green,
       --brand-tile-violet, --brand-closing, --brand-footer, --sky-cloud, --sky-cloud-soft, --sky-mountain,
       --sky-snow, --sky-hill, --sky-ground, --sky-shadow, --sky-island-shadow, --sky-road,
-      --sky-furniture;
+      --sky-furniture, --sky-dark-fur, --sky-dark-fur-line;
   }
   :root[data-turning="night"] { animation: dusk 0.9s linear; }
   :root[data-turning="day"] { animation: dawn 0.9s linear; }
@@ -99,4 +99,6 @@
 @property --sky-shadow { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --sky-island-shadow { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --sky-furniture { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-dark-fur { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sky-dark-fur-line { syntax: "<color>"; inherits: true; initial-value: transparent; }
 @property --sky-road { syntax: "<color>"; inherits: true; initial-value: transparent; }

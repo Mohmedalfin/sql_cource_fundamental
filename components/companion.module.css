@@ -1,0 +1,8 @@
+.companion { display: none; }
+:global(:root:not([data-companion])) .companion[data-name="orange"],
+:global(:root[data-companion="black"]) .companion[data-name="black"],
+:global(:root[data-companion="calico"]) .companion[data-name="calico"],
+:global(:root[data-companion="dog"]) .companion[data-name="dog"] { display: inline; }
+
+.tail { transform-box: fill-box; transform-origin: 0 100%; animation: wag 3.2s ease-in-out infinite; }
+@keyframes wag { 50% { transform: rotate(9deg); } }

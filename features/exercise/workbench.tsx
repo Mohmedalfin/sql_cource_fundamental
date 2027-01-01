@@ -12,7 +12,7 @@ import { canTray } from "@/stage/trays";
 import { explainCheck, explainError, loadingMessage } from "./messages";
 import { nextStep, progress, solvedOf, useLessonProgress } from "@/features/progress/progress";
 import { usePlayback } from "@/features/animation/use-playback";
-import { CafeCat } from "@/components/scenery";
+import { CafeCompanion } from "@/components/scenery";
 import { DataPanel, type DataView } from "./data-panel";
 import { useEngine } from "@/features/lesson/engine-provider";
 import frame from "@/features/lesson/lesson-frame.module.css";
@@ -185,7 +185,7 @@ export function Workbench({ lesson, number, exercise, clues, expected, tables, h
             <div ref={verdict} role="status">
               {message && <SpokenVerdict message={message} onCause={showCause} onward={onward} check={check} source={tables.find((table) => table.name === exercise.table)!} />}
             </div>
-            {!message && <CafeCat className={styles.cat} viewBox="20 24 340 164" />}
+            {!message && <CafeCompanion className={styles.companion} viewBox="20 24 340 164" />}
           </div>
         </section>
         <section aria-label="Data" className={styles.right}>

@@ -7,14 +7,15 @@ Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pel
 dan "Meringkas penjualan" (enam pelajaran) sudah utuh, empat bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
-setelah pemilik proyek setuju. Berikutnya: rancangan isi bab "Menggabungkan tabel" (JOIN).
+setelah pemilik proyek setuju. Berikutnya: bagian 2 `docs/plans/pengaturan.md` (lima tokoh dan empat warna baris),
+lalu rancangan isi bab "Menggabungkan tabel" (JOIN).
 Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 
 - Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
 - Garis besar semua bab: `docs/plans/isi-belajar.md`.
 - Menyaring baris: isi di `docs/plans/isi-menyaring-data.md`, rencana di `docs/plans/bab-menyaring-baris.md`.
 - Meringkas penjualan: isi di `docs/plans/isi-meringkas-penjualan.md`, rencana di `docs/plans/bab-meringkas-penjualan.md`.
-- Mode malam: `docs/plans/mode-malam.md`. Mesin: `docs/plans/fase-0.md`. Susunan folder: `docs/plans/rapikan-struktur.md`.
+- Menu Pengaturan: `docs/plans/pengaturan.md`. Mode malam: `docs/plans/mode-malam.md`. Mesin: `docs/plans/fase-0.md`. Susunan folder: `docs/plans/rapikan-struktur.md`.
 
 ## Perintah proyek
 
@@ -53,10 +54,13 @@ features/         satu folder per bagian situs, tampilan dan hitungannya bersebe
     grouped.ts        kolom pengelompok sebuah query, untuk warna dan sebutan baris hasilnya
     condition-text.ts  kalimat ujian satu baris di gerbang, satu bentuk untuk tiap jenis syarat
     use-row-window.ts  baris yang terlihat di panggung: mengikuti baris yang diuji, bisa digulir user
+  settings/       menu Pengaturan: settings-menu.tsx (tombol dan isinya), choices.tsx (satu setelan), preview.tsx
   progress/       kemajuan user di localStorage
 components/       dipakai bersama dan tidak mengenal features/: logo, editor SQL, pemandangan, tulisan SQL
   brand.css       huruf dan semua warna, dinamai menurut perannya; nilai malam di bagian bawah
-  theme.ts, theme.css, theme-toggle.tsx  siang dan malam: pilihan user, pergantian warnanya, tombolnya
+  settings/       pilihan user: settings.ts (daftar setelan dan penyimpanannya), use-setting.ts, animation-speed.tsx
+  companion.tsx   teman di kedai: satu gambar per pilihan
+  theme.ts, theme.css  pergantian warna siang dan malam
   iso/            dunia isometrik: tokoh baris, pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
 engine/
   worker.ts       PGlite dan parser
@@ -151,6 +155,14 @@ cocok karena kebetulan; data di `content/seeds/*-hidden.ts` harus menolaknya.
 Data awal baru: dua berkas di `content/seeds/` (yang tampil dan `-hidden`), daftarkan di `content/seeds/index.ts`
 dan `content/saved.ts`. Jenis "coba sendiri" baru: bentuknya di `content/schema.ts`, hitungan dan tampilannya di
 `features/playground/`, lalu sambungkan di `play.tsx`.
+
+## Menambah setelan
+
+Setelan atau pilihan baru didaftarkan di `components/settings/settings.ts`; pilihan pertama adalah bawaannya.
+Pilihan lain terpasang di `<html>` sebagai `data-<nama>` sebelum halaman digambar. Atur tampilannya lewat CSS,
+bukan lewat `useSetting`, supaya tidak berkedip. Menunya: satu `<Choices>` di `features/settings/settings-menu.tsx`,
+dan TypeScript menolak kalau ada pilihan yang belum diberi nama.
+Kecepatan animasi berlaku sendiri untuk semua gerakan CSS. Jeda baru di JavaScript dibagi `animationRate()`.
 
 ## Trace tersimpan
 

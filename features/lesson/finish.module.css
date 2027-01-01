@@ -21,7 +21,7 @@ div.told h1 { font-size: clamp(34px, 6.2svh, 60px); line-height: 1.06; }
 .words a { margin-top: 7px; }
 .command { display: flex; align-items: center; gap: 12px; color: var(--brand-sign); font: 600 15px/1.5 var(--brand-code); }
 .command span { padding: 2px 10px; background: var(--brand-surface); border-radius: 9px; color: var(--brand-muted); font: 600 14px/1.5 var(--brand-body); }
-.cat { flex: 0 1 200px; min-width: 0; align-self: flex-end; }
+.companion { flex: 0 1 200px; min-width: 0; align-self: flex-end; }
 
 @media (min-width: 901px) and (max-height: 645px) {
   .main { padding-bottom: 12px; }
@@ -34,7 +34,7 @@ div.told h1 { font-size: clamp(34px, 6.2svh, 60px); line-height: 1.06; }
   .words a { min-height: 40px; margin-top: 5px; }
 }
 
-@media (max-width: 1180px) { .cat { display: none; } .art { width: 190px; } }
+@media (max-width: 1180px) { .companion { display: none; } .art { width: 190px; } }
 
 @media (max-width: 900px) {
   .main { display: flex; flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 60px; }
@@ -46,5 +46,5 @@ div.told h1 { font-size: clamp(34px, 6.2svh, 60px); line-height: 1.06; }
   .art { width: 100%; }
   .art > svg { height: 200px; }
   .words { gap: 8px; }
-  .cat { display: block; flex: none; align-self: center; width: 240px; }
+  .companion { display: block; flex: none; align-self: center; width: 240px; }
 }

@@ -8,7 +8,7 @@ import { RowCharacter } from "@/components/iso/row-character";
 import { quietColors } from "@/components/iso/colors";
 import { paletteColor } from "@/features/animation/living-table";
 import { resumeStep, useProgress } from "@/features/progress/progress";
-import { CafeCat } from "@/components/scenery";
+import { CafeCompanion } from "@/components/scenery";
 import { IslandArt } from "./island-art";
 import styles from "./map.module.css";
 
@@ -47,7 +47,7 @@ export function ChapterMap({ title, summary, lessons }: Props) {
           </li>
         ))}
       </ol>
-      <CafeCat className={styles.cat} viewBox="20 24 340 164" />
+      <CafeCompanion className={styles.companion} viewBox="20 24 340 164" />
     </main>
   );
 }
