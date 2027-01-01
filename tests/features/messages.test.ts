@@ -86,6 +86,29 @@ describe("explainCheck", () => {
 });
 
 describe("explainError", () => {
+  const missing = { code: "42P01", message: 'missing FROM-clause entry for table "menu"' };
+  const hidden = { code: "42P01", message: 'invalid reference to FROM-clause entry for table "pesanan"' };
+  it("tabel yang dipakai sebelum disambungkan", () => {
+    expect(explainError(missing, "SELECT menu.nama FROM item_pesanan").detail).toBe("menu dipakai, tetapi belum ada di FROM atau JOIN. Sambungkan tabelnya dulu dengan JOIN.");
+  });
+
+  it("nama asli yang dipakai setelah diberi nama pendek, dan tabel yang baru datang belakangan", () => {
+    expect(explainError(hidden, "SELECT pesanan.id FROM pesanan o JOIN pelanggan p ON p.id = o.pelanggan_id").detail).toBe("Tabel pesanan sudah diberi nama pendek o. Setelah itu, tulis o, bukan pesanan.");
+    expect(explainError(hidden, "SELECT 1 FROM menu JOIN item_pesanan ON pesanan.id = 1 JOIN pesanan ON true").detail).toBe("Tabel pesanan baru datang setelah ON ini. Sambungkan pesanan lebih dulu.");
+  });
+
+  it("kolom yang ada di dua tabel", () => {
+    expect(explainError({ code: "42702", message: 'column reference "id" is ambiguous' }, "SELECT id FROM pelanggan JOIN pesanan ON true").detail)
+      .toBe("Kolom id ada di lebih dari satu tabel. Sebut nama tabelnya, misalnya pelanggan.id.");
+  });
+
+  it("CROSS JOIN yang diberi ON, dan JOIN yang belum punya ON", () => {
+    const near = { code: "42601", message: 'syntax error at or near "ON"' };
+    expect(explainError(near, "SELECT 1 FROM menu CROSS JOIN ukuran ON true").detail).toContain("Hapus ON-nya");
+    expect(explainError({ code: "42601", message: "syntax error at end of input" }, "SELECT 1 FROM menu JOIN item_pesanan").detail).toContain("belum punya ON");
+    expect(explainError({ code: "42601", message: "syntax error at end of input" }, "SELECT 1 FROM menu JOIN item_pesanan ON").detail).toContain("belum selesai ditulis");
+  });
+
   it("kolom yang judulnya baru dibuat di SELECT", () => {
     const error = { code: "42703", message: 'column "harga_baru" does not exist' };
     expect(explainError(error, "SELECT harga + 2000 AS harga_baru FROM menu WHERE harga_baru > 20000").detail)

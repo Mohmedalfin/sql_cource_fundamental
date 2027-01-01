@@ -96,7 +96,7 @@ isinya tujuh pelajaran. Lima bab lain bertanda Segera.
 | 3 Menyaring baris                   | Menjawab pertanyaan dari satu tabel        |
 | 5.2 GROUP BY                        | Meringkas penjualan                        |
 | 6 Menggabungkan tabel (JOIN)        | Menggabungkan tabel                        |
-| 6.5 Kenapa totalnya dobel?          | Menemukan laporan yang salah dan sebabnya  |
+| 6.7 Kenapa totalnya dobel?          | Menemukan laporan yang salah dan sebabnya  |
 | 8.3 Memperbaiki total dobel dengan CTE | Memperbaiki laporan itu                 |
 
 Peta lengkap di bawah berisi 13 modul dan 51 pelajaran. Selain yang ada di
@@ -117,7 +117,7 @@ sudah dipakai orang.
 | Modul                    | Pelajaran                                                                                           | Hasil akhir user                          |
 |--------------------------|-----------------------------------------------------------------------------------------------------|-------------------------------------------|
 | 5\. Meringkas data       | 5.1 COUNT, SUM, AVG, MIN, MAX · 5.2 GROUP BY · 5.3 WHERE sebelum GROUP BY · 5.4 HAVING · 5.5 ORDER BY dan LIMIT · 5.6 Tantangan akhir | Laporan penjualan per kategori            |
-| 6\. Menggabungkan tabel  | 6.1 INNER JOIN dan ON · 6.2 Alias dan JOIN banyak tabel · 6.3 LEFT JOIN dan RIGHT JOIN · 6.4 JOIN dengan WHERE dan GROUP BY · 6.5 FULL, CROSS, dan SELF JOIN · 6.6 Tantangan akhir · lalu bab Kenapa totalnya dobel? | Laporan per kota yang angkanya benar      |
+| 6\. Menggabungkan tabel  | 6.1 INNER JOIN dan ON · 6.2 Alias dan JOIN banyak tabel · 6.3 LEFT JOIN dan RIGHT JOIN · 6.4 JOIN dengan WHERE dan GROUP BY · 6.5 FULL, CROSS, dan SELF JOIN · 6.6 Tantangan akhir · lalu 6.7 bab Kenapa totalnya dobel? | Laporan per kota yang angkanya benar      |
 | 7\. Query di dalam query | 7.1 Subquery satu nilai · 7.2 IN dan EXISTS · 7.3 UNION, INTERSECT, EXCEPT                          | Mencari pelanggan yang belum pernah pesan |
 | 8\. CTE                  | 8.1 CTE pertama · 8.2 CTE berantai · 8.3 Memperbaiki total dobel dengan CTE                         | Query panjang yang mudah dibaca           |
 | 9\. Window function      | 9.1 ROW_NUMBER dan RANK · 9.2 PARTITION BY · 9.3 Total berjalan · 9.4 LAG untuk pertumbuhan         | Menu terlaris per kota dan tren harian    |
@@ -166,9 +166,9 @@ akhir. User bisa mengikuti ke mana baris itu pergi, menempel, atau
 terbuang.
 
 <img src="./media/image1.png" style="width:6.5in;height:3.04687in"
-alt="Pelajaran 6.5 · satu langkah animasi JOIN" />
+alt="Pelajaran 6.7 · satu langkah animasi JOIN" />
 
-Contoh di atas adalah pelajaran 6.5. Pemilik kedai meminta total
+Contoh di atas adalah pelajaran 6.7. Pemilik kedai meminta total
 penjualan dan jumlah gelas per kota. Query berjalan tanpa error, tetapi
 Sleman tertulis 265.000 padahal seharusnya 115.000. Animasi berhenti
 saat pesanan \#1 berubah menjadi tiga baris.
@@ -308,11 +308,11 @@ query yang berbeda sama-sama benar kalau hasilnya sama.
 
 | Kode           | Gejala                            | Cara mengenali                                                      | Pelajaran |
 |----------------|-----------------------------------|---------------------------------------------------------------------|-----------|
-| FANOUT_SUM     | Total membesar setelah JOIN       | Satu baris asal muncul lebih dari sekali, lalu kolomnya dijumlahkan | 6.5, 8.3  |
-| LEFT_JOIN_LOST | LEFT JOIN kehilangan baris kiri   | Baris berisi NULL dari kanan terbuang di WHERE                      | 6.3       |
+| FANOUT_SUM     | Total membesar setelah JOIN       | Satu baris asal muncul lebih dari sekali, lalu kolomnya dijumlahkan | 6.7, 8.3  |
+| LEFT_JOIN_LOST | LEFT JOIN kehilangan baris kiri   | Baris berisi NULL dari kanan terbuang di WHERE                      | 6.4       |
 | NULL_EQUALS    | = NULL tidak menghasilkan apa pun | Perbandingan dengan NULL di pohon query                             | 4.1       |
 | NO_WHERE_WRITE | Semua baris berubah atau terhapus | UPDATE atau DELETE tanpa WHERE                                      | 2.3, 2.4  |
-| CROSS_JOIN     | Jumlah baris meledak              | Dua tabel tanpa syarat penghubung                                   | 6.2       |
+| CROSS_JOIN     | Jumlah baris meledak              | Dua tabel tanpa syarat penghubung                                   | 6.5       |
 | GROUP_MISSING  | Error kolom belum dikelompokkan   | Kode error PostgreSQL 42803                                         | 5.2       |
 | EMPTY_AT       | Hasil kosong                      | Langkah pertama yang menyisakan 0 baris                             | 3.2       |
 
@@ -553,7 +553,7 @@ engine/ e2e/
 ### Format satu pelajaran
 
 export default defineLesson({  
-id: "6.5",  
+id: "6.7",  
 title: "Kenapa totalnya dobel?",  
 minutes: 12,  
 seed: "06-join",  
@@ -593,7 +593,7 @@ hints: \[
 \],  
 });
 
-Pelajaran 6.5 muncul sebelum materi CTE. Di sana kerangka WITH sudah
+Pelajaran 6.7 muncul sebelum materi CTE. Di sana kerangka WITH sudah
 disediakan dan user hanya mengisi bagian ringkasannya. Modul 8
 mengajarkannya dari kosong.
 

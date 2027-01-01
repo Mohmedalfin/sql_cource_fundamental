@@ -109,7 +109,7 @@
 }
 .hidden::before { content: ""; position: absolute; inset: -9px -8px; }
 .hidden:focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
-.above { right: 8px; top: -27px; }
+.above { right: 8px; top: var(--above, -27px); }
 .below { right: 30px; top: calc(var(--head) + 12px + var(--window) * var(--step) + var(--lower, 0px) - 14px); }
 
 /* Panggung pendek dengan kolam yang penuh, misalnya di layar 1280 × 600. */

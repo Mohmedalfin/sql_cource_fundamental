@@ -4,11 +4,11 @@ import styles from "./playground.module.css";
 
 type Props = {
   heading: string;
-  intro: string;
+  intro: ReactNode;
   /** Tombol-tombolnya. */
   choices: ReactNode;
   query: ReactNode;
-  meaning: string;
+  meaning: ReactNode;
   children: ReactNode;
 };
 

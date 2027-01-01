@@ -1,0 +1,26 @@
+/* --gap-left, --gap-right, --step, dan --height milik join-stage.module.css. */
+.gap { position: absolute; z-index: 2; left: calc(var(--gap-left) + 5px); right: calc(var(--gap-right) + 5px); top: calc(var(--height) / 2); height: calc(var(--visible) * var(--step)); pointer-events: none; animation: appear 0.3s 0.35s both; }
+.gap svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: draw 0.7s 0.35s both; }
+.gap path { fill: none; stroke: var(--line); stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.gap path.dot { stroke-width: 10px; stroke-dasharray: none; }
+.gap [data-line] { --line: var(--brand-blue); }
+.gap [data-line="wrong"] { --line: var(--brand-bad-solid); }
+.gap [data-line="wanted"] { --line: var(--brand-blue-ink); }
+.gap g[data-line="wanted"] path { stroke-dasharray: 2 10; }
+.gap g[data-cut] path { stroke-dasharray: 2 9; }
+.gap g[data-faded] { opacity: 0.38; }
+.gap g[data-faded][data-line="wrong"] { --line: var(--brand-bad); }
+.gap g[data-faded] path:not(.dot) { stroke-width: 3px; }
+.gap b {
+  position: absolute; left: 50%; top: calc(var(--at) * var(--step)); padding: 0 11px; background: var(--line); border-radius: 9px; color: var(--brand-on-blue);
+  font: 600 15px/25px var(--brand-code); white-space: nowrap; transform: translate(-50%, -50%);
+}
+.gap b[data-line="wanted"] { background: var(--brand-blue); font-family: var(--brand-body); }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes draw { from { clip-path: inset(-12px 112% -12px -12px); } to { clip-path: inset(-12px -12px -12px -12px); } }
+
+@media (max-width: 900px) {
+  .gap { left: calc(var(--gap-left) + 4px); right: calc(var(--gap-right) + 4px); }
+  .gap b { padding: 0 7px; font-size: 13px; line-height: 22px; }
+}

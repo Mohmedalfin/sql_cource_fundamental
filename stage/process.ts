@@ -5,7 +5,7 @@
 import type { Cause, Step, Reason, Test, Trace, TraceRow, Verdict } from "@/engine/trace/types";
 import { countTitle, fillTray, findWritten, fitsTray, type SoleTray } from "./summary";
 
-/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE, atau nampan yang sudah melewati gerbang HAVING. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. Tanpa GROUP BY, notanya ditulis satu hitungan demi satu. `asked`: baris yang alasannya sedang dibaca user. */
+/** `tested`: banyaknya baris yang sudah melewati gerbang WHERE, atau nampan yang sudah melewati gerbang HAVING. Di GROUP BY: 0 barisnya baru naik ke nampan, 1 notanya sudah terisi. Di JOIN: lihat `JOINING`. Tanpa GROUP BY, notanya ditulis satu hitungan demi satu. `asked`: baris yang alasannya sedang dibaca user. */
 export type Moment = { step: number; tested: number; asked?: string };
 
 export type Cell = TraceRow["cells"][string];
@@ -66,6 +66,13 @@ export const isTest = (step: Step) => step.kind === "filter" || step.kind === "h
 export const isSole = (step: Step) => step.kind === "group" && step.by!.length === 0;
 const labelsOf = (step: Step) => Object.keys(step.rowsOut[0]?.cells ?? {});
 
+/** Tiga saat di JOIN: garis pertama, semua garis, lalu barisnya menyatu. */
+export const JOINING = { first: 0, lines: 1, merged: 2 };
+
+/** Langkah yang punya titik sendiri. Tabel yang disambungkan baru datang di JOIN, jadi membacanya bukan langkah tersendiri. */
+export const stopsOf = (trace: Trace) =>
+  trace.steps.flatMap((step, index) => (step.kind === "scan" && index > 0 ? [] : [index]));
+
 /** Query satu tabel yang barisnya tidak digabung atau dikelompokkan. Yang dikelompokkan ada di trays.ts. */
 export const canStage = (trace: Trace) => {
   const sole = trace.steps.find(isSole);
@@ -87,13 +94,17 @@ export type Pace = { step: number; row: number };
 const quick: Pace = { step: 800, row: 420 };
 /** Paling lama untuk semua ujian di satu query. Lebih dari ini, ujiannya dipercepat supaya penilaiannya tidak terlambat. */
 const LONGEST_TEST = 4200;
+/** Membaca garis butuh waktu lebih lama daripada melihat barisnya pindah. */
+const READING_LINES = 1.5;
 
 export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: number })[] {
   const tests = trace.steps.filter((step) => isTest(step) && step.rowsIn.length <= MOST_TESTED).reduce((sum, step) => sum + step.rowsIn.length, 0);
   const row = pace === quick ? Math.min(pace.row, LONGEST_TEST / tests) : pace.row;
-  return trace.steps.flatMap((step, index) => {
+  return stopsOf(trace).flatMap((index) => {
+    const step = trace.steps[index]!;
     const end = { ...settled(trace, index), hold: index === trace.steps.length - 1 ? 0 : pace.step };
     if (isSole(step)) return Array.from({ length: labelsOf(step).length + 1 }, (_, tested) => ({ step: index, tested, hold: pace.step }));
+    if (step.kind === "join") return [...(step.rowsOut.length > 0 ? [JOINING.first] : []), JOINING.lines].map((tested) => ({ step: index, tested, hold: pace.step * READING_LINES })).concat(end);
     if (step.kind === "group") return step.rowsOut.length > 0 ? [{ step: index, tested: 0, hold: pace.step }, end] : [end];
     if (!isTest(step) || step.rowsIn.length > MOST_TESTED) return [end];
     return [...step.rowsIn.map((_, tested) => ({ step: index, tested, hold: row })), end];
@@ -103,15 +114,20 @@ export function momentsOf(trace: Trace, pace: Pace = quick): (Moment & { hold: n
 /** Keadaan akhir satu langkah. */
 export const settled = (trace: Trace, index: number): Moment => {
   const step = trace.steps[index]!;
-  return { step: index, tested: isTest(step) ? step.rowsIn.length : isSole(step) ? labelsOf(step).length : step.kind === "group" ? 1 : 0 };
+  return { step: index, tested: isTest(step) ? step.rowsIn.length : isSole(step) ? labelsOf(step).length : step.kind === "group" ? 1 : step.kind === "join" ? JOINING.merged : 0 };
 };
 
-/** Saat yang memperlihatkan penyebabnya: hitungan pertama yang salah, atau barisnya saat baru naik ke nampan. */
-export function blamedAt(trace: Trace, { step: index, counts }: Cause): Moment {
+/** Saat yang memperlihatkan penyebabnya: garis pertama yang salah, hitungan pertama yang salah, atau barisnya saat baru naik ke nampan. */
+export function blamedAt(trace: Trace, { step: index, counts, pairs }: Cause): Moment {
   const step = trace.steps[index]!;
+  if (pairs) return askAbout(trace, settled(trace, index), suspectPair(pairs.rows));
   if (!isSole(step)) return settled(trace, index);
   return { step: index, tested: counts ? Math.min(...counts.map(({ label }) => labelsOf(step).indexOf(label))) + 1 : 0 };
 }
+
+/** Yang tersambung ke baris yang salah lebih mudah dilihat daripada yang belum tersambung. */
+const suspectPair = (rows: NonNullable<Cause["pairs"]>["rows"]) =>
+  (rows.find(({ made, wanted }) => made.some((key) => !wanted.includes(key))) ?? rows.find(({ made, wanted }) => made.join() !== wanted.join())!).left;
 
 /** Bagian query yang sedang dikerjakan. Tanpa GROUP BY, hanya hitungan yang sedang ditulis di notanya. */
 export function writtenAt(trace: Trace, { step: index, tested }: Moment): [number, number] {
@@ -122,15 +138,17 @@ export function writtenAt(trace: Trace, { step: index, tested }: Moment): [numbe
   return found ? [from + found[0], from + found[1]] : [from, to];
 }
 
-/** Gerbang pindah ke baris ini. Kalau barisnya sudah di gerbang karena user, gerbangnya dilepas. */
+/** Gerbang pindah ke baris ini, atau garisnya disorot. Kalau barisnya sudah ditanyakan user, gerbang atau sorotannya dilepas. */
 export function askAbout(trace: Trace, { step, asked }: Moment, key: string): Moment {
-  return asked === key ? settled(trace, step) : { ...settled(trace, step), asked: key };
+  const end = settled(trace, step);
+  if (asked === key) return end;
+  return { ...end, ...(trace.steps[step]!.kind === "join" && { tested: JOINING.lines }), asked: key };
 }
 
 /** Keadaan yang dijelaskan bagian query di posisi ini, misalnya setelah teksnya ditekan. */
 export function momentAt(trace: Trace, position: number): Moment | null {
-  const index = trace.steps.findIndex(({ sqlRange: [from, to] }) => from <= position && position <= to);
-  if (index < 0) return null;
+  const index = stopsOf(trace).find((stop) => trace.steps[stop]!.sqlRange[0] <= position && position <= trace.steps[stop]!.sqlRange[1]);
+  if (index === undefined) return null;
   const step = trace.steps[index]!;
   const note = !isSole(step) ? -1 : labelsOf(step).findIndex((_, at) => {
     const [from, to] = writtenAt(trace, { step: index, tested: at + 1 });

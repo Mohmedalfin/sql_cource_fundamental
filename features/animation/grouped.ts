@@ -1,6 +1,6 @@
-/** Kolom pengelompok sebuah query, dibaca dari tulisannya, untuk warna dan sebutan baris hasilnya. */
+/** Kolom pengelompok dan tabel sebuah query, dibaca dari tulisannya, untuk warna dan sebutan baris hasilnya. */
 import { groupColors } from "@/stage/trays";
-import type { Cells } from "./table-rows";
+import type { Cells, ColorIn } from "./table-rows";
 
 /** Nama kolomnya tanpa nama tabel. Kosong kalau query-nya tidak memakai GROUP BY. */
 export function groupedColumns(sql: string): string[] {
@@ -11,8 +11,15 @@ export function groupedColumns(sql: string): string[] {
 /** Barisnya diringkas, dengan atau tanpa GROUP BY. */
 export const summarizes = (sql: string) => groupedColumns(sql).length > 0 || /\bSELECT\b.*?\b(?:COUNT|SUM|AVG|MIN|MAX)\s*\(/is.test(sql);
 
-/** Nomor warna baris hasil menurut kolom pengelompok pertamanya, sama dengan warna nampannya. */
-export function colorByGroup(sql: string, source: Cells): ((columns: string[], cells: Cells["rows"][number]) => number | null) | undefined {
+/** Query-nya membaca beberapa tabel, jadi warnanya menurut tabel. */
+export const joinsTables = (sql: string) => /\bJOIN\b/i.test(sql);
+
+const firstTable = (sql: string) => /\bFROM\s+(\w+)/i.exec(sql)?.[1]?.toLowerCase();
+
+/** Warna baris hasil yang tidak ditentukan isinya: warna tabel di FROM setelah JOIN, atau warna nampannya menurut kolom pengelompok pertama. */
+export function resultTint(sql: string, source: Cells): ColorIn | undefined {
+  const table = firstTable(sql);
+  if (table && joinsTables(sql)) return () => table;
   const name = groupedColumns(sql)[0];
   const at = name === undefined ? -1 : source.columns.indexOf(name);
   if (at === -1) return undefined;

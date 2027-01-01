@@ -1,11 +1,15 @@
 /** Mencari langkah tempat hasil user mulai berbeda dari yang diminta. */
 import type { Cause, Step, Trace, TraceRow } from "../trace/types";
+import { bare, originOf } from "./origin";
+import { comparePairs } from "./pairs";
 
 /**
- * Membandingkan baris asal yang tersisa di akhir kedua query, atau kelompoknya kalau
- * keduanya memakai GROUP BY.
+ * Membandingkan pasangan di JOIN dulu, lalu baris asal yang tersisa di akhir kedua query,
+ * atau kelompoknya kalau keduanya memakai GROUP BY.
  */
 export function findCause(trace: Trace, wanted: Trace): Cause | null {
+  const paired = comparePairs(trace, wanted);
+  if (paired) return paired;
   const [mine, theirs] = [groupingOf(trace), groupingOf(wanted)];
   if (mine && theirs && mine.by!.length + theirs.by!.length > 0) {
     // Urutannya sama dengan urutan kerjanya: WHERE, GROUP BY, HAVING, lalu LIMIT.
@@ -33,7 +37,7 @@ function compareRows(trace: Trace, wanted: Trace, mine: Step | undefined, theirs
   });
   const extra = left.filter((row) => !allowed.has(originOf(row))).map((row) => row.key);
   // Semua barisnya asing berarti tabelnya yang salah, bukan penyaringannya.
-  if (![...trace.steps[0]!.rowsOut].some(isWanted)) return null;
+  if (!trace.steps.some((step) => step.rowsOut.some(isWanted))) return null;
 
   // Kalau tidak ada WHERE, baris yang berlebih baru ketahuan saat naik ke nampannya.
   const filter = trace.steps.findIndex((step) => step.kind === "filter" || (step === mine && !trace.steps.some((item) => item.kind === "filter")));
@@ -145,8 +149,3 @@ const followsRows = (trace: Trace) =>
 /** Langkah GROUP BY dari query satu tabel, atau hitungan tanpa GROUP BY. */
 const groupingOf = (trace: Trace) =>
   trace.steps.some((step) => step.kind === "join") ? undefined : trace.steps.find((step) => step.kind === "group");
-
-const bare = (name: string) => name.slice(name.indexOf(".") + 1);
-
-/** Aliasnya bisa berbeda di dua query, tabel dan nomor barisnya tidak. */
-const originOf = (row: TraceRow) => row.sources.map((source) => `${source.table}:${source.rid}`).sort().join("|");

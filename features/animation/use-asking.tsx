@@ -18,12 +18,13 @@ export function useAsking(items: Asked[], asked: string | undefined, onAsk: ((ke
     onAsk!(items[next].key);
   };
 
-  const button = (key: string) => {
+  /** `role`: kosongkan perannya kalau tombolnya tidak berada di dalam baris tabel. */
+  const button = (key: string, role = "cell") => {
     const index = items.findIndex((item) => item.key === key);
     if (!onAsk || index < 0) return null;
     const { name, reachable } = items[index]!;
     return (
-      <span role="cell">
+      <span role={role}>
         <button
           type="button"
           data-ask={reachable}
@@ -40,8 +41,8 @@ export function useAsking(items: Asked[], asked: string | undefined, onAsk: ((ke
 
   /** Yang tidak kebagian tempat di kolam ditanyakan satu per satu. */
   const tucked = items.filter((item) => item.tucked);
-  const rest = (noun: string) => onAsk && tucked.length > 0 && (
-    <span role="cell">
+  const rest = (noun: string, role = "cell") => onAsk && tucked.length > 0 && (
+    <span role={role}>
       <button
         type="button"
         className={styles.ask}

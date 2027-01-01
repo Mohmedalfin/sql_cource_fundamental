@@ -1,13 +1,17 @@
 /** Titik langkah sesuai urutan database mengerjakan query, dengan tombol maju dan mundur. */
 import { useEffect, type CSSProperties } from "react";
 import type { Step, StepKind, Trace } from "@/engine/trace/types";
-import { isSole } from "@/stage/process";
+import { isSole, stopsOf } from "@/stage/process";
 import styles from "./step-bar.module.css";
 
 const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", group: "GROUP BY", having: "HAVING", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
 
-/** Tanpa GROUP BY, menghitung tidak punya perintah sendiri. */
-export const labelOf = (step: Step) => (isSole(step) ? "Hitung" : stepLabels[step.kind] ?? step.kind);
+/** Nama perintahnya. Tanpa GROUP BY, menghitung tidak punya perintah sendiri. */
+export function labelOf(step: Step): string {
+  if (isSole(step)) return "Hitung";
+  if (step.kind === "join") return step.join!.kind === "inner" ? "JOIN" : `${step.join!.kind.toUpperCase()} JOIN`;
+  return stepLabels[step.kind] ?? step.kind;
+}
 
 type Props = {
   trace: Trace;
@@ -20,38 +24,41 @@ type Props = {
 
 /** Selain dengan tombolnya, langkah bisa diganti dengan panah kiri dan kanan, dan R untuk mengulang. */
 export function StepBar({ trace, current, onStep, onReplay }: Props) {
-  const last = trace.steps.length - 1;
+  const stops = stopsOf(trace);
+  const at = stops.indexOf(current);
+  const last = stops.length - 1;
+  const [before, after] = [stops[at - 1], stops[at + 1]];
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       const typing = event.target instanceof Element && event.target.closest("input, textarea, [contenteditable]");
       if (typing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-      if (event.key === "ArrowLeft" && current > 0) onStep(current - 1, false);
-      if (event.key === "ArrowRight" && current < last) onStep(current + 1, true);
+      if (event.key === "ArrowLeft" && before !== undefined) onStep(before, false);
+      if (event.key === "ArrowRight" && after !== undefined) onStep(after, true);
       if (event.key === "r") onReplay();
     };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [current, last, onStep, onReplay]);
+  }, [before, after, onStep, onReplay]);
 
   return (
-    <div role="group" aria-label="Langkah query" className={styles.bar} style={{ "--count": trace.steps.length } as CSSProperties}>
-      <Arrow label="Langkah sebelumnya" path="M11 3 5 9l6 6" off={current === 0} onClick={() => onStep(current - 1, false)} />
-      <ol className={styles.steps} data-many={trace.steps.length > 3 || undefined} style={{ "--done": last ? current / last : 1 } as CSSProperties}>
-        {trace.steps.map((step, index) => (
-          <li key={step.id}>
+    <div role="group" aria-label="Langkah query" className={styles.bar} style={{ "--count": stops.length } as CSSProperties}>
+      <Arrow label="Langkah sebelumnya" path="M11 3 5 9l6 6" off={before === undefined} onClick={() => onStep(before!, false)} />
+      <ol className={styles.steps} data-many={stops.length > 3 || undefined} style={{ "--done": last ? at / last : 1 } as CSSProperties}>
+        {stops.map((index) => (
+          <li key={index}>
             <button
               type="button"
               aria-current={index === current ? "step" : undefined}
               data-done={index < current || undefined}
               onClick={() => onStep(index, true)}
             >
-              {labelOf(step)}
+              {labelOf(trace.steps[index]!)}
             </button>
           </li>
         ))}
       </ol>
-      <Arrow label="Langkah berikutnya" path="m7 3 6 6-6 6" off={current === last} onClick={() => onStep(current + 1, true)} />
+      <Arrow label="Langkah berikutnya" path="m7 3 6 6-6 6" off={after === undefined} onClick={() => onStep(after!, true)} />
     </div>
   );
 }

@@ -254,6 +254,30 @@ test.describe("dengan gerak dikurangi", () => {
     expect((await play.boundingBox())!.height).toBe(height);
   });
 
+  test("6.1, pilih kuncinya: garis dan hasilnya ikut berubah", async ({ page }) => {
+    await page.goto("/belajar/menggabungkan-tabel/inner-join");
+    const play = page.getByRole("region", { name: "Pilih kuncinya, lihat garisnya pindah" });
+    const pairs = play.getByRole("table", { name: "Hasil" }).getByRole("row");
+    const height = (await play.boundingBox())!.height;
+    await expect(pairs).toHaveText(["idnama", "1Bima", "2Ayu", "4Citra", "5Ayu", "6Fitri", "8Bima"]);
+    await play.getByRole("button", { name: "id nomor pesanan" }).click();
+    await expect(play.getByRole("status")).toContainText("orangnya salah");
+    await expect(pairs).toHaveText(["idnama", "1Ayu", "2Bima", "3Citra", "4Dimas", "5Eka", "8Fitri"]);
+    await play.getByRole("button", { name: "total total belanja" }).click();
+    await expect(pairs).toHaveCount(1);
+    await expect(play.getByText("kosong")).toBeVisible();
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
+  test("6.1, baris yang ditekan menunjukkan pasangannya, termasuk yang di kolam", async ({ page }) => {
+    await page.goto("/belajar/menggabungkan-tabel/inner-join");
+    await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: "JOIN", exact: true }).click();
+    await page.getByRole("button", { name: "Alasan Ayu" }).first().click();
+    await expect(page.getByText(/^Ayu mencari pesanan/)).toContainText("lalu bertemu pesanan 2 dan 5. Setelah menyatu, ia muncul dua kali.");
+    await page.getByRole("button", { name: "Alasan pesanan 3" }).click();
+    await expect(page.getByText(/^Pesanan 3 tidak punya garis/)).toContainText("NULL");
+  });
+
   test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
     await page.goto("/belajar/menyaring-baris/and-or-not");
     const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
@@ -388,13 +412,13 @@ test.describe("dengan gerak dikurangi", () => {
     });
   }
 
-  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4", "5.5"]) {
+  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4", "5.5", "6.1"]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await page.goto(lessonPath(addressOf(lesson)));
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
-        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|WHERE|GROUP BY|HAVING|Hitung|SELECT|ORDER BY)$/ }).all()) {
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|JOIN|WHERE|GROUP BY|HAVING|Hitung|SELECT|ORDER BY)$/ }).all()) {
           await button.click();
           const { sky, hidden } = await page.evaluate(() => {
             const stage = document.querySelector<HTMLElement>("[role=table]")!;

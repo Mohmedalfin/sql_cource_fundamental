@@ -141,6 +141,8 @@
   --world-button-ink: #1d2033;
   --world-done: #8fd694;
   --world-done-shade: #64ac6b;
+  --world-key: rgb(255 255 255 / 0.72);
+  --world-seam: #fff;
   --world-shine: rgb(255 255 255 / 0.4);
   --world-shine-strong: rgb(255 255 255 / 0.5);
 
@@ -156,6 +158,9 @@
 [data-palette="candy"] { --row-orange: #ff9db5; --row-green: #8ce3c4; --row-yellow: #ffe27a; --row-purple: #c9a7ff; --row-pink: #9ccbff; --row-teal: #ffb896; }
 [data-palette="forest"] { --row-orange: #e89b6c; --row-green: #a5cc78; --row-yellow: #ebc95c; --row-purple: #bba6d6; --row-pink: #d8b692; --row-teal: #7ec8b4; }
 [data-palette="contrast"] { --row-orange: #f59a23; --row-green: #2fb08e; --row-yellow: #fff07a; --row-purple: #b98ae0; --row-pink: #dce1ec; --row-teal: #7cc4f5; }
+
+/* Warna tabel di bab "Menggabungkan tabel": satu tabel satu warna, apa pun urutannya di query. Sama siang dan malam, dan tidak ikut "Warna baris". */
+:root { --table-orders: #f7a072; --table-customers: #6fd0dc; --table-items: #8fd694; --table-menu: #f9a8c5; --table-sizes: #ffc83d; }
 
 /* Malam. Yang tidak ditulis di sini warnanya tetap. Tiap nama didaftarkan di theme.css supaya bergantinya halus. */
 :root[data-theme="night"] {

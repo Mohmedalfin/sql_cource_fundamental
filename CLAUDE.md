@@ -4,10 +4,11 @@ Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya berger
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
 Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pelajaran)
-dan "Meringkas penjualan" (enam pelajaran) sudah utuh, empat bab lain bertanda Segera.
+dan "Meringkas penjualan" (enam pelajaran) sudah utuh. "Menggabungkan tabel" baru pelajaran 6.1. Tiga bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
-setelah pemilik proyek setuju. Berikutnya: bagian 2 bab "Menggabungkan tabel" (JOIN), dimulai dari gambarnya.
+setelah pemilik proyek setuju. Berikutnya: bagian 3 bab "Menggabungkan tabel" (pelajaran 6.2), dimulai dari gambarnya,
+setelah tampilan 6.1 disetujui.
 Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 
 - Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
@@ -42,13 +43,15 @@ features/         satu folder per bagian situs, tampilan dan hitungannya bersebe
   chapter-map/    peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
   lesson/         kerangka layar pelajaran (lesson-frame.module.css, lesson-header.tsx), Materi (material.tsx), pembuka tantangan akhir (opening.tsx, `defineChallenge`), ringkasan (summary.tsx), satu database untuk semua soal (engine-provider.tsx)
   playground/     "coba sendiri": play.tsx memilih menurut `play` di schema.ts, satu *-playground.tsx per jenis, kerangkanya playground.tsx
-                  hitungannya signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, grouping-choice.ts, function-choice.ts, limit-choice.ts, order-choice.ts; tesnya mencocokkan dengan PostgreSQL
+                  hitungannya signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, key-choice.ts, grouping-choice.ts, function-choice.ts, limit-choice.ts, order-choice.ts; tesnya mencocokkan dengan PostgreSQL
   exercise/       layar soal: workbench.tsx mengatur semuanya, data-panel.tsx, task-card.tsx, verdict.tsx. messages.ts: kalimat penilaian
   animation/      panggung baris dan nampan, dipakai landing, lesson, playground, dan exercise
     living-table.tsx  tabel baris hidup
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
     tray-stage.tsx    panggung GROUP BY: baris naik ke nampan, notanya terisi, lalu nampannya menjadi baris hasil. WHERE dan HAVING membuang ke kolam yang sama. ORDER BY menukar tempat baris hasilnya, LIMIT memotongnya di garis gunting
     sorted-name.tsx   judul kolom dengan panah ORDER BY, dipakai panggung itu dan coba sendiri 5.5
+    join-stage.tsx    panggung JOIN: dua tabel, garis antar kunci, lalu barisnya menyatu. Kolom yang ditampilkan di join-columns.ts, kalimatnya di join-text.ts, garisnya di join-lines.tsx, bacaan pembaca layar di join-transcript.tsx
+    result-row.tsx, cut-line.tsx, pool-spot.ts  baris hasil, garis gunting LIMIT, dan tempat di kolam, dipakai panggung nampan dan panggung JOIN
     use-asking.tsx    tombol "alasan" di tiap baris atau nampan yang diuji, dipakai kedua panggung
     summary-tray.tsx  satu nampan besar untuk hitungan tanpa GROUP BY, dipakai living-stage.tsx
     grouped.ts        kolom pengelompok sebuah query, untuk warna dan sebutan baris hasilnya
@@ -70,11 +73,13 @@ engine/
   database.ts     PGlite dengan nilai berupa teks
   parser.ts       antarmuka parser
   trace/          satu berkas per perintah: join.ts, group.ts, ...
-  diagnose/       cause.ts: langkah tempat jawaban mulai salah. Nanti satu berkas per kode kesalahan
+  diagnose/       cause.ts: langkah tempat jawaban mulai salah. pairs.ts: pasangan JOIN yang salah dan yang seharusnya. Nanti satu berkas per kode kesalahan
   grade.ts        penilaian jawaban
 stage/
   layout.ts       posisi tiap benda untuk satu langkah, fungsi murni
   scenes/         satu berkas per jenis langkah, dipakai layout.ts
+  stages.ts       panggung mana untuk sebuah Trace: baris, nampan, atau JOIN. Hanya di sini dipilihnya
+  join.ts         pasangan, tempat, dan kolam untuk query JOIN, fungsi murni
   process.ts      letak baris di panggung Hasilmu untuk query satu tabel, fungsi murni
   summary.ts      satu nampan dan notanya untuk hitungan tanpa GROUP BY, dipakai process.ts
   trays.ts        nampan dan isinya untuk query GROUP BY satu tabel, fungsi murni
@@ -84,7 +89,7 @@ stage/
 content/          schema.ts (Zod), seeds/, modules/, demos/. generated/: JSON buatan mesin
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
                   kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts, dan pelajarannya di modules/05-group/ harus sama dengannya
-                  kedai-senja-buku-baru (lima tabel, pesanan tanpa nama): bab Menggabungkan tabel. Jawaban soalnya di tests/content/join-answers.ts. Pemeriksa kedua berkas jawaban itu: tests/content/answers.ts
+                  kedai-senja-buku-baru (lima tabel, pesanan tanpa nama): bab Menggabungkan tabel. Jawaban soalnya di tests/content/join-answers.ts, dan pelajarannya di modules/06-join/ harus sama dengannya. Pemeriksa kedua berkas jawaban itu: tests/content/answers.ts
   paths.ts        alamat layar pelajaran, dari alamat pelajarannya
   outline.ts      enam bab dan pelajarannya, dengan alamatnya (`menyaring-baris/where`). Nomor seperti 3.2 hanya untuk pengembang; yang belum ada di modules/ bertanda Segera.
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat
@@ -166,6 +171,8 @@ bukan lewat `useSetting`, supaya tidak berkedip. Menunya: satu `<Choices>` di `f
 dan TypeScript menolak kalau ada pilihan yang belum diberi nama.
 Tokoh baris baru: satu berkas di `components/characters/`, daftarkan di `settings.ts`, `sprites.tsx`, dan `characters.css`. Warna baris baru:
 `settings.ts` dan satu baris di `components/brand.css`. Warna baris dipakai lewat `rowColors`, jangan dihitung dari kode hex.
+Di bab JOIN warnanya mengikuti nama tabel (`tableColors` di `components/iso/colors.ts`), supaya pelanggan selalu biru, dan tidak ikut pilihan user.
+Tabel baru di data JOIN butuh satu warna di sana.
 Kecepatan animasi berlaku sendiri untuk semua gerakan CSS. Jeda baru di JavaScript dibagi `animationRate()`.
 
 ## Trace tersimpan

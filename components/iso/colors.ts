@@ -15,6 +15,15 @@ export const rowColors = {
 };
 export type RowColor = keyof typeof rowColors;
 
+/** Warna tabel saat beberapa tabel tampil bersama, menurut namanya di data kedai. */
+export const tableColors = {
+  pesanan: "var(--table-orders)",
+  pelanggan: "var(--table-customers)",
+  item_pesanan: "var(--table-items)",
+  menu: "var(--table-menu)",
+  ukuran: "var(--table-sizes)",
+};
+
 /** Baris pesanan di "Kenapa totalnya dobel?": pesanan Ayu, dan salinannya. */
 export const orderColors = { first: "#A9C2FC", copy: "#FF9C8F" };
 /** Baris yang masih tidur, dan sel yang tidak terpilih. */

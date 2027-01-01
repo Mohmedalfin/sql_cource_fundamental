@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { ART_UNIT as U, ArtRow } from "@/components/iso/art-row";
 import { rowStyles } from "@/components/iso/row-character";
-import { land, quietColors, rowColors, SLOT, WHITE } from "@/components/iso/colors";
+import { INK, land, quietColors, rowColors, SLOT, WHITE } from "@/components/iso/colors";
 import { Box, Face, Island, slab } from "@/components/iso/shapes";
 import { createSpace, type Space } from "@/components/iso/space";
 import { Flag } from "@/components/celebration";
@@ -12,7 +12,7 @@ const { orange, green, yellow, purple, pink, teal } = rowColors;
 const space = createSpace(U);
 
 type Awake = { awake: boolean };
-type RowProps = Awake & { at: [x: number, y: number, z?: number]; color: string; text?: string; length?: number; walks?: boolean; mood?: "sad" | "asleep" };
+type RowProps = Awake & { at: [x: number, y: number, z?: number]; color: string; text?: string; length?: number; walks?: boolean; mood?: "sad" | "asleep"; joined?: string[]; names?: string[] };
 
 const Row = ({ awake, walks = false, mood, ...row }: RowProps) => (
   <ArtRow space={space} {...row} legs={walks} mood={awake ? mood : "asleep"} motion={walks && awake ? rowStyles.trotting : undefined} />
@@ -216,6 +216,99 @@ const Finale = ({ awake }: Awake) => {
   );
 };
 
+/** Garis antar kunci di tanah, seperti di panggung JOIN. */
+const Link = ({ from, to }: { from: [number, number]; to: [number, number] }) => {
+  const [[x1, y1], [x2, y2]] = [space.at([...from, 0.3]), space.at([...to, 0.3])];
+  return <path d={`M${x1} ${y1}L${x2} ${y2}`} fill="none" stroke="var(--brand-blue)" strokeWidth={5} strokeLinecap="round" strokeDasharray="0.1 9" />;
+};
+
+/** Dua baris yang kuncinya sama: masih berjauhan, lalu menyatu. */
+const Paired = ({ awake }: Awake) => (
+  <>
+    <Ground size={[6.4, 4.8]} colors={land.white} />
+    <Row awake={awake} at={[0, 0.2]} color={orange} joined={[teal]} />
+    <Row awake={awake} at={[2, -0.2]} length={1.6} color={teal} />
+    <Link from={[3.15, 0.6]} to={[3.15, 3.2]} />
+    <Row awake={awake} at={[2, 2.5]} length={1.6} color={orange} />
+    <Row awake={awake} at={[4.6, 0.2]} color={orange} joined={[teal]} walks />
+  </>
+);
+
+/** Tiga tabel menjadi satu baris panjang, masing-masing dengan nama pendeknya. */
+const Chained = ({ awake }: Awake) => (
+  <>
+    <Ground size={[5, 5.8]} />
+    {[0, 1, 2].map((place) => (
+      <Row key={place} awake={awake} at={[place * 1.55, 0]} length={4.9} color={orange} joined={[green, pink]} names={["o", "i", "m"]} walks={place === 2} />
+    ))}
+  </>
+);
+
+/** Baris yang dijaga LEFT JOIN: separuh badannya kosong. */
+const Guarded = ({ awake }: Awake) => (
+  <>
+    <Ground size={[6, 4.8]} colors={land.violet} />
+    <Row awake={awake} at={[0, 0.2]} color={teal} joined={[orange]} />
+    <Row awake={awake} at={[1.9, 0.2]} color={teal} joined={[orange]} />
+    <Blank at={[3.8, 0.2]} length={1.8} />
+    <Row awake={awake} at={[3.8, 2]} length={1.8} color={teal} mood="sad" />
+  </>
+);
+const Blank = ({ at: [x, y], length }: { at: [number, number]; length: number }) => {
+  const sides = [slab(x, y, 0.72, 0.95, length), slab(x, y, 0, 0.95, length)];
+  return (
+    <g fill={WHITE} fillOpacity={0.5} stroke={land.violet[2]} strokeWidth={2.2} strokeDasharray="5 4" strokeLinejoin="round">
+      <polygon points={space.points([[x + 0.95, y, 0], [x + 0.95, y + length, 0], [x + 0.95, y + length, 0.72], [x + 0.95, y, 0.72]])} />
+      <polygon points={space.points(sides[0]!)} />
+      <g transform={space.onTop([x, y + length, 0.72])}><text className={styles.code} x={U * length * 0.5} y={U * 0.64} textAnchor="middle" fontSize={15} fill={INK} stroke="none" fillOpacity={1}>NULL</text></g>
+    </g>
+  );
+};
+
+/** Baris yang sudah menyatu diuji, lalu dikelompokkan. */
+const Reported = ({ awake }: Awake) => (
+  <>
+    <Ground size={[7.6, 4.6]} colors={land.green} />
+    <Row awake={awake} at={[0, 0]} color={orange} joined={[teal]} />
+    <Post x={1.5} y={-0.8} />
+    <Post x={1.5} y={3.9} />
+    <Beam x={1.5}>WHERE</Beam>
+    <Tray x={3} width={3.8} />
+    <Row awake={awake} at={[3.4, 0.2, 0.3]} length={3.4} color={orange} joined={[teal]} />
+    <Row awake={awake} at={[5.1, 0.2, 0.3]} length={3.4} color={orange} joined={[teal]} />
+    <Row awake={awake} at={[5.1, 0.2, 1.04]} length={3.4} color={orange} joined={[teal]} />
+  </>
+);
+
+/** Papan CROSS JOIN: setiap baris bertemu setiap baris. */
+const Board = ({ awake }: Awake) => (
+  <>
+    <Ground size={[6.4, 5.9]} colors={land.white} />
+    {[0, 1].map((line) => <Row key={line} awake={awake} at={[0, line * 1.75]} length={1.6} color={teal} />)}
+    {[0, 1, 2].map((column) => [0, 1].map((line) => (
+      <g key={`${column} ${line}`}>
+        <Box space={space} at={[1.5 + column * 1.5, line * 1.75, 0]} size={[0.6, 1.4, 0.28]} colors={[teal]} radius={3} />
+        <Box space={space} at={[2.1 + column * 1.5, line * 1.75, 0]} size={[0.6, 1.4, 0.28]} colors={[orange]} radius={3} />
+      </g>
+    )))}
+    {[0, 1, 2].map((column) => <Row key={column} awake={awake} at={[1.62 + column * 1.5, 3.55]} length={1.6} color={orange} />)}
+  </>
+);
+
+/** Bendera di ujung bab, dengan baris dari dua dan tiga tabel. */
+const AllTables = ({ awake }: Awake) => {
+  const [x, y] = space.at([0.25, 2.4]);
+  return (
+    <>
+      <Ground size={[6.2, 4.4]} />
+      <g transform={`translate(${x - 4} ${y - 78}) scale(.4)`}><Flag /></g>
+      <Row awake={awake} at={[1, 0]} color={orange} joined={[teal]} />
+      <Row awake={awake} at={[2.6, 0]} color={orange} joined={[green, pink]} />
+      <Row awake={awake} at={[4.2, 0]} color={orange} joined={[teal]} walks />
+    </>
+  );
+};
+
 /** Ukuran jendelanya sama, supaya tokoh di semua pulau sama besar. Tepi bawah pulaunya sejajar; yang tinggi boleh keluar ke atas. */
 const WIDTH = 270, HEIGHT = 186;
 const islands: Record<string, { corner: [number, number]; Drawing: (props: Awake) => ReactNode }> = {
@@ -232,6 +325,12 @@ const islands: Record<string, { corner: [number, number]; Drawing: (props: Awake
   "5.4": { corner: [-98, 5], Drawing: TrayGate },
   "5.5": { corner: [-114, -14], Drawing: Ranked },
   "5.6": { corner: [-110, -9], Drawing: LastOrder },
+  "6.1": { corner: [-118, -12], Drawing: Paired },
+  "6.2": { corner: [-145, -18], Drawing: Chained },
+  "6.3": { corner: [-122, -14], Drawing: Guarded },
+  "6.4": { corner: [-98, 5], Drawing: Reported },
+  "6.5": { corner: [-136, 0], Drawing: Board },
+  "6.6": { corner: [-114, -14], Drawing: AllTables },
 };
 
 type Props = Awake & { id: string; /** Jendelanya memuat gerbang dan bendera juga. */ whole?: boolean; className?: string };

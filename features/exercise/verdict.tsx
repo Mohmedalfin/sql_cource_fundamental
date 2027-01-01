@@ -3,11 +3,11 @@ import Link from "next/link";
 import type { SavedTable } from "@/content/saved";
 import type { QueryResult } from "@/engine/database";
 import type { AnswerCheck } from "@/engine/grade";
-import { colorByGroup } from "@/features/animation/grouped";
+import { resultTint } from "@/features/animation/grouped";
 import { Highlighted } from "@/components/highlighted";
-import { paletteColor } from "@/features/animation/living-table";
+import { tintColor } from "@/features/animation/living-table";
 import type { Message } from "./messages";
-import { resultRows } from "@/features/animation/table-rows";
+import { resultRows, type Tint } from "@/features/animation/table-rows";
 import { Bubble, Speech } from "@/features/lesson/speech";
 import frame from "@/features/lesson/lesson-frame.module.css";
 import styles from "./exercise.module.css";
@@ -26,15 +26,15 @@ type Props = {
 };
 
 export const SpokenVerdict = ({ message, onCause, onward, check, source }: Props & { check: AnswerCheck | null; source: SavedTable }) => (
-  <Speech tone={message.tone} color={paletteColor(speakerColor(check, source))} mood={moods[message.tone]} cheering={message.tone === "pass"}>
+  <Speech tone={message.tone} color={tintColor(speakerColor(check, source))} mood={moods[message.tone]} cheering={message.tone === "pass"}>
     <Content message={message} onCause={onCause} onward={onward} />
   </Speech>
 );
 
-function speakerColor(check: AnswerCheck | null, source: SavedTable): number {
+function speakerColor(check: AnswerCheck | null, source: SavedTable): Tint {
   if (check?.verdict.status !== "wrong" || !check.trace) return NARRATOR;
   const cells = { columns: source.columns.map((column) => column.name), rows: source.rows };
-  const rows = resultRows(check.trace.result as QueryResult, check.expected, check.verdict.difference, cells, colorByGroup(check.trace.sql, cells));
+  const rows = resultRows(check.trace.result as QueryResult, check.expected, check.verdict.difference, cells, resultTint(check.trace.sql, cells));
   const problem = rows.find((row) => row.state === "missing") ?? rows.find((row) => row.state === "extra");
   return problem?.color ?? NARRATOR;
 }

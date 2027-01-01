@@ -13,8 +13,9 @@ import filteredGroups from "./05-group/03-where";
 import testedGroups from "./05-group/04-having";
 import orderedGroups from "./05-group/05-order";
 import report from "./05-group/06-challenge";
+import innerJoin from "./06-join/01-inner-join";
 
-export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge, functions, groups, filteredGroups, testedGroups, orderedGroups, report];
+export const lessons: Lesson[] = [select, where, combined, ranges, patterns, nulls, challenge, functions, groups, filteredGroups, testedGroups, orderedGroups, report, innerJoin];
 
 /** Yang punya Materi. */
 export const taughtLessons = lessons.filter(isTaught);

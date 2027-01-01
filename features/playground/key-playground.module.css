@@ -1,0 +1,47 @@
+/* Tiga tombol sebaris. Lebarnya mengikuti panjang nama kolomnya. */
+:has(> .choice) { grid-template-columns: 3fr 4fr 3fr; }
+button.choice[type] { flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; min-height: 72px; padding: 0 14px 3px; }
+.choice.choice b { width: auto; color: inherit; font: 600 17px/1.35 var(--brand-code); }
+.choice span { color: var(--brand-label); font-size: 15px; }
+.choice[aria-pressed="true"] span { color: inherit; }
+.intro.intro code { padding: 0; background: none; color: inherit; font-weight: 500; }
+.clause { font-size: 16px; line-height: 1.9; white-space: nowrap; }
+.clause mark { margin-left: 2px; }
+
+/* Dua tabel, celah untuk garisnya, lalu hasilnya. --gap-* dan --height dibaca join-lines.module.css. */
+.stage {
+  --step: 39px; --height: 29px; --head: 52px; --left: 276px; --right: 112px; --result: 128px; --rest: 56px;
+  --gap-left: var(--left); --gap-right: calc(var(--right) + var(--result) + var(--rest));
+  position: relative; height: calc(var(--head) + var(--count) * var(--step)); margin: 8px clamp(18px, 2.2vw, 32px) 12px; font: 500 16px var(--brand-code); font-variant-ligatures: none;
+}
+.stage > [aria-hidden="true"] { margin-top: var(--head); }
+.side { position: absolute; top: 0; width: var(--left); height: 100%; }
+.side[data-side="0"] { left: 0; }
+.side[data-side="1"] { right: calc(var(--result) + var(--rest)); width: var(--right); }
+.side[data-side="result"] { right: 0; width: var(--result); }
+.side > b { position: absolute; left: 0; top: 0; line-height: 23px; }
+.cells { display: grid; grid-template-columns: 2ch minmax(12ch, 1fr) auto; gap: 12px; align-items: center; padding: 0 14px 0 16px; white-space: nowrap; }
+.side[data-side="1"] .cells { grid-template-columns: 2ch 1fr; }
+.side[data-side="result"] .cells { grid-template-columns: 22px 1fr; }
+.side > .cells { position: absolute; inset: 25px 0 auto; height: 22px; font-size: 15px; font-weight: 600; }
+.side > .row { --stance: 0; position: absolute; left: 0; top: calc(var(--head) + var(--place) * var(--step)); width: 100%; height: var(--height); margin: 0; }
+.row .cells { height: 100%; padding-bottom: 4px; }
+.stage [data-head] { left: 12px; top: -9px; width: 29px; height: 16px; }
+
+/* Baris hasil: nomornya dari tabel kiri, namanya dari tabel kanan. */
+.merged { position: absolute; left: 0; top: calc(var(--head) + var(--place) * var(--step)); width: 100%; height: var(--height); display: grid; grid-template-columns: 38px 1fr; animation: arrive 0.4s calc(0.4s + var(--place) * 0.06s) both; }
+.merged span { display: flex; align-items: center; padding: 0 0 4px 14px; background: var(--row); border-radius: 11px 0 0 11px; box-shadow: inset 0 -5px 0 var(--row-shade), inset 0 2px 0 var(--world-shine); color: var(--brand-on-bright); }
+.merged span + span { padding-left: 10px; border-radius: 0 11px 11px 0; }
+.empty { position: absolute; top: var(--head); width: 100%; height: 70px; display: flex; align-items: center; justify-content: center; border: 2px dashed var(--brand-dash); border-radius: 13px; font: 600 16px var(--brand-body); }
+
+@keyframes arrive { from { opacity: 0; transform: translateX(-16px); } }
+
+@media (max-width: 900px) {
+  :has(> .choice) { grid-template-columns: 1fr; }
+  button.choice[type] { flex-direction: row; align-items: center; justify-content: space-between; min-height: 52px; }
+  .clause { font-size: 15px; line-height: 1.7; white-space: normal; }
+  .stage { --step: 40px; --left: 160px; --result: 0px; --rest: 0px; margin: 10px 10px 12px; font-size: 14px; }
+  .cells { padding: 0 10px 0 12px; }
+  .side[data-side="0"] .cells > :nth-child(3) { display: none; }
+  .side[data-side="result"] { display: none; }
+}

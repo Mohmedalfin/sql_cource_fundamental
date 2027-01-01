@@ -4,9 +4,13 @@
 import { useCallback, useEffect, useRef } from "react";
 import type { TaughtLesson } from "@/content/schema";
 import type { Trace } from "@/engine/trace/types";
-import { askAbout, isSole, momentsOf, settled, stageAt, writtenAt, type Moment, type Pace } from "@/stage/process";
-import { canTray, trayStageAt } from "@/stage/trays";
+import { joinStageAt } from "@/stage/join";
+import { askAbout, isSole, momentsOf, settled, stageAt, stopsOf, writtenAt, type Moment, type Pace } from "@/stage/process";
+import { stageFor } from "@/stage/stages";
+import { trayStageAt } from "@/stage/trays";
 import { Highlighted } from "@/components/highlighted";
+import { JoinStage } from "@/features/animation/join-stage";
+import { matchingText } from "@/features/animation/join-text";
 import { LivingStage } from "@/features/animation/living-stage";
 import { countingText, gatherCaption, testCaption } from "@/features/animation/process-text";
 import { SqlText } from "@/components/sql-text";
@@ -59,8 +63,11 @@ export function Explainer({ heading, request, trace, steps }: Props) {
     return () => observer.disconnect();
   }, [replay]);
 
-  const gathering = canTray(trace) ? trayStageAt(trace, moment) : null;
-  const view = gathering ? null : stageAt(trace, moment);
+  const stops = stopsOf(trace);
+  const name = stageFor(trace);
+  const joining = name === "join" ? joinStageAt(trace, moment) : null;
+  const gathering = name === "trays" ? trayStageAt(trace, moment) : null;
+  const view = name === "rows" ? stageAt(trace, moment) : null;
   return (
     <main className={styles.main}>
       <section aria-label="Cara kerjanya" className={styles.left}>
@@ -71,11 +78,11 @@ export function Explainer({ heading, request, trace, steps }: Props) {
           {/* Dengan empat langkah tempatnya kurang. Kalimat ini sudah dibaca di pelajaran sebelumnya. */}
           {steps.length < 4 && <p>Nomornya urutan kerja, beda dengan urutan menulisnya.</p>}
           <ol className={styles.steps}>
-            {steps.map(({ title, detail }, index) => (
-              <li key={index}>
-                <button type="button" aria-pressed={index === moment.step} onClick={() => goTo(index, true)}>
-                  <i aria-hidden="true">{index + 1}</i>
-                  <span><b><em>{labelOf(trace.steps[index]!)}</em> {title}</b><small>{detail}</small></span>
+            {steps.map(({ title, detail }, place) => (
+              <li key={place}>
+                <button type="button" aria-pressed={stops[place] === moment.step} onClick={() => goTo(stops[place]!, true)}>
+                  <i aria-hidden="true">{place + 1}</i>
+                  <span><b><em>{labelOf(trace.steps[stops[place]!]!)}</em> {title}</b><small>{detail}</small></span>
                 </button>
               </li>
             ))}
@@ -92,12 +99,13 @@ export function Explainer({ heading, request, trace, steps }: Props) {
             <span>Putar ulang</span>
           </button>
         </div>
-        <p className={styles.caption} aria-live={(view ?? gathering)?.askable && !(view ?? gathering)?.gate?.asking ? "polite" : "off"}>
+        <p className={styles.caption} data-tall={joining !== null || undefined} aria-live={joining || (view ?? gathering)?.askable && !(view ?? gathering)?.gate?.asking ? "polite" : "off"}>
           {gathering?.gate ? testCaption(gathering.gate)
             : gathering?.phase === "gathered" ? <Highlighted text={gatherCaption(gathering)} />
             : view?.gate ? testCaption(view.gate)
-            : <Highlighted text={(view && countingText(view)) ?? steps[moment.step]!.note} />}
+            : <Highlighted text={(view && countingText(view)) ?? (joining && matchingText(joining)) ?? steps[stops.indexOf(moment.step)]!.note} />}
         </p>
+        {joining && <JoinStage label={EXAMPLE} step={moment.step} view={joining} onAsk={ask} />}
         {gathering && <TrayStage label={EXAMPLE} step={moment.step} view={gathering} asked={moment.asked} onAsk={ask} />}
         {view && <LivingStage label={EXAMPLE} step={moment.step} view={view} counting={moment.step > 0} ghosts={[]} celebrates={false} asked={moment.asked} onAsk={ask} />}
       </section>
@@ -122,14 +130,17 @@ function Query({ trace, moment }: { trace: Trace; moment: Moment }) {
   // Hitungan tanpa GROUP BY ditulis di dalam SELECT, jadi SELECT hanya sampai di depannya.
   const inner = trace.steps.find(isSole)?.sqlRange[0];
   const [writing] = writtenAt(trace, moment);
-  const clauses = trace.steps
-    .map(({ sqlRange: [from, to] }, index) => ({ index, range: [from, inner !== undefined && from < inner && inner < to ? inner : to] as const }))
+  const clauses = stopsOf(trace)
+    .map((index, place) => {
+      const [from, to] = trace.steps[index]!.sqlRange;
+      return { index, order: place + 1, range: [from, inner !== undefined && from < inner && inner < to ? inner : to] as const };
+    })
     .sort((a, b) => a.range[0] - b.range[0]);
   return (
-    <div className={styles.query} data-tall={inner !== undefined || undefined}>
-      {clauses.map(({ index, range }) => (
+    <div className={styles.query} data-tall={inner !== undefined || undefined} data-joins={trace.steps.some((step) => step.kind === "join") || undefined}>
+      {clauses.map(({ index, order, range }) => (
         <div key={index}>
-          <i aria-label={`Dikerjakan ke-${index + 1}`}>{index + 1}</i>
+          <i aria-label={`Dikerjakan ke-${order}`}>{order}</i>
           <span className={styles.clause}>
             {linesOf(trace.sql, range, range[0] === inner).map(([from, to]) => (
               <span key={from} data-current={(index === moment.step && (range[0] !== inner || moment.tested === 0 || (from <= writing && writing < to))) || undefined}>

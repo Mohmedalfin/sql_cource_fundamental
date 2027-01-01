@@ -6,7 +6,7 @@ import { lessonPath, type LessonStep } from "@/content/paths";
 import type { OutlineLesson } from "@/content/outline";
 import { RowCharacter } from "@/components/iso/row-character";
 import { quietColors } from "@/components/iso/colors";
-import { paletteColor } from "@/features/animation/living-table";
+import { tintColor } from "@/features/animation/living-table";
 import { resumeStep, useProgress } from "@/features/progress/progress";
 import { CafeCompanion } from "@/components/scenery";
 import { IslandArt } from "./island-art";
@@ -32,7 +32,7 @@ export function ChapterMap({ title, summary, lessons }: Props) {
           <svg viewBox={`0 0 ${lessons.length * 44 + 16} 38`} aria-hidden="true">
             {done.map((awake, index) => (
               <g key={index} transform={`translate(${36 + index * 44} 15)`}>
-                <RowCharacter unit={14} length={2.6} color={awake ? paletteColor(index) : quietColors.asleep} mood={awake ? "awake" : "asleep"} legs />
+                <RowCharacter unit={14} length={2.6} color={awake ? tintColor(index) : quietColors.asleep} mood={awake ? "awake" : "asleep"} legs />
               </g>
             ))}
           </svg>

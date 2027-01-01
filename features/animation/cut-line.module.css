@@ -1,0 +1,26 @@
+/* Tempatnya dihitung dari --from, --window, dan --result-step milik panggungnya. --rip: tinggi garisnya. */
+/* LIMIT: garisnya di bawah baris terakhir yang diambil. Yang di bawahnya jatuh, dan tempatnya tetap kelihatan. */
+.rip, .cut {
+  --place: clamp(-1, var(--result) - var(--from), var(--window));
+  position: absolute; left: 0; right: 0; transition: top 0.35s, opacity 0.3s;
+}
+.rip { transition-duration: 0s, 0.3s; z-index: 6; top: calc(var(--place) * var(--result-step) + 9px); border-top: 3px dashed var(--brand-blue); color: var(--brand-blue); opacity: 0; pointer-events: none; }
+.rip[data-on] { opacity: min(1, max(0, min(var(--result) - var(--from) + 1, var(--from) + var(--window) - var(--result) + 1))); }
+.rip svg { position: absolute; left: -10px; top: -15px; width: 31px; height: 27px; }
+.rip b { position: absolute; right: 16px; top: -15px; padding: 1px 14px; background: var(--brand-blue); border-radius: 10px; color: var(--brand-on-blue); font: 600 16px/24px var(--brand-code); white-space: nowrap; }
+.cut {
+  z-index: 0; top: calc(var(--place) * var(--result-step) + var(--rip)); height: var(--result-height); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 16px 0 74px; border: 2px dashed var(--brand-dash); border-radius: 13px; font: 500 16px var(--brand-body); white-space: nowrap; animation: appear 0.4s 0.35s both;
+}
+.cut b { font: 500 16px var(--brand-code); }
+.cut[data-state="missing"] { border-color: var(--brand-bad); color: var(--brand-bad); font-weight: 600; }
+/* Animasi `appear` menahan opacity, jadi yang di luar layar disembunyikan. */
+.cut[aria-hidden="true"] { visibility: hidden; }
+
+@keyframes appear { from { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .cut { padding: 0 12px 0 14px; font-size: 14px; }
+  .cut b { font-size: 14px; }
+  .rip b { right: 10px; font-size: 14px; }
+}

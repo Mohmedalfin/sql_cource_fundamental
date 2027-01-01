@@ -105,8 +105,8 @@ const art: Record<string, { background: string; viewBox: string; drawing: ReactN
   "1.2": { background: "var(--brand-tile-blue)", viewBox: "41.2 26.4 330 214.5", drawing: <CreateTable /> },
   "3": { background: "var(--brand-tile-peach)", viewBox: "-15.4 -25.2 440.3 286.2", drawing: <Where /> },
   "5": { background: "var(--brand-tile-yellow)", viewBox: "-30 17.5 411.4 267.4", drawing: <GroupBy /> },
-  "6.2": { background: "var(--brand-tile-pink)", viewBox: "-27.7 14.8 391.6 254.5", drawing: <InnerJoin /> },
-  "6.5": { background: "var(--brand-tile-green)", viewBox: "34.8 34.9 331.1 215.2", drawing: <DoubledRows /> },
+  "6": { background: "var(--brand-tile-pink)", viewBox: "-27.7 14.8 391.6 254.5", drawing: <InnerJoin /> },
+  "6.7": { background: "var(--brand-tile-green)", viewBox: "34.8 34.9 331.1 215.2", drawing: <DoubledRows /> },
   "8.3": { background: "var(--brand-tile-violet)", viewBox: "-3.7 25.3 363.5 236.3", drawing: <Cte /> },
 };
 

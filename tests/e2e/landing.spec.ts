@@ -31,10 +31,11 @@ test("Mulai Belajar dan kartu yang siap membuka peta bab, sisanya bertanda Seger
   await page.goto("/");
   const cards = page.getByRole("region", { name: /Enam bab/ });
   await expect(cards.getByRole("listitem")).toHaveCount(6);
-  await expect(cards.getByText("Segera")).toHaveCount(4);
-  await expect(cards.getByRole("link")).toHaveCount(2);
+  await expect(cards.getByText("Segera")).toHaveCount(3);
+  await expect(cards.getByRole("link")).toHaveCount(3);
   await expect(cards.getByText("Mulai dari sini")).toHaveCount(1);
   await expect(cards.getByRole("link", { name: /Meringkas penjualan/ })).toHaveAttribute("href", "/belajar/meringkas-penjualan");
+  await expect(cards.getByRole("link", { name: /Menggabungkan tabel/ })).toHaveAttribute("href", "/belajar/menggabungkan-tabel");
   await expect(cards.getByRole("link", { name: /Menyaring baris/ })).toHaveAttribute("href", "/belajar/menyaring-baris");
   await page.getByRole("link", { name: "Mulai Belajar" }).first().click();
   await expect(page).toHaveURL("/belajar/menyaring-baris");

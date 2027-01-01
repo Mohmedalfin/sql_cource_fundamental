@@ -39,9 +39,11 @@ export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, s
   // Kelompok yang salah dijelaskan lewat kolom pengelompoknya, bukan dengan menyebut semua barisnya.
   const grouping = cause?.grouping;
   const wanted = groupedColumns(solution);
-  const lost = grouping ? [] : names(missing, expected, table, wanted);
-  const unwanted = grouping ? [] : names(extra, { columns: trace?.result.columns ?? [], rows }, read, groupedColumns(sql));
+  const lost = grouping || cause?.pairs ? [] : names(missing, expected, table, wanted);
+  const unwanted = grouping || cause?.pairs ? [] : names(extra, { columns: trace?.result.columns ?? [], rows }, read, groupedColumns(sql));
   const single = trace?.steps.find(isSole);
+  // Pasangan yang salah mengubah hampir semua baris, jadi barisnya tidak disebut satu per satu.
+  const mispaired = cause?.pairs !== undefined && missing.length + extra.length + values.length > 0;
   const miscounted = trace && cause && !single && countedInGroups(cause, trace);
   const parts = [
     columns === "reordered" && missing.length + extra.length + values.length === 0 && "Isinya sudah benar, urutan kolomnya belum.",
@@ -49,10 +51,11 @@ export function explainCheck({ verdict, expected, trace, cause }: AnswerCheck, s
     columns === "different" && `Yang muncul: ${shown.map((name) => (name === "?column?" ? "kolom tanpa judul" : name)).join(", lalu ")}.`,
     single && countedRows(cause, single),
     miscounted,
-    values.length > 0 && wrongValue(values, expected, { columns: shown, rows }, wanted, !miscounted && missing.length + extra.length === 0),
+    mispaired && (rows.length === expected.rows.length ? `Jumlahnya sudah ${rows.length} baris, tetapi pasangannya salah.` : `Yang muncul ${rows.length} baris, padahal seharusnya ${expected.rows.length}, karena pasangannya salah.`),
+    !mispaired && values.length > 0 && wrongValue(values, expected, { columns: shown, rows }, wanted, !miscounted && missing.length + extra.length === 0),
     grouping && groupingText(grouping),
-    !grouping && missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
-    !grouping && extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
+    !grouping && !mispaired && missing.length > 0 && `${missing.length} baris hilang: ${listRows(lost, missing.length)}.`,
+    !grouping && !mispaired && extra.length > 0 && `${extra.length} baris tidak diminta: ${listRows(unwanted, extra.length)}.`,
     !grouping && missing.length === 0 && extra.length > 0 && /\bLIMIT\b/i.test(solution) && !/\bLIMIT\b/i.test(sql) && `Soal hanya meminta ${expected.rows.length} baris.`,
     order === "different" && "Isinya sudah sama, urutan barisnya belum.",
     order === "different" && misplaced(trace, expected, { columns: shown, rows }, (index) => names([index], expected, table, wanted)[0]!),
@@ -167,8 +170,13 @@ export function explainError({ code, message }: QueryError, sql = ""): Message {
       : name && /must appear in the GROUP BY/.test(message)
       ? `Kolom ${bareName} belum dikelompokkan. ${/\bGROUP\s+BY\b/i.test(sql) ? "Tambahkan di GROUP BY" : `Tulis GROUP BY ${bareName}`}, atau masukkan ke fungsi seperti COUNT dan SUM.`
       : "Hitungan seperti COUNT dan SUM tidak bisa ditulis di tempat itu.",
-    "42P01": `Tabel ${name} tidak ada. Lihat daftar tabelnya di Data kedai.`,
-    "42601": name ? `Susunan query-nya keliru di dekat ${name}.` : "Query-nya belum selesai ditulis.",
+    "42P01": /invalid reference/.test(message) ? outOfReach(name!, sql)
+      : /missing FROM-clause/.test(message) ? `${name} dipakai, tetapi belum ada di FROM atau JOIN. Sambungkan tabelnya dulu dengan JOIN.`
+      : `Tabel ${name} tidak ada. Lihat daftar tabelnya di Data kedai.`,
+    "42702": `Kolom ${name} ada di lebih dari satu tabel. Sebut nama tabelnya, misalnya ${/\bFROM\s+(\w+)/i.exec(sql)?.[1] ?? "pesanan"}.${name}.`,
+    "42601": name?.toUpperCase() === "ON" && /\bCROSS\s+JOIN\b/i.test(sql) ? "CROSS JOIN memasangkan semua baris, jadi tidak memakai ON. Hapus ON-nya, atau tulis JOIN saja."
+      : lacksOn(sql) ? "JOIN-nya belum punya ON. Tulis dua kolom yang harus sama, misalnya `ON menu.id = item_pesanan.menu_id`."
+      : name ? `Susunan query-nya keliru di dekat ${name}.` : "Query-nya belum selesai ditulis.",
   };
   return {
     tone: "note",
@@ -177,3 +185,14 @@ export function explainError({ code, message }: QueryError, sql = ""): Message {
     original: message,
   };
 }
+
+/** Nama tabel yang sudah diganti nama pendek, atau tabel yang baru datang di JOIN berikutnya. */
+function outOfReach(table: string, sql: string): string {
+  const alias = new RegExp(`\\b(?:FROM|JOIN)\\s+${table}\\s+(?:AS\\s+)?(?!(?:ON|USING|JOIN|INNER|LEFT|RIGHT|FULL|CROSS|WHERE|GROUP|ORDER|LIMIT)\\b)(\\w+)`, "i").exec(sql)?.[1];
+  return alias
+    ? `Tabel ${table} sudah diberi nama pendek ${alias}. Setelah itu, tulis ${alias}, bukan ${table}.`
+    : `Tabel ${table} baru datang setelah ON ini. Sambungkan ${table} lebih dulu.`;
+}
+
+/** Tiap JOIN selain CROSS JOIN butuh satu ON. */
+const lacksOn = (sql: string) => (sql.match(/(?<!\bCROSS\s+)\bJOIN\b/gi)?.length ?? 0) > (sql.match(/\b(?:ON|USING)\b/gi)?.length ?? 0);

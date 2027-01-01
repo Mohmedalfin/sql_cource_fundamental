@@ -85,6 +85,16 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Dua menu andalan": [["SELECT menu_id, COUNT(*) AS kali, SUM(jumlah) AS porsi FROM item_pesanan GROUP BY menu_id ORDER BY porsi DESC LIMIT 3", "1 baris tidak diminta: menu 4."]],
   "Laporan minggu ini": [["SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS uang FROM pesanan WHERE total >= 20000 GROUP BY tanggal, bayar HAVING SUM(total) > 30000 ORDER BY uang DESC", "1 baris hilang: 2027-01-06 · qris."]],
   "Lembar setoran": [["SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS setoran, AVG(jumlah) AS rata_rata FROM pesanan GROUP BY tanggal, bayar", "Kolom jumlah tidak ada."]],
+  "Nama menunya": [
+    ["SELECT menu.nama, item_pesanan.jumlah FROM item_pesanan", "menu dipakai, tetapi belum ada di FROM atau JOIN."],
+    ["SELECT menu.nama, item_pesanan.jumlah FROM item_pesanan JOIN menu", "JOIN-nya belum punya ON."],
+    ["SELECT menu.nama, item_pesanan.jumlah FROM item_pesanan JOIN menu ON menu.id = item_pesanan.id", "Yang muncul 6 baris, padahal seharusnya 11, karena pasangannya salah."],
+  ],
+  "Siapa memesan berapa": [["SELECT pesanan.id, pelanggan.nama, pesanan.total FROM pesanan JOIN pelanggan ON pelanggan.id = pesanan.id", "Jumlahnya sudah 6 baris, tetapi pasangannya salah."]],
+  "Isi tiap pesanan": [["SELECT pesanan.tanggal, item_pesanan.menu_id, item_pesanan.jumlah FROM pesanan JOIN item_pesanan ON item_pesanan.id = pesanan.id", "Yang muncul 8 baris, padahal seharusnya 11, karena pasangannya salah."]],
+  "Dua nomor": [["SELECT id AS nomor_pelanggan, nama, pesanan.id AS nomor_pesanan FROM pelanggan JOIN pesanan ON pesanan.pelanggan_id = pelanggan.id", "Kolom id ada di lebih dari satu tabel. Sebut nama tabelnya, misalnya pelanggan.id."]],
+  "Dapur protes": [["SELECT item_pesanan.pesanan_id, menu.nama FROM item_pesanan JOIN menu ON menu.id = item_pesanan.pesanan_id", "Yang muncul 8 baris, padahal seharusnya 11, karena pasangannya salah."]],
+  "Tiga belanja terbesar": [["SELECT pelanggan.nama, pesanan.total FROM pesanan JOIN pelanggan ON pelanggan.id = pesanan.pelanggan_id ORDER BY pesanan.total LIMIT 3", "3 baris hilang: Bima, Citra, Ayu."]],
 };
 
 for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.id !== "3.2")) {
@@ -163,3 +173,20 @@ test("nampan yang salah di HAVING: penyebabnya disebut, dan tiap nampan bisa dit
   await page.getByRole("button", { name: "Langkah berikutnya" }).click();
   await expect(page.locator("[data-tray][data-state=passed]").first()).toBeInViewport();
 });
+
+for (const [width, height] of [[1280, 600], [390, 844]] as const) {
+  test(`pasangan yang salah: garisnya ditunjuk bersama yang seharusnya: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/belajar/menggabungkan-tabel/inner-join/soal-2");
+    await page.getByRole("button", { name: "Jalankan" }).click();
+    await expect(verdict(page)).toContainText("pasangannya salah");
+    await expect(page.getByText("tidak ada di hasilmu")).toHaveCount(0);
+    await page.getByRole("button", { name: "Lihat penyebabnya" }).filter({ visible: true }).click();
+    await expect(page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: "JOIN", exact: true })).toHaveAttribute("aria-current", "step");
+    await expect(page.getByText(/^Pesanan 1 tersambung ke Ayu karena nomornya sama-sama 1/)).toContainText("nya 2, yaitu Bima.");
+    await expect(page.getByText("seharusnya", { exact: true }).filter({ visible: true })).toBeInViewport();
+    await page.getByRole("button", { name: "Alasan pesanan 4" }).click();
+    await expect(page.getByText(/^Pesanan 4 tersambung ke Dimas/)).toContainText("nya 3, yaitu Citra.");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

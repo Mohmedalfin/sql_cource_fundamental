@@ -11,7 +11,7 @@ Aturan isi:
 - Hanya memakai perintah yang sudah muncul di pelajaran sebelumnya.
 - Setiap soal memancing satu kesalahan yang wajar. Animasinya harus bisa
   menunjukkan di mana kesalahan itu terjadi.
-- Soal 1 dan 2 sudah diisi sebagian, Soal 3 dan 4 ditulis dari kosong. Kecuali 6.5, lihat di
+- Soal 1 dan 2 sudah diisi sebagian, Soal 3 dan 4 ditulis dari kosong. Kecuali 6.7, lihat di
   bawah.
 
 ## 1.2 CREATE TABLE: menyiapkan buku kedai
@@ -70,9 +70,9 @@ Penggantinya, enam pelajaran yang sudah disetujui, ada di `isi-menggabungkan-tab
 | 3 | Berapa penjualan tiap kota? | Sleman 115.000, Bantul 30.000 | Ikut mengelompokkan nama | Sleman pecah menjadi dua |
 | 4 | Tantangan: berapa porsi terjual tiap kategori? | kopi 5, non-kopi 1, makanan 1 | `COUNT(*)` | Kopi hanya terhitung 4 |
 
-Soal 3 sengaja menghasilkan Sleman 115.000. Angka itu menjadi patokan di 6.5.
+Soal 3 sengaja menghasilkan Sleman 115.000. Angka itu menjadi patokan di 6.7.
 
-## 6.5 Kenapa totalnya dobel?
+## 6.7 Kenapa totalnya dobel?
 
 **Gagasan:** JOIN tidak membagi nilai. Ia menyalin seluruh baris untuk setiap
 pasangan yang cocok.
@@ -113,7 +113,7 @@ kesalahan di atas ditolak, kecuali dua yang perlu diperbaiki lebih dulu:
 - [ ] **6.2 Soal 2:** `p.id = o.id` tampak benar di data yang terlihat, karena
   pesanan 1, 2, 3 kebetulan milik pelanggan 1, 2, 3. Tukar pemilik pesanan 1 dan
   2 (keduanya dari Sleman), jadi total per kota tidak berubah.
-- [ ] **6.5 Soal 4:** `SUM(DISTINCT o.total)` dinilai benar, padahal salah kalau dua
+- [ ] **6.7 Soal 4:** `SUM(DISTINCT o.total)` dinilai benar, padahal salah kalau dua
   pesanan nilainya sama. Tambahkan pesanan Sleman bernilai sama di data
   tersembunyi.
 - [ ] **Istilah:** contoh animasi menyebut "gelas", padahal Croissant ikut dihitung.
@@ -125,8 +125,8 @@ kesalahan di atas ditolak, kecuali dua yang perlu diperbaiki lebih dulu:
 |---|---|
 | 1.2 | Penilaian dan animasi `CREATE TABLE`, serta baris yang terpental |
 | 3.2, 5.2, 6.2 | Langkah animasinya sudah ada. Tinggal tampilannya dan penanda penyebab salah |
-| 6.5 | `FANOUT_SUM` otomatis, dan animasi `WITH` untuk Soal 4 |
+| 6.7 | `FANOUT_SUM` otomatis, dan animasi `WITH` untuk Soal 4 |
 | 8.3 | Animasi `WITH` |
 
-Karena itu, urutan coding yang disarankan: 3.2, 5.2, 6.2, 6.5, 8.3, lalu 1.2.
+Karena itu, urutan coding yang disarankan: 3.2, 5.2, 6.2, 6.7, 8.3, lalu 1.2.
 Urutan belajar untuk user tidak berubah.

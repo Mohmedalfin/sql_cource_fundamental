@@ -41,8 +41,15 @@ export const outline: Chapter[] = [
     ["5.5", "order-by-limit", "ORDER BY dan LIMIT", "Urutkan, lalu ambil yang teratas."],
     ["5.6", "tantangan-akhir", "Tantangan akhir", "Susun laporan untuk pemilik kedai."],
   ]),
-  chapter("6.2", "menggabungkan-tabel", "Menggabungkan tabel", "INNER JOIN", "Pasangkan baris yang kuncinya sama."),
-  chapter("6.5", "total-dobel", "Kenapa totalnya dobel?", "JOIN dan SUM", "Temukan baris yang diam-diam terhitung berkali-kali."),
+  chapter("6", "menggabungkan-tabel", "Menggabungkan tabel", "JOIN", "Pasangkan baris yang kuncinya sama.", "Belajar menjawab pertanyaan yang datanya ada di beberapa tabel.", [
+    ["6.1", "inner-join", "INNER JOIN dan ON", "Pasangkan baris yang kuncinya sama."],
+    ["6.2", "alias", "Alias dan JOIN banyak tabel", "Sambungkan tiga tabel dengan nama pendek."],
+    ["6.3", "left-join", "LEFT JOIN dan RIGHT JOIN", "Jaga baris yang tidak punya pasangan."],
+    ["6.4", "join-where-group-by", "JOIN dengan WHERE dan GROUP BY", "Saring dan ringkas baris yang sudah menyatu."],
+    ["6.5", "full-cross-self", "FULL, CROSS, dan SELF JOIN", "Tiga JOIN untuk kebutuhan khusus."],
+    ["6.6", "tantangan-akhir", "Tantangan akhir", "Pilih sendiri tabel dan JOIN-nya."],
+  ]),
+  chapter("6.7", "total-dobel", "Kenapa totalnya dobel?", "JOIN dan SUM", "Temukan baris yang diam-diam terhitung berkali-kali."),
   chapter("8.3", "ringkas-dulu", "Ringkas dulu, baru gabungkan", "CTE", "Perbaiki laporannya dengan dua langkah yang rapi."),
 ];
 

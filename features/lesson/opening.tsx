@@ -5,7 +5,7 @@ import { lessonPath } from "@/content/paths";
 import type { Challenge } from "@/content/schema";
 import { RowCharacter } from "@/components/iso/row-character";
 import { summarizes } from "@/features/animation/grouped";
-import { paletteColor } from "@/features/animation/living-table";
+import { tintColor } from "@/features/animation/living-table";
 import { ClueList } from "./clue-list";
 import frame from "./lesson-frame.module.css";
 import { LessonHeader } from "./lesson-header";
@@ -30,7 +30,7 @@ export const Opening = ({ lesson }: { lesson: Challenge }) => (
         {/* Kalau semua pertanyaannya diringkas, barisnya menunggu di nampan yang notanya belum diisi. */}
         <div className={styles.crowd} data-tray={lesson.exercises.every(({ solution }) => summarizes(solution)) || undefined} aria-hidden="true">
           {lesson.exercises.map(({ title }, index) => (
-            <svg key={title} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={paletteColor(index)} legs /></svg>
+            <svg key={title} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={tintColor(index)} legs /></svg>
           ))}
           <b>?</b>
         </div>

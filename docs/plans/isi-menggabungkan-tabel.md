@@ -1,7 +1,7 @@
 # Isi bab "Menggabungkan tabel"
 
 **Isi dan gambar contohnya disetujui pada 1 Januari 2027.** Rencana pengerjaannya di
-`bab-menggabungkan-tabel.md`. Data dan mesinnya sudah ada, pelajarannya belum.
+`bab-menggabungkan-tabel.md`. Pelajaran 6.1 sudah bisa dicoba, lima pelajaran lain belum.
 
 Tiga belas materi yang diminta menjadi enam pelajaran dan 36 soal. Label di kartu beranda berubah dari
 INNER JOIN menjadi **JOIN**. Pelajaran 6.1 sampai 6.5 punya Materi enam bagian dan enam soal, sama seperti

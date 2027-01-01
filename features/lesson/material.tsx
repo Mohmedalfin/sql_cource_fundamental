@@ -5,12 +5,13 @@ import { savedDemo, savedExamples, savedTables, type SavedExamples } from "@/con
 import { isTaught, type Lesson, type TaughtLesson } from "@/content/schema";
 import type { QueryResult } from "@/engine/database";
 import type { Difference } from "@/engine/grade";
+import type { Trace, TraceRow } from "@/engine/trace/types";
 import { settled } from "@/stage/process";
 import { canTray, inOrder, trayStageAt } from "@/stage/trays";
 import { RowCharacter } from "@/components/iso/row-character";
-import { colorByGroup, summarizes } from "@/features/animation/grouped";
-import { paletteColor } from "@/features/animation/living-table";
-import { resultRows } from "@/features/animation/table-rows";
+import { joinsTables, resultTint, summarizes } from "@/features/animation/grouped";
+import { tintColor } from "@/features/animation/living-table";
+import { resultRows, type Tint } from "@/features/animation/table-rows";
 import { Play } from "@/features/playground/play";
 import { Explainer } from "./explainer";
 import frame from "./lesson-frame.module.css";
@@ -29,8 +30,7 @@ export function Material({ lesson }: { lesson: Lesson }) {
   if (!isTaught(lesson)) return <Opening lesson={lesson} />;
   const { rules, trap } = savedExamples(lesson);
   const trace = savedDemo(lesson);
-  const speaker = trace.steps[0]!.rowsOut.findIndex((row) => Object.values(row.cells).includes(lesson.aside.row));
-  const color = canTray(trace) ? trayStageAt(trace, settled(trace, 0)).rows[speaker]!.color : speaker;
+  const color = speakerColor(lesson, trace);
   const shownOf = shownIn(lesson);
   return (
     <div className={frame.base}>
@@ -46,14 +46,14 @@ export function Material({ lesson }: { lesson: Lesson }) {
         <div className={styles.notes}>
           <h2>Yang perlu diingat</h2>
           <RecapList notes={lesson.recap} />
-          <Speech tone="note" color={paletteColor(color)} sunglasses><p>{lesson.aside.says}</p></Speech>
+          <Speech tone="note" color={tintColor(color)} sunglasses><p>{lesson.aside.says}</p></Speech>
         </div>
         <div className={styles.turn}>
           <h2>{lesson.closing}</h2>
           <Link href={lessonPath(addressOf(lesson.id), 1)} className={styles.start}>Kerjakan Soal 1</Link>
           <div className={styles.crowd} aria-hidden="true">
             {[3, 0, 2].map((color) => (
-              <svg key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={paletteColor(color)} legs /></svg>
+              <svg key={color} viewBox="-87 -52 119 120"><RowCharacter unit={31} length={3} color={tintColor(color)} legs /></svg>
             ))}
           </div>
         </div>
@@ -62,27 +62,38 @@ export function Material({ lesson }: { lesson: Lesson }) {
   );
 }
 
-/** Isi etalase sebelum dan sesudah diperbaiki. Kelompok yang salah ditulis berurutan, supaya nilai yang berulang kelihatan bersebelahan. */
+/** Warna baris yang berbicara, sama seperti di contohnya. */
+function speakerColor({ aside }: TaughtLesson, trace: Trace): Tint {
+  const says = (row: TraceRow) => Object.values(row.cells).includes(aside.row);
+  if (joinsTables(trace.sql)) return trace.steps.find((step) => step.kind === "scan" && step.rowsOut.some(says))!.rowsOut[0]!.sources[0]!.table;
+  const speaker = trace.steps[0]!.rowsOut.findIndex(says);
+  return canTray(trace) ? trayStageAt(trace, settled(trace, 0)).rows[speaker]!.color : speaker;
+}
+
+/** Isi etalase sebelum dan sesudah diperbaiki. Kelompok yang salah ditulis berurutan, supaya nilai yang berulang kelihatan bersebelahan. Pasangan yang salah ada di semua barisnya, jadi tidak ditandai satu per satu. */
 function trapRows(lesson: TaughtLesson, saved: SavedExamples["trap"]) {
   const shownOf = shownIn(lesson);
   const { wrong, right } = lesson.trap;
   const [before, after] = [shownOf(wrong, saved.wrong, saved), shownOf(right, saved.right)];
+  if (before.joined) return { before: { ...before, rows: before.rows.filter((row) => row.state !== "missing").map((row) => ({ ...row, state: "normal" as const })) }, after };
   if (!before.grouped || /\bORDER BY\b/.test(wrong)) return { before, after };
   const ordered = ({ rows }: RuleExample) => rows.filter((row) => row.state !== "missing").sort((a, b) => inOrder(a.cells[0]!, b.cells[0]!));
   return { before: { ...before, rows: ordered(before) }, after: { ...after, rows: ordered(after) } };
 }
 
-/** Hasil contoh sebagai tokoh baris, dengan warna yang sama seperti di tabel asalnya. */
+/** Hasil contoh sebagai tokoh baris, dengan warna yang sama seperti di tabel asalnya. Di pelajaran JOIN, warnanya menurut tabel. */
 function shownIn(lesson: TaughtLesson) {
+  const joining = joinsTables(lesson.demo.sql);
   const tables = savedTables(lesson.seed);
   return (sql: string, result: QueryResult, wanted?: { right: QueryResult; difference: Difference }) => {
     const table = tables.find((item) => item.name === /FROM (\w+)/.exec(sql)?.[1])!;
     const source = { columns: table.columns.map((column) => column.name), rows: table.rows };
     return {
       columns: result.columns,
-      rows: resultRows(result, wanted?.right ?? result, wanted?.difference ?? null, source, colorByGroup(sql, source)),
+      rows: resultRows(result, wanted?.right ?? result, wanted?.difference ?? null, source, joining ? () => table.name : resultTint(sql, source)),
       total: table.rows.length,
       grouped: summarizes(sql),
+      joined: joinsTables(sql),
     };
   };
 }

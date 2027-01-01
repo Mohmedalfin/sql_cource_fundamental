@@ -5,19 +5,23 @@ import type { Difference } from "@/engine/grade";
 export type Cells = { columns: string[]; rows: SqlValue[][] };
 export type Column = { name: string; hint?: string };
 
+/** Warna sebuah baris: nomor urutnya, atau nama tabelnya kalau beberapa tabel tampil bersama. */
+export type Tint = number | string;
+
 export type TableRow = {
   cells: SqlValue[];
-  /** Nomor warna. Baris yang sama berwarna sama di data, di permintaan, dan di hasil. */
-  color: number;
+  /** Baris yang sama berwarna sama di data, di permintaan, dan di hasil. */
+  color: Tint;
   /** missing: diminta soal tetapi tidak ada di hasil. extra: ada di hasil padahal tidak diminta. */
   state: "normal" | "missing" | "extra";
 };
 
-export const tableRows = (rows: SqlValue[][]): TableRow[] =>
-  rows.map((cells, color) => ({ cells, color, state: "normal" }));
+/** `tint`: satu warna untuk semua barisnya. */
+export const tableRows = (rows: SqlValue[][], tint?: Tint): TableRow[] =>
+  rows.map((cells, index) => ({ cells, color: tint ?? index, state: "normal" }));
 
 /** Warna baris hasil yang tidak ditentukan baris asalnya, misalnya kelompok. */
-export type ColorIn = (columns: string[], cells: SqlValue[]) => number | null;
+export type ColorIn = (columns: string[], cells: SqlValue[]) => Tint | null;
 
 /** Hasil query, dengan baris yang hilang disisipkan di tempat seharusnya. */
 export function resultRows(result: Cells, expected: Cells, difference: Difference | null, source: Cells, colorIn?: ColorIn): TableRow[] {

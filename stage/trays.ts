@@ -34,6 +34,9 @@ export type Seating = { across: number; lines: number };
 /** Tempatnya sudah ditentukan sejak awal, jadi isi kolam tidak pernah bergeser. `open`: kolamnya sudah tampil. Tanpa WHERE, baru saat HAVING. */
 export type Pool = { open: boolean; rows: number; trays: number; wide: PoolPlan; narrow: PoolPlan };
 
+/** Kolom hasil yang dipakai ORDER BY. */
+export type SortedColumn = { column: number; descending: boolean };
+
 export type TrayView = {
   phase: TrayPhase;
   columns: string[];
@@ -49,7 +52,7 @@ export type TrayView = {
   resultColumns: string[];
   results: SummaryRow[];
   /** Kolom hasil yang dipakai ORDER BY. Kosong sebelum barisnya diurutkan. */
-  sorted: { column: number; descending: boolean }[];
+  sorted: SortedColumn[];
   /** Ada sejak langkah pertama, supaya tempatnya bisa disiapkan. `at`: garisnya di atas tempat ini, atau null sebelum memotong. */
   limit: { text: string; at: number | null; cut: number } | null;
   /** Tempat di hasil, termasuk yang kosong karena barisnya hilang atau terpotong. */
@@ -168,7 +171,7 @@ export function trayStageAt(trace: Trace, moment: Moment, { cause = null, gaps =
 }
 
 /** Satu kolom ditandai sekali. Urutan yang kolomnya tidak ditampilkan tidak punya tanda. */
-const marksOf = (order: NonNullable<Trace["steps"][number]["order"]>): TrayView["sorted"] =>
+export const marksOf = (order: NonNullable<Trace["steps"][number]["order"]>): SortedColumn[] =>
   order.flatMap(({ column, descending }, place) => (column === null || order.findIndex((item) => item.column === column) < place ? [] : [{ column, descending }]));
 
 /** Semua yang akan masuk kolam sampai query selesai. Yang salah dibuang mendapat tempat lebih dulu. */

@@ -128,7 +128,7 @@ function trayCaption(check: AnswerCheck, moment: Moment): Caption {
 
 const list = new Intl.ListFormat("id");
 const words = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
-const inWords = (count: number) => words[count] ?? String(count);
+export const inWords = (count: number) => words[count] ?? String(count);
 /** "penjualan terbesar dulu, lalu kategori dari A". Kosong kalau kolomnya tidak ditampilkan. */
 function orderText({ sorted, resultColumns, results }: TrayView): string {
   return sorted.map(({ column, descending }) => {
@@ -231,7 +231,7 @@ function wrongNotes({ trays, counts }: TrayView): Caption {
   return { text: `Nampannya sudah benar, hitungannya belum. Periksa nota ${list.format(rest > 0 ? [...names, `${rest} lainnya`] : names)}.`, names };
 }
 
-const plain = (text: string): Caption => ({ text, names: [] });
+export const plain = (text: string): Caption => ({ text, names: [] });
 
 /** Satu baris di gerbang: isinya, lalu kenapa ia lolos atau masuk kolam. Dipakai di Materi dan Hasilmu. */
 export function testCaption({ of, name, verdict, whole }: Gate): string {

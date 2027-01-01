@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { Difference } from "@/engine/grade";
-import { colorByGroup, groupedColumns } from "@/features/animation/grouped";
+import { resultTint, groupedColumns } from "@/features/animation/grouped";
 import { columnTracks, formatCell, resultRows, rowName, tableRows } from "@/features/animation/table-rows";
 
 const menu = {
@@ -96,11 +96,11 @@ describe("hasil GROUP BY", () => {
 
   test("barisnya berwarna menurut kolom pengelompok pertamanya, dan yang hilang juga", () => {
     const summary = { columns: ["tanggal", "bayar", "n"], rows: [["2027-01-05", null, "1"], ["2027-01-04", "qris", "1"], ["2027-01-04", "tunai", "1"]] };
-    const color = colorByGroup("SELECT 1 FROM pesanan GROUP BY tanggal, bayar", orders);
+    const color = resultTint("SELECT 1 FROM pesanan GROUP BY tanggal, bayar", orders);
     const colors = resultRows({ ...summary, rows: summary.rows.slice(0, 2) }, summary, { ...same, missing: [2] }, orders, color).map((row) => row.color);
     expect(colors[1]).toBe(colors[2]);
     expect(colors[0]).not.toBe(colors[1]);
-    expect(colorByGroup("SELECT nama FROM menu", orders)).toBeUndefined();
+    expect(resultTint("SELECT nama FROM menu", orders)).toBeUndefined();
   });
 
   test("sebutannya memakai semua kolom pengelompoknya", () => {

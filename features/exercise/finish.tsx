@@ -2,15 +2,16 @@
 import type { CSSProperties } from "react";
 import { RowCharacter, rowStyles } from "@/components/iso/row-character";
 import { INK } from "@/components/iso/colors";
-import { paletteColor } from "@/features/animation/living-table";
+import { tintColor } from "@/features/animation/living-table";
+import type { Tint } from "@/features/animation/table-rows";
 import { Confetti, Flag } from "@/components/celebration";
 import styles from "./exercise.module.css";
 
 /** Lebih dari ini tokohnya terlalu kecil. */
 const MOST_ARRIVED = 6;
 
-/** `arrived`: nomor warna baris yang sampai. Kosong berarti benderanya masih menunggu. */
-export function Finish({ arrived }: { arrived: number[] }) {
+/** `arrived`: warna baris yang sampai. Kosong berarti benderanya masih menunggu. */
+export function Finish({ arrived }: { arrived: Tint[] }) {
   const shown = arrived.slice(0, MOST_ARRIVED);
   const middle = Math.ceil(shown.length / 2);
   return (
@@ -28,8 +29,8 @@ export function Finish({ arrived }: { arrived: number[] }) {
   );
 }
 
-const Guest = ({ color, delay }: { color: number; delay: number }) => (
+const Guest = ({ color, delay }: { color: Tint; delay: number }) => (
   <svg className={`${styles.guest} ${rowStyles.trotting}`} viewBox="-87 -52 119 120" preserveAspectRatio="xMidYMax meet" style={{ "--delay": `${delay * -0.13}s` } as CSSProperties}>
-    <RowCharacter unit={31} length={3} color={paletteColor(color)} legs />
+    <RowCharacter unit={31} length={3} color={tintColor(color)} legs />
   </svg>
 );

@@ -97,4 +97,11 @@ export type Cause = {
     /** Kolom yang belum dikelompokkan. */
     lacking: string[];
   };
+  /** Pasangan di JOIN berbeda dari yang diminta. `left` dan `right` menurut urutan tabel di query user. */
+  pairs?: {
+    /** Semua baris kiri, dengan kunci baris kanan yang disambungkan user dan yang seharusnya. */
+    rows: { left: string; made: string[]; wanted: string[] }[];
+    /** Kolom yang seharusnya disamakan, tanpa nama tabelnya. */
+    keys: { left: string; right: string }[];
+  };
 };

@@ -1,9 +1,9 @@
 /** Tabel yang barisnya hidup: tiap baris bermata dan berkaki, isinya tetap bisa dibaca sebagai tabel. */
 import type { CSSProperties } from "react";
 import { RowHead } from "@/components/characters/row-head";
-import { rowColors, shade } from "@/components/iso/colors";
+import { rowColors, shade, tableColors } from "@/components/iso/colors";
 import styles from "./living-table.module.css";
-import { columnTracks, formatCell, type Column, type TableRow } from "./table-rows";
+import { columnTracks, formatCell, type Column, type TableRow, type Tint } from "./table-rows";
 
 /** Lebih dari ini membuat halaman berat, misalnya setelah JOIN tanpa syarat. */
 const MOST_ROWS = 100;
@@ -14,11 +14,11 @@ const ALWAYS_FITS = 6;
 
 /** Urutannya sama dengan urutan menu di data kedai. */
 const palette = [rowColors.orange, rowColors.green, rowColors.yellow, rowColors.purple, rowColors.teal, rowColors.pink];
-export const paletteColor = (index: number) => palette[index % palette.length]!;
+export const tintColor = (tint: Tint) => (typeof tint === "number" ? palette[tint % palette.length]! : tableColors[tint as keyof typeof tableColors] ?? palette[0]!);
 
 /** Warna balok satu baris, dibaca living-table.module.css. */
-export const rowColor = (index: number) =>
-  ({ "--row": paletteColor(index), "--row-shade": shade(paletteColor(index), 0.8) }) as CSSProperties;
+export const rowColor = (tint: Tint) =>
+  ({ "--row": tintColor(tint), "--row-shade": shade(tintColor(tint), 0.8) }) as CSSProperties;
 
 const tags = { extra: "tidak diminta", missing: "tidak ada di hasilmu" };
 

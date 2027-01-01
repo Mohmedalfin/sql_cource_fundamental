@@ -4,8 +4,8 @@ import { addressOf, chapterOf, lessonAt, outline, startPath } from "@/content/ou
 import { lessonPath, stepOf } from "@/content/paths";
 
 test("bab yang punya pelajaran jadi bisa dibuka, sisanya belum", () => {
-  expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5", "6.2", "6.5", "8.3"]);
-  expect(outline.filter((chapter) => chapter.open).map((chapter) => chapter.id)).toEqual(["3", "5"]);
+  expect(outline.map((chapter) => chapter.id)).toEqual(["1.2", "3", "5", "6", "6.7", "8.3"]);
+  expect(outline.filter((chapter) => chapter.open).map((chapter) => chapter.id)).toEqual(["3", "5", "6"]);
   expect(startPath).toBe("/belajar/menyaring-baris");
   expect(chapterOf("5.2").path).toBe("/belajar/meringkas-penjualan");
 });
@@ -36,6 +36,17 @@ test("bab Menyaring baris berisi tujuh pelajaran, dan yang belum ada isinya tida
 test("bab Meringkas penjualan berisi enam pelajaran, dan judul yang sudah jadi sama dengan isinya", () => {
   const { lessons: listed } = chapterOf("5.2");
   expect(listed.map((lesson) => lesson.id)).toEqual(["5.1", "5.2", "5.3", "5.4", "5.5", "5.6"]);
+  for (const { id, title, exercises } of listed) {
+    const made = lessons.find((lesson) => lesson.id === id);
+    expect(exercises).toBe(made?.exercises.length ?? 0);
+    if (made) expect(title).toBe(made.title);
+  }
+});
+
+test("bab Menggabungkan tabel berisi enam pelajaran, dan judul yang sudah jadi sama dengan isinya", () => {
+  const { lessons: listed, command } = chapterOf("6.1");
+  expect(command).toBe("JOIN");
+  expect(listed.map((lesson) => lesson.id)).toEqual(["6.1", "6.2", "6.3", "6.4", "6.5", "6.6"]);
   for (const { id, title, exercises } of listed) {
     const made = lessons.find((lesson) => lesson.id === id);
     expect(exercises).toBe(made?.exercises.length ?? 0);

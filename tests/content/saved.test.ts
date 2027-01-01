@@ -69,8 +69,8 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     const columns = table.columns.map((column) => column.name);
     const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
     const used = play.kind === "columns" ? play.start : play.kind === "groups" ? [...play.columns, play.sum] : play.kind === "combine" ? play.conditions.map(({ column }) => column)
-      : play.kind === "limit" || play.kind === "places" ? [play.by, play.column] : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : play.kind === "order" ? [play.by, play.sum] : [play.column];
-    expect(columns).toEqual(expect.arrayContaining(["groups", "functions", "limit", "places", "order"].includes(play.kind) ? used : ["nama", ...used]));
+      : play.kind === "limit" || play.kind === "places" ? [play.by, play.column] : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : play.kind === "order" ? [play.by, play.sum] : play.kind === "keys" ? play.columns.map(({ name }) => name) : [play.column];
+    expect(columns).toEqual(expect.arrayContaining(["groups", "functions", "limit", "places", "order", "keys"].includes(play.kind) ? used : ["nama", ...used]));
     if (play.kind === "limit" || play.kind === "places" || play.kind === "order") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     if (play.kind === "groups") expect(cellsOf(play.sum)).not.toContain(null);
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));
@@ -81,7 +81,7 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     // Nampan yang dibuang HAVING membawa semua barisnya.
     const members = new Map(trace.steps.flatMap((step) => step.groups ?? []).map((group) => [group.key, group.members]));
     const dropped = new Set(trace.steps.flatMap((step) => step.dropped.flatMap((item) => members.get(item.key) ?? [item.key])));
-    const row = trace.steps[0]!.rowsOut.find((item) => Object.values(item.cells).includes(aside.row));
+    const row = trace.steps.filter((step) => step.kind === "scan").flatMap((step) => step.rowsOut).find((item) => Object.values(item.cells).includes(aside.row));
     expect(row).toBeDefined();
     if (dropped.size > 0) expect(dropped).toContain(row!.key);
   }

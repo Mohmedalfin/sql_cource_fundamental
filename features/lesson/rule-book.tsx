@@ -10,8 +10,8 @@ import { SqlText } from "@/components/sql-text";
 import type { TableRow } from "@/features/animation/table-rows";
 import styles from "./rule-book.module.css";
 
-/** `total`: banyaknya baris di tabel yang dibaca contohnya. `grouped`: barisnya diringkas, bukan disaring. */
-export type RuleExample = { columns: string[]; rows: TableRow[]; total: number; grouped: boolean };
+/** `total`: banyaknya baris di tabel yang dibaca contohnya. `grouped`: barisnya diringkas, bukan disaring. `joined`: dibaca dari beberapa tabel. */
+export type RuleExample = { columns: string[]; rows: TableRow[]; total: number; grouped: boolean; joined: boolean };
 
 export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExample[] }) {
   const [open, setOpen] = useState(0);
@@ -27,7 +27,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
       <h2 id="aturan">Aturan menulisnya</h2>
       <ol className={styles.rules} role="list">
         {rules.map(({ title, detail, sql, values }, index) => {
-          const { columns, rows, total, grouped } = examples[index]!;
+          const { columns, rows } = examples[index]!;
           const active = index === open;
           return (
             <li key={title}>
@@ -45,7 +45,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
               </button>
               <div id={`aturan-${index + 1}`} role="group" aria-label={`Contoh: ${title}`} data-closed={!active || undefined} className={styles.example}>
                 <div className={styles.query}><SqlText sql={sql} /></div>
-                <p className={styles.count}>{/\bLIMIT\b/.test(sql) ? `Hanya ${rows.length} baris teratas yang diambil.` : grouped ? /\bWHERE\b/.test(sql) ? `Hasilnya ${rows.length} baris.` : `${total} baris diringkas menjadi ${rows.length}.` : rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`}</p>
+                <p className={styles.count}>{countOf(sql, examples[index]!)}</p>
                 <LivingTable label={`Hasil: ${title}`} columns={columns.map((name) => ({ name }))} rows={rows} most={rows.length > MOST ? SHOWN : undefined} />
                 {values.length > 0 && (
                   <ul className={styles.values}>
@@ -66,4 +66,12 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
       </ol>
     </section>
   );
+}
+
+/** Kalimat di atas hasil contohnya. */
+function countOf(sql: string, { rows, total, grouped, joined }: RuleExample): string {
+  if (/\bLIMIT\b/.test(sql)) return `Hanya ${rows.length} baris teratas yang diambil.`;
+  if (joined || (grouped && /\bWHERE\b/.test(sql))) return `Hasilnya ${rows.length} baris.`;
+  if (grouped) return `${total} baris diringkas menjadi ${rows.length}.`;
+  return rows.length === total ? `Semua ${total} baris muncul.` : `${rows.length} dari ${total} baris lolos.`;
 }

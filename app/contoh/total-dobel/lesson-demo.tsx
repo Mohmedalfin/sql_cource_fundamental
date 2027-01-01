@@ -1,6 +1,6 @@
 "use client";
 
-/** Contoh animasi pelajaran 6.5. Memakai Trace tersimpan, jadi database tidak dimuat. */
+/** Contoh animasi bab "Kenapa totalnya dobel?". Memakai Trace tersimpan, jadi database tidak dimuat. */
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { totalDobel } from "@/content/demos/total-dobel";

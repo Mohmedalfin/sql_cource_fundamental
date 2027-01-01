@@ -8,7 +8,7 @@ import { RowCharacter, rowStyles } from "@/components/iso/row-character";
 import { INK, quietColors } from "@/components/iso/colors";
 import { Island } from "@/components/iso/shapes";
 import { createSpace } from "@/components/iso/space";
-import { paletteColor } from "@/features/animation/living-table";
+import { tintColor } from "@/features/animation/living-table";
 import { solvedOf, useLessonProgress } from "@/features/progress/progress";
 import { Confetti, Flag } from "@/components/celebration";
 import frame from "./lesson-frame.module.css";
@@ -57,7 +57,7 @@ function Stand({ numbers, solved }: { numbers: number[]; solved: number[] }) {
         return (
           <g key={number} transform={`translate(${space.at([0.05 + index * STRIDE, 0]).join(" ")})`} fill={INK}>
             <g className={awake ? `${rowStyles.trotting} ${styles.jumping}` : undefined} style={{ "--delay": `${index * -0.13}s` } as CSSProperties}>
-              <RowCharacter unit={44} length={4.8} color={awake ? paletteColor(colorOrder[index % 4]!) : quietColors.asleepOnIsland} price={`Soal ${number}`} mood={awake ? "awake" : "asleep"} legs />
+              <RowCharacter unit={44} length={4.8} color={awake ? tintColor(colorOrder[index % 4]!) : quietColors.asleepOnIsland} price={`Soal ${number}`} mood={awake ? "awake" : "asleep"} legs />
             </g>
           </g>
         );

@@ -26,6 +26,9 @@ div.card h1 { font-size: clamp(28px, 4.7svh, 45px); line-height: 1.2; }
 /* Hitungan tanpa GROUP BY ditulis satu per baris, jadi jarak antarperintahnya lebih rapat. */
 .query[data-tall] { padding-block: calc(2px + var(--extra) * 0.01); font-size: clamp(16px, 2svh, 20px); line-height: calc(22px + var(--extra) * 0.035); }
 .query[data-tall] .clause { line-height: 1.2; }
+/* Syarat di ON panjang. Hurufnya mengikuti lebar layar, supaya tetap satu baris. */
+.query[data-joins] { padding-inline: 11px; font-size: clamp(15.5px, min(2.1svh, 1.2vw), 20px); }
+.query[data-joins] > div { gap: 7px; }
 .query span[data-current] { background: var(--brand-mark); }
 
 /* Empat langkah: jarak dan huruf query-nya tumbuh lebih pelan mengikuti tinggi layar. */
@@ -51,6 +54,8 @@ div.card h1 { font-size: clamp(28px, 4.7svh, 45px); line-height: 1.2; }
 .replay { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; margin-top: 2px; padding: 0 16px 0 13px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 23px; font-size: 16px; font-weight: 600; }
 .replay:hover { background: var(--brand-picked); }
 .caption { min-height: 28px; font-size: 18px; font-weight: 500; line-height: 28px; }
+/* Kalimat JOIN panjangnya berbeda-beda, jadi tempat untuk dua barisnya disiapkan. */
+.caption[data-tall] { min-height: 56px; }
 
 /* Catatan ringkas dan ajakan ke soal */
 .closing {
@@ -81,7 +86,7 @@ div.card h1 { font-size: clamp(28px, 4.7svh, 45px); line-height: 1.2; }
   .card { flex: none; gap: 16px; padding: 18px; }
   div.card h1 { font-size: 32px; }
   .card > p { font-size: 17px; }
-  .query { padding: 12px 10px; font-size: 15px; line-height: 30px; }
+  .query.query { padding: 12px 10px; font-size: 15px; line-height: 30px; }
   .query > div { gap: 6px; }
   .steps { gap: 6px; }
   .steps button { padding: 10px; }
@@ -89,7 +94,7 @@ div.card h1 { font-size: clamp(28px, 4.7svh, 45px); line-height: 1.2; }
   .steps small { font-size: 17px; }
   .replay { width: 46px; padding: 0; }
   .replay span { position: absolute; clip-path: inset(50%); }
-  .caption { min-height: 84px; }
+  .caption.caption { min-height: 84px; }
   .closing { display: flex; flex-direction: column; align-items: stretch; gap: 44px; padding: 44px 16px 30px; }
   .closing h2 { font-size: 32px; }
 }

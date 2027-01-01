@@ -20,7 +20,7 @@ langsung dinilai. Tiap bab ditutup dengan tantangan akhir. Tersedia untuk laptop
 | Menyiapkan tabel | `CREATE TABLE` | Segera |
 | Menyaring baris | `WHERE` | 7 pelajaran |
 | Meringkas penjualan | `GROUP BY` | 6 pelajaran |
-| Menggabungkan tabel | `INNER JOIN` | Segera |
+| Menggabungkan tabel | `JOIN` | 1 dari 6 pelajaran |
 | Kenapa totalnya dobel? | `JOIN` dan `SUM` | Segera |
 | Ringkas dulu, baru gabungkan | CTE | Segera |
 

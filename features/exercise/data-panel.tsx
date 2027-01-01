@@ -4,10 +4,14 @@ import type { SavedColumn, SavedTable } from "@/content/saved";
 import type { Exercise } from "@/content/schema";
 import type { QueryResult } from "@/engine/database";
 import type { AnswerCheck } from "@/engine/grade";
-import { canStage, isSole, stageAt, type Moment } from "@/stage/process";
-import { canTray, trayStageAt } from "@/stage/trays";
-import { colorByGroup, groupedColumns } from "@/features/animation/grouped";
+import { joinStageAt } from "@/stage/join";
+import { isSole, stageAt, stopsOf, type Moment } from "@/stage/process";
+import { stageFor } from "@/stage/stages";
+import { trayStageAt } from "@/stage/trays";
+import { groupedColumns, joinsTables, resultTint } from "@/features/animation/grouped";
 import { Highlighted } from "@/components/highlighted";
+import { JoinStage } from "@/features/animation/join-stage";
+import { blamesPairs, joinCaption } from "@/features/animation/join-text";
 import { LivingStage } from "@/features/animation/living-stage";
 import { LivingTable } from "@/features/animation/living-table";
 import { captionOf, describeResult } from "@/features/animation/process-text";
@@ -43,13 +47,17 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
   const yours = check?.trace ? (check.trace.result as QueryResult) : null;
   const solved = check?.verdict.status === "correct";
   const difference = check?.verdict.status === "wrong" ? check.verdict.difference : null;
-  const yourRows = yours ? resultRows(yours, expected, difference, source, colorByGroup(check!.trace!.sql, source)) : [];
+  const yourRows = yours ? resultRows(yours, expected, difference, source, resultTint(check!.trace!.sql, source)) : [];
 
-  const staged = check?.trace && (canStage(check.trace) || canTray(check.trace)) ? check.trace : null;
+  const stageName = check?.trace ? stageFor(check.trace) : null;
+  const staged = stageName && check!.trace;
+  const Stage = stageName && stages[stageName];
+  // Deretan langkah yang panjang butuh tempat lebih.
+  const long = staged?.steps.some((step) => step.kind === "group" && (!isSole(step) || staged.steps.length > 3)) || (stageName === "join" && stopsOf(staged!).length > 3);
 
   return (
     <>
-      <div className={styles.controls} data-long={staged?.steps.some((step) => step.kind === "group" && (!isSole(step) || staged.steps.length > 3)) || undefined}>
+      <div className={styles.controls} data-long={long || undefined}>
         <div className={styles.views}>
           {(Object.keys(views) as DataView[]).map((name) => (
             <button key={name} type="button" aria-pressed={view === name} disabled={name === "yours" && !yours} onClick={() => onView(name)}>
@@ -71,19 +79,18 @@ export function DataPanel({ exercise, expected, tables, check, view, onView, mom
           <LivingTable
             label={`Isi tabel ${table.name}`}
             columns={table.columns.map((column) => ({ name: column.name, hint: hintOf(column) }))}
-            rows={tableRows(table.rows)}
+            rows={tableRows(table.rows, joinsTables(exercise.solution) ? table.name : undefined)}
           />
         </>
       )}
       {view === "wanted" && (
         <>
           <p className={styles.note}>Query-mu benar kalau hasilnya sama dengan tabel ini.</p>
-          <LivingTable label="Hasil yang diminta" columns={named(expected.columns)} rows={resultRows(expected, expected, null, source, colorByGroup(exercise.solution, source))} />
+          <LivingTable label="Hasil yang diminta" columns={named(expected.columns)} rows={resultRows(expected, expected, null, source, resultTint(exercise.solution, source))} />
           <Finish arrived={[]} />
         </>
       )}
-      {view === "yours" && check && staged && canTray(staged) && <Gathering check={check} table={exercise.table} moment={moment} results={yourRows} onAsk={onAsk} />}
-      {view === "yours" && check && staged && !canTray(staged) && <Process check={check} table={exercise.table} moment={moment} results={yourRows} onAsk={onAsk} />}
+      {view === "yours" && Stage && <Stage check={check!} table={exercise.table} moment={moment} results={yourRows} onAsk={onAsk} />}
       {view === "yours" && check && yours && !staged && (
         <>
           <p className={styles.note}>{describeResult(check)} Prosesnya belum bisa digambar untuk query ini.</p>
@@ -129,8 +136,7 @@ function Process({ check, table, moment, results, onAsk }: ProcessProps) {
 /** Query dengan GROUP BY. Warna dan tempat barisnya dari stage/trays.ts. */
 function Gathering({ check, table, moment, results: all, onAsk }: ProcessProps) {
   const trace = check.trace!;
-  // Yang terpotong LIMIT sudah punya tempat di bawah garisnya, jadi tidak ditulis dua kali.
-  const results = trace.steps[check.cause?.step ?? -1]?.kind === "limit" ? all.filter((row) => row.state !== "missing") : all;
+  const results = withoutCut(check, all);
   const ended = moment.step === trace.steps.length - 1;
   const slotsOf = (state: TableRow["state"]) => (ended ? results.flatMap((row, slot) => (row.state === state ? [slot] : [])) : []);
   const gaps = slotsOf("missing");
@@ -153,6 +159,39 @@ function Gathering({ check, table, moment, results: all, onAsk }: ProcessProps) 
     </>
   );
 }
+
+/** Query dua tabel. Garis, pasangan, dan tempat barisnya dari stage/join.ts. */
+function Joining({ check, table, moment, results: all, onAsk }: ProcessProps) {
+  const trace = check.trace!;
+  const results = blamesPairs(check) ? present(all) : withoutCut(check, all);
+  const ended = moment.step === trace.steps.length - 1;
+  const slotsOf = (state: TableRow["state"]) => (ended ? results.flatMap((row, slot) => (row.state === state ? [slot] : [])) : []);
+  const gaps = slotsOf("missing");
+  const solved = check.verdict.status === "correct";
+  const view = joinStageAt(trace, moment, { cause: check.cause, gaps, extra: slotsOf("extra") });
+  return (
+    <>
+      <p className={`${styles.note} ${styles.caption}`} aria-live="polite"><Highlighted {...joinCaption(check, view, moment)} /></p>
+      <JoinStage
+        label="Hasilmu"
+        step={moment.step}
+        view={view}
+        onAsk={onAsk}
+        ghosts={gaps.map((slot) => ({ slot, name: rowName(trace.result.columns, results[slot]!.cells, table) }))}
+        celebrates={solved}
+        finish={solved && ended ? <Finish arrived={results.map((row) => row.color)} /> : undefined}
+      />
+    </>
+  );
+}
+
+const present = (rows: TableRow[]) => rows.filter((row) => row.state !== "missing");
+
+/** Yang terpotong LIMIT sudah punya tempat di bawah garisnya, jadi tidak ditulis dua kali. */
+const withoutCut = ({ trace, cause }: AnswerCheck, rows: TableRow[]) =>
+  (trace!.steps[cause?.step ?? -1]?.kind === "limit" ? present(rows) : rows);
+
+const stages = { rows: Process, trays: Gathering, join: Joining };
 
 function hintOf({ key, references, type }: SavedColumn): string {
   if (key) return "kunci";

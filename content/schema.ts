@@ -177,6 +177,19 @@ const order = z.strictObject({
   start: z.strictObject({ column: text, descending: z.boolean() }),
 }).refine(({ columns, start }) => columns.some(({ title }) => title === start.column), "Kolom pertamanya harus salah satu pilihannya");
 
+/** Coba sendiri: satu kolom dipilih menjadi kunci, garisnya pindah dan hasilnya berubah. */
+const keys = z.strictObject({
+  kind: z.literal("keys"),
+  heading: text,
+  intro: text,
+  /** Tabel di kiri. Kolom pertama pilihannya ikut tampil di hasil. */
+  table: text,
+  /** Tabel di kanan, kolom yang tetap menjadi kuncinya, dan kolom yang dibaca dari sana. */
+  other: z.strictObject({ table: text, key: text, shows: text }),
+  columns: z.array(z.strictObject({ name: text, tells: text, says: text })).min(2).max(3),
+  start: text,
+}).refine(({ columns, start }) => columns.some(({ name }) => name === start), "Kolom pertamanya harus salah satu pilihannya");
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -218,7 +231,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places, order]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places, order, keys]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -249,6 +262,7 @@ export type FunctionPlay = z.infer<typeof functions>;
 export type LimitPlay = z.infer<typeof limit>;
 export type PlacesPlay = z.infer<typeof places>;
 export type OrderPlay = z.infer<typeof order>;
+export type KeyPlay = z.infer<typeof keys>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

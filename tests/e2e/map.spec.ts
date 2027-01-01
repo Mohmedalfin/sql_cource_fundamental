@@ -39,6 +39,17 @@ test("dari kartu GROUP BY ke petanya: semua pelajarannya terbuka", async ({ page
   await expect(page).toHaveURL("/belajar/meringkas-penjualan");
 });
 
+test("dari kartu JOIN ke petanya: yang belum ada bertanda Segera", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Menggabungkan tabel/ }).click();
+  await expect(page).toHaveURL("/belajar/menggabungkan-tabel");
+  await expect(page.getByRole("listitem")).toHaveCount(6);
+  await expect(page.getByText("Segera")).toHaveCount(5);
+  await expect(links(page)).toHaveCount(1);
+  await lesson(page, "1. INNER JOIN dan ON").click();
+  await expect(page).toHaveURL("/belajar/menggabungkan-tabel/inner-join");
+});
+
 test("melanjutkan dari soal pertama yang belum benar", async ({ page }) => {
   await remember(page, { ...solved(1, 2, 4), 5: { sql: "SELECT" } });
   await page.goto(url);
@@ -69,7 +80,7 @@ test("kartu beranda mengajak melanjutkan sebelum ada pelajaran yang selesai", as
 });
 
 for (const [width, height] of [[1000, 700], [1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
-  for (const chapter of ["menyaring-baris", "meringkas-penjualan"]) {
+  for (const chapter of ["menyaring-baris", "meringkas-penjualan", "menggabungkan-tabel"]) {
     test(`peta bab ${chapter} muat satu layar di ${width} × ${height}`, async ({ page }) => {
       await remember(page, solved(1));
       await page.setViewportSize({ width, height });

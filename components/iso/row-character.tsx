@@ -10,7 +10,7 @@ import { COS, createSpace, SIN } from "./space";
 
 export { ROW_HEIGHT, ROW_WIDTH };
 /** Tinggi kaki. Baris tanpa kaki langsung menempel di pulaunya. */
-const LEG_HEIGHT = 0.36;
+export const LEG_HEIGHT = 0.36;
 
 /** Kaki yang jauh digambar lebih dulu. Yang melangkah bersama selalu bersilangan, seperti hewan berjalan. */
 const steps = [

@@ -45,8 +45,6 @@
 .header { position: absolute; inset: 0; opacity: 0; font-weight: 600; transition: opacity 0.3s; }
 .header[data-shown] { opacity: 1; }
 .headers + .floor { margin-top: 12px; }
-/* Judul yang pas selebar kolomnya tidak ikut terpotong karena pembulatan piksel. */
-.header.cells > span { margin-right: -1px; }
 .trayHeader { display: flex; justify-content: space-between; padding: 0 14px 0 20px; }
 .noteTitles { display: grid; grid-template-columns: var(--note-tracks); font-size: 14px; line-height: 24px; text-align: right; }
 .noteTitles > span { padding-right: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -64,7 +62,7 @@
   position: absolute; z-index: 3; left: 0; top: calc(var(--place) * var(--row-step)); width: 100%; height: var(--row-height); margin: 0;
   opacity: min(1, max(0, min(var(--slot) - var(--from) + 1, var(--from) + var(--window) - var(--slot))));
 }
-.actor::before, .actor::after, .chip, .actor .cells { transition: opacity 0.3s; }
+.actor::before, .actor::after, .chip, .actor [data-cells] { transition: opacity 0.3s; }
 .chip {
   position: absolute; inset: 0 0 4px; display: flex; align-items: center; justify-content: flex-end; padding: 0 11px;
   font: 500 15px var(--brand-code); opacity: 0; overflow: hidden; white-space: nowrap;
@@ -78,7 +76,7 @@
   top: calc(var(--place) * var(--tray-step) + (var(--tray-height) - var(--used) * var(--chip) - (var(--used) - 1) * 12px) / 2 + 3px + var(--line) * (var(--chip) + 12px));
   opacity: min(1, max(0, min(var(--group) - var(--from) + 1, var(--from) + var(--window) - var(--group))));
 }
-.actor[data-seated]::before, .actor[data-seated]::after, .actor[data-seated] .cells { opacity: 0; }
+.actor[data-seated]::before, .actor[data-seated]::after, .actor[data-seated] [data-cells] { opacity: 0; }
 .actor[data-seated] .chip { opacity: 1; }
 .actor[data-seated] [data-head] { left: 7px; top: -9px; width: 32px; height: 18px; }
 /* Baris yang sempit: matanya mengecil supaya angkanya tidak tertutup. */
@@ -86,7 +84,7 @@
 .body[data-snug] .chip { padding-right: 9px; }
 .body[data-snug] .worded { padding-left: 38px; }
 .body[data-phase="result"] .actor { left: 80%; top: calc((var(--result) - var(--from)) * var(--result-step) + 4px); width: 60px; height: 28px; opacity: 0; overflow: hidden; }
-.body[data-phase="result"] .actor .cells { opacity: 0; }
+.body[data-phase="result"] .actor [data-cells] { opacity: 0; }
 
 .tray {
   --place: clamp(-1, var(--slot) - var(--from), var(--window));
@@ -137,7 +135,7 @@
 .floor .actor [data-ask="true"] { pointer-events: auto; }
 /* Barisnya ikut di atas nampannya, sedikit lebih pendek dari nampannya. */
 .floor .actor[data-pooled="tray"] { top: calc(var(--sea) + var(--y) + (var(--h) - 24px) / 2 + 2px); height: 24px; }
-.actor[data-pooled]::before, .actor[data-pooled]::after, .actor[data-pooled] .cells { opacity: 0; }
+.actor[data-pooled]::before, .actor[data-pooled]::after, .actor[data-pooled] [data-cells] { opacity: 0; }
 .actor[data-pooled] .chip { opacity: 1; padding: 0 9px 0 0; font-size: 13.5px; }
 /* Kecil dan rapat, jadi tanpa ekor, dan bannya di ujung kiri supaya isinya tetap terbaca. */
 .actor:is([data-seated], [data-pooled]) [data-tail] { display: none; }
@@ -180,28 +178,9 @@ div.summary {
   position: absolute; left: 0; right: 0; top: calc(var(--place) * var(--result-step)); height: var(--result-height); margin: 0;
   opacity: min(1, max(0, min(var(--result) - var(--from) + 1, var(--from) + var(--window) - var(--result))));
 }
-/* ORDER BY: nama kolomnya melebar untuk panahnya, dan nilainya ditebalkan. */
-.header.cells > [data-sorted] { overflow: visible; }
-.summary [data-sorted] { font-weight: 700; }
 
-/* LIMIT: garisnya di bawah baris terakhir yang diambil. Yang di bawahnya jatuh, dan tempatnya tetap kelihatan. */
-.rip, .cut {
-  --place: clamp(-1, var(--result) - var(--from), var(--window));
-  position: absolute; left: 0; right: 0; transition: top 0.35s, opacity 0.3s;
-}
-.rip { transition-duration: 0s, 0.3s; z-index: 6; top: calc(var(--place) * var(--result-step) + 9px); border-top: 3px dashed var(--brand-blue); color: var(--brand-blue); opacity: 0; pointer-events: none; }
-.rip[data-on] { opacity: min(1, max(0, min(var(--result) - var(--from) + 1, var(--from) + var(--window) - var(--result) + 1))); }
-.rip svg { position: absolute; left: -10px; top: -15px; width: 31px; height: 27px; }
-.rip b { position: absolute; right: 16px; top: -15px; padding: 1px 14px; background: var(--brand-blue); border-radius: 10px; color: var(--brand-on-blue); font: 600 16px/24px var(--brand-code); white-space: nowrap; }
+/* Yang terpotong LIMIT jatuh ke bawah garisnya. */
 .summary[data-cut] { z-index: 1; top: calc(var(--place) * var(--result-step) + 48px); opacity: 0; pointer-events: none; }
-.cut {
-  z-index: 0; top: calc(var(--place) * var(--result-step) + var(--rip)); height: var(--result-height); display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 0 16px 0 74px; border: 2px dashed var(--brand-dash); border-radius: 13px; font: 500 16px var(--brand-body); white-space: nowrap; animation: appear 0.4s 0.35s both;
-}
-.cut b { font: 500 16px var(--brand-code); }
-.cut[data-state="missing"] { border-color: var(--brand-bad); color: var(--brand-bad); font-weight: 600; }
-/* Animasi `appear` menahan opacity, jadi yang di luar layar disembunyikan. */
-.cut[aria-hidden="true"] { visibility: hidden; }
 
 .finish { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--result-window) * var(--result-step) + var(--rip) + 4px); display: flex; flex-direction: column; }
 
@@ -229,9 +208,6 @@ div.summary {
   .body .more[data-size="narrow"] { display: block; }
   .headers { height: 32px; }
   .headers + .floor { margin-top: 14px; }
-  .stage .cells { grid-template-columns: var(--slim-tracks); font-size: var(--slim-font); }
-  .header.cells { align-items: end; align-content: end; line-height: 1.15; }
-  .header.cells > span { white-space: normal; overflow: visible; }
   .trayHeader { align-items: flex-end; padding: 0 12px 0 14px; }
   .noteTitles { grid-template-columns: var(--slim-note-tracks); font-size: 13px; line-height: 20px; }
   .noteTitles > span { padding-right: 8px; }
@@ -257,8 +233,5 @@ div.summary {
   .body[data-beside] .actor[data-seated] [data-head] { left: 4px; width: 22px; height: 12px; }
   .body[data-beside] .chip { padding: 0 6px 0 0; font-size: 12px; }
   .worded { padding-left: 42px; }
-  .cut { padding: 0 12px 0 14px; font-size: 14px; }
-  .cut b { font-size: 14px; }
-  .rip b { right: 10px; font-size: 14px; }
   .tag { left: auto; right: 10px; top: -14px; transform: none; }
 }

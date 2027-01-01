@@ -3,9 +3,10 @@ import { lessons, taughtLessons } from "@/content/modules";
 import { defineLesson, isTaught } from "@/content/schema";
 import { seeds } from "@/content/seeds";
 import { checkAnswer, type Difference } from "@/engine/grade";
-import { canStage } from "@/stage/process";
-import { canTray } from "@/stage/trays";
+import { stopsOf } from "@/stage/process";
+import { stageFor } from "@/stage/stages";
 import { createTestEngine, type TestEngine } from "@/tests/engine/setup";
+import { joinAnswers } from "./join-answers";
 import { salesAnswers } from "./sales-answers";
 
 const where = taughtLessons.find((lesson) => lesson.id === "3.2")!;
@@ -41,8 +42,8 @@ describe.each(lessons)("pelajaran $id", (lesson) => {
     if (!isTaught(lesson)) return;
     const trace = await engine.trace(lesson.demo.sql);
 
-    expect(canStage(trace) || canTray(trace)).toBe(true);
-    expect(trace.steps.map((step) => step.kind)).toEqual(lesson.demo.steps.map((step) => step.kind));
+    expect(stageFor(trace)).not.toBeNull();
+    expect(stopsOf(trace).map((index) => trace.steps[index]!.kind)).toEqual(lesson.demo.steps.map((step) => step.kind));
   });
 
   it.each(lesson.exercises)("soal $title: solusi benar, isi awal belum benar", async (exercise) => {
@@ -383,8 +384,8 @@ const conditions: Record<string, Answers> = {
   },
 };
 
-/** Bab "Meringkas penjualan" punya berkas jawaban sendiri, lengkap dengan yang ditolak: sales-answers.test.ts. */
-const answered = lessons.filter((lesson) => !salesAnswers[lesson.id]).map((lesson) => ({
+/** Dua bab lain punya berkas jawaban sendiri, lengkap dengan yang ditolak: sales-answers.test.ts dan join-answers.test.ts. */
+const answered = lessons.filter((lesson) => !salesAnswers[lesson.id] && !joinAnswers[lesson.id]).map((lesson) => ({
   id: lesson.id, seed: seeds[lesson.seed], taught: isTaught(lesson),
   exercises: lesson.exercises.map((exercise) => {
     const queried = queries[exercise.title];
