@@ -1,6 +1,6 @@
 # Isi bab "Menggabungkan tabel"
 
-**Menunggu persetujuan pemilik proyek.** Pengelompokan enam pelajarannya disetujui pada 1 Januari 2027.
+**Isinya disetujui pada 1 Januari 2027.** Gambar contohnya sudah dibuat dan menunggu persetujuan.
 Belum ada yang dibuat di aplikasi.
 
 Tiga belas materi yang diminta menjadi enam pelajaran dan 36 soal. Label di kartu beranda berubah dari
@@ -75,7 +75,8 @@ Yang disengaja:
 
 ## Gambarnya
 
-Usulan awal, belum digambar. Contohnya dibuat setelah isi ini disetujui.
+Gambar contohnya ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-menggabungkan,
+menunggu persetujuan pemilik proyek.
 
 | Perintah | Yang terlihat |
 |---|---|
@@ -86,6 +87,21 @@ Usulan awal, belum digambar. Contohnya dibuat setelah isi ini disetujui.
 | LEFT, RIGHT, FULL JOIN | Sisi yang dijaga tetap di darat, dan separuh badannya kosong bertuliskan NULL |
 | CROSS JOIN | Papan kotak: setiap baris bertemu setiap baris |
 | SELF JOIN | Tabel yang sama muncul dua kali dengan nama peran masing-masing |
+
+Aturan yang dipakai di gambar:
+
+- **Satu tabel satu warna:** pesanan oranye, pelanggan biru, item_pesanan hijau, menu merah muda. Nama tabelnya
+  tertulis di atas kolomnya. Baris yang menyatu tetap dua atau tiga warna, dengan jahitan putih di batasnya.
+  Setelah SELECT, barisnya memakai warna tabel di FROM.
+- **Kolom kunci di ON** digarisbawahi biru, dan nilainya diberi latar terang.
+- **Label kolam** berbunyi "tanpa pasangan", bukan "terbuang".
+- **Separuh yang kosong** berupa garis putus-putus berisi NULL.
+- **Kolom yang tidak dipakai query** disembunyikan di panggung kalau tempatnya tidak cukup. Data kedai tetap lengkap.
+- **Baris yang tidak muat** ditandai "2 baris di bawah", dan garis ke pasangan yang tidak terlihat putus-putus.
+- **Coba sendiri 6.5** berupa papan 6 pelanggan kali 8 pesanan. Yang tanpa pasangan menyala di tepi, di bawah NULL.
+
+Yang belum digambar: RIGHT dan FULL JOIN di panggung (bentuknya sama dengan LEFT JOIN), SELF JOIN di panggung, dan
+"coba sendiri" 6.1 sampai 6.4. Yang terakhir digambar sebelum pelajarannya dibuat.
 
 Semua hasil di bawah keluar dari database, bukan ditulis dengan tangan. Kalau query-nya tidak memakai
 ORDER BY, urutan baris di dokumen ini dirapikan supaya mudah dibaca. Hasil aslinya bisa berbeda urutan.

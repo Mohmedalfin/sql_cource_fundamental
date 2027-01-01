@@ -58,7 +58,7 @@ Materi juga memperkenalkan `COUNT`, `SUM`, dan `AS`.
 
 ## 6.2 INNER JOIN: menggabungkan tabel
 
-Penggantinya, enam pelajaran yang menunggu persetujuan, ada di `isi-menggabungkan-tabel.md`.
+Penggantinya, enam pelajaran yang sudah disetujui, ada di `isi-menggabungkan-tabel.md`.
 
 **Gagasan:** baris dipasangkan kalau kuncinya cocok. Materi juga menjelaskan arti
 `menu_id` dan nama pendek tabel seperti `i` dan `m`.
