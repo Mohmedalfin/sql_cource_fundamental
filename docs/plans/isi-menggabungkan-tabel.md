@@ -1,7 +1,7 @@
 # Isi bab "Menggabungkan tabel"
 
-**Isinya disetujui pada 1 Januari 2027.** Gambar contohnya sudah dibuat dan menunggu persetujuan.
-Belum ada yang dibuat di aplikasi.
+**Isi dan gambar contohnya disetujui pada 1 Januari 2027.** Rencana pengerjaannya di
+`bab-menggabungkan-tabel.md`. Belum ada yang dibuat di aplikasi.
 
 Tiga belas materi yang diminta menjadi enam pelajaran dan 36 soal. Label di kartu beranda berubah dari
 INNER JOIN menjadi **JOIN**. Pelajaran 6.1 sampai 6.5 punya Materi enam bagian dan enam soal, sama seperti
@@ -76,7 +76,7 @@ Yang disengaja:
 ## Gambarnya
 
 Gambar contohnya ada di https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-menggabungkan,
-menunggu persetujuan pemilik proyek.
+disetujui pada 1 Januari 2027.
 
 | Perintah | Yang terlihat |
 |---|---|

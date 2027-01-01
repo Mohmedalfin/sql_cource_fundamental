@@ -7,14 +7,14 @@ Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pel
 dan "Meringkas penjualan" (enam pelajaran) sudah utuh, empat bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
-setelah pemilik proyek setuju. Berikutnya: rencana pengerjaan bab "Menggabungkan tabel" (JOIN), setelah gambar contohnya disetujui.
+setelah pemilik proyek setuju. Berikutnya: bagian 1 bab "Menggabungkan tabel" (JOIN), setelah rencananya disetujui.
 Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 
 - Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
 - Garis besar semua bab: `docs/plans/isi-belajar.md`.
 - Menyaring baris: isi di `docs/plans/isi-menyaring-data.md`, rencana di `docs/plans/bab-menyaring-baris.md`.
 - Meringkas penjualan: isi di `docs/plans/isi-meringkas-penjualan.md`, rencana di `docs/plans/bab-meringkas-penjualan.md`.
-- Menggabungkan tabel: isi yang disetujui di `docs/plans/isi-menggabungkan-tabel.md`, gambar contohnya menunggu persetujuan.
+- Menggabungkan tabel: isi di `docs/plans/isi-menggabungkan-tabel.md`, rencana di `docs/plans/bab-menggabungkan-tabel.md` (menunggu persetujuan).
 - Menu Pengaturan: `docs/plans/pengaturan.md`. Mode malam: `docs/plans/mode-malam.md`. Mesin: `docs/plans/fase-0.md`. Susunan folder: `docs/plans/rapikan-struktur.md`.
 
 ## Perintah proyek
