@@ -1,0 +1,46 @@
+.band { margin-top: 56px; background: var(--brand-trap); }
+.inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 52px); align-items: center; max-width: 1680px; margin: 0 auto; padding: clamp(24px, 6svh, 56px) clamp(16px, 2.6vw, 38px); }
+.told { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.told h2 { font-size: 40px; }
+.told > p { font-size: 18px; }
+.query { max-width: 100%; padding: 10px 18px 12px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 16px; box-shadow: 0 4px 0 var(--brand-line); font-size: 18px; line-height: 1.5; }
+/* Pertanyaan dan jawabannya memakai tempat yang sama, jadi tombolnya tidak berpindah. */
+.answer { display: grid; }
+.answer p { grid-area: 1 / 1; transition: opacity 0.25s; }
+.answer p[aria-hidden="true"] { visibility: hidden; opacity: 0; }
+.answer code { --sign-back: var(--brand-surface); }
+.turn { min-height: 48px; padding: 0 20px 3px; background: var(--brand-blue); color: var(--brand-on-blue); border-radius: 14px; box-shadow: inset 0 -4px 0 var(--brand-blue-deep); font-weight: 600; }
+.turn:hover { background: var(--brand-blue-hover); }
+
+/* Etalase kedai: atap bergaris, kaca, dan meja kayu. */
+.shop { position: relative; min-width: 0; padding: 0 14px; }
+.awning { position: relative; z-index: 2; display: block; width: calc(100% + 28px); height: 74px; margin: 0 -14px -22px; overflow: visible; }
+.awning path { stroke: var(--brand-line); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.glass { --brand-sky: var(--brand-blue-faint); min-height: 236px; padding: 38px clamp(14px, 1.8vw, 26px) 14px; background: var(--brand-sky); border: 2px solid var(--brand-line); border-top: 0; }
+.glass[data-solved] [role="row"] { animation: land 0.45s cubic-bezier(0.3, 1.4, 0.5, 1) backwards; }
+.glass[data-solved] [role="row"]:nth-child(3) { animation-delay: 0.1s; }
+.glass[data-solved] [role="row"]:nth-child(n + 4) { animation-delay: 0.2s; }
+.counter { position: relative; margin: 0 -14px; padding: 11px 22px 15px; background: var(--world-wood); border: 2px solid var(--brand-line); border-radius: 0 0 16px 16px; box-shadow: inset 0 -7px 0 var(--world-wood-shade); }
+.counter span { display: inline-block; padding: 1px 12px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 10px; font-weight: 600; }
+
+@media (min-width: 901px) and (max-height: 645px) {
+  .told { gap: 10px; }
+  .told h2 { font-size: 34px; }
+}
+
+@media (max-width: 900px) {
+  .band { margin-top: 48px; }
+  .inner { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 40px 16px 44px; }
+  .told { display: contents; }
+  .told h2 { font-size: 32px; }
+  .query { align-self: flex-start; font-size: 15px; }
+  /* Etalasenya di atas tombol, supaya isinya terlihat saat tombolnya ditekan. */
+  .answer, .turn { order: 1; }
+  .turn { align-self: flex-start; }
+  .shop { padding: 0 8px; }
+  .awning { width: calc(100% + 16px); height: 58px; margin: 0 -8px -17px; }
+  .counter { margin-inline: -8px; }
+  .glass { min-height: 0; padding-inline: 14px; }
+}
+
+@keyframes land { from { opacity: 0; transform: translateY(-40px); } }

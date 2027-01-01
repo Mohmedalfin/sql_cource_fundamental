@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
+@import "@fontsource-variable/red-hat-mono/wght.css";
+
+/* Gaya BarisSQL: warna rata, sudut siku, baris tabel sebagai potongan kertas. */
+@theme {
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
+  /* Lebar huruf 0,6 em dipakai stage/metrics.ts. Jangan diganti tanpa menyesuaikannya. */
+  --font-mono: "Red Hat Mono Variable", ui-monospace, monospace;
+
+  --color-page: #ffffff;
+  --color-paper: #fffaec;
+  --color-ink: #151a3a;
+  --color-muted: #57544c;
+  --color-line: #ddd5c0;
+  --color-night: #1e2a78;
+  --color-tray: #2a3790;
+  --color-haze: #d5dcf7;
+  /* Tab yang terbuka, dan ajakan bertindak. */
+  --color-open: #ffc94a;
+  --color-senja: #f26b3a;
+
+  /* Arti warna tetap (PRD): biru dilihat, merah bermasalah, abu-abu terbuang, hijau lolos. */
+  --color-look: #1e2a78;
+  --color-look-soft: #cfe0ff;
+  --color-look-night: #a9c8ff;
+  --color-bad: #8f2a12;
+  --color-bad-soft: #ffbfd0;
+  --color-bad-night: #ffbfd0;
+  --color-pass: #bfe3cb;
+  --color-drop: #aeb6df;
+}
+
+@layer base {
+  body { min-height: 100dvh; background: var(--color-page); color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 3px solid var(--color-senja); outline-offset: 2px; }
+  button:not(:disabled), summary { cursor: pointer; }
+  ::selection { background: var(--color-senja); color: var(--color-ink); }
+}
+
+@layer components {
+  .title { font-family: var(--font-serif); font-weight: 400; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+}
+
+/* Halaman uji mesin (/coba) sengaja polos. */
+@layer components {
+  .engine-test { max-width: 60rem; margin: 0 auto; padding: 1.5rem; }
+  .engine-test h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .engine-test p { margin-block: 0.75rem; }
+  .engine-test a { text-decoration: underline; }
+  .engine-test textarea { width: 100%; font-family: var(--font-mono); padding: 0.75rem; border: 1px solid var(--color-line); background: var(--color-paper); }
+  .engine-test button { margin-right: 0.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--color-ink); border-radius: 0.375rem; }
+  .engine-test ol { list-style: decimal; padding-left: 1.5rem; }
+  .engine-test pre { overflow: auto; max-height: 30rem; padding: 0.75rem; border: 1px solid var(--color-line); font-size: 0.8rem; }
+  .engine-test th, .engine-test td { border: 1px solid var(--color-line); padding: 0.25rem 0.6rem; text-align: left; }
+}

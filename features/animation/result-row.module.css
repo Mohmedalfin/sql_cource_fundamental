@@ -1,0 +1,13 @@
+.header { position: absolute; inset: 0; opacity: 0; font-weight: 600; transition: opacity 0.3s; }
+.header[data-shown] { opacity: 1; }
+/* Judul yang pas selebar kolomnya tidak ikut terpotong karena pembulatan piksel. */
+.header.cells > span { margin-right: -1px; }
+/* ORDER BY: nama kolomnya melebar untuk panahnya, dan nilainya ditebalkan. */
+.header.cells > [data-sorted] { overflow: visible; }
+.cells:not(.header) > [data-sorted] { font-weight: 700; }
+
+@media (max-width: 900px) {
+  .cells.cells { grid-template-columns: var(--slim-tracks); font-size: var(--slim-font); }
+  .header.cells { align-items: end; align-content: end; line-height: 1.15; }
+  .header.cells > span { white-space: normal; overflow: visible; }
+}

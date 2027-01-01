@@ -1,0 +1,4791 @@
+{
+ "3.1": {
+  "sql": "SELECT nama, harga\nFROM menu",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     19,
+     28
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   },
+   {
+    "id": "2-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     18
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu",
+       "harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "nama": "Matcha",
+       "harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "nama": "Croissant",
+       "harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "nama": "Americano",
+       "harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu Gula Aren",
+       "harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "nama": "Teh Melati",
+       "harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "nama": "Es Kopi Hitam",
+       "harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "nama": "Roti Bakar",
+       "harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "nama": "Donat Kopi",
+       "harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "nama": "Teh Susu",
+       "harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Teh Melati",
+     "12000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ],
+    [
+     "Roti Bakar",
+     "18000"
+    ],
+    [
+     "Donat Kopi",
+     "14000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ },
+ "3.2": {
+  "sql": "SELECT nama, harga\nFROM menu\nWHERE kategori = 'kopi'",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     19,
+     28
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     29,
+     52
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "menu:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,3)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,6)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,8)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,9)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,10)",
+      "reason": "false"
+     }
+    ],
+    "tests": {
+     "menu:(0,1)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,2)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'non-kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,3)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'makanan'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,4)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,5)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,6)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'non-kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,7)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,8)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'makanan'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,9)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'makanan'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ],
+     "menu:(0,10)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'non-kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 4
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     18
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu",
+       "harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "nama": "Americano",
+       "harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu Gula Aren",
+       "harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "nama": "Es Kopi Hitam",
+       "harga": "18000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 4,
+     "rowsOut": 4
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ },
+ "3.3": {
+  "sql": "SELECT nama, harga\nFROM menu\nWHERE kategori = 'kopi' AND harga < 20000",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     19,
+     28
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     29,
+     70
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "menu:(0,1)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,3)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,5)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,6)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,8)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,9)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,10)",
+      "reason": "false"
+     }
+    ],
+    "tests": {
+     "menu:(0,1)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "20000 < 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "20000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,2)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'non-kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "30000 < 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "30000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,3)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'makanan'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "25000 < 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "25000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,4)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "15000 < 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "15000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,5)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "23000 < 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "23000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,6)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'non-kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "12000 < 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "12000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,7)": [
+      {
+       "text": "'kopi' = 'kopi'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "18000 < 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "18000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,8)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'makanan'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "18000 < 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "18000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,9)": [
+      {
+       "text": "'makanan' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'makanan'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "14000 < 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "14000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ],
+     "menu:(0,10)": [
+      {
+       "text": "'non-kopi' = 'kopi'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kategori",
+        "left": "'non-kopi'",
+        "operator": "=",
+        "right": "'kopi'"
+       }
+      },
+      {
+       "text": "16000 < 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "harga",
+        "left": "16000",
+        "operator": "<",
+        "right": "20000"
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 2
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     18
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "nama": "Americano",
+       "harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "nama": "Es Kopi Hitam",
+       "harga": "18000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 2,
+     "rowsOut": 2
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ },
+ "3.4": {
+  "sql": "SELECT nama, harga\nFROM menu\nWHERE harga BETWEEN 15000 AND 20000",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     19,
+     28
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     29,
+     64
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "menu:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,3)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,5)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,6)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,9)",
+      "reason": "false"
+     }
+    ],
+    "tests": {
+     "menu:(0,1)": [
+      {
+       "text": "20000 BETWEEN 15000 AND 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "20000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,2)": [
+      {
+       "text": "30000 BETWEEN 15000 AND 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "30000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,3)": [
+      {
+       "text": "25000 BETWEEN 15000 AND 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "25000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,4)": [
+      {
+       "text": "15000 BETWEEN 15000 AND 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "15000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,5)": [
+      {
+       "text": "23000 BETWEEN 15000 AND 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "23000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,6)": [
+      {
+       "text": "12000 BETWEEN 15000 AND 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "12000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,7)": [
+      {
+       "text": "18000 BETWEEN 15000 AND 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "18000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,8)": [
+      {
+       "text": "18000 BETWEEN 15000 AND 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "18000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,9)": [
+      {
+       "text": "14000 BETWEEN 15000 AND 20000",
+       "verdict": "false",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "14000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ],
+     "menu:(0,10)": [
+      {
+       "text": "16000 BETWEEN 15000 AND 20000",
+       "verdict": "true",
+       "reason": {
+        "kind": "between",
+        "column": "harga",
+        "left": "16000",
+        "low": "15000",
+        "high": "20000",
+        "negated": false
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 5
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     18
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu",
+       "harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "nama": "Americano",
+       "harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "nama": "Es Kopi Hitam",
+       "harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "nama": "Roti Bakar",
+       "harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "nama": "Teh Susu",
+       "harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 5,
+     "rowsOut": 5
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Es Kopi Hitam",
+     "18000"
+    ],
+    [
+     "Roti Bakar",
+     "18000"
+    ],
+    [
+     "Teh Susu",
+     "16000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ },
+ "3.5": {
+  "sql": "SELECT nama, harga\nFROM menu\nWHERE nama LIKE 'Kopi%'",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     19,
+     28
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 10
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     29,
+     52
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "menu.id": "2",
+       "menu.nama": "Matcha",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "30000"
+      }
+     },
+     {
+      "key": "menu:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "menu.id": "3",
+       "menu.nama": "Croissant",
+       "menu.kategori": "makanan",
+       "menu.harga": "25000"
+      }
+     },
+     {
+      "key": "menu:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "menu.id": "4",
+       "menu.nama": "Americano",
+       "menu.kategori": "kopi",
+       "menu.harga": "15000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     },
+     {
+      "key": "menu:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "menu.id": "6",
+       "menu.nama": "Teh Melati",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "12000"
+      }
+     },
+     {
+      "key": "menu:(0,7)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "menu.id": "7",
+       "menu.nama": "Es Kopi Hitam",
+       "menu.kategori": "kopi",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,8)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "menu.id": "8",
+       "menu.nama": "Roti Bakar",
+       "menu.kategori": "makanan",
+       "menu.harga": "18000"
+      }
+     },
+     {
+      "key": "menu:(0,9)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "menu.id": "9",
+       "menu.nama": "Donat Kopi",
+       "menu.kategori": "makanan",
+       "menu.harga": "14000"
+      }
+     },
+     {
+      "key": "menu:(0,10)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "menu.id": "10",
+       "menu.nama": "Teh Susu",
+       "menu.kategori": "non-kopi",
+       "menu.harga": "16000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "menu:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,3)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,4)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,6)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,7)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,8)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,9)",
+      "reason": "false"
+     },
+     {
+      "key": "menu:(0,10)",
+      "reason": "false"
+     }
+    ],
+    "tests": {
+     "menu:(0,1)": [
+      {
+       "text": "'Kopi Susu' LIKE 'Kopi%'",
+       "verdict": "true",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Kopi Susu'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,2)": [
+      {
+       "text": "'Matcha' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Matcha'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,3)": [
+      {
+       "text": "'Croissant' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Croissant'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,4)": [
+      {
+       "text": "'Americano' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Americano'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,5)": [
+      {
+       "text": "'Kopi Susu Gula Aren' LIKE 'Kopi%'",
+       "verdict": "true",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Kopi Susu Gula Aren'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,6)": [
+      {
+       "text": "'Teh Melati' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Teh Melati'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,7)": [
+      {
+       "text": "'Es Kopi Hitam' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Es Kopi Hitam'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,8)": [
+      {
+       "text": "'Roti Bakar' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Roti Bakar'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,9)": [
+      {
+       "text": "'Donat Kopi' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Donat Kopi'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ],
+     "menu:(0,10)": [
+      {
+       "text": "'Teh Susu' LIKE 'Kopi%'",
+       "verdict": "false",
+       "reason": {
+        "kind": "like",
+        "column": "nama",
+        "left": "'Teh Susu'",
+        "pattern": "'Kopi%'",
+        "negated": false,
+        "anyCase": false
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 10,
+     "rowsOut": 2
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     18
+    ],
+    "rowsIn": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "menu.id": "1",
+       "menu.nama": "Kopi Susu",
+       "menu.kategori": "kopi",
+       "menu.harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "menu.id": "5",
+       "menu.nama": "Kopi Susu Gula Aren",
+       "menu.kategori": "kopi",
+       "menu.harga": "23000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "menu:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu",
+       "harga": "20000"
+      }
+     },
+     {
+      "key": "menu:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "nama": "Kopi Susu Gula Aren",
+       "harga": "23000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 2,
+     "rowsOut": 2
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Kopi Susu Gula Aren",
+     "23000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ },
+ "3.6": {
+  "sql": "SELECT nama, kota\nFROM pelanggan\nWHERE kota != 'Sleman'",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     18,
+     32
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "7",
+       "pelanggan.nama": "Dimas Aji",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "7",
+       "pelanggan.nama": "Dimas Aji",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 8,
+     "rowsOut": 8
+    },
+    "issues": []
+   },
+   {
+    "id": "2-filter",
+    "kind": "filter",
+    "sqlRange": [
+     33,
+     55
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "7",
+       "pelanggan.nama": "Dimas Aji",
+       "pelanggan.kota": "Sleman"
+      }
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "pelanggan:(0,1)",
+      "reason": "false"
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "reason": "false"
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "reason": "unknown"
+     },
+     {
+      "key": "pelanggan:(0,7)",
+      "reason": "false"
+     },
+     {
+      "key": "pelanggan:(0,8)",
+      "reason": "unknown"
+     }
+    ],
+    "tests": {
+     "pelanggan:(0,1)": [
+      {
+       "text": "'Sleman' != 'Sleman'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Sleman'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,2)": [
+      {
+       "text": "'Sleman' != 'Sleman'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Sleman'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,3)": [
+      {
+       "text": "'Bantul' != 'Sleman'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Bantul'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,4)": [
+      {
+       "text": "NULL != 'Sleman'",
+       "verdict": "unknown",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "NULL",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,5)": [
+      {
+       "text": "'Yogyakarta' != 'Sleman'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Yogyakarta'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,6)": [
+      {
+       "text": "'Bantul' != 'Sleman'",
+       "verdict": "true",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Bantul'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,7)": [
+      {
+       "text": "'Sleman' != 'Sleman'",
+       "verdict": "false",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "'Sleman'",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ],
+     "pelanggan:(0,8)": [
+      {
+       "text": "NULL != 'Sleman'",
+       "verdict": "unknown",
+       "reason": {
+        "kind": "compare",
+        "column": "kota",
+        "left": "NULL",
+        "operator": "!=",
+        "right": "'Sleman'"
+       }
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 8,
+     "rowsOut": 3
+    },
+    "issues": []
+   },
+   {
+    "id": "3-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     17
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "6",
+       "pelanggan.nama": "Dimaz",
+       "pelanggan.kota": "Bantul"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "nama": "Citra",
+       "kota": "Bantul"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "nama": "Eka",
+       "kota": "Yogyakarta"
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "nama": "Dimaz",
+       "kota": "Bantul"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 3,
+     "rowsOut": 3
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "kota"
+   ],
+   "rows": [
+    [
+     "Citra",
+     "Bantul"
+    ],
+    [
+     "Eka",
+     "Yogyakarta"
+    ],
+    [
+     "Dimaz",
+     "Bantul"
+    ]
+   ]
+  },
+  "coverage": "full"
+ }
+}

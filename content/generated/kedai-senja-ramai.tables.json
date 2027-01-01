@@ -1,0 +1,340 @@
+[
+ {
+  "name": "item_pesanan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "pesanan_id",
+    "type": "integer",
+    "key": false,
+    "references": "pesanan"
+   },
+   {
+    "name": "menu_id",
+    "type": "integer",
+    "key": false,
+    "references": "menu"
+   },
+   {
+    "name": "jumlah",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "1",
+    "1",
+    "1"
+   ],
+   [
+    "2",
+    "1",
+    "2",
+    "1"
+   ],
+   [
+    "3",
+    "1",
+    "3",
+    "1"
+   ],
+   [
+    "4",
+    "2",
+    "1",
+    "2"
+   ],
+   [
+    "5",
+    "3",
+    "4",
+    "1"
+   ],
+   [
+    "6",
+    "3",
+    "4",
+    "1"
+   ],
+   [
+    "7",
+    "4",
+    "4",
+    "1"
+   ],
+   [
+    "8",
+    "5",
+    "2",
+    "1"
+   ],
+   [
+    "9",
+    "5",
+    "3",
+    "1"
+   ],
+   [
+    "10",
+    "6",
+    "1",
+    "2"
+   ],
+   [
+    "11",
+    "7",
+    "2",
+    "3"
+   ],
+   [
+    "12",
+    "8",
+    "5",
+    "1"
+   ]
+  ]
+ },
+ {
+  "name": "menu",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "kategori",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "harga",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "Kopi Susu",
+    "kopi",
+    "20000"
+   ],
+   [
+    "2",
+    "Matcha",
+    "non-kopi",
+    "30000"
+   ],
+   [
+    "3",
+    "Croissant",
+    "makanan",
+    "25000"
+   ],
+   [
+    "4",
+    "Americano",
+    "kopi",
+    "15000"
+   ],
+   [
+    "5",
+    "Kopi Susu Gula Aren",
+    "kopi",
+    "23000"
+   ],
+   [
+    "6",
+    "Teh Melati",
+    "non-kopi",
+    "12000"
+   ],
+   [
+    "7",
+    "Es Kopi Hitam",
+    "kopi",
+    "18000"
+   ],
+   [
+    "8",
+    "Roti Bakar",
+    "makanan",
+    "18000"
+   ],
+   [
+    "9",
+    "Donat Kopi",
+    "makanan",
+    "14000"
+   ],
+   [
+    "10",
+    "Teh Susu",
+    "non-kopi",
+    "16000"
+   ]
+  ]
+ },
+ {
+  "name": "pelanggan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "kota",
+    "type": "text",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "Ayu",
+    "Sleman"
+   ],
+   [
+    "2",
+    "Bima",
+    "Sleman"
+   ],
+   [
+    "3",
+    "Citra",
+    "Bantul"
+   ],
+   [
+    "4",
+    "Dimas",
+    null
+   ],
+   [
+    "5",
+    "Eka",
+    "Yogyakarta"
+   ],
+   [
+    "6",
+    "Dimaz",
+    "Bantul"
+   ],
+   [
+    "7",
+    "Dimas Aji",
+    "Sleman"
+   ],
+   [
+    "8",
+    "Fitri",
+    null
+   ]
+  ]
+ },
+ {
+  "name": "pesanan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "pelanggan_id",
+    "type": "integer",
+    "key": false,
+    "references": "pelanggan"
+   },
+   {
+    "name": "tanggal",
+    "type": "date",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "total",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "1",
+    "2026-12-01",
+    "75000"
+   ],
+   [
+    "2",
+    "2",
+    "2026-12-01",
+    "40000"
+   ],
+   [
+    "3",
+    "3",
+    "2026-12-02",
+    "30000"
+   ],
+   [
+    "4",
+    "1",
+    "2026-12-03",
+    "15000"
+   ],
+   [
+    "5",
+    "5",
+    "2026-12-05",
+    "55000"
+   ],
+   [
+    "6",
+    "6",
+    "2026-12-07",
+    "40000"
+   ],
+   [
+    "7",
+    "3",
+    "2026-12-08",
+    "90000"
+   ],
+   [
+    "8",
+    "7",
+    "2026-12-10",
+    "23000"
+   ]
+  ]
+ }
+]

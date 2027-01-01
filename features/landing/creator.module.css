@@ -1,0 +1,7 @@
+.link { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; font-weight: 600; }
+.link svg { flex: none; }
+.link:hover .handle { text-decoration: underline; text-underline-offset: 4px; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Di ponsel cukup lambangnya. Namanya lengkap di kaki halaman. */
+@media (max-width: 559px) { .link .handle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

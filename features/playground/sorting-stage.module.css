@@ -1,0 +1,37 @@
+/* Baris yang ikut mengisi barisan di atas air, yang terbuang di bawahnya. Batas airnya ikut berpindah. */
+.stage {
+  --above: var(--wide-above); --lines: var(--wide-lines); --per-line: 3; --step: 72px; --label: 34px;
+  position: relative; height: calc(var(--lines) * var(--step) + 2 * var(--label) + 14px); margin-top: 12px; padding: 0 clamp(12px, 1.6vw, 24px);
+}
+.stage ul { position: relative; height: 100%; list-style: none; }
+.stage li {
+  --column: var(--wide-column); --line: var(--wide-line);
+  position: absolute; top: 0; left: 0; width: calc(100% / var(--per-line)); height: var(--step); padding: 9px 6px 0;
+  transform: translate(calc(var(--column) * 100%), calc(var(--line) * 100% + var(--label))); transition: transform 0.6s cubic-bezier(0.5, -0.1, 0.4, 1.15);
+}
+.stage li[data-joins="false"] { transform: translate(calc(var(--column) * 100%), calc((var(--above) + var(--line)) * 100% + 2 * var(--label) + 6px)); }
+.zone { position: absolute; z-index: 1; left: clamp(18px, 2.2vw, 32px); top: 0; color: var(--brand-good); font-weight: 600; transition: transform 0.6s; }
+.out { color: var(--brand-ink); transform: translateY(calc(var(--above) * var(--step) + var(--label) + 14px)); }
+.pool { --surface: calc(var(--above) * var(--step) + var(--label) - 2px); position: absolute; inset: 0; overflow: hidden; }
+.water { position: absolute; left: 0; top: 0; width: 100%; height: 46px; transform: translateY(var(--surface)); transition: transform 0.6s; }
+.pool::after { content: ""; position: absolute; inset: 0; background: var(--world-water-calm); transform: translateY(calc(var(--surface) + 44px)); transition: transform 0.6s; }
+
+.row { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 2px; height: 56px; padding: 4px 8px 7px 10px; background: var(--row-crust,) var(--row); color: var(--brand-on-bright); border-radius: 13px; box-shadow: var(--row-edge, inset 0 -5px 0 var(--row-shade)), inset 0 3px 0 var(--world-shine); }
+.row > [data-head] { position: absolute; left: auto; right: 10px; top: -11px; }
+/* Kepalanya di kanan, jadi bannya di ujung kiri. */
+.row > [data-around] { left: -4px; width: 9px; }
+.name { overflow: hidden; padding-right: 44px; font-size: 15px; font-weight: 600; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.answers { display: flex; gap: 6px; }
+.answers span { display: inline-flex; align-items: center; gap: 4px; padding: 0 7px; border-radius: 7px; background: var(--world-shine-strong); font-size: 14px; font-weight: 500; line-height: 20px; white-space: nowrap; }
+.answers span[data-answer="yes"] { background: var(--brand-surface); color: var(--brand-good); font-weight: 600; }
+.answers span[data-answer="unknown"] { background: var(--brand-solid); color: var(--brand-on-solid); }
+
+@media (max-width: 900px) {
+  .stage { --above: var(--narrow-above); --lines: var(--narrow-lines); --per-line: 2; padding: 0 8px; }
+  .stage li { --column: var(--narrow-column); --line: var(--narrow-line); padding-inline: 4px; }
+  /* Matanya mengintip lebih tinggi, supaya nama yang panjang muat. */
+  .row > [data-head] { top: -16px; }
+  .name { padding-right: 0; }
+  .answers { gap: 4px; }
+  .answers span { gap: 3px; padding: 0 5px; font-size: 13px; }
+}

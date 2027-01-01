@@ -1,0 +1,168 @@
+/* Empat susunan di panggung yang sama: satu tabel, dua tabel berdampingan, baris yang menyatu, dan baris hasil.
+   Ukurannya dihitung sejak awal, jadi pindah langkah berarti pindah tempat. tan(atan2(a, b)) adalah a dibagi b. */
+.frame { --font-size: 16px; }
+.body {
+  /* --head dan --above: letak tombol "baris di bawah" dan "baris di atas" milik living-stage.module.css. */
+  --head: 48px; --above: 46px; --title: 60px;
+  --room: calc(100cqh - 12px);
+  --free: calc(var(--room) - var(--title) - var(--reserve));
+  --least: 32px; --reserve: 0px;
+  --window: min(var(--slots), max(3, round(down, tan(atan2(var(--free), var(--least))) + 0.01, 1)));
+  --step: clamp(var(--least), var(--free) / var(--window), 48px);
+  --between: clamp(7px, var(--step) * 0.25, 12px); --height: calc(var(--step) - var(--between));
+  --floor: calc(var(--room) - var(--title));
+  --pool: calc(var(--wide-pool) + 32px); --pool-room: calc(var(--pool) + 24px); --edge: 20px;
+  --l: var(--wide-l); --r: var(--wide-r);
+  /* cut-line.module.css memakai nama ini. */
+  --result-step: var(--step); --result-height: var(--height);
+  --glide: cubic-bezier(0.45, 0.05, 0.3, 1);
+  position: relative; height: 100%;
+}
+.body[data-dry] { --pool-room: 0px; }
+.body[data-hinting] { --reserve: 24px; }
+.body[data-phase="merged"] { --reserve: var(--pool-room); --least: 34px; }
+.body[data-phase="result"] { --reserve: calc(max(var(--pool-room), var(--more-room, 0px)) + var(--rip)); --least: 34px; }
+.celebrating { --more-room: 96px; }
+.frame .stage { min-width: 0; font-size: var(--font-size); }
+
+.headers { position: relative; height: var(--title); }
+.headers + .floor { margin-top: 0; }
+.stage .floor { height: var(--floor); }
+
+/* Lebar kedua tabel. Di layar lebar keduanya ikut melebar, tetapi celah untuk garisnya tetap ada. */
+.title, .seat, .floor {
+  --grow: clamp(0px, (100% - (var(--l) + var(--r)) * 1px - 150px) / 3, 120px);
+  --left: calc(var(--l) * 1px + var(--grow)); --right: calc(var(--r) * 1px + var(--grow));
+}
+.floor { --gap-left: var(--left); --gap-right: var(--right); }
+.body:is([data-phase="merged"], [data-phase="result"]) :is(.title, .seat) {
+  --left: calc(var(--l) * 1px + (100% - (var(--l) + var(--r)) * 1px) / 2); --right: calc(100% - var(--left));
+}
+.body[data-phase="from"] :is(.title, .seat)[data-side="0"] { --left: 100%; }
+
+.title, .seat { position: absolute; transition: left 0.6s var(--glide), top 0.6s var(--glide), width 0.6s var(--glide), height 0.6s var(--glide), opacity 0.35s; }
+.title[data-side="0"], .seat[data-side="0"] { left: 0; width: var(--left); }
+.title[data-side="1"], .seat[data-side="1"] { left: calc(100% - var(--right)); width: var(--right); }
+.title { top: 0; height: 54px; }
+.title > b { position: absolute; left: 0; top: 0; }
+.title .cells { position: absolute; inset: 29px 0 auto; height: 24px; font-size: 15px; font-weight: 600; }
+.longer { font-style: normal; }
+.summaryTitle { position: absolute; inset: 26px 0 6px; }
+.body[data-phase="result"] .title { opacity: 0; }
+.body[data-phase="from"] [data-side="1"] { opacity: 0; transform: translateX(40px); }
+
+/* Setengah baris. Kepalanya kecil, supaya isi kolom pertamanya tidak tertutup. */
+.seat {
+  --place: clamp(-1, var(--at), var(--window));
+  z-index: 3; top: calc(var(--place) * var(--step)); height: var(--height);
+  opacity: min(1, max(0, min(var(--at) + 1, var(--window) - var(--at))));
+}
+.seat .half { height: 100%; margin: 0; }
+.half > :first-child { transition: border-radius 0.4s, translate 0.15s; }
+.seat:has([data-ask]:hover) .half > :first-child { translate: 0 -3px; }
+.half::before, .half::after { transition: opacity 0.2s; }
+.stage .cells { --start: 16px; --end: 14px; gap: 12px; grid-template-columns: var(--wide-tracks); transition: opacity 0.3s; }
+.stage .cells > span { overflow: visible; }
+.seat .cells > span { overflow: hidden; }
+.seat .cells > [data-key] { overflow: visible; }
+.seat [data-head] { left: 12px; top: -10px; width: 29px; height: 16px; transition: opacity 0.3s; }
+/* Di laptop, baris yang selebar panggung punya tempat untuk kepalanya. */
+.body:is([data-phase="from"], [data-phase="merged"], [data-phase="result"]) [data-side="0"] .cells { --start: 54px; }
+.body:is([data-phase="from"], [data-phase="merged"], [data-phase="result"]) .seat[data-side="0"] [data-head] { top: -7px; width: 36px; height: 20px; }
+
+/* Menyatu: dua warna dengan jahitan putih di batasnya. */
+.body[data-phase="merged"] .seat:not([data-pooled])[data-side="0"] .half > :first-child { border-radius: 13px 0 0 13px; }
+.body[data-phase="merged"] .seat:not([data-pooled])[data-side="1"] .half > :first-child { border-radius: 0 13px 13px 0; }
+.body[data-phase="merged"] .seat:not([data-pooled])[data-side="1"] .half > :first-child::before { content: ""; position: absolute; z-index: 1; left: -1px; top: 0; bottom: 0; border-left: 3px dashed var(--world-seam); }
+.body[data-phase="merged"] .seat:not([data-pooled])[data-side="1"] [data-head] { opacity: 0; }
+.body[data-phase="result"] .seat:not([data-pooled]) { opacity: 0; pointer-events: none; }
+.body:not([data-phase="merged"]) .seat[data-blank] { opacity: 0; }
+.seat[data-blank] .half > :first-child { background: none; border: 2px dashed var(--brand-dash); box-shadow: none; color: var(--brand-ink); }
+.seat[data-blank] .half::before, .seat[data-blank] .half::after, .seat[data-blank] [data-head] { display: none; }
+
+/* Baris yang sedang dibaca, dan pasangannya. */
+.seat[data-mark] { z-index: 4; }
+.seat[data-mark] .half > :first-child { outline: 3px solid var(--brand-blue); outline-offset: 2px; }
+.seat[data-mark="wrong"] .half > :first-child { outline-color: var(--brand-bad-solid); }
+.seat[data-mark="wanted"] .half > :first-child { outline-style: dashed; outline-color: var(--brand-blue-ink); }
+
+/* Yang tidak punya pasangan, di kolam. Tempatnya dari stage/pool.ts. */
+.floor .closed { opacity: 0; }
+.seat, .more { --x: var(--wide-x); --w: var(--wide-w); --y: var(--wide-y); --h: var(--wide-h); --seen: var(--wide-seen); }
+.stage .seat[data-pooled], .floor .more {
+  left: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--x) / 100); top: calc(var(--floor) - 6px - var(--pool) + var(--y)); width: calc((100% - 2 * var(--edge)) * var(--w) / 100); height: var(--h);
+}
+.stage .seat[data-pooled] { z-index: 5; opacity: var(--seen); animation: float 3s ease-in-out infinite; }
+.seat[data-pooled] .half > :first-child { border-radius: 11px; }
+.seat[data-pooled] .cells, .seat[data-pooled] .half::before, .seat[data-pooled] .half::after { opacity: 0; }
+.stage .seat[data-pooled] [data-head] { left: 8px; top: -8px; width: 29px; height: 16px; }
+.seat[data-pooled] [data-around] { left: -3px; width: 8px; }
+.swimmer { position: absolute; inset: 0 8px 5px 34px; display: flex; align-items: center; justify-content: center; font: 600 15px var(--brand-body); white-space: nowrap; opacity: 0; transition: opacity 0.3s; }
+.seat[data-pooled] .swimmer { opacity: 1; }
+.floor .more { z-index: 7; padding: 0; font-size: 14px; line-height: 26px; }
+.floor .more[data-size="narrow"] { display: none; }
+
+.hint {
+  position: absolute; z-index: 6; right: 0; bottom: 0; padding: 0 12px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-line);
+  font: 600 14px/22px var(--brand-body); white-space: nowrap; animation: appear 0.3s both;
+}
+/* Di kanan sudah ada tombol "baris di bawah". */
+.body[data-below] .hint { right: auto; left: 0; }
+
+/* Baris hasil. Sebelum SELECT, ia menunggu di tempat baris yang menyatu. */
+div.summary {
+  --place: clamp(-1, var(--at), var(--window));
+  position: absolute; z-index: 4; left: 0; top: calc(var(--place) * var(--step)); width: 100%; height: var(--height); margin: 0;
+  opacity: min(1, max(0, min(var(--at) + 1, var(--window) - var(--at)))); transition: top 0.6s var(--glide), height 0.6s var(--glide), opacity 0.35s;
+}
+.body:not([data-phase="result"]) .summary { opacity: 0; pointer-events: none; }
+.summary[data-cut] { z-index: 1; top: calc(var(--place) * var(--step) + 48px); opacity: 0; pointer-events: none; }
+.problem > :first-child { outline: 3px solid var(--brand-bad); outline-offset: 1px; }
+.tag {
+  position: absolute; left: 50%; top: calc(50% - 13px); padding: 0 8px; background: var(--brand-bad-solid); border: 2px solid var(--brand-bad); border-radius: 9px;
+  color: var(--brand-on-blue); font: 600 14px/21px var(--brand-body); white-space: nowrap; transform: translateX(-50%);
+}
+.floor .ghost {
+  --place: clamp(-1, var(--at), var(--window));
+  position: absolute; left: 0; right: 0; top: calc(var(--place) * var(--step)); height: var(--height); margin: 0; opacity: min(1, max(0, min(var(--at) + 1, var(--window) - var(--at))));
+}
+.finish { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--window) * var(--step) + var(--rip) + 4px); display: flex; flex-direction: column; }
+.spoken { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@keyframes appear { from { opacity: 0; } }
+@keyframes float { 50% { transform: translateY(4px); } }
+
+/* Panggung yang sempit: kolomnya lebih sedikit, dan kepalanya di atas kolom pertama. */
+.cells > span:not([data-wide]) { display: none; }
+@container (max-width: 640px) {
+  .body { --l: var(--slim-l); --r: var(--slim-r); }
+  .title, .seat, .floor { --grow: clamp(0px, (100% - (var(--l) + var(--r)) * 1px - 76px) / 3, 60px); }
+  .stage .cells { grid-template-columns: var(--slim-tracks); }
+  .cells > span { display: block; }
+  .cells > span:not([data-narrow]) { display: none; }
+}
+
+@media (max-width: 900px) {
+  .frame.frame { --font-size: 14px; container-type: inline-size; }
+  /* Halamannya yang digulir, jadi hampir semua baris terlihat. Tingginya sama di semua langkah. */
+  .body {
+    --window: min(var(--slots), 12); --step: 46px; --between: 12px;
+    --pool: calc(var(--slim-pool) + 32px); --pool-room: calc(var(--pool) + 30px); --edge: 17px;
+    --floor: calc(max(min(var(--rows), 12) * var(--step) + 24px, min(var(--merged), 12) * var(--step) + var(--pool-room), min(var(--results), 12) * var(--step) + var(--rip) + max(var(--pool-room), var(--more-room, 0px))) + 4px);
+    height: calc(var(--title) + var(--floor) + 12px);
+  }
+  .celebrating { --more-room: 172px; }
+  .stage .cells { --start: 12px; --end: 10px; }
+  .body .title .cells { font-size: 14px; }
+  .summaryTitle { inset: 22px 0 8px; }
+  .body:is([data-phase="from"], [data-phase="merged"], [data-phase="result"]) [data-side="0"] .cells { --start: 12px; }
+  .body:is([data-phase="from"], [data-phase="merged"], [data-phase="result"]) .seat[data-side="0"] [data-head] { top: -10px; width: 29px; height: 16px; }
+  .seat, .more { --x: var(--slim-x); --w: var(--slim-w); --y: var(--slim-y); --h: var(--slim-h); --seen: var(--slim-seen); }
+  .floor .more[data-size="wide"] { display: none; }
+  .floor .more[data-size="narrow"] { display: block; }
+  i.longer { display: none; }
+  .swimmer { inset: 0 6px 4px 8px; font-size: 13.5px; }
+  .stage .seat[data-pooled] [data-head] { left: 5px; top: -11px; width: 26px; height: 14px; }
+  .summary [data-head] { left: 12px; top: -10px; width: 29px; height: 16px; }
+  .tag { left: auto; right: 10px; top: -14px; transform: none; }
+}

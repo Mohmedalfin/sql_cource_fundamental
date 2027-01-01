@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.cloudflare/
+next-env.d.ts
+*.tsbuildinfo
+public/libpg-query.wasm
+public/pglite.data.gz
+test-results/
+playwright-report/

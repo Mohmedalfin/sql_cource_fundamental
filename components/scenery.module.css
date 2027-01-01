@@ -1,0 +1,16 @@
+.cloud { animation: drift 16s ease-in-out infinite; }
+.slowCloud { animation-duration: 23s; animation-direction: reverse; }
+.steam { animation: steam 3.4s ease-in-out infinite; }
+
+/* Matahari dan bulan bergantian dari balik bukit. */
+.sun, .moon, .stars, .glow { transition: transform 0.9s cubic-bezier(0.45, 0.05, 0.3, 1), opacity 0.9s; }
+.moon { opacity: 0; transform: translateY(240px); }
+.stars, .glow { opacity: 0; }
+.stars path { animation: twinkle 4s ease-in-out infinite; }
+:global([data-theme="night"]) .sun { transform: translateY(250px); }
+:global([data-theme="night"]) .moon { opacity: 1; transform: none; }
+:global([data-theme="night"]) :is(.stars, .glow) { opacity: 1; }
+
+@keyframes drift { 50% { transform: translateX(26px); } }
+@keyframes steam { 0%, 100% { opacity: 0.2; transform: translateY(5px); } 50% { opacity: 1; } }
+@keyframes twinkle { 50% { opacity: 0.35; } }

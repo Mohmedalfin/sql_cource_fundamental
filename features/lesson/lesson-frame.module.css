@@ -1,0 +1,73 @@
+/* Kerangka yang sama untuk Materi dan soal: huruf, langit, kepala halaman, dan tombol. */
+.base { color: var(--brand-ink); background: var(--brand-page); font: 17px/1.5 var(--brand-body); font-variant-numeric: tabular-nums; }
+.base :focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 3px; }
+.base p { text-wrap: pretty; }
+.base h1, .base h2 { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; text-wrap: balance; }
+
+.sky { position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden; background: var(--brand-sky); }
+.hills { position: absolute; left: calc(50% - 720px); bottom: var(--hills, 0px); max-width: none; overflow: visible; }
+.clouds { position: absolute; right: 30%; top: 8px; overflow: visible; }
+
+.header { position: relative; z-index: 20; display: flex; align-items: center; gap: 28px; width: 100%; max-width: 1680px; margin: 0 auto; padding: 6px clamp(16px, 2.6vw, 38px); }
+.header p { color: var(--brand-calm); }
+.header p a { display: inline-flex; align-items: center; min-height: 38px; text-decoration: underline; text-underline-offset: 4px; }
+.header p a:hover { color: var(--brand-ink); }
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
+.header nav { margin: 0 -14px 0 auto; }
+.away { display: flex; align-items: center; min-height: 44px; margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.opener { display: none; }
+.links { display: flex; gap: 6px; }
+.links a > span { display: none; }
+.links i { font-style: normal; }
+/* Hanya untuk pembaca layar. */
+.links small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.links a { position: relative; display: grid; place-items: center; min-width: 38px; height: 38px; padding: 0 11px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 19px; font-size: 15px; font-weight: 600; }
+.links a:hover { background: var(--brand-picked); }
+.links a[data-done] { background: var(--brand-good-soft); }
+.links a.up { display: none; }
+.links a[aria-current] { background: var(--brand-solid); color: var(--brand-on-solid); }
+.check { position: absolute; right: -6px; top: -5px; width: 18px; height: 18px; fill: var(--brand-good); stroke: var(--brand-surface); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.check path { fill: none; }
+
+.primary, .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 14px; font-weight: 600; }
+.primary { min-width: 116px; padding: 0 24px 3px; background: var(--brand-blue); color: var(--brand-on-blue); box-shadow: inset 0 -4px 0 var(--brand-blue-deep); }
+.primary:hover { background: var(--brand-blue-hover); }
+.primary[aria-disabled="true"] { background: var(--brand-blue-off); box-shadow: none; cursor: default; }
+.secondary { padding: 0 20px; border: 2px solid var(--brand-line); background: var(--brand-surface); }
+.secondary:hover { background: var(--brand-hover); }
+
+/* Di jendela yang lebih pendek dari ini, halamannya digulir supaya isinya tidak berdesakan. */
+@media (min-width: 901px) { .sky { min-height: max(100svh, 570px); } }
+
+/* Di sini puncak gunung hanya mengintip dari balik kartu, jadi disembunyikan. */
+@media (min-width: 901px) and (max-height: 800px) { .peak { display: none; } }
+
+@media (min-width: 901px) and (max-height: 645px) { .primary, .secondary { min-height: 44px; } }
+
+/* Di sini awannya menabrak judul pelajaran. */
+@media (max-width: 1260px) { .clouds { display: none; } }
+
+@media (max-width: 900px) {
+  .hills { left: -440px; }
+  .header p { display: none; }
+  .header { gap: 12px; padding-block: 12px; }
+  .header nav { margin-right: 0; }
+  .opener { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 22px; font-size: 16px; font-weight: 600; }
+  .opener svg { transition: transform 0.2s; }
+  .opener[aria-expanded="true"] { background: var(--brand-picked); }
+  .opener[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .links {
+    position: absolute; right: 16px; top: calc(100% - 4px); display: none; flex-direction: column; gap: 4px; width: min(300px, 100% - 32px); padding: 8px;
+    background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 20px; box-shadow: 0 5px 0 var(--brand-line);
+  }
+  .links[data-open] { display: flex; }
+  .links a.up { display: flex; color: var(--brand-sign); }
+  .links a { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 14px; border: 0; border-radius: 13px; font-size: 16px; }
+  .links a > span { display: inline; font-weight: 500; }
+  .links a[data-done]:not([aria-current]) { background: var(--brand-good-faint); }
+  .check { position: static; margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .base, .base * { animation: none !important; transition: none !important; }
+}

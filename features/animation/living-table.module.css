@@ -1,0 +1,62 @@
+/* Tinggi baris mengikuti tinggi layar: rapat di laptop pendek, lega di layar besar.
+   Baris yang tidak muat digulir di dalam tabel, judul kolomnya tetap di atas. */
+.scroller {
+  --height: clamp(36px, 5.4svh, 54px);
+  --space: clamp(10px, 1.6svh, 18px);
+  --gap: 14px; --start: 76px; --end: 18px; --font: clamp(16px, 2svh, 18px);
+  /* Ruang untuk mata, kaki, dan garis tepi baris, yang keluar dari kotaknya. */
+  margin: 0 -8px; min-height: 0; padding: 0 8px 12px; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--brand-dash) transparent;
+}
+.table { min-width: calc(var(--minimum) + var(--start) + var(--end)); font-family: var(--brand-code); font-size: var(--font); font-variant-ligatures: none; }
+
+.cells { display: grid; grid-template-columns: var(--tracks); align-items: center; gap: var(--gap); padding: 0 var(--end) 0 var(--start); }
+.cells > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.number { text-align: right; }
+.header { position: sticky; top: 0; z-index: 1; align-items: start; background: var(--brand-sky); box-shadow: -8px 0 var(--brand-sky), 8px 0 var(--brand-sky); font-weight: 600; }
+/* Ruang untuk mata dan label baris pertama. */
+.header + * { margin-top: 12px; }
+.hint { display: block; font: 400 14px/1.2 var(--brand-body); color: var(--brand-label); }
+
+.row { position: relative; height: var(--height); margin-bottom: var(--space); isolation: isolate; }
+.row::before, .row::after {
+  content: ""; position: absolute; z-index: -1; bottom: -6px; width: var(--foot-width, 8px); height: 14px; border-radius: var(--foot-round, 4px); background: var(--foot, var(--brand-line));
+  /* Kaki di sisi yang jauh, sedikit di belakang yang dekat. */
+  box-shadow: var(--foot-far, -13px -2px 0 color-mix(in srgb, var(--brand-line) 62%, var(--brand-sky)));
+}
+/* Di sebelah dalam kepala, supaya kaki kirinya tidak tertutup kepala baris di bawahnya.
+   Di baris yang pendek, kedua kakinya tetap tidak bersilangan. */
+.row::before { left: min(84px + var(--stance) * 100%, 32%); }
+.row::after { right: min(70px + var(--stance) * 100%, 32%); }
+.block { position: relative; height: 100%; border-radius: 13px; background: var(--row-crust,) var(--row); color: var(--brand-on-bright); box-shadow: var(--row-edge, inset 0 -6px 0 var(--row-shade)), inset 0 3px 0 var(--world-shine); }
+.block > .cells { height: 100%; padding-top: 2px; padding-bottom: 4px; }
+.row:nth-child(3n) { --blink-delay: -1.7s; }
+.row:nth-child(3n + 1) { --blink-delay: -3.1s; }
+
+/* Labelnya butuh ruang di atas baris, supaya tidak menutupi isinya. */
+.extra { margin-top: calc(var(--space) + 9px); }
+.extra .block { outline: 3px solid var(--brand-bad); outline-offset: 1px; }
+.tag {
+  position: absolute; right: 12px; top: -17px; padding: 0 8px; border-radius: 9px; background: var(--brand-bad-solid); color: var(--brand-on-blue);
+  font: 600 14px/22px var(--brand-body); white-space: nowrap;
+}
+.missing {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; height: var(--height); margin-bottom: var(--space);
+  padding: 0 calc(var(--end) - 2px) 0 calc(var(--start) - 2px); border: 2.5px dashed var(--brand-bad); border-radius: 13px;
+  background: var(--brand-ghost); color: var(--brand-bad); white-space: nowrap;
+}
+.missing span { overflow: hidden; text-overflow: ellipsis; }
+.missing b { font: 600 14px var(--brand-body); }
+.empty { padding: 10px var(--end) 10px var(--start); border: 2.5px dashed var(--brand-dash); border-radius: 13px; font-family: var(--brand-body); }
+.rest { margin-top: 4px; }
+.cheering { animation: hop 0.55s ease-in-out 8; }
+.cheering:nth-child(even) { animation-delay: 0.18s; }
+
+@media (max-width: 900px) {
+  .scroller { --height: 42px; --space: 14px; --gap: 7px; --start: 11px; --end: 11px; --font: 14px; }
+  .block > [data-head] { left: 10px; top: -15px; }
+  .header + * { margin-top: 18px; }
+  .hint { font-size: 13px; }
+  .keyHint { display: none; }
+}
+
+@keyframes hop { 50% { transform: translateY(-6px); } }

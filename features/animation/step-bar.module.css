@@ -1,0 +1,22 @@
+.bar { display: flex; align-items: flex-start; gap: 6px; flex: 1 1 calc(104px + var(--count) * 60px); min-width: 0; }
+.arrow { flex: none; display: grid; place-items: center; width: 46px; height: 46px; margin-top: 2px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 50%; }
+.arrow:hover { background: var(--brand-picked); }
+.arrow[aria-disabled="true"] { opacity: 0.45; background: var(--brand-surface); cursor: default; }
+.steps { position: relative; flex: 1; margin: 0 auto; display: flex; max-width: 520px; min-width: 0; }
+.steps::before, .steps::after { content: ""; position: absolute; top: 23px; left: calc(50% / var(--count)); right: calc(50% / var(--count)); height: 4px; border-radius: 2px; background: var(--brand-surface); }
+.steps::after { background: var(--brand-solid); transform: scaleX(var(--done)); transform-origin: 0 50%; transition: transform 0.5s; }
+.steps li { position: relative; z-index: 1; flex: 1 1 0; display: flex; justify-content: center; }
+.steps button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 60px; min-height: 54px; padding-top: 14px; font: 500 14px/1.4 var(--brand-code); white-space: nowrap; }
+.steps button::before { content: ""; width: 22px; height: 22px; border: 4px solid var(--brand-line); border-radius: 50%; background: var(--brand-surface); transition: background-color 0.3s; }
+.steps button[data-done]::before { background: var(--brand-solid); }
+.steps button[aria-current]::before { border-color: var(--brand-blue); background: var(--brand-blue); }
+.steps button[aria-current] { font-weight: 700; }
+@media (hover: hover) { .steps button:hover { color: var(--brand-blue-ink); } }
+
+/* Nama empat langkah atau lebih tidak muat di ponsel, jadi hanya nama langkah yang sedang dibuka yang ditulis. */
+@media (max-width: 900px) {
+  .steps[data-many] button { min-width: 0; font-size: 0; }
+  .steps[data-many] button::before { margin-bottom: 21px; }
+  .steps[data-many] button[aria-current] { font-size: 14px; }
+  .steps[data-many] button[aria-current]::before { margin-bottom: 0; }
+}

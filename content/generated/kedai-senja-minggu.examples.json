@@ -1,0 +1,683 @@
+{
+ "5.1": {
+  "rules": [
+   {
+    "columns": [
+     "semua",
+     "kota_terisi"
+    ],
+    "rows": [
+     [
+      "8",
+      "6"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "porsi"
+    ],
+    "rows": [
+     [
+      "18"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "rata_rata"
+    ],
+    "rows": [
+     [
+      "19100"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "pertama",
+     "terakhir"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "2027-01-07"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "count"
+    ],
+    "rows": [
+     [
+      "10"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "porsi"
+    ],
+    "rows": [
+     [
+      "11"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "porsi"
+    ],
+    "rows": [
+     [
+      "18"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [],
+    "extra": [],
+    "order": "same",
+    "values": [
+     "porsi"
+    ]
+   }
+  }
+ },
+ "5.2": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "makanan",
+      "3"
+     ],
+     [
+      "non-kopi",
+      "3"
+     ],
+     [
+      "kopi",
+      "4"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "menu_id",
+     "porsi"
+    ],
+    "rows": [
+     [
+      "3",
+      "1"
+     ],
+     [
+      "4",
+      "4"
+     ],
+     [
+      "2",
+      "7"
+     ],
+     [
+      "1",
+      "5"
+     ],
+     [
+      "8",
+      "1"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "kota",
+     "banyak_pelanggan"
+    ],
+    "rows": [
+     [
+      null,
+      "2"
+     ],
+     [
+      "Bantul",
+      "2"
+     ],
+     [
+      "Yogyakarta",
+      "1"
+     ],
+     [
+      "Sleman",
+      "3"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "bayar",
+     "setoran"
+    ],
+    "rows": [
+     [
+      "2027-01-05",
+      "qris",
+      "100000"
+     ],
+     [
+      "2027-01-07",
+      "tunai",
+      "90000"
+     ],
+     [
+      "2027-01-06",
+      "qris",
+      "30000"
+     ],
+     [
+      "2027-01-04",
+      "qris",
+      "75000"
+     ],
+     [
+      "2027-01-06",
+      null,
+      "18000"
+     ],
+     [
+      "2027-01-04",
+      "tunai",
+      "65000"
+     ],
+     [
+      "2027-01-06",
+      "tunai",
+      "35000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "bayar",
+     "banyak_pesanan"
+    ],
+    "rows": [
+     [
+      "qris",
+      "2"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "75000"
+     ],
+     [
+      "2027-01-05",
+      "40000"
+     ],
+     [
+      "2027-01-07",
+      "90000"
+     ],
+     [
+      "2027-01-05",
+      "60000"
+     ],
+     [
+      "2027-01-04",
+      "25000"
+     ],
+     [
+      "2027-01-04",
+      "40000"
+     ],
+     [
+      "2027-01-06",
+      "20000"
+     ],
+     [
+      "2027-01-06",
+      "15000"
+     ],
+     [
+      "2027-01-06",
+      "18000"
+     ],
+     [
+      "2027-01-06",
+      "30000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "83000"
+     ],
+     [
+      "2027-01-07",
+      "90000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "140000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     2,
+     3
+    ],
+    "extra": [
+     0,
+     1,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "order": "same"
+   }
+  }
+ },
+ "5.3": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "makanan",
+      "2"
+     ],
+     [
+      "non-kopi",
+      "2"
+     ],
+     [
+      "kopi",
+      "2"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "banyak_pesanan"
+    ],
+    "rows": [
+     [
+      "2027-01-07",
+      "1"
+     ],
+     [
+      "2027-01-05",
+      "1"
+     ],
+     [
+      "2027-01-04",
+      "1"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "bayar",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "qris",
+      "205000"
+     ],
+     [
+      "tunai",
+      "190000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "30000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "75000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "48000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "75000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [],
+    "extra": [],
+    "order": "same",
+    "values": [
+     "penjualan"
+    ]
+   }
+  }
+ },
+ "5.4": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "kopi",
+      "4"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "83000"
+     ],
+     [
+      "2027-01-07",
+      "90000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "pelanggan_id",
+     "belanja"
+    ],
+    "rows": [
+     [
+      "3",
+      "45000"
+     ],
+     [
+      "2",
+      "165000"
+     ],
+     [
+      "1",
+      "110000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "uang_tunai"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "65000"
+     ],
+     [
+      "2027-01-07",
+      "90000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-07",
+      "90000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-07",
+      "90000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ],
+     [
+      "2027-01-04",
+      "140000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     1,
+     2
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
+ },
+ "5.5": {
+  "rules": [
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "kopi",
+      "4"
+     ],
+     [
+      "makanan",
+      "3"
+     ],
+     [
+      "non-kopi",
+      "3"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "menu_id",
+     "porsi"
+    ],
+    "rows": [
+     [
+      "2",
+      "7"
+     ],
+     [
+      "1",
+      "5"
+     ],
+     [
+      "4",
+      "4"
+     ],
+     [
+      "3",
+      "1"
+     ],
+     [
+      "8",
+      "1"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "kategori",
+     "rata_rata"
+    ],
+    "rows": [
+     [
+      "non-kopi",
+      "19333"
+     ],
+     [
+      "kopi",
+      "19000"
+     ],
+     [
+      "makanan",
+      "19000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "kategori",
+     "banyak_menu"
+    ],
+    "rows": [
+     [
+      "kopi",
+      "4"
+     ],
+     [
+      "makanan",
+      "3"
+     ],
+     [
+      "non-kopi",
+      "3"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "140000"
+     ],
+     [
+      "2027-01-05",
+      "100000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-06",
+      "83000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "tanggal",
+     "penjualan"
+    ],
+    "rows": [
+     [
+      "2027-01-04",
+      "140000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0
+    ],
+    "extra": [
+     0
+    ],
+    "order": "same"
+   }
+  }
+ }
+}

@@ -1,0 +1,1065 @@
+{
+ "3.1": {
+  "rules": [
+   {
+    "columns": [
+     "nama",
+     "kategori"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "kopi"
+     ],
+     [
+      "Matcha",
+      "non-kopi"
+     ],
+     [
+      "Croissant",
+      "makanan"
+     ],
+     [
+      "Americano",
+      "kopi"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "kopi"
+     ],
+     [
+      "Teh Melati",
+      "non-kopi"
+     ],
+     [
+      "Es Kopi Hitam",
+      "kopi"
+     ],
+     [
+      "Roti Bakar",
+      "makanan"
+     ],
+     [
+      "Donat Kopi",
+      "makanan"
+     ],
+     [
+      "Teh Susu",
+      "non-kopi"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "harga",
+     "nama"
+    ],
+    "rows": [
+     [
+      "20000",
+      "Kopi Susu"
+     ],
+     [
+      "30000",
+      "Matcha"
+     ],
+     [
+      "25000",
+      "Croissant"
+     ],
+     [
+      "15000",
+      "Americano"
+     ],
+     [
+      "23000",
+      "Kopi Susu Gula Aren"
+     ],
+     [
+      "12000",
+      "Teh Melati"
+     ],
+     [
+      "18000",
+      "Es Kopi Hitam"
+     ],
+     [
+      "18000",
+      "Roti Bakar"
+     ],
+     [
+      "14000",
+      "Donat Kopi"
+     ],
+     [
+      "16000",
+      "Teh Susu"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "1",
+      "Ayu",
+      "Sleman"
+     ],
+     [
+      "2",
+      "Bima",
+      "Sleman"
+     ],
+     [
+      "3",
+      "Citra",
+      "Bantul"
+     ],
+     [
+      "4",
+      "Dimas",
+      null
+     ],
+     [
+      "5",
+      "Eka",
+      "Yogyakarta"
+     ],
+     [
+      "6",
+      "Dimaz",
+      "Bantul"
+     ],
+     [
+      "7",
+      "Dimas Aji",
+      "Sleman"
+     ],
+     [
+      "8",
+      "Fitri",
+      null
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "menu",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Matcha",
+      "30000"
+     ],
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Americano",
+      "15000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ],
+     [
+      "Teh Melati",
+      "12000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "18000"
+     ],
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ],
+     [
+      "Teh Susu",
+      "16000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "harga_dua"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "40000"
+     ],
+     [
+      "Matcha",
+      "60000"
+     ],
+     [
+      "Croissant",
+      "50000"
+     ],
+     [
+      "Americano",
+      "30000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "46000"
+     ],
+     [
+      "Teh Melati",
+      "24000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "36000"
+     ],
+     [
+      "Roti Bakar",
+      "36000"
+     ],
+     [
+      "Donat Kopi",
+      "28000"
+     ],
+     [
+      "Teh Susu",
+      "32000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu"
+     ],
+     [
+      "Matcha"
+     ],
+     [
+      "Croissant"
+     ],
+     [
+      "Americano"
+     ],
+     [
+      "Kopi Susu Gula Aren"
+     ],
+     [
+      "Teh Melati"
+     ],
+     [
+      "Es Kopi Hitam"
+     ],
+     [
+      "Roti Bakar"
+     ],
+     [
+      "Donat Kopi"
+     ],
+     [
+      "Teh Susu"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Matcha",
+      "30000"
+     ],
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Americano",
+      "15000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ],
+     [
+      "Teh Melati",
+      "12000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "18000"
+     ],
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ],
+     [
+      "Teh Susu",
+      "16000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "different",
+    "missing": [],
+    "extra": [],
+    "order": "same"
+   }
+  }
+ },
+ "3.2": {
+  "rules": [
+   {
+    "columns": [
+     "nama",
+     "kategori"
+    ],
+    "rows": [
+     [
+      "Matcha",
+      "non-kopi"
+     ],
+     [
+      "Croissant",
+      "makanan"
+     ],
+     [
+      "Teh Melati",
+      "non-kopi"
+     ],
+     [
+      "Roti Bakar",
+      "makanan"
+     ],
+     [
+      "Donat Kopi",
+      "makanan"
+     ],
+     [
+      "Teh Susu",
+      "non-kopi"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Matcha",
+      "30000"
+     ],
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Matcha",
+      "30000"
+     ],
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "total"
+    ],
+    "rows": [
+     [
+      "1",
+      "75000"
+     ],
+     [
+      "2",
+      "40000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": []
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     1,
+     2
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
+ },
+ "3.3": {
+  "rules": [
+   {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kategori"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "kopi"
+     ],
+     [
+      "Croissant",
+      "makanan"
+     ],
+     [
+      "Americano",
+      "kopi"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "kopi"
+     ],
+     [
+      "Es Kopi Hitam",
+      "kopi"
+     ],
+     [
+      "Roti Bakar",
+      "makanan"
+     ],
+     [
+      "Donat Kopi",
+      "makanan"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kategori"
+    ],
+    "rows": [
+     [
+      "Matcha",
+      "non-kopi"
+     ],
+     [
+      "Croissant",
+      "makanan"
+     ],
+     [
+      "Teh Melati",
+      "non-kopi"
+     ],
+     [
+      "Roti Bakar",
+      "makanan"
+     ],
+     [
+      "Donat Kopi",
+      "makanan"
+     ],
+     [
+      "Teh Susu",
+      "non-kopi"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Teh Melati",
+      "12000"
+     ],
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ],
+     [
+      "Teh Susu",
+      "16000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Americano",
+      "15000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "18000"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [],
+    "extra": [
+     0,
+     2,
+     4
+    ],
+    "order": "same"
+   }
+  }
+ },
+ "3.4": {
+  "rules": [
+   {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Americano",
+      "15000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "18000"
+     ],
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Teh Susu",
+      "16000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "tanggal"
+    ],
+    "rows": [
+     [
+      "3",
+      "2026-12-02"
+     ],
+     [
+      "4",
+      "2026-12-03"
+     ],
+     [
+      "5",
+      "2026-12-05"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Ayu",
+      "Sleman"
+     ],
+     [
+      "Bima",
+      "Sleman"
+     ],
+     [
+      "Citra",
+      "Bantul"
+     ],
+     [
+      "Dimaz",
+      "Bantul"
+     ],
+     [
+      "Dimas Aji",
+      "Sleman"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Matcha",
+      "30000"
+     ],
+     [
+      "Croissant",
+      "25000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ],
+     [
+      "Teh Melati",
+      "12000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": []
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Americano",
+      "15000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "18000"
+     ],
+     [
+      "Roti Bakar",
+      "18000"
+     ],
+     [
+      "Teh Susu",
+      "16000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
+ },
+ "3.5": {
+  "rules": [
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Teh Melati"
+     ],
+     [
+      "Teh Susu"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Donat Kopi"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Kopi Susu"
+     ],
+     [
+      "Kopi Susu Gula Aren"
+     ],
+     [
+      "Es Kopi Hitam"
+     ],
+     [
+      "Donat Kopi"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Ayu"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Matcha"
+     ],
+     [
+      "Croissant"
+     ],
+     [
+      "Americano"
+     ],
+     [
+      "Teh Melati"
+     ],
+     [
+      "Es Kopi Hitam"
+     ],
+     [
+      "Roti Bakar"
+     ],
+     [
+      "Donat Kopi"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Kopi Susu"
+     ],
+     [
+      "Kopi Susu Gula Aren"
+     ],
+     [
+      "Es Kopi Hitam"
+     ],
+     [
+      "Donat Kopi"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": []
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "harga"
+    ],
+    "rows": [
+     [
+      "Kopi Susu",
+      "20000"
+     ],
+     [
+      "Kopi Susu Gula Aren",
+      "23000"
+     ],
+     [
+      "Es Kopi Hitam",
+      "18000"
+     ],
+     [
+      "Donat Kopi",
+      "14000"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
+ },
+ "3.6": {
+  "rules": [
+   {
+    "columns": [
+     "nama"
+    ],
+    "rows": [
+     [
+      "Dimas"
+     ],
+     [
+      "Fitri"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Ayu",
+      "Sleman"
+     ],
+     [
+      "Bima",
+      "Sleman"
+     ],
+     [
+      "Citra",
+      "Bantul"
+     ],
+     [
+      "Eka",
+      "Yogyakarta"
+     ],
+     [
+      "Dimaz",
+      "Bantul"
+     ],
+     [
+      "Dimas Aji",
+      "Sleman"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Citra",
+      "Bantul"
+     ],
+     [
+      "Dimas",
+      null
+     ],
+     [
+      "Eka",
+      "Yogyakarta"
+     ],
+     [
+      "Dimaz",
+      "Bantul"
+     ],
+     [
+      "Fitri",
+      null
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": []
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": []
+   },
+   "right": {
+    "columns": [
+     "nama",
+     "kota"
+    ],
+    "rows": [
+     [
+      "Dimas",
+      null
+     ],
+     [
+      "Fitri",
+      null
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     1
+    ],
+    "extra": [],
+    "order": "same"
+   }
+  }
+ }
+}

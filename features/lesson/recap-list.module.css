@@ -1,0 +1,12 @@
+.recap { color: var(--brand-ink); text-align: left; display: flex; flex-direction: column; gap: clamp(6px, 1.4svh - 1px, 18px); padding: clamp(10px, 2.4svh - 4px, 26px) 22px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-line); font-size: clamp(16px, 2.5svh, 20px); list-style: none; }
+.recap li { display: flex; gap: 12px; }
+.recap code { --sign-back: var(--brand-blue-faint); }
+.recap svg { flex: none; width: 28px; height: 28px; }
+
+@media (min-width: 901px) and (max-height: 645px) {
+  .recap li { line-height: 1.38; }
+}
+
+@media (max-width: 900px) {
+  .recap { gap: 16px; padding: 20px; font-size: 17px; }
+}

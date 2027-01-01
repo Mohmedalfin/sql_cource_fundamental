@@ -1,0 +1,8 @@
+.sql { font-family: var(--brand-code); font-variant-ligatures: none; white-space: pre-wrap; }
+/* Pindah ke baris berikutnya utuh, dan baru dilipat di tengah kalau lebih lebar dari kotaknya. */
+.whole { display: inline-block; }
+.sql b { color: var(--brand-blue-ink); font-weight: 600; }
+.sql q { display: inline-block; color: var(--brand-good); quotes: none; }
+.sql mark { margin: 0 -3px; padding: 2px 3px; border-radius: 6px; color: inherit; }
+.sql mark[data-tone="bad"] { background: var(--brand-bad-soft); box-shadow: inset 0 -3px 0 var(--brand-bad); }
+.sql mark[data-tone="good"] { background: var(--brand-good-soft); box-shadow: inset 0 -3px 0 var(--brand-good); }

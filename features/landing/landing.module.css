@@ -1,0 +1,200 @@
+/* Landing page. Batas lebar 1241 px untuk bagian atas, 1001 px untuk bagian lain. */
+.page {
+  font-family: var(--brand-body); color: var(--brand-ink); background: var(--brand-page);
+  font-size: 17px; line-height: 1.5; font-variant-numeric: tabular-nums;
+}
+.page :focus-visible { outline: 3px solid var(--brand-focus); outline-offset: 3px; }
+.page p { text-wrap: pretty; }
+.code { font-family: var(--brand-code); font-variant-ligatures: none; font-weight: 600; white-space: pre; }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.title, .heading, .cardTitle { font-family: var(--brand-title); font-weight: 600; line-height: 1.1; text-wrap: balance; }
+.heading { font-size: 32px; letter-spacing: -0.02em; }
+
+.logo { display: flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--brand-title); font-weight: 700; font-size: 21px; }
+.primary {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 30px 3px;
+  border-radius: 14px; background: var(--brand-blue); color: var(--brand-on-blue); box-shadow: inset 0 -4px 0 var(--brand-blue-deep);
+  font-size: 19px; font-weight: 600;
+}
+.primary:hover { background: var(--brand-blue-hover); }
+.sunny { background: var(--brand-sun); color: var(--brand-on-bright); box-shadow: inset 0 -4px 0 var(--brand-sun-deep); }
+.sunny:hover { background: var(--brand-sun-hover); }
+
+/* Bagian atas */
+.hero {
+  position: relative; display: flex; flex-direction: column; min-height: 100svh; overflow: hidden;
+  background: var(--brand-sky);
+}
+.sky, .hills { position: absolute; left: calc(50% - 720px); bottom: 0; max-width: none; overflow: visible; }
+.header {
+  position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: 100%; max-width: 1360px; margin: 0 auto; padding: 12px clamp(16px, 2.8vw, 40px);
+}
+.headerEnd { display: flex; align-items: center; gap: clamp(10px, 2vw, 24px); }
+.shortLabel { display: none; }
+@media (max-width: 559px) { .longLabel { display: none; } .shortLabel { display: inline; } }
+.navLink { display: flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 4px; }
+.heroInner { position: relative; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 620px; margin: auto; padding: 4px 16px 44px; }
+.words { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.words p { max-width: 440px; }
+.title { font-size: 37px; line-height: 1.02; letter-spacing: -0.025em; }
+.companion { display: none; }
+
+.queryCard {
+  padding: 14px 16px; margin-bottom: 6px; background: var(--brand-surface);
+  border: 2px solid var(--brand-line); border-radius: 20px; box-shadow: 0 5px 0 var(--brand-line);
+}
+.query { font-family: var(--brand-code); font-variant-ligatures: none; font-size: 15.5px; line-height: 1.6; white-space: nowrap; }
+.query b { color: var(--brand-blue-ink); font-weight: 600; }
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.stepper { display: flex; align-items: center; border-radius: 12px; background: var(--brand-blue-faint); }
+.amount { width: 62px; text-align: center; font-weight: 600; }
+.key { min-width: 44px; height: 44px; border-radius: 12px; background: var(--brand-blue-soft); font-size: 18px; font-weight: 600; }
+.key:hover { background: var(--brand-blue-touched); }
+.key:disabled { color: var(--brand-off); background: var(--brand-blue-faint); }
+.hint { margin-top: 10px; font-size: 16px; line-height: 1.4; color: var(--brand-muted); }
+
+.scene { position: relative; }
+.wideOnly { display: none; }
+.narrowOnly { margin: 0 auto; }
+.layer { position: absolute; inset: 0; overflow: visible; }
+.walker { position: absolute; left: 0; top: 0; transition: transform 1s cubic-bezier(0.45, 0.05, 0.4, 1), z-index 0s; }
+.walker[data-place="table"] { transition-duration: 0.7s, 0s; }
+.walker[data-place="gate"] { transition-duration: 0.75s, 0s; }
+/* Baris tetap di belakang tiang gerbang sampai badannya lewat. */
+.walker[data-place="result"] { transition-delay: 0s, 0.38s; }
+.sprite { position: absolute; max-width: none; overflow: visible; }
+.pill {
+  position: absolute; z-index: 60; transform: translate(-50%, -50%); padding: 3px 9px; white-space: nowrap;
+  background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 12px; box-shadow: 0 3px 0 var(--brand-line);
+  font-size: 14px; font-weight: 600;
+}
+
+/* Di ponsel bulannya di sebelah tombol, karena di bawahnya sudah ada pulau. */
+@media (max-width: 559px) { .moon { transform: translate(-6px, -176px) scale(0.78); transform-box: fill-box; transform-origin: center; } }
+@media (max-width: 1240px) {
+  .hero .cloud, .double .cloud { display: none; }
+  .sky { left: -330px; }
+}
+@media (min-width: 560px) and (max-width: 1240px) {
+  .narrowOnly { zoom: 1.5; }
+  .title { font-size: 52px; }
+}
+@media (min-width: 1241px) {
+  /* --rest: tinggi layar yang tersisa. Sebagian mengangkat isi dan pemandangannya. */
+  .hero { --scale: 1; --inner: 582px; --rest: max(0px, 100svh - 68px - var(--inner) * var(--scale)); }
+  .header { max-width: calc(1360px * var(--scale)); }
+  .heroInner { display: block; flex: none; max-width: 1360px; height: var(--inner); margin: calc(var(--rest) * 0.45 / var(--scale)) auto 0; padding: 0; zoom: var(--scale); }
+  .sky { bottom: calc(var(--rest) * 0.35 / var(--scale)); zoom: var(--scale); }
+  .words { position: absolute; z-index: 4; left: 40px; top: 30px; width: 500px; gap: 20px; font-size: 20px; }
+  .title { font-size: 60px; }
+  .companion { display: block; position: absolute; left: calc(50% - 440px); bottom: calc(58px + var(--rest) * 0.35 / var(--scale)); width: 310px; zoom: var(--scale); }
+
+  .world { position: absolute; right: 40px; top: 4px; width: 629px; }
+  .queryCard { position: relative; z-index: 70; margin: 0; padding: 9px 9px 9px 15px; }
+  .query { display: flex; align-items: center; justify-content: space-between; gap: 9px; font-size: 15px; }
+  .where { margin: 0; }
+  .key { min-width: 42px; font-size: 17px; }
+  .hint { position: absolute; left: 2px; top: calc(100% + 18px); width: 170px; margin: 0; color: var(--brand-ink); }
+  .wideOnly { display: block; margin-top: -12px; }
+  .narrowOnly { display: none; }
+  .pill { padding: 6px 13px; font-size: 16px; }
+}
+/* Layar besar: seluruh pemandangan ikut membesar. */
+@media (min-width: 1500px) and (min-height: 712px) { .hero { --scale: 1.1; } }
+@media (min-width: 1700px) and (min-height: 830px) { .hero { --scale: 1.25; } }
+@media (min-width: 2200px) and (min-height: 1120px) { .hero { --scale: 1.6; } }
+/* Laptop pendek, misalnya 1280 × 720. */
+@media (min-width: 1241px) and (max-height: 645px) {
+  .hero { --inner: 528px; }
+  .words { top: 14px; gap: 16px; }
+  .title { font-size: 56px; }
+  .wideOnly { zoom: 0.92; margin-left: 50px; }
+  .sky { bottom: -40px; }
+  .companion { bottom: 8px; width: 270px; }
+}
+
+/* Enam bab */
+.lessons { max-width: 1360px; margin: 0 auto; padding: 60px 16px 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 32px 20px; margin-top: 28px; }
+.card { display: flex; flex-direction: column; gap: 14px; }
+.tile { position: relative; display: block; overflow: hidden; border-radius: 26px; }
+.tile svg { transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1); }
+a.card:hover .tile svg { transform: translateY(-6px) scale(1.04); }
+a.card:hover .cardTitle { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.start, .soon { position: absolute; left: 16px; top: 16px; padding: 5px 12px; border-radius: 10px; font-size: 15px; font-weight: 600; }
+.start { background: var(--brand-solid); color: var(--brand-on-solid); }
+.soon { background: var(--brand-surface); color: var(--brand-muted); }
+.cardText { display: flex; flex-direction: column; gap: 4px; }
+.command { font-family: var(--brand-code); font-size: 15px; font-weight: 600; color: var(--brand-blue-ink); }
+.cardTitle { font-size: 25px; letter-spacing: -0.015em; }
+.summary { color: var(--brand-muted); }
+
+/* Kenapa totalnya dobel? */
+.double { position: relative; overflow: hidden; margin-top: 76px; background: var(--brand-sky); }
+.doubleInner { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; max-width: 1360px; margin: 0 auto; padding: 56px 16px 60px; }
+.doubleText { display: flex; flex-direction: column; gap: 20px; max-width: 560px; }
+.lead { font-size: 19px; }
+.storyCard {
+  display: flex; flex-direction: column; gap: 14px; margin-top: 6px; padding: 16px 16px 20px; background: var(--brand-surface);
+  border: 2px solid var(--brand-line); border-radius: 22px; box-shadow: 0 5px 0 var(--brand-line);
+}
+.track { position: relative; margin: 0 -8px; }
+.track ol { position: relative; display: flex; justify-content: space-between; }
+.rail { position: absolute; left: 32px; right: 32px; top: 13px; height: 4px; border-radius: 2px; background: var(--brand-line-soft); }
+.rail div { height: 4px; border-radius: 2px; background: var(--brand-solid); transition: width 0.6s; }
+.track button { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; min-height: 50px; padding-top: 4px; font-family: var(--brand-code); font-size: 15px; font-weight: 500; }
+.track button span { width: 22px; height: 22px; border: 4px solid var(--brand-line); border-radius: 11px; background: var(--brand-surface); transition: background-color 0.3s; }
+.track button[data-past] span { background: var(--brand-solid); }
+.track button[aria-current] { font-weight: 700; }
+.track button[aria-current] span { border-color: var(--brand-blue); background: var(--brand-blue); }
+.story { min-height: 81px; font-size: 18px; }
+.story mark { padding: 1px 7px; border-radius: 7px; background: var(--brand-bad-soft); color: var(--brand-bad); font-weight: 600; }
+.replay { align-self: flex-start; min-height: 46px; padding: 0 18px 3px; border: 2px solid var(--brand-line); border-radius: 14px; background: var(--brand-surface); box-shadow: 0 3px 0 var(--brand-line); font-size: 16px; font-weight: 600; }
+.replay:hover { background: var(--brand-mark); }
+.doubleScene { max-width: 640px; }
+.doubleSvg { width: 100%; overflow: visible; }
+
+.mover { transition: transform 0.85s cubic-bezier(0.3, 1.25, 0.5, 1) var(--delay), opacity 0.35s var(--delay); }
+[data-step="0"] .mover { transition-delay: 0s; }
+[data-step="0"] .joined { opacity: 0; }
+[data-step="0"] .joined, [data-step="0"] .moved { transform: translate(var(--x), var(--y)); }
+.jump { animation: jump 0.5s ease-out; }
+.plus { opacity: 0; }
+.rise { animation: rise 0.95s ease-out; }
+.should { transition: opacity 0.4s; }
+
+/* Penutup */
+.closing { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 84px 20px 0; background: var(--brand-closing); color: var(--brand-on-blue); text-align: center; }
+.closing .heading { max-width: 720px; }
+.waiting { width: 100%; max-width: 800px; margin-top: 20px; }
+
+@media (min-width: 1001px) {
+  .lessons { padding: 80px 40px 0; }
+  .heading { font-size: 46px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; margin-top: 40px; }
+  .double { margin-top: 96px; }
+  .doubleInner { grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 56px; padding: 36px 40px 44px; }
+  .doubleText { max-width: none; }
+  .storyCard { padding: 20px 22px 22px; }
+  .story { min-height: 54px; }
+  .doubleScene { justify-self: center; width: 100%; max-width: 700px; }
+}
+@media (min-width: 1001px) and (max-height: 645px) {
+  .doubleInner { padding-block: 28px 32px; }
+}
+
+.dropping { animation: drop 2.8s ease-in-out infinite; }
+.closingUp { animation: close-up 3.2s infinite; }
+.closingDown { animation: close-down 3.2s infinite; }
+
+@keyframes drop { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-16px); } }
+@keyframes close-up { 0%, 30%, 100% { transform: none; } 55%, 80% { transform: translate(-6px, 3.5px); } }
+@keyframes close-down { 0%, 30%, 100% { transform: none; } 55%, 80% { transform: translate(4px, -2.5px); } }
+@keyframes jump { 40% { transform: translateY(-26px); } }
+@keyframes rise { 0% { opacity: 0; transform: translateY(16px); } 25%, 70% { opacity: 1; transform: translateY(-14px); } 100% { opacity: 0; transform: translateY(-30px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .page *, .page { animation: none !important; transition: none !important; }
+}

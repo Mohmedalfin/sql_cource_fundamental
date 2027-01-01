@@ -1,0 +1,352 @@
+[
+ {
+  "name": "item_pesanan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "pesanan_id",
+    "type": "integer",
+    "key": false,
+    "references": "pesanan"
+   },
+   {
+    "name": "menu_id",
+    "type": "integer",
+    "key": false,
+    "references": "menu"
+   },
+   {
+    "name": "jumlah",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "1",
+    "2",
+    "2"
+   ],
+   [
+    "2",
+    "1",
+    "3",
+    "1"
+   ],
+   [
+    "3",
+    "2",
+    "1",
+    "2"
+   ],
+   [
+    "4",
+    "3",
+    "4",
+    "1"
+   ],
+   [
+    "5",
+    "4",
+    "1",
+    "1"
+   ],
+   [
+    "6",
+    "4",
+    "3",
+    "1"
+   ],
+   [
+    "7",
+    "5",
+    "2",
+    "1"
+   ],
+   [
+    "8",
+    "6",
+    "1",
+    "1"
+   ],
+   [
+    "9",
+    "7",
+    "3",
+    "2"
+   ],
+   [
+    "10",
+    "8",
+    "4",
+    "1"
+   ],
+   [
+    "11",
+    "8",
+    "1",
+    "1"
+   ]
+  ]
+ },
+ {
+  "name": "menu",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "kategori",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "harga",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "Kopi Susu",
+    "kopi",
+    "20000"
+   ],
+   [
+    "2",
+    "Matcha",
+    "non-kopi",
+    "30000"
+   ],
+   [
+    "3",
+    "Croissant",
+    "makanan",
+    "25000"
+   ],
+   [
+    "4",
+    "Americano",
+    "kopi",
+    "15000"
+   ],
+   [
+    "5",
+    "Kopi Susu Gula Aren",
+    "kopi",
+    "23000"
+   ],
+   [
+    "6",
+    "Teh Melati",
+    "non-kopi",
+    "12000"
+   ]
+  ]
+ },
+ {
+  "name": "pelanggan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "kota",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "diajak_oleh",
+    "type": "integer",
+    "key": false,
+    "references": "pelanggan"
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "Ayu",
+    "Sleman",
+    null
+   ],
+   [
+    "2",
+    "Bima",
+    "Sleman",
+    "1"
+   ],
+   [
+    "3",
+    "Citra",
+    "Bantul",
+    "1"
+   ],
+   [
+    "4",
+    "Dimas",
+    null,
+    "3"
+   ],
+   [
+    "5",
+    "Eka",
+    "Yogyakarta",
+    null
+   ],
+   [
+    "8",
+    "Fitri",
+    null,
+    "2"
+   ]
+  ]
+ },
+ {
+  "name": "pesanan",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "pelanggan_id",
+    "type": "integer",
+    "key": false,
+    "references": "pelanggan"
+   },
+   {
+    "name": "tanggal",
+    "type": "date",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "total",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "2",
+    "2027-01-11",
+    "85000"
+   ],
+   [
+    "2",
+    "1",
+    "2027-01-11",
+    "40000"
+   ],
+   [
+    "3",
+    null,
+    "2027-01-11",
+    "15000"
+   ],
+   [
+    "4",
+    "3",
+    "2027-01-12",
+    "45000"
+   ],
+   [
+    "5",
+    "1",
+    "2027-01-12",
+    "30000"
+   ],
+   [
+    "6",
+    "8",
+    "2027-01-13",
+    "20000"
+   ],
+   [
+    "7",
+    null,
+    "2027-01-13",
+    "50000"
+   ],
+   [
+    "8",
+    "2",
+    "2027-01-14",
+    "35000"
+   ]
+  ]
+ },
+ {
+  "name": "ukuran",
+  "columns": [
+   {
+    "name": "id",
+    "type": "integer",
+    "key": true,
+    "references": null
+   },
+   {
+    "name": "nama",
+    "type": "text",
+    "key": false,
+    "references": null
+   },
+   {
+    "name": "tambahan",
+    "type": "integer",
+    "key": false,
+    "references": null
+   }
+  ],
+  "rows": [
+   [
+    "1",
+    "kecil",
+    "0"
+   ],
+   [
+    "2",
+    "sedang",
+    "3000"
+   ],
+   [
+    "3",
+    "besar",
+    "5000"
+   ]
+  ]
+ }
+]

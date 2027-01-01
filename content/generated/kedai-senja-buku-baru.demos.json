@@ -1,0 +1,1146 @@
+{
+ "6.1": {
+  "sql": "SELECT pelanggan.nama, pesanan.total\nFROM pesanan\nJOIN pelanggan\nON pelanggan.id = pesanan.pelanggan_id",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     37,
+     49
+    ],
+    "rowsIn": [
+     {
+      "key": "pesanan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "1",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "85000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "2",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "3",
+       "pesanan.pelanggan_id": null,
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "15000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "4",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "45000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "5",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "6",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "7",
+       "pesanan.pelanggan_id": null,
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "50000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "8",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-14",
+       "pesanan.total": "35000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pesanan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "1",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "85000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "2",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "3",
+       "pesanan.pelanggan_id": null,
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "15000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "4",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "45000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "5",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "6",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "7",
+       "pesanan.pelanggan_id": null,
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "50000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "8",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-14",
+       "pesanan.total": "35000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 8,
+     "rowsOut": 8
+    },
+    "issues": []
+   },
+   {
+    "id": "2-scan",
+    "kind": "scan",
+    "sqlRange": [
+     55,
+     64
+    ],
+    "rowsIn": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "3"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "2"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "3"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "2"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 6,
+     "rowsOut": 6
+    },
+    "issues": []
+   },
+   {
+    "id": "3-join",
+    "kind": "join",
+    "sqlRange": [
+     50,
+     103
+    ],
+    "rowsIn": [
+     {
+      "key": "pesanan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "1",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "85000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "2",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "3",
+       "pesanan.pelanggan_id": null,
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "15000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "4",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "45000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "5",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "6",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "7",
+       "pesanan.pelanggan_id": null,
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "50000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "8",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-14",
+       "pesanan.total": "35000"
+      }
+     },
+     {
+      "key": "pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "4",
+       "pelanggan.nama": "Dimas",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "3"
+      }
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "5",
+       "pelanggan.nama": "Eka",
+       "pelanggan.kota": "Yogyakarta",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "2"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pesanan:(0,1)|pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "1",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "85000",
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)|pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "2",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "40000",
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pesanan:(0,4)|pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "4",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "45000",
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)|pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "5",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "30000",
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pesanan:(0,6)|pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "6",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "20000",
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "2"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)|pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "8",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-14",
+       "pesanan.total": "35000",
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "pesanan:(0,3)",
+      "reason": "no_match"
+     },
+     {
+      "key": "pesanan:(0,7)",
+      "reason": "no_match"
+     },
+     {
+      "key": "pelanggan:(0,4)",
+      "reason": "no_match"
+     },
+     {
+      "key": "pelanggan:(0,5)",
+      "reason": "no_match"
+     }
+    ],
+    "join": {
+     "kind": "inner",
+     "keys": [
+      {
+       "left": "pesanan.pelanggan_id",
+       "right": "pelanggan.id"
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 14,
+     "rowsOut": 6
+    },
+    "issues": []
+   },
+   {
+    "id": "4-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     36
+    ],
+    "rowsIn": [
+     {
+      "key": "pesanan:(0,1)|pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "1",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "85000",
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)|pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "2",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-11",
+       "pesanan.total": "40000",
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pesanan:(0,4)|pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "4",
+       "pesanan.pelanggan_id": "3",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "45000",
+       "pelanggan.id": "3",
+       "pelanggan.nama": "Citra",
+       "pelanggan.kota": "Bantul",
+       "pelanggan.diajak_oleh": "1"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)|pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "5",
+       "pesanan.pelanggan_id": "1",
+       "pesanan.tanggal": "2027-01-12",
+       "pesanan.total": "30000",
+       "pelanggan.id": "1",
+       "pelanggan.nama": "Ayu",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": null
+      }
+     },
+     {
+      "key": "pesanan:(0,6)|pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "6",
+       "pesanan.pelanggan_id": "8",
+       "pesanan.tanggal": "2027-01-13",
+       "pesanan.total": "20000",
+       "pelanggan.id": "8",
+       "pelanggan.nama": "Fitri",
+       "pelanggan.kota": null,
+       "pelanggan.diajak_oleh": "2"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)|pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "pesanan.id": "8",
+       "pesanan.pelanggan_id": "2",
+       "pesanan.tanggal": "2027-01-14",
+       "pesanan.total": "35000",
+       "pelanggan.id": "2",
+       "pelanggan.nama": "Bima",
+       "pelanggan.kota": "Sleman",
+       "pelanggan.diajak_oleh": "1"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "pesanan:(0,1)|pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "nama": "Bima",
+       "total": "85000"
+      }
+     },
+     {
+      "key": "pesanan:(0,2)|pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Ayu",
+       "total": "40000"
+      }
+     },
+     {
+      "key": "pesanan:(0,4)|pelanggan:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "nama": "Citra",
+       "total": "45000"
+      }
+     },
+     {
+      "key": "pesanan:(0,5)|pelanggan:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "nama": "Ayu",
+       "total": "30000"
+      }
+     },
+     {
+      "key": "pesanan:(0,6)|pelanggan:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "nama": "Fitri",
+       "total": "20000"
+      }
+     },
+     {
+      "key": "pesanan:(0,8)|pelanggan:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "pelanggan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "nama": "Bima",
+       "total": "35000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 6,
+     "rowsOut": 6
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "nama",
+    "total"
+   ],
+   "rows": [
+    [
+     "Bima",
+     "85000"
+    ],
+    [
+     "Ayu",
+     "40000"
+    ],
+    [
+     "Citra",
+     "45000"
+    ],
+    [
+     "Ayu",
+     "30000"
+    ],
+    [
+     "Fitri",
+     "20000"
+    ],
+    [
+     "Bima",
+     "35000"
+    ]
+   ]
+  },
+  "coverage": "full"
+ }
+}

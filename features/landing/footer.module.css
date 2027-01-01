@@ -1,0 +1,14 @@
+.footer { overflow: hidden; background: var(--brand-footer); color: var(--brand-on-blue); }
+.inner { max-width: 1360px; margin: 0 auto; padding: 40px clamp(16px, 2.8vw, 40px) 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 28px; padding: 10px 0; border: solid var(--brand-footer-line); border-width: 1px 0; }
+.bar p { color: var(--brand-footer-text); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 26px; }
+.bar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-footer-link); }
+.bar p a { color: var(--brand-sun); font-weight: 600; }
+.bar a:hover { color: var(--brand-on-blue); text-decoration: underline; text-underline-offset: 4px; }
+.wordmark { display: block; overflow: visible; width: 100%; margin-top: 30px; }
+.wordmark text { font-family: var(--brand-title); font-weight: 700; fill: var(--brand-sun); }
+.breathe { animation: breathe 2.6s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: translateY(1.2px); } }
+.otherHead { display: none; }
+:global(:root[data-character]) .otherHead { display: inline; }

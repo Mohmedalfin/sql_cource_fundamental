@@ -1,0 +1,10 @@
+button.question { justify-content: center; }
+button.question b { width: auto; font-size: 20px; }
+.where { font-size: 19px; }
+.cell { margin-left: 3px; font-size: 14px; font-weight: 500; }
+.cell[data-empty] { font-family: var(--brand-code); font-weight: 600; }
+
+@media (max-width: 900px) {
+  button.question b { font-size: 16px; }
+  .where { font-size: 17px; }
+}
