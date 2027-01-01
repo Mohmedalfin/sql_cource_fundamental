@@ -143,7 +143,19 @@
   --world-done-shade: #64ac6b;
   --world-shine: rgb(255 255 255 / 0.4);
   --world-shine-strong: rgb(255 255 255 / 0.5);
+
+  /* Roti panggang dan kulitnya, lalu paruh dan kaki bebek */
+  --world-toast: #e5b06e;
+  --world-crust: #b9773c;
+  --world-beak: #ff8a1f;
 }
+
+/* Warna baris pilihan user, sama siang dan malam. Namanya menurut palet Kedai. Terpasang di <html>, atau di satu elemen untuk contohnya.
+   tests/features/palette.test.ts menjaga supaya tulisannya terbaca dan warnanya bisa dibedakan. */
+:root, [data-palette="cafe"] { --row-orange: #f7a072; --row-green: #8fd694; --row-yellow: #ffc83d; --row-purple: #b79cf2; --row-pink: #f9a8c5; --row-teal: #6fd0dc; }
+[data-palette="candy"] { --row-orange: #ff9db5; --row-green: #8ce3c4; --row-yellow: #ffe27a; --row-purple: #c9a7ff; --row-pink: #9ccbff; --row-teal: #ffb896; }
+[data-palette="forest"] { --row-orange: #e89b6c; --row-green: #a5cc78; --row-yellow: #ebc95c; --row-purple: #bba6d6; --row-pink: #d8b692; --row-teal: #7ec8b4; }
+[data-palette="contrast"] { --row-orange: #f59a23; --row-green: #2fb08e; --row-yellow: #fff07a; --row-purple: #b98ae0; --row-pink: #dce1ec; --row-teal: #7cc4f5; }
 
 /* Malam. Yang tidak ditulis di sini warnanya tetap. Tiap nama didaftarkan di theme.css supaya bergantinya halus. */
 :root[data-theme="night"] {

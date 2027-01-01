@@ -30,9 +30,9 @@ test("menunya bisa dipakai dengan keyboard dan menutup dengan Escape, tombol tut
   await page.keyboard.press("Tab");
   await expect(page.getByRole("button", { name: "Tutup pengaturan" })).toBeFocused();
   await page.keyboard.press("Tab");
-  await expect(radio(page, "Oranye")).toBeFocused();
+  await expect(radio(page, "Balok")).toBeFocused();
   await page.keyboard.press("ArrowRight");
-  await expect(radio(page, "Hitam")).toBeChecked();
+  await expect(radio(page, "Kucing")).toBeChecked();
   await page.keyboard.press("Escape");
   await expect(menu(page)).toBeHidden();
   await expect(opener(page)).toBeFocused();
@@ -95,6 +95,53 @@ for (const [width, height] of [[390, 844], [1024, 768], [1280, 600], [1366, 650]
       const [button, box] = [(await opener(page).boundingBox())!, (await menu(page).boundingBox())!];
       if (width > 559) expect(Math.abs(button.x + button.width - box.x - box.width), url).toBeLessThan(2);
       expect(await menu(page).evaluate((box) => [box.scrollHeight - box.clientHeight, box.scrollWidth - box.clientWidth]), url).toEqual([0, 0]);
+    }
+  });
+}
+
+/** Bagian tokoh yang terlihat di satu baris, lalu warna sisi atasnya. */
+const look = (page: Page) => page.evaluate(() => {
+  const root = getComputedStyle(document.documentElement);
+  const on = ["block", "cat", "duck", "bread", "robot"].filter((name) => root.getPropertyValue(`--on-${name}`).trim() === "inline");
+  return { on, orange: root.getPropertyValue("--row-orange").trim() };
+});
+
+test("tokoh dan warna baris langsung berganti, dan diingat di layar lain sebelum halaman hidup", async ({ page }) => {
+  await page.goto(MAP);
+  expect(await look(page)).toEqual({ on: ["block"], orange: "#f7a072" });
+  await opener(page).click();
+  await radio(page, "Robot").check();
+  await radio(page, "Kontras").check();
+  expect(await look(page)).toEqual({ on: ["robot"], orange: "#f59a23" });
+
+  await page.route("**/_next/static/**/*.js", (route) => route.abort());
+  await page.goto("/belajar/menyaring-baris/where");
+  expect(await look(page)).toEqual({ on: ["robot"], orange: "#f59a23" });
+  const first = page.getByRole("row").filter({ hasText: "Kopi Susu" }).first().locator("> :first-child");
+  expect(await first.evaluate((block) => getComputedStyle(block).backgroundColor)).toBe("rgb(245, 154, 35)");
+});
+
+for (const name of ["Kucing", "Bebek", "Roti", "Robot"]) {
+  test(`isi baris tidak tertutup kepala ${name}`, async ({ page }) => {
+    await page.goto("/belajar/menyaring-baris/where");
+    await opener(page).click();
+    await radio(page, name).check();
+    await page.keyboard.press("Escape");
+    for (const step of ["FROM", "WHERE"]) {
+      await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: step }).click();
+      await page.waitForTimeout(900);
+      const covered = await page.getByRole("row").evaluateAll((rows) => rows.flatMap((row) => {
+        const head = row.querySelector("[data-head]");
+        const cell = row.querySelector("[role=cell]");
+        if (!head || !cell || getComputedStyle(row).opacity === "0") return [];
+        const range = document.createRange();
+        range.selectNodeContents(cell);
+        // Kotak gambar di dalam <use> memuat telinga, kumis, dan pipa yang keluar dari kotak kepalanya.
+        const edge = Math.max(...[...head.querySelectorAll("use")].map((use) => use.getBoundingClientRect().right));
+        const box = cell.textContent && range.getBoundingClientRect();
+        return box && edge > box.left + 1 ? [`${cell.textContent} ${Math.round(edge - box.left)}`] : [];
+      }));
+      expect(covered, step).toEqual([]);
     }
   });
 }

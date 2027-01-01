@@ -1,6 +1,9 @@
 /** Tombol Pengaturan di kepala tiap layar, dan menunya. Dibuka tutup oleh browser lewat popover, tanpa JavaScript. */
 import type { ReactNode } from "react";
 import { companions } from "@/components/companion";
+import { rowColors } from "@/components/iso/colors";
+import { RowCharacter } from "@/components/iso/row-character";
+import type { Choice } from "@/components/settings/settings";
 import { Choices } from "./choices";
 import { Preview } from "./preview";
 import styles from "./settings-menu.module.css";
@@ -26,22 +29,47 @@ export const SettingsMenu = () => (
         </button>
       </div>
       <Preview />
+      <Choices setting="character" title="Tokoh baris" look="tiles" options={{
+        block: { label: "Balok", picture: <Character name="block" color={rowColors.orange} /> },
+        cat: { label: "Kucing", picture: <Character name="cat" color={rowColors.green} /> },
+        duck: { label: "Bebek", picture: <Character name="duck" color={rowColors.yellow} /> },
+        bread: { label: "Roti", picture: <Character name="bread" color={rowColors.purple} /> },
+        robot: { label: "Robot", picture: <Character name="robot" color={rowColors.teal} /> },
+      }} />
+      <Choices setting="palette" title="Warna baris" look="tiles" options={{
+        cafe: { label: "Kedai", picture: <Swatches palette="cafe" /> },
+        candy: { label: "Permen", picture: <Swatches palette="candy" /> },
+        forest: { label: "Hutan", picture: <Swatches palette="forest" /> },
+        contrast: { label: "Kontras", picture: <Swatches palette="contrast" /> },
+      }} />
       <Choices setting="companion" title="Teman di kedai" look="tiles" options={{
         orange: { label: "Oranye", picture: <Portrait>{companions.orange()}</Portrait> },
         black: { label: "Hitam", picture: <Portrait>{companions.black()}</Portrait> },
         calico: { label: "Belang", picture: <Portrait>{companions.calico()}</Portrait> },
         dog: { label: "Anjing", picture: <Portrait>{companions.dog()}</Portrait> },
       }} />
-      <Choices setting="speed" title="Kecepatan animasi" look="segments" options={{
-        calm: { label: "Santai" }, normal: { label: "Normal" }, fast: { label: "Cepat" },
-      }}>
-        <p className={styles.still}>Perangkatmu meminta gerakan dikurangi, jadi animasinya dimatikan.</p>
-      </Choices>
-      <Choices setting="theme" title="Suasana" look="segments" options={{
-        day: { label: "Siang", picture: <SunIcon /> }, night: { label: "Malam", picture: <MoonIcon /> },
-      }} />
+      <div className={styles.pair}>
+        <Choices setting="speed" title="Kecepatan animasi" look="segments" options={{
+          calm: { label: "Santai" }, normal: { label: "Normal" }, fast: { label: "Cepat" },
+        }} />
+        <Choices setting="theme" title="Suasana" look="segments" options={{
+          day: { label: "Siang", picture: <SunIcon /> }, night: { label: "Malam", picture: <MoonIcon /> },
+        }} />
+      </div>
+      <p className={styles.still}>Perangkatmu meminta gerakan dikurangi, jadi animasinya dimatikan.</p>
     </div>
   </>
+);
+
+/** Contoh satu tokoh, memakai tokohnya sendiri walaupun user memilih yang lain. */
+const Character = ({ name, color }: { name: Choice<"character">; color: string }) => (
+  <svg data-character={name} viewBox="-76 -56 110 104" aria-hidden="true"><RowCharacter unit={31} length={2.5} color={color} legs /></svg>
+);
+
+const Swatches = ({ palette }: { palette: Choice<"palette"> }) => (
+  <span data-palette={palette} className={styles.swatches} aria-hidden="true">
+    {Object.values(rowColors).map((color) => <i key={color} style={{ background: color }} />)}
+  </span>
 );
 
 const Portrait = ({ children }: { children: ReactNode }) => <svg viewBox="86 28 92 78" aria-hidden="true">{children}</svg>;

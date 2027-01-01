@@ -16,7 +16,7 @@ https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-pengaturan dan sudah dise
 ## Langkah
 
 1. [x] Menu, teman di kedai, kecepatan animasi, dan suasana.
-2. [ ] Lima tokoh baris dan empat warna di semua layar.
+2. [x] Lima tokoh baris dan empat warna di semua layar.
 
 ## Cara kerjanya
 
@@ -25,3 +25,15 @@ https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-pengaturan dan sudah dise
 - Menunya popover bawaan browser, jadi bisa dibuka sebelum JavaScript siap dan menutup sendiri dengan Escape.
 - `components/settings/animation-speed.tsx` mengatur kecepatan tiap gerakan CSS saat gerakannya dimulai. CSS-nya
   tetap ditulis untuk kecepatan normal. Pergantian siang dan malam tidak ikut, karena lamanya dihitung dengan jam.
+- Warna baris ada di `components/brand.css` sebagai `--row-orange` dan kawan-kawannya, satu baris per palet. Sisi gelapnya
+  dihitung browser (`shade` di `components/iso/colors.ts`).
+- Tiap tokoh satu berkas di `components/characters/`, dengan dua bentuk: balok miring (`iso`) dan baris tabel (`flat`).
+  Semua tokoh digambar sekali per halaman di `sprites.tsx`, lalu tiap baris menunjuknya dengan `<use>`. Yang tampil
+  dipilih `characters.css` lewat nama seperti `--on-cat`, karena selektor CSS tidak diteruskan ke dalam `<use>` di semua browser.
+- `data-character` dan `data-palette` juga berlaku di satu elemen, dipakai kotak contoh di menunya.
+
+## Gaya tiap tokoh di kolam
+
+Balok berkacamata hitam. Kucing berkacamata tetapi cemberut. Bebek tersenyum dengan mata terpejam. Roti memakai ban renang.
+Robot memakai kacamata dan pipa selam. Di tempat sempit ban Roti pindah ke ujung kiri dan ekornya disembunyikan, supaya
+isi barisnya terbaca. Di darat, baris yang santai memakai kacamata hitam untuk semua tokoh.

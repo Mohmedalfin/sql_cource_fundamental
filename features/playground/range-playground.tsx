@@ -3,7 +3,8 @@
 /** "Geser batasnya": menu berdiri di atas garis harga, dan yang ada di dalam rentang menyala. */
 import { useState, type CSSProperties } from "react";
 import type { RangePlay } from "@/content/schema";
-import { Eyes, rowColor } from "@/features/animation/living-table";
+import { RowHead } from "@/components/characters/row-head";
+import { rowColor } from "@/features/animation/living-table";
 import { describeRange, inRange, levelsOf, type Limits } from "./price-range";
 import { formatCell } from "@/features/animation/table-rows";
 import { Playground } from "./playground";
@@ -55,7 +56,7 @@ export function RangePlayground({ play: { heading, intro, column, min, max, step
             return (
               <li key={name} data-joins={stays} style={{ ...rowColor(color), "--at": share(value), "--level": levels[index] } as CSSProperties}>
                 <div className={styles.menu}>
-                  <Eyes mood={stays ? "awake" : "asleep"} />
+                  <RowHead mood={stays ? "awake" : "asleep"} />
                   <span>{name}</span>
                   <small>{amount(value)}</small>
                 </div>

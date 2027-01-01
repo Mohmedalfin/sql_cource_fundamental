@@ -4,7 +4,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Rule } from "@/content/schema";
 import { Highlighted } from "@/components/highlighted";
-import { Eyes, LivingTable, MOST, rowColor, SHOWN } from "@/features/animation/living-table";
+import { RowHead } from "@/components/characters/row-head";
+import { LivingTable, MOST, rowColor, SHOWN } from "@/features/animation/living-table";
 import { SqlText } from "@/components/sql-text";
 import type { TableRow } from "@/features/animation/table-rows";
 import styles from "./rule-book.module.css";
@@ -52,7 +53,7 @@ export function RuleBook({ rules, examples }: { rules: Rule[]; examples: RuleExa
                       <li key={kind}>
                         <span>{kind}</span>
                         <span className={styles.written} data-quoted={quoted}>
-                          <span className={styles.token} style={rowColor(color + 2)}><Eyes mood="awake" />{value}</span>
+                          <span className={styles.token} style={rowColor(color + 2)}><RowHead mood="awake" />{value}</span>
                         </span>
                       </li>
                     ))}

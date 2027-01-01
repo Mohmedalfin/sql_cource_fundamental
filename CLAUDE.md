@@ -7,8 +7,7 @@ Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pel
 dan "Meringkas penjualan" (enam pelajaran) sudah utuh, empat bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
-setelah pemilik proyek setuju. Berikutnya: bagian 2 `docs/plans/pengaturan.md` (lima tokoh dan empat warna baris),
-lalu rancangan isi bab "Menggabungkan tabel" (JOIN).
+setelah pemilik proyek setuju. Berikutnya: rancangan isi bab "Menggabungkan tabel" (JOIN).
 Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 
 - Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
@@ -59,9 +58,10 @@ features/         satu folder per bagian situs, tampilan dan hitungannya bersebe
 components/       dipakai bersama dan tidak mengenal features/: logo, editor SQL, pemandangan, tulisan SQL
   brand.css       huruf dan semua warna, dinamai menurut perannya; nilai malam di bagian bawah
   settings/       pilihan user: settings.ts (daftar setelan dan penyimpanannya), use-setting.ts, animation-speed.tsx
+  characters/     tokoh baris pilihan user: satu berkas per tokoh, digambar sekali di sprites.tsx dan ditunjuk part.tsx. row-head.tsx: kepala di baris tabel. characters.css: tokoh yang tampil
   companion.tsx   teman di kedai: satu gambar per pilihan
   theme.ts, theme.css  pergantian warna siang dan malam
-  iso/            dunia isometrik: tokoh baris, pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
+  iso/            dunia isometrik: badan baris (row-character.tsx, kepalanya dari characters/), pulau, gerbang, kolam. colors.ts: warna yang sama siang dan malam
 engine/
   worker.ts       PGlite dan parser
   client.ts       kirim query, batas waktu, buat ulang worker
@@ -162,6 +162,8 @@ Setelan atau pilihan baru didaftarkan di `components/settings/settings.ts`; pili
 Pilihan lain terpasang di `<html>` sebagai `data-<nama>` sebelum halaman digambar. Atur tampilannya lewat CSS,
 bukan lewat `useSetting`, supaya tidak berkedip. Menunya: satu `<Choices>` di `features/settings/settings-menu.tsx`,
 dan TypeScript menolak kalau ada pilihan yang belum diberi nama.
+Tokoh baris baru: satu berkas di `components/characters/`, daftarkan di `settings.ts`, `sprites.tsx`, dan `characters.css`. Warna baris baru:
+`settings.ts` dan satu baris di `components/brand.css`. Warna baris dipakai lewat `rowColors`, jangan dihitung dari kode hex.
 Kecepatan animasi berlaku sendiri untuk semua gerakan CSS. Jeda baru di JavaScript dibagi `animationRate()`.
 
 ## Trace tersimpan

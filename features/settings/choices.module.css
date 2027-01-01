@@ -5,14 +5,14 @@
 .choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .choices label:has(:focus-visible) { outline: 3px solid var(--brand-focus); outline-offset: 2px; }
 
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.tiles label { flex-direction: column; gap: 4px; padding: 8px 2px; background: var(--brand-field); border: 2px solid var(--brand-line-soft); border-radius: 14px; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 7px; }
+.tiles label { flex-direction: column; justify-content: space-between; gap: 2px; padding: 6px 2px 5px; background: var(--brand-field); border: 2px solid var(--brand-line-soft); border-radius: 14px; }
 .tiles label:hover { border-color: var(--brand-dash); }
 .tiles label:has(:checked) { background: var(--brand-blue-soft); border-color: var(--brand-blue-ink); box-shadow: 0 0 0 1px var(--brand-blue-ink); }
-.tiles svg { width: 62px; height: 52px; }
+.tiles svg { width: 62px; height: var(--picture, 52px); }
 
 .segments { display: flex; padding: 3px; border: 2px solid var(--brand-line); border-radius: 14px; }
-.segments label { flex: 1; gap: 7px; min-height: 40px; border-radius: 10px; }
+.segments label { flex: 1; gap: var(--icon-gap, 7px); min-height: 40px; border-radius: 10px; }
 .segments label:hover { background: var(--brand-hover); }
 .segments label:has(:checked) { background: var(--brand-sun); color: var(--brand-on-bright); }
-.segments svg { width: 20px; height: 20px; }
+.segments svg { width: var(--icon, 20px); height: var(--icon, 20px); }

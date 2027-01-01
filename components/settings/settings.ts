@@ -7,6 +7,8 @@ import { startTurning } from "@/components/theme";
  */
 export const settings = {
   theme: { key: "barissql:suasana", choices: ["day", "night"] },
+  character: { key: "barissql:tokoh", choices: ["block", "cat", "duck", "bread", "robot"] },
+  palette: { key: "barissql:warna", choices: ["cafe", "candy", "forest", "contrast"] },
   companion: { key: "barissql:teman", choices: ["orange", "black", "calico", "dog"] },
   speed: { key: "barissql:kecepatan", choices: ["normal", "calm", "fast"] },
 } as const;

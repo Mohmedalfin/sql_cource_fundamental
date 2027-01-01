@@ -57,7 +57,8 @@
 }
 .stage .seated > :first-child { transition: background-color 0.3s, box-shadow 0.3s; }
 .stage .seated::before, .stage .seated::after { opacity: 0; }
-.stage .seated svg { left: 8px; top: -9px; width: 32px; height: 18px; }
+.stage .seated [data-head] { left: 8px; top: -9px; width: 32px; height: 18px; }
+.stage .seated [data-tail] { display: none; }
 .chip { position: absolute; inset: 0 0 4px; padding: 0 14px 0 48px; font-size: 15px; font-weight: 500; }
 .stage[data-phase="served"] .seated.seated { left: 80%; top: 4px; width: 60px; height: 28px; opacity: 0; }
 .served { animation: serve 0.6s var(--glide) both; }

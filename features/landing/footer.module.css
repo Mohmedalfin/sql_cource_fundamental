@@ -6,7 +6,9 @@
 .bar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--brand-footer-link); }
 .bar p a { color: var(--brand-sun); font-weight: 600; }
 .bar a:hover { color: var(--brand-on-blue); text-decoration: underline; text-underline-offset: 4px; }
-.wordmark { display: block; width: 100%; margin-top: 30px; }
+.wordmark { display: block; overflow: visible; width: 100%; margin-top: 30px; }
 .wordmark text { font-family: var(--brand-title); font-weight: 700; fill: var(--brand-sun); }
 .breathe { animation: breathe 2.6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: translateY(1.2px); } }
+.otherHead { display: none; }
+:global(:root[data-character]) .otherHead { display: inline; }

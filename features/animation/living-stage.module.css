@@ -54,7 +54,7 @@
   font: 600 16px/32px var(--brand-body); white-space: nowrap;
 }
 .badMore { background: var(--brand-bad-solid); border-color: var(--brand-bad); color: var(--brand-on-blue); }
-.swimmer { display: block; padding: 0 10px 0 68px; font: 600 16px/32px var(--brand-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.swimmer { display: block; padding: 0 calc(10px + var(--row-around, 0px)) 0 calc(68px + var(--row-beside, 0px)); font: 600 16px/32px var(--brand-body); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .problem > :first-child { outline: 3px solid var(--brand-bad); outline-offset: 1px; }
 
 /* Tombol setipis udara di atas barisnya, jadi seluruh baris bisa ditekan. */
@@ -137,8 +137,10 @@
   .pool span { left: 2px; font-size: 14px; }
   .pool .hint { left: auto; right: 2px; }
   .frame .swimming, .more { left: calc(14px + var(--seat) * (100% - 22px) / 3); width: calc((100% - 22px) / 3 - 7px); }
+  .swimming [data-tail] { display: none; }
+  .swimming [data-around] { left: -4px; width: 9px; }
   .swimmer { padding: 0 8px; font-size: 14px; }
-  .swimming svg { left: 4px; top: -16px; }
+  .swimming [data-head] { left: 4px; top: -16px; }
   .gate { left: -6px; right: -6px; padding-left: 12px; }
   .gate b { max-width: 96%; font-size: 14px; }
   /* Namanya lengkap di kalimat, jadi syaratnya yang didahulukan. */

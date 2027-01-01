@@ -8,7 +8,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { SqlValue } from "@/engine/database";
 import { POOL_SEATS, type Gate, type StagedRow, type StageView } from "@/stage/process";
-import { Eyes, rowColor } from "./living-table";
+import { RowHead } from "@/components/characters/row-head";
+import { rowColor } from "./living-table";
 import table from "./living-table.module.css";
 import styles from "./living-stage.module.css";
 import { gateText } from "./condition-text";
@@ -171,7 +172,7 @@ function Actor({ row, numeric, tray, done, asked, pointed, children }: ActorProp
       style={{ ...rowColor(row.color), ...position } as CSSProperties}
     >
       <div className={table.block}>
-        <Eyes mood={seat && !seat.used ? "asleep" : problem ? "sad" : pooled ? "cool" : "awake"} />
+        <RowHead tail mood={seat && !seat.used ? "asleep" : problem ? "sad" : pooled ? "pool" : "awake"} />
         {seat ? <SeatCells seat={seat} labelled={tray!.labelled !== null} /> : pooled ? (
           <span role="cell" className={styles.swimmer}>{row.name}</span>
         ) : (

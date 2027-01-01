@@ -347,8 +347,9 @@ diingat di browser. Rinciannya di docs/plans/mode-malam.md.
 
 ### Pengaturan
 
-Menu Pengaturan mengatur teman di kedai, kecepatan animasi, dan suasana. Nanti
-juga bentuk dan warna tokoh baris. Semua pilihan gratis dan terbuka sejak awal,
+Menu Pengaturan mengatur tokoh baris (Balok, Kucing, Bebek, Roti, Robot), warna
+baris (Kedai, Permen, Hutan, Kontras), teman di kedai, kecepatan animasi, dan
+suasana. Badan tokohnya selalu balok panjang, supaya isi baris terbaca. Semua pilihan gratis dan terbuka sejak awal,
 karena tidak memengaruhi pelajaran. Rinciannya di docs/plans/pengaturan.md.
 
 ### Susunan peta bab

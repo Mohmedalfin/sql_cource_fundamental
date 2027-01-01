@@ -2,7 +2,8 @@
 
 /** Panggung tiga langkahnya: baris pesanan disalin untuk tiap isinya, lalu masuk mesin SUM. */
 import { formatValue } from "@/stage/read";
-import { Eye, ROW_HEIGHT, ROW_WIDTH, RowCharacter, Shine, TopText } from "@/components/iso/row-character";
+import { Eye } from "@/components/characters/parts";
+import { ROW_HEIGHT, ROW_WIDTH, RowCharacter, Shine, TopText } from "@/components/iso/row-character";
 import { INK, land, orderColors, rowColors, screenColors, WHITE } from "@/components/iso/colors";
 import { Box, Cloud, Island, Slot } from "@/components/iso/shapes";
 import { COS, createSpace, SIN } from "@/components/iso/space";
@@ -76,9 +77,10 @@ export function DoubleTotalScene({ data: { rows, sums, actual }, frame }: { data
                 className={`${styles.mover} ${row.copy ? styles.joined : moved ? styles.moved : ""}`}
                 style={{ ...shift((start - index) * GAP, 0), "--delay": row.copy ? "0.3s" : "0s" } as React.CSSProperties}
               >
-                <RowCharacter unit={U} length={ORDER} color={orderColor(row, rows[0]!)} />
-                <TopText unit={U} y={ORDER - 1.72} z={ROW_HEIGHT} size={0.46} baseline={0.64}>{row.customer}</TopText>
-                <TopText unit={U} y={0.16} z={ROW_HEIGHT} size={0.46} baseline={0.64} align="end">{money(row.total)}</TopText>
+                <RowCharacter unit={U} length={ORDER} color={orderColor(row, rows[0]!)}>
+                  <TopText unit={U} y={ORDER - 1.72} z={ROW_HEIGHT} size={0.46} baseline={0.64}>{row.customer}</TopText>
+                  <TopText unit={U} y={0.16} z={ROW_HEIGHT} size={0.46} baseline={0.64} align="end">{money(row.total)}</TopText>
+                </RowCharacter>
               </g>
             </g>
           </g>

@@ -1,0 +1,53 @@
+/**
+ * Semua tokoh digambar sekali per halaman, lalu tiap baris menunjuknya dengan <use>. Jadi halaman dengan seratus baris
+ * tetap ringan, dan tokohnya sudah benar sebelum halaman hidup: characters.css yang memilih lewat `--on-<nama>`.
+ */
+import { Fragment, type ReactNode } from "react";
+import type { Choice } from "@/components/settings/settings";
+import { INK } from "@/components/iso/colors";
+import { block } from "./block";
+import { bread } from "./bread";
+import { cat } from "./cat";
+import { moods, type Character } from "./character";
+import { duck } from "./duck";
+import type { PartName } from "./part";
+import { EDGE, SIZE, Sunglasses } from "./parts";
+import { robot } from "./robot";
+
+const characters: Record<Choice<"character">, Character> = { block, cat, duck, bread, robot };
+const all = Object.entries(characters) as [Choice<"character">, Character][];
+
+type Draw = (character: Character) => ReactNode;
+
+const Variants = ({ draw }: { draw: Draw }) => all.map(([name, character]) => {
+  const drawing = draw(character);
+  return drawing ? <g key={name} style={{ display: `var(--on-${name})` }}>{drawing}</g> : null;
+});
+
+const Shape = ({ id, draw }: { id: PartName; draw: Draw }) => <g id={`row-${id}`}><Variants draw={draw} /></g>;
+
+const plainLeg = <rect x={SIZE * -0.09} y={SIZE * -0.3} width={SIZE * 0.18} height={SIZE * 0.38} rx={SIZE * 0.09} fill={INK} />;
+
+export const CharacterSprites = () => (
+  <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+    <defs>
+      <Shape id="back" draw={({ iso }) => iso.back} />
+      <Shape id="top" draw={({ iso }) => iso.top} />
+      {/* <symbol> memotong isinya sepanjang baloknya. */}
+      <symbol id={"row-front" satisfies `row-${PartName}`}><g transform={`translate(${EDGE} ${EDGE})`}><Variants draw={({ iso }) => iso.front} /></g></symbol>
+      <Shape id="leg" draw={({ iso }) => iso.leg ?? plainLeg} />
+      <Shape id="gear" draw={({ iso }) => iso.gear} />
+      <g id="row-sunglasses"><Sunglasses /></g>
+      {moods.map((mood) => (
+        <Fragment key={mood}>
+          <Shape id={`head-${mood}`} draw={({ iso }) => iso.head(mood)} />
+          <Shape id={`eyes-${mood}`} draw={({ iso }) => iso.eyes(mood)} />
+          <Shape id={`flat-head-${mood}`} draw={({ flat }) => flat.head?.(mood)} />
+          <Shape id={`flat-eyes-${mood}`} draw={({ flat }) => flat.eyes(mood)} />
+        </Fragment>
+      ))}
+      <Shape id="flat-tail" draw={({ flat }) => flat.tail} />
+      <Shape id="flat-around" draw={({ flat }) => flat.around} />
+    </defs>
+  </svg>
+);

@@ -1,0 +1,24 @@
+/* Tokoh yang dipilih user. Pilihannya ada di <html>, atau di satu elemen untuk contoh di menu Pengaturan.
+   Lewat nama warna dan ukuran, bukan selektor, karena hanya itu yang diteruskan ke gambar di dalam <use>. */
+:root, [data-character] {
+  --on-block: none; --on-cat: none; --on-duck: none; --on-bread: none; --on-robot: none;
+  /* Sisi badan balok miring. Kosong berarti mengikuti warna barisnya. */
+  --body-front: initial; --body-side: initial;
+  /* Nama di atas balok bergeser sejauh ini, dalam satuan balok, supaya tidak tertutup kepalanya. */
+  --head-room: 0;
+  /* Baris tabel: tepi bawah dan pinggirannya, ruang tambahan untuk ban dan kepala di kolam, lalu kakinya. Kosong berarti seperti Balok. */
+  --row-edge: initial; --row-crust: initial; --row-around: initial; --row-beside: initial;
+  --foot: initial; --foot-width: initial; --foot-round: initial;
+}
+:root:not([data-character]), [data-character="block"] { --on-block: inline; }
+[data-character="cat"] { --on-cat: inline; --head-room: 0.2; --row-beside: 8px; }
+[data-character="duck"] { --on-duck: inline; --foot: var(--world-beak); }
+[data-character="bread"] {
+  --on-bread: inline; --head-room: 0.22; --body-front: var(--world-toast); --body-side: var(--world-crust);
+  /* Kulit roti, lalu roti panggang yang tepi atasnya tertutup lelehan glasir. */
+  --row-crust: linear-gradient(var(--world-crust) 0 0) 0 100% / 100% 3px no-repeat,
+    linear-gradient(var(--world-toast) 0 0) 0 calc(100% - 3px) / 100% 2px no-repeat,
+    radial-gradient(7px 5px at 50% 0, transparent 96%, var(--world-toast)) 0 calc(100% - 5px) / 17px 5px repeat-x;
+  --row-edge: 0 0 transparent; --row-around: 30px;
+}
+[data-character="robot"] { --on-robot: inline; --row-beside: 5px; --head-room: 0.24; --foot-width: 14px; --foot-round: 50%; }

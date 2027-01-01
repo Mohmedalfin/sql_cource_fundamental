@@ -13,10 +13,9 @@ type Props<Name extends Setting> = {
   look: "tiles" | "segments";
   /** Urutannya adalah urutan tampilnya, dan setiap pilihan harus punya nama. */
   options: Record<Choice<Name>, Option>;
-  children?: ReactNode;
 };
 
-export function Choices<Name extends Setting>({ setting, title, look, options, children }: Props<Name>) {
+export function Choices<Name extends Setting>({ setting, title, look, options }: Props<Name>) {
   const current = useSetting(setting);
   return (
     <fieldset className={styles.choices}>
@@ -30,7 +29,6 @@ export function Choices<Name extends Setting>({ setting, title, look, options, c
           </label>
         ))}
       </div>
-      {children}
     </fieldset>
   );
 }

@@ -8,7 +8,7 @@ type Tone = "pass" | "problem" | "note";
 type SpeechProps = {
   tone: Tone;
   color: string;
-  mood?: "happy" | "sad" | "asleep";
+  mood?: "awake" | "sad" | "asleep";
   cheering?: boolean;
   sunglasses?: boolean;
   children: ReactNode;
@@ -19,7 +19,7 @@ export const Speech = ({ tone, color, mood, cheering = false, sunglasses = false
     <Bubble tone={tone}>{children}<Tail /></Bubble>
     <svg className={styles.speaker} viewBox="-87 -52 119 120" aria-hidden="true">
       <g className={cheering ? rowStyles.cheering : undefined}>
-        <RowCharacter unit={31} length={3} color={color} legs mood={mood} glasses={sunglasses ? "on" : undefined} />
+        <RowCharacter unit={31} length={3} color={color} legs mood={mood} sunglasses={sunglasses} />
       </g>
     </svg>
   </div>

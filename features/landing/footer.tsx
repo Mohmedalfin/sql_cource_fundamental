@@ -1,7 +1,10 @@
 /** Kaki halaman: satu baris tautan, lalu nama besar yang tenggelam di tepi bawah. */
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { outline } from "@/content/outline";
-import { Eye, rowStyles } from "@/components/iso/row-character";
+import { Part } from "@/components/characters/part";
+import { Eye } from "@/components/characters/parts";
+import { rowStyles } from "@/components/iso/row-character";
 import { INK, rowColors, shade, WHITE } from "@/components/iso/colors";
 import { creator } from "./creator";
 import styles from "./footer.module.css";
@@ -36,13 +39,21 @@ const Wordmark = () => (
 
 /** Baris dari depan, berdiri di atas huruf. Titik nolnya di telapak kaki kiri. */
 const Buddy = ({ x, y, color, delay = 0 }: { x: number; y: number; color: string; delay?: number }) => (
-  <g transform={`translate(${x} ${y})`}>
+  <g transform={`translate(${x} ${y})`} style={{ "--row": color, "--row-shade": shade(color, 0.8) } as CSSProperties}>
     {[5, 13, 21, 29].map((leg) => <rect key={leg} x={leg} y={-5} width={1.8} height={5} rx={0.9} fill={shade(color, 0.72)} />)}
     <g className={styles.breathe} style={{ animationDelay: `${delay}s` }}>
       <rect y={-17} width={36} height={14} rx={4} fill={color} />
+      <path d="M0 -8H36V-7a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4z" fill="var(--body-front, transparent)" />
       <path d="M4 -15.2h28" stroke={WHITE} strokeOpacity={0.5} strokeWidth={1} strokeLinecap="round" />
-      <g className={rowStyles.eyes} style={{ animationDelay: `${delay * 2}s` }}><Eye at={[8, -7.5]} radius={3.2} /><Eye at={[16, -7.5]} radius={3.2} /></g>
-      <path d="M10.2 -6q1.8 2 3.6 0" fill="none" stroke={INK} strokeWidth={0.9} strokeLinecap="round" />
+      <g style={{ display: "var(--on-block)" }}>
+        <g className={rowStyles.eyes} style={{ animationDelay: `${delay * 2}s` }}><Eye at={[8, -7.5]} radius={3.2} /><Eye at={[16, -7.5]} radius={3.2} /></g>
+        <path d="M10.2 -6q1.8 2 3.6 0" fill="none" stroke={INK} strokeWidth={0.9} strokeLinecap="round" />
+      </g>
+      {/* Tokoh lain memakai kepala yang sama dengan di baris tabel. */}
+      <g className={styles.otherHead} transform="translate(4 -20.4) scale(.42)">
+        <Part name="flat-head-awake" />
+        <g className={rowStyles.eyes} style={{ animationDelay: `${delay * 2}s` }}><Part name="flat-eyes-awake" /></g>
+      </g>
     </g>
   </g>
 );

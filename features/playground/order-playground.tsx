@@ -3,7 +3,8 @@
 /** "Pilih kolomnya, lalu arahnya": empat baris yang sama bertukar tempat. */
 import { useState, type CSSProperties } from "react";
 import type { OrderPlay } from "@/content/schema";
-import { Eyes, rowColor } from "@/features/animation/living-table";
+import { RowHead } from "@/components/characters/row-head";
+import { rowColor } from "@/features/animation/living-table";
 import table from "@/features/animation/living-table.module.css";
 import { rankRows } from "./order-choice";
 import { ariaSort, SortedName } from "@/features/animation/sorted-name";
@@ -66,7 +67,7 @@ export function OrderPlayground({ play, source }: { play: OrderPlay; source: Cel
           {rows.map(({ key, color, cells, place }) => (
             <div key={key} role="row" aria-rowindex={place + 2} data-day={key} className={styles.row} style={{ ...rowColor(color), "--place": place } as CSSProperties}>
               <div className={table.block}>
-                <Eyes mood="awake" />
+                <RowHead tail mood="awake" />
                 <div className={styles.cells}>
                   {cells.map((cell, index) => <span key={index} role="cell" data-sorted={index === chosen || undefined}>{written(cell, index)}</span>)}
                 </div>

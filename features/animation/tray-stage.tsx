@@ -11,7 +11,8 @@ import type { Place } from "@/stage/pool";
 import type { Pool, TrayView } from "@/stage/trays";
 import { GateFrame, More } from "./living-stage";
 import stage from "./living-stage.module.css";
-import { Eyes, rowColor } from "./living-table";
+import { RowHead } from "@/components/characters/row-head";
+import { rowColor } from "./living-table";
 import table from "./living-table.module.css";
 import { ariaSort, SortedName } from "./sorted-name";
 import { columnTracks, formatCell } from "./table-rows";
@@ -221,7 +222,7 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
                     } as CSSProperties}
                   >
                     <div className={table.block}>
-                      <Eyes mood={row.problem ? "sad" : pooled ? "cool" : "awake"} />
+                      <RowHead tail mood={row.problem ? "sad" : pooled ? "pool" : "awake"} />
                       <Cells tracks={source} cells={row.cells as SqlValue[]} />
                       <span className={`${styles.chip} ${floats ? styles.floats : isNumber(row.shown) ? "" : styles.worded}`} aria-hidden="true">
                         {floats ? [row.floats.name, ...(row.floats.value === undefined ? [] : [written(row.floats.value)])].join(" · ") : written(row.shown)}
@@ -246,7 +247,7 @@ export function TrayStage({ label, step, view, ghosts = [], celebrates = false, 
                     style={{ ...rowColor(row.color), "--group": slot, "--result": row.slot } as CSSProperties}
                   >
                     <div className={table.block}>
-                      <Eyes mood={row.problem ? "sad" : "awake"} />
+                      <RowHead tail mood={row.problem ? "sad" : "awake"} />
                       <Cells tracks={summary} cells={row.cells as SqlValue[]} sorted={sorted} />
                     </div>
                     {row.problem && !row.cut && <span role="cell" className={styles.tag}>tidak diminta</span>}

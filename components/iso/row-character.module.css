@@ -1,8 +1,12 @@
 /* Gerak tokoh. Kelas .walking dan .swimming dipasang di pembungkus barisnya. */
 .leg { transition: opacity 0.3s; }
 .eyes { transform-box: fill-box; transform-origin: 50% 60%; animation: blink 4.6s infinite; }
-.glasses { opacity: 0; transform: translateY(-14px); transition: 0.4s 0.7s; }
-.glassesOn, .swimming .glasses { opacity: 1; transform: none; }
+/* Wajah kolam menggantikan wajah darat saat perlengkapannya mulai jatuh ke tempatnya. */
+.dry, .wet { transition: opacity 0s 0.7s; }
+.wet, .swimming .dry { opacity: 0; }
+.swimming .wet { opacity: 1; }
+.gear { opacity: 0; transform: translateY(-14px); transition: 0.4s 0.7s; }
+.gearOn, .swimming .gear { opacity: 1; transform: none; }
 
 .walking .body { animation: hop 0.32s ease-in-out infinite; }
 .walking .leg { animation: step 0.32s infinite; }

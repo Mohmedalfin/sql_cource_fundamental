@@ -1,7 +1,8 @@
 /** Panggung "coba sendiri": baris yang ikut berkumpul di atas air, yang terbuang turun ke kolam. */
 import type { CSSProperties, ReactNode } from "react";
 import { linesOf, placesOf } from "./combined-conditions";
-import { Eyes, rowColor } from "@/features/animation/living-table";
+import { RowHead } from "@/components/characters/row-head";
+import { rowColor } from "@/features/animation/living-table";
 import { Water } from "./playground";
 import styles from "./sorting-stage.module.css";
 
@@ -52,7 +53,7 @@ export function SortingStage({ players, joining, options, nameOf, children }: Pr
               style={{ ...rowColor(color), "--wide-column": at.column, "--wide-line": at.line, "--narrow-column": small.column, "--narrow-line": small.line } as CSSProperties}
             >
               <div className={styles.row}>
-                <Eyes mood={stays ? "awake" : "cool"} />
+                <RowHead mood={stays ? "awake" : "pool"} />
                 <span className={styles.name}>{nameOf?.(index) ?? name}</span>
                 <span className={styles.answers}>{children(index)}</span>
               </div>

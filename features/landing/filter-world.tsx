@@ -65,7 +65,7 @@ export function FilterWorld({ world, menu, frame, rest, condition, className = "
                 name={labels ? item.name : undefined}
                 price={formatValue("harga", item.price)}
                 legs
-                glasses="ready"
+                pool="ready"
               />
             </Sprite>
           </div>

@@ -4,14 +4,14 @@ export const INK = "#1D2033";
 export const WHITE = "#FFFFFF";
 export const BLUE = "#2450D8";
 
-/** Warna tiap menu, sama di semua layar. */
+/** Warna tiap menu, sama di semua layar. Nilainya ikut "Warna baris" pilihan user, di components/brand.css. */
 export const rowColors = {
-  orange: "#F7A072",
-  green: "#8FD694",
-  yellow: "#FFC83D",
-  purple: "#B79CF2",
-  pink: "#F9A8C5",
-  teal: "#6FD0DC",
+  orange: "var(--row-orange)",
+  green: "var(--row-green)",
+  yellow: "var(--row-yellow)",
+  purple: "var(--row-purple)",
+  pink: "var(--row-pink)",
+  teal: "var(--row-teal)",
 };
 export type RowColor = keyof typeof rowColors;
 
@@ -43,8 +43,14 @@ export const companionColors = {
   dog: { fur: "#D9A066", ear: "#8A5A2B", muzzle: "#FFF1DC", collar: BLUE, tag: "#FFC83D" },
 };
 
-/** Warna yang sama, lebih gelap untuk sisi yang tidak kena cahaya. */
-export function shade(color: string, factor: number): string {
-  const channels = [1, 3, 5].map((start) => Math.round(parseInt(color.slice(start, start + 2), 16) * factor));
-  return `#${channels.map((channel) => channel.toString(16).padStart(2, "0")).join("")}`;
-}
+/** Bagian tokoh baris yang tidak ikut warna barisnya. Yang dipakai CSS juga ada di brand.css. */
+export const characterColors = {
+  ear: "#F58BAA", nose: "#D9466F",
+  beak: "var(--world-beak)", beakLine: "#B9500A",
+  ring: ["#FF7A5C", "#E8623D", "#C4482A"] satisfies [string, string, string], sprinkles: [WHITE, "#D9466F", BLUE],
+  frame: "#C9D3EE", lamp: "#FF7A5C", lampOff: "#9AA4C8", mask: "#FFC83D", snorkel: "#FF7A5C",
+  screen: { awake: "#7DF3E1", sad: "#FF9C8F", asleep: "#7D88B5" },
+};
+
+/** Warna yang sama, lebih gelap untuk sisi yang tidak kena cahaya. Dihitung browser, karena warna baris bisa diganti user. */
+export const shade = (color: string, factor: number) => `color-mix(in srgb, ${color} ${factor * 100}%, black)`;

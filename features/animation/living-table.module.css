@@ -19,16 +19,14 @@
 
 .row { position: relative; height: var(--height); margin-bottom: var(--space); isolation: isolate; }
 .row::before, .row::after {
-  content: ""; position: absolute; z-index: -1; bottom: -6px; width: 8px; height: 14px; border-radius: 4px; background: var(--brand-line);
+  content: ""; position: absolute; z-index: -1; bottom: -6px; width: var(--foot-width, 8px); height: 14px; border-radius: var(--foot-round, 4px); background: var(--foot, var(--brand-line));
 }
 .row::before { left: 30px; }
 .row::after { right: 30px; }
-.block { position: relative; height: 100%; border-radius: 13px; background: var(--row); color: var(--brand-on-bright); box-shadow: inset 0 -6px 0 var(--row-shade), inset 0 3px 0 var(--world-shine); }
+.block { position: relative; height: 100%; border-radius: 13px; background: var(--row-crust,) var(--row); color: var(--brand-on-bright); box-shadow: var(--row-edge, inset 0 -6px 0 var(--row-shade)), inset 0 3px 0 var(--world-shine); }
 .block > .cells { height: 100%; padding-top: 2px; padding-bottom: 4px; }
-.eyes { position: absolute; left: 16px; top: -8px; }
-.blinking { transform-origin: 50% 50%; animation: blink 4.6s infinite; }
-.row:nth-child(3n) .blinking { animation-delay: -1.7s; }
-.row:nth-child(3n + 1) .blinking { animation-delay: -3.1s; }
+.row:nth-child(3n) { --blink-delay: -1.7s; }
+.row:nth-child(3n + 1) { --blink-delay: -3.1s; }
 
 /* Labelnya butuh ruang di atas baris, supaya tidak menutupi isinya. */
 .extra { margin-top: calc(var(--space) + 9px); }
@@ -51,11 +49,10 @@
 
 @media (max-width: 900px) {
   .scroller { --height: 42px; --space: 14px; --gap: 7px; --start: 11px; --end: 11px; --font: 14px; }
-  .eyes { left: 10px; top: -15px; }
+  .block > [data-head] { left: 10px; top: -15px; }
   .header + * { margin-top: 18px; }
   .hint { font-size: 13px; }
   .keyHint { display: none; }
 }
 
-@keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(0.1); } }
 @keyframes hop { 50% { transform: translateY(-6px); } }

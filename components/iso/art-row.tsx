@@ -11,7 +11,7 @@ type Props = {
   text?: string;
   length?: number;
   legs?: boolean;
-  mood?: "happy" | "sad" | "asleep";
+  mood?: "awake" | "sad" | "asleep";
   motion?: string;
 };
 

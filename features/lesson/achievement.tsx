@@ -57,7 +57,7 @@ function Stand({ numbers, solved }: { numbers: number[]; solved: number[] }) {
         return (
           <g key={number} transform={`translate(${space.at([0.05 + index * STRIDE, 0]).join(" ")})`} fill={INK}>
             <g className={awake ? `${rowStyles.trotting} ${styles.jumping}` : undefined} style={{ "--delay": `${index * -0.13}s` } as CSSProperties}>
-              <RowCharacter unit={44} length={4.8} color={awake ? paletteColor(colorOrder[index % 4]!) : quietColors.asleepOnIsland} price={`Soal ${number}`} mood={awake ? "happy" : "asleep"} legs />
+              <RowCharacter unit={44} length={4.8} color={awake ? paletteColor(colorOrder[index % 4]!) : quietColors.asleepOnIsland} price={`Soal ${number}`} mood={awake ? "awake" : "asleep"} legs />
             </g>
           </g>
         );

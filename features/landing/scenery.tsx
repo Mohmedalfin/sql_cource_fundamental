@@ -30,7 +30,7 @@ export const WaitingRows = () => (
     {Object.entries(rowColors).map(([name, color], index) => (
       <g key={name} transform={`translate(${index * 132 + 101} ${81 - (index % 2) * 8})`}>
         <g className={rowStyles.idle} style={{ animationDelay: `${-index * 0.45}s` }}>
-          <RowCharacter unit={34} length={3.2} color={color} legs glasses={name === "purple" ? "on" : undefined} />
+          <RowCharacter unit={34} length={3.2} color={color} legs sunglasses={name === "purple"} />
         </g>
       </g>
     ))}

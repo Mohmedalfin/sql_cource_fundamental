@@ -12,7 +12,7 @@ import { Bubble, Speech } from "@/features/lesson/speech";
 import frame from "@/features/lesson/lesson-frame.module.css";
 import styles from "./exercise.module.css";
 
-const moods = { pass: "happy", problem: "sad", note: "asleep" } as const;
+const moods = { pass: "awake", problem: "sad", note: "asleep" } as const;
 
 /** Warna tokoh saat tidak ada satu baris pun yang bermasalah. */
 const NARRATOR = 3;

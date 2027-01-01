@@ -80,9 +80,9 @@
 }
 .actor[data-seated]::before, .actor[data-seated]::after, .actor[data-seated] .cells { opacity: 0; }
 .actor[data-seated] .chip { opacity: 1; }
-.actor[data-seated] svg { left: 7px; top: -9px; width: 32px; height: 18px; }
+.actor[data-seated] [data-head] { left: 7px; top: -9px; width: 32px; height: 18px; }
 /* Baris yang sempit: matanya mengecil supaya angkanya tidak tertutup. */
-.body[data-snug] .actor[data-seated] svg { left: 6px; top: -8px; width: 26px; height: 14px; }
+.body[data-snug] .actor[data-seated] [data-head] { left: 6px; top: -8px; width: 26px; height: 14px; }
 .body[data-snug] .chip { padding-right: 9px; }
 .body[data-snug] .worded { padding-left: 38px; }
 .body[data-phase="result"] .actor { left: 80%; top: calc((var(--result) - var(--from)) * var(--result-step) + 4px); width: 60px; height: 28px; opacity: 0; overflow: hidden; }
@@ -139,7 +139,10 @@
 .floor .actor[data-pooled="tray"] { top: calc(var(--sea) + var(--y) + (var(--h) - 24px) / 2 + 2px); height: 24px; }
 .actor[data-pooled]::before, .actor[data-pooled]::after, .actor[data-pooled] .cells { opacity: 0; }
 .actor[data-pooled] .chip { opacity: 1; padding: 0 9px 0 0; font-size: 13.5px; }
-.floor .actor[data-pooled] svg { left: 5px; top: -8px; width: 26px; height: 14px; }
+/* Kecil dan rapat, jadi tanpa ekor, dan bannya di ujung kiri supaya isinya tetap terbaca. */
+.actor:is([data-seated], [data-pooled]) [data-tail] { display: none; }
+.actor[data-pooled] [data-around] { left: -3px; width: 8px; }
+.floor .actor[data-pooled] [data-head] { left: 5px; top: -8px; width: 26px; height: 14px; }
 .actor[data-pooled] > :first-child { border-radius: 11px; }
 .floats { font-family: var(--brand-body); font-weight: 600; }
 .floor .tray[data-pooled] .label { left: 9px; font-size: 14px; }
@@ -251,7 +254,7 @@ div.summary {
   .body[data-beside] { --unit: calc((100% - 44px - var(--slim-note)) / 2); }
   .body[data-beside] .note { top: 40px; }
   .body[data-beside] .actor[data-seated] { left: calc(12px + var(--slim-column) * (var(--unit) + 6px)); }
-  .body[data-beside] .actor[data-seated] svg { left: 4px; width: 22px; height: 12px; }
+  .body[data-beside] .actor[data-seated] [data-head] { left: 4px; width: 22px; height: 12px; }
   .body[data-beside] .chip { padding: 0 6px 0 0; font-size: 12px; }
   .worded { padding-left: 42px; }
   .cut { padding: 0 12px 0 14px; font-size: 14px; }

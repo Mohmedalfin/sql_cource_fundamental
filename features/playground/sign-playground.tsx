@@ -34,7 +34,7 @@ export function SignPlayground({ play: { heading, intro, column, limit, start },
               <span className={styles.fate}>{stays ? "ikut" : "tidak ikut"}</span>
               <span className={styles.plank} />
               <svg className={stays ? rowStyles.cheering : undefined} viewBox="-87 -52 119 120" aria-hidden="true">
-                <RowCharacter unit={31} length={3} color={color} legs glasses={stays ? "ready" : "on"} />
+                <RowCharacter unit={31} length={3} color={color} legs pool={stays ? "ready" : "on"} />
               </svg>
             </li>
           );
