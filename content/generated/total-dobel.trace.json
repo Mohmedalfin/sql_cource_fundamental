@@ -469,6 +469,15 @@
      "reason": "no_match"
     }
    ],
+   "join": {
+    "kind": "inner",
+    "keys": [
+     {
+      "left": "o.pelanggan_id",
+      "right": "p.id"
+     }
+    ]
+   },
    "stats": {
     "rowsIn": 8,
     "rowsOut": 3
@@ -1021,6 +1030,15 @@
     }
    ],
    "dropped": [],
+   "join": {
+    "kind": "inner",
+    "keys": [
+     {
+      "left": "o.id",
+      "right": "i.pesanan_id"
+     }
+    ]
+   },
    "stats": {
     "rowsIn": 9,
     "rowsOut": 6

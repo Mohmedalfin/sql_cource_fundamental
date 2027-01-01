@@ -1,5 +1,7 @@
 /** Data awal yang bisa dipakai pelajaran. */
 import { kedaiSenja } from "./kedai-senja";
+import { kedaiSenjaBukuBaru } from "./kedai-senja-buku-baru";
+import { kedaiSenjaBukuBaruHidden } from "./kedai-senja-buku-baru-hidden";
 import { kedaiSenjaHidden } from "./kedai-senja-hidden";
 import { kedaiSenjaMinggu } from "./kedai-senja-minggu";
 import { kedaiSenjaMingguHidden } from "./kedai-senja-minggu-hidden";
@@ -21,6 +23,16 @@ export const seeds = {
     data: kedaiSenjaMinggu,
     hiddenData: kedaiSenjaMingguHidden,
     notes: { ...notes, pesanan: "Satu baris adalah satu transaksi. NULL berarti belum dibayar." },
+  },
+  "kedai-senja-buku-baru": {
+    data: kedaiSenjaBukuBaru,
+    hiddenData: kedaiSenjaBukuBaruHidden,
+    notes: {
+      ...notes,
+      pelanggan: "Satu baris adalah satu orang. diajak_oleh berisi nomor pelanggan yang mengajaknya.",
+      pesanan: "Satu baris adalah satu transaksi. NULL berarti pembelinya tidak menyebut nama.",
+      ukuran: "Satu baris adalah satu ukuran. tambahan adalah selisih harganya.",
+    },
   },
 };
 

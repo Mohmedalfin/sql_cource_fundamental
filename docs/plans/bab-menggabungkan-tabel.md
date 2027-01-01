@@ -1,6 +1,6 @@
 # Bab "Menggabungkan tabel"
 
-Menunggu persetujuan pemilik proyek. Isinya sudah disetujui pada 1 Januari 2027, di
+Disetujui pemilik proyek pada 1 Januari 2027. Isinya sudah disetujui juga, di
 `isi-menggabungkan-tabel.md`. Gambar contohnya juga, di halaman "Menggabungkan tabel" pada
 [kanvas desain](https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6#page-menggabungkan).
 
@@ -8,9 +8,10 @@ Tiap bagian dijelaskan dulu, dan dimulai setelah pemilik proyek setuju. Mulai ba
 bagian menghasilkan sesuatu yang bisa dicoba di browser. Bentuk yang belum digambar diperlihatkan
 dulu sebagai gambar, sebelum pelajarannya dibuat.
 
-- [ ] **1. Data dan mesin.** Data awal baru beserta data tersembunyinya, kunci jawaban 36 soal, dan RIGHT,
+- [x] **1. Data dan mesin.** Data awal baru beserta data tersembunyinya, kunci jawaban 36 soal, dan RIGHT,
   FULL, dan CROSS JOIN di mesin. Belum ada layar yang berubah. Hasilnya: jawaban semua soal bisa
-  dibaca langkah demi langkah.
+  dibaca langkah demi langkah. Selesai dibuat 1 Januari 2027. 36 solusinya bisa dianimasikan, dan semua
+  jawaban kebetulan di `tests/content/join-answers.ts` ditolak data tersembunyi.
 - [ ] **2. Panggung dua tabel dan pelajaran 6.1.** Dua tabel berdampingan, garis antar kunci, baris yang
   menyatu, dan kolam "tanpa pasangan". Kartu JOIN di beranda bisa dibuka, dan peta enam pulaunya jadi.
   Pulau yang pelajarannya belum ada bertanda Segera. Pelajaran ini menjadi contoh, jadi tampilannya
@@ -33,15 +34,15 @@ layar, ponsel, keyboard, dan mode malam tetap diperiksa di tiap bagian.
 | 5 | Coba sendiri 6.4, dan baris dua warna yang naik ke nampan |
 | 6 | SELF JOIN dan CROSS JOIN di panggung |
 
-## Yang sudah diukur
+## Yang diukur sebelum bagian 1
 
-Semua contoh, solusi, dan jawaban salah di `isi-menggabungkan-tabel.md` dijalankan di mesin yang sekarang:
+Semua contoh, solusi, dan jawaban salah di `isi-menggabungkan-tabel.md` dijalankan di mesin sebelum diubah:
 
 - 32 dari 36 solusi sudah bisa dibaca langkah demi langkah. Sisanya 6.3 Soal 5 (RIGHT), dan 6.5
   Soal 2, 3, dan 4 (CROSS dan FULL). Contoh Materi 6.5 juga belum.
 - **Penyebab jawaban salah hampir belum ada untuk JOIN.** Dari 60 jawaban salah yang bisa dijalankan, baru 7 yang
   langkah penyebabnya ditemukan. Yang dibandingkan sekarang hanya baris yang hilang, sedangkan kesalahan JOIN
-  lebih sering berupa pasangan yang salah dengan jumlah baris yang sama.
+  lebih sering berupa pasangan yang salah dengan jumlah baris yang sama. Setelah bagian 1 menjadi 11.
 - Query terpanjang, 6.4 Soal 6 dan 6.6 Soal 6, butuh delapan titik langkah.
 
 ## Cara membuatnya

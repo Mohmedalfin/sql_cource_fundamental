@@ -70,14 +70,16 @@ export function clauseRanges(sql: string, tokens: ScanToken[]): Ranges {
   const whereEnd = groupAt >= 0 ? groupAt : groupEnd;
   const fromEnd = whereAt >= 0 ? whereAt : whereEnd;
 
-  const joinWords = list.flatMap((w, i) => (w.depth === 0 && w.word === "join" ? [i] : []));
+  // Koma di antara dua tabel juga menggabungkan, sama seperti CROSS JOIN.
+  const joinWords = list.flatMap((w, i) => (i > fromAt && i < fromEnd && w.depth === 0 && ["join", ","].includes(w.word) ? [i] : []));
   const joinStarts = joinWords.map((i) => {
     let start = i;
-    while (["inner", "left", "outer"].includes(list[start - 1]?.word ?? "")) start--;
+    while (list[i]!.word === "join" && ["inner", "left", "right", "full", "outer", "cross"].includes(list[start - 1]?.word ?? "")) start--;
     return start;
   });
-  const onWords = joinWords.map((i) => top((w, j) => j > i && w.word === "on"));
   const joinEnds = joinStarts.map((_, i) => joinStarts[i + 1] ?? fromEnd);
+  // CROSS JOIN dan koma tidak punya ON, jadi tabelnya sampai di ujung.
+  const onWords = joinWords.map((i, n) => list.findIndex((w, j) => j > i && j < joinEnds[n]! && w.depth === 0 && w.word === "on"));
 
   return {
     select: span(selectAt, fromAt),
@@ -85,7 +87,7 @@ export function clauseRanges(sql: string, tokens: ScanToken[]): Ranges {
     from: span(fromAt, fromEnd),
     tables: [
       span(fromAt, joinStarts[0] ?? fromEnd),
-      ...joinWords.map((i, n) => span(i + 1, onWords[n]!)),
+      ...joinWords.map((i, n) => span(i + 1, onWords[n]! < 0 ? joinEnds[n]! : onWords[n]!)),
     ],
     joins: joinStarts.map((start, i) => span(start, joinEnds[i]!)),
     where: span(whereAt, whereEnd),

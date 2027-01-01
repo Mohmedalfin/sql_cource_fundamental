@@ -52,7 +52,7 @@ export function joinScene(context: SceneContext): Scene {
     const origin = leftOf(row);
     const y = rowY(metrics, n);
     const problem = problems.has(row.key);
-    const rightKey = origin ? row.key.slice(origin.key.length + 1) : "";
+    const rightKey = origin ? row.key.slice(origin.key.length + 1) : row.key;
     segs.push(
       ...rowSegs(metrics, result, row, {
         x: resultX, y,

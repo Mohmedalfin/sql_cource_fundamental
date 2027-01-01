@@ -4,6 +4,10 @@ import type { Difference } from "@/engine/grade";
 import type { Trace } from "@/engine/trace/types";
 import type { Lesson, TaughtLesson } from "./schema";
 import { seeds, type SeedName } from "./seeds";
+import bukuDemos from "./generated/kedai-senja-buku-baru.demos.json";
+import bukuExamples from "./generated/kedai-senja-buku-baru.examples.json";
+import bukuResults from "./generated/kedai-senja-buku-baru.results.json";
+import bukuTables from "./generated/kedai-senja-buku-baru.tables.json";
 import kedaiDemos from "./generated/kedai-senja.demos.json";
 import kedaiExamples from "./generated/kedai-senja.examples.json";
 import kedaiResults from "./generated/kedai-senja.results.json";
@@ -51,6 +55,12 @@ const saved: Record<SeedName, Saved> = {
     results: mingguResults,
     demos: mingguDemos as unknown as Record<string, Trace>,
     examples: mingguExamples as unknown as Record<string, SavedExamples>,
+  },
+  "kedai-senja-buku-baru": {
+    tables: bukuTables,
+    results: bukuResults,
+    demos: bukuDemos as unknown as Record<string, Trace>,
+    examples: bukuExamples as unknown as Record<string, SavedExamples>,
   },
 };
 

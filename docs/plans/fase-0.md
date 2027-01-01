@@ -63,8 +63,8 @@ FROM, fungsi acak atau waktu sekarang, perintah tulis, dan banyak perintah
 sekaligus.
 
 HAVING, DISTINCT, dan CTE tidak ada di daftar Fase 0. HAVING sudah dianimasikan sejak
-bab "Meringkas penjualan". CTE dibutuhkan di Fase 1
-karena solusi pelajaran 6.5 memakainya.
+bab "Meringkas penjualan". RIGHT, FULL, CROSS JOIN, dan koma di FROM sejak bab "Menggabungkan
+tabel". CTE dibutuhkan di Fase 1 karena solusi pelajaran 6.5 memakainya.
 
 **Tidak dikerjakan:** `stage/`, animasi, editor, pelajaran, `diagnose/` (jadi
 `issues` selalu kosong), dan `grade.ts`.

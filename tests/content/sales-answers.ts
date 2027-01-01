@@ -2,20 +2,7 @@
  * Jawaban untuk 36 soal bab "Meringkas penjualan": yang benar, yang salah, dan yang hanya
  * cocok karena kebetulan. Ditulis sebelum pelajarannya ada, untuk menguji datanya.
  */
-export type SalesExercise = {
-  title: string;
-  solution: string;
-  ordered?: true;
-  /** Isi awal editor. Kosong kalau menulis dari nol. */
-  starter?: string;
-  right: string[];
-  /** Jalan, tetapi hasilnya beda di data yang terlihat. */
-  wrong: string[];
-  /** Ditolak PostgreSQL, dengan kode kesalahannya. */
-  rejected?: [sql: string, code: string][];
-  /** Cocok dengan data yang terlihat, tetapi tidak dengan data tersembunyi. */
-  lucky: string[];
-};
+import type { ExerciseAnswers } from "./answers";
 
 const deposits = "SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS setoran, ROUND(AVG(total)) AS rata_rata FROM pesanan GROUP BY tanggal, bayar";
 const loyal = "SELECT pelanggan_id, COUNT(*) AS banyak_pesanan FROM pesanan";
@@ -26,7 +13,7 @@ const visits = "SELECT pelanggan_id, MAX(tanggal) AS terakhir FROM pesanan";
 const report = (where: string, having: string, order = "uang DESC") =>
   `SELECT tanggal, bayar, COUNT(*) AS banyak_pesanan, SUM(total) AS uang FROM pesanan ${where} GROUP BY tanggal, bayar ${having} ORDER BY ${order}`;
 
-export const salesAnswers: Record<string, SalesExercise[]> = {
+export const salesAnswers: Record<string, ExerciseAnswers[]> = {
   "5.1": [
     {
       title: "Uang satu minggu",

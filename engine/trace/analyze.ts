@@ -1,16 +1,17 @@
 /** Memahami pohon query dan menolak yang belum bisa dianimasikan. */
-import type { FuncCall, Node, SelectStmt } from "libpg-query";
+import type { FuncCall, JoinType, Node, SelectStmt } from "libpg-query";
 import { checkCoverage } from "./coverage";
 import { functionInfo } from "./functions";
 import { stringsOf, walk } from "./nodes";
 import type { Context } from "./helpers";
 import { expandOutputs, qualifiedName, type Output } from "./outputs";
+import type { JoinInfo, JoinKind } from "./types";
 import { Unsupported } from "./unsupported";
 
 export type Relation = { alias: string; name: string; node: Node; columns: string[] };
 
 /** `tree` adalah pohon JOIN asli sampai titik ini, dipakai ulang di query bantu. */
-export type Join = { tree: Node };
+export type Join = JoinInfo & { tree: Node };
 
 export type Plan = {
   statement: SelectStmt;
@@ -30,10 +31,7 @@ export type Plan = {
 export async function analyze(context: Context, statement: SelectStmt): Promise<Plan> {
   await checkCoverage(context, statement);
 
-  const [from, ...rest] = statement.fromClause ?? [];
-  if (!from || rest.length > 0) throw new Unsupported("Bentuk FROM ini belum dianimasikan.");
-
-  const { tables, joins } = flattenJoins(from);
+  const { tables, joins } = flattenJoins(statement.fromClause!.reduce(crossed));
   if (tables.length > MAX_TABLES) {
     throw new Unsupported(`Animasi hanya untuk paling banyak ${MAX_TABLES} tabel.`);
   }
@@ -48,7 +46,7 @@ export async function analyze(context: Context, statement: SelectStmt): Promise<
   return {
     statement,
     relations,
-    joins,
+    joins: joins.map(({ tree, kind, quals }, i) => ({ tree, kind, keys: keysOf(quals, relations.slice(0, i + 2)) })),
     outputs,
     grouped: groupBy.length > 0 || aggregates.nodes.length > 0,
     groupBy,
@@ -102,20 +100,42 @@ async function collectAggregates(context: Context, clauses: unknown) {
 
 const MAX_TABLES = 4;
 
+/** `FROM a, b` sama artinya dengan `FROM a CROSS JOIN b`. */
+const crossed = (larg: Node, rarg: Node): Node => ({ JoinExpr: { jointype: "JOIN_INNER", larg, rarg } });
+
+const joinKinds: Partial<Record<JoinType, JoinKind>> = { JOIN_INNER: "inner", JOIN_LEFT: "left", JOIN_RIGHT: "right", JOIN_FULL: "full" };
+
+type WrittenJoin = { tree: Node; kind: JoinKind; quals?: Node };
+
 /** Ubah pohon JOIN yang condong ke kiri menjadi urutan tabel dan urutan JOIN. */
-function flattenJoins(node: Node): { tables: Node[]; joins: Join[] } {
+function flattenJoins(node: Node): { tables: Node[]; joins: WrittenJoin[] } {
   if (!("JoinExpr" in node)) return { tables: [node], joins: [] };
 
   const { jointype, isNatural, usingClause, alias, larg, rarg, quals } = node.JoinExpr;
-  if (jointype !== "JOIN_INNER" && jointype !== "JOIN_LEFT") {
-    throw new Unsupported("Baru INNER JOIN dan LEFT JOIN yang dianimasikan.");
-  }
+  const kind = quals ? joinKinds[jointype!] : "cross";
   if (isNatural || usingClause) throw new Unsupported("NATURAL JOIN dan USING belum dianimasikan.");
-  if (!quals) throw new Unsupported("JOIN tanpa syarat ON belum dianimasikan.");
   if (alias) throw new Unsupported("JOIN yang diberi alias belum dianimasikan.");
+  if (!kind) throw new Unsupported("Jenis JOIN ini belum dianimasikan.");
 
   const left = flattenJoins(larg!);
-  return { tables: [...left.tables, rarg!], joins: [...left.joins, { tree: node }] };
+  return { tables: [...left.tables, rarg!], joins: [...left.joins, { tree: node, kind, quals }] };
+}
+
+/** Kolom yang disamakan di ON, antara tabel yang baru datang (yang terakhir) dan tabel sebelumnya. */
+function keysOf(quals: Node | undefined, relations: Relation[]): JoinInfo["keys"] {
+  if (!quals) return [];
+  if ("BoolExpr" in quals) {
+    return quals.BoolExpr.boolop === "AND_EXPR" ? quals.BoolExpr.args!.flatMap((part) => keysOf(part, relations)) : [];
+  }
+  if (!("A_Expr" in quals) || quals.A_Expr.kind !== "AEXPR_OP" || stringsOf(quals.A_Expr.name).at(-1) !== "=") return [];
+
+  const added = relations.at(-1)!;
+  const names = [quals.A_Expr.lexpr!, quals.A_Expr.rexpr!].map((side) =>
+    "ColumnRef" in side ? qualifiedName(stringsOf(side.ColumnRef.fields), relations) : undefined);
+  const isNew = (name: string | undefined) => added.columns.some((column) => name === `${added.alias}.${column}`);
+  const right = names.find(isNew);
+  const left = names.find((name) => !isNew(name));
+  return left && right ? [{ left, right }] : [];
 }
 
 const quote = (identifier: string) => `"${identifier.replaceAll('"', '""')}"`;

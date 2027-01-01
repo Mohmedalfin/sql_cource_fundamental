@@ -7,14 +7,14 @@ Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pel
 dan "Meringkas penjualan" (enam pelajaran) sudah utuh, empat bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
-setelah pemilik proyek setuju. Berikutnya: bagian 1 bab "Menggabungkan tabel" (JOIN), setelah rencananya disetujui.
+setelah pemilik proyek setuju. Berikutnya: bagian 2 bab "Menggabungkan tabel" (JOIN), dimulai dari gambarnya.
 Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 
 - Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
 - Garis besar semua bab: `docs/plans/isi-belajar.md`.
 - Menyaring baris: isi di `docs/plans/isi-menyaring-data.md`, rencana di `docs/plans/bab-menyaring-baris.md`.
 - Meringkas penjualan: isi di `docs/plans/isi-meringkas-penjualan.md`, rencana di `docs/plans/bab-meringkas-penjualan.md`.
-- Menggabungkan tabel: isi di `docs/plans/isi-menggabungkan-tabel.md`, rencana di `docs/plans/bab-menggabungkan-tabel.md` (menunggu persetujuan).
+- Menggabungkan tabel: isi di `docs/plans/isi-menggabungkan-tabel.md`, rencana di `docs/plans/bab-menggabungkan-tabel.md`.
 - Menu Pengaturan: `docs/plans/pengaturan.md`. Mode malam: `docs/plans/mode-malam.md`. Mesin: `docs/plans/fase-0.md`. Susunan folder: `docs/plans/rapikan-struktur.md`.
 
 ## Perintah proyek
@@ -84,6 +84,7 @@ stage/
 content/          schema.ts (Zod), seeds/, modules/, demos/. generated/: JSON buatan mesin
                   kedai-senja: landing page. kedai-senja-ramai (sepuluh menu): bab Menyaring baris
                   kedai-senja-minggu (pesanan dengan cara bayar): bab Meringkas penjualan. Jawaban soalnya di tests/content/sales-answers.ts, dan pelajarannya di modules/05-group/ harus sama dengannya
+                  kedai-senja-buku-baru (lima tabel, pesanan tanpa nama): bab Menggabungkan tabel. Jawaban soalnya di tests/content/join-answers.ts. Pemeriksa kedua berkas jawaban itu: tests/content/answers.ts
   paths.ts        alamat layar pelajaran, dari alamat pelajarannya
   outline.ts      enam bab dan pelajarannya, dengan alamatnya (`menyaring-baris/where`). Nomor seperti 3.2 hanya untuk pengembang; yang belum ada di modules/ bertanda Segera.
   saved.ts        isi tabel, hasil yang diminta, contoh aturan, dan Trace contoh Materi, tampil sebelum database dimuat

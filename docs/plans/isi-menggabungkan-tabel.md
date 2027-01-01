@@ -1,7 +1,7 @@
 # Isi bab "Menggabungkan tabel"
 
 **Isi dan gambar contohnya disetujui pada 1 Januari 2027.** Rencana pengerjaannya di
-`bab-menggabungkan-tabel.md`. Belum ada yang dibuat di aplikasi.
+`bab-menggabungkan-tabel.md`. Data dan mesinnya sudah ada, pelajarannya belum.
 
 Tiga belas materi yang diminta menjadi enam pelajaran dan 36 soal. Label di kartu beranda berubah dari
 INNER JOIN menjadi **JOIN**. Pelajaran 6.1 sampai 6.5 punya Materi enam bagian dan enam soal, sama seperti
@@ -1447,16 +1447,12 @@ Hasil: 3 baris (kategori, omzet): non-kopi · 90.000; kopi · 75.000; makanan ·
 ## Hasil uji
 
 Diuji pada 1 Januari 2027 dengan mesin proyek ini. Ke-36 solusi dinilai benar, isi awal editor belum benar, dan
-semua kesalahan yang dipancing ditolak. Ini baru diuji pada data yang terlihat. Data tersembunyi belum dibuat, dan
-harus menolak jawaban yang cocok karena kebetulan.
-
-Dari 36 solusi, 32 sudah bisa dipecah mesin langkah demi langkah. Empat yang belum: 6.3 Soal 5 (RIGHT JOIN),
-serta 6.5 Soal 2, 3, dan 4 (FULL dan CROSS JOIN). Contoh Materi 6.5 juga belum.
+semua kesalahan yang dipancing ditolak. Semua solusi dan contoh Materi bisa dipecah langkah demi langkah. Kunci
+jawabannya, termasuk yang cocok karena kebetulan, ada di `tests/content/join-answers.ts`, dan data
+tersembunyinya menolak semua jawaban kebetulan itu.
 
 ## Yang harus dibuat di aplikasi
 
-- **Mesin:** langkah RIGHT JOIN, FULL JOIN, CROSS JOIN, dan dua tabel yang dipisah koma.
-- **Data awal** untuk bab ini dan data tersembunyinya.
 - **Panggung dua tabel.** Panggung "Hasilmu" sekarang hanya mengenal satu tabel.
 - **Lima "coba sendiri"** yang baru, satu untuk tiap pelajaran.
 - **Penjelasan pesan error** dalam bahasa Indonesia: nama kolom yang ada di dua tabel, alias yang belum dibuat, dan

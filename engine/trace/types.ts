@@ -38,6 +38,15 @@ export type Reason =
   | { kind: "and"; parts: Test[] }
   | { kind: "or"; parts: Test[] };
 
+/** `cross` juga untuk dua tabel yang dipisah koma di FROM. */
+export type JoinKind = "inner" | "left" | "right" | "full" | "cross";
+
+export type JoinInfo = {
+  kind: JoinKind;
+  /** Kolom yang disamakan di ON: milik tabel yang sudah ada, lalu milik tabel yang baru datang. Syarat bentuk lain tidak dicatat. */
+  keys: { left: string; right: string }[];
+};
+
 export type Step = {
   id: string;
   kind: StepKind;
@@ -46,6 +55,7 @@ export type Step = {
   rowsIn: TraceRow[];
   rowsOut: TraceRow[];
   dropped: { key: string; reason: DropReason }[];
+  join?: JoinInfo;
   groups?: Group[];
   /** Khusus GROUP BY: nama kolom pengelompoknya di `cells`. Sisanya hitungan. Kosong kalau semua baris satu kelompok. */
   by?: string[];

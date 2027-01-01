@@ -1,4 +1,4 @@
-import type { Plan } from "./analyze";
+import type { Plan, Relation } from "./analyze";
 import { column, integer, select, target } from "./nodes";
 import { MAX_ROWS, rowKey, run, step, type Context } from "./helpers";
 import type { Range } from "./ranges";
@@ -28,22 +28,21 @@ export async function joinStep(
   );
   if (result.rows.length > MAX_ROWS) throw new Unsupported(tooManyRows);
 
-  const added = relations.at(-1)!;
+  const empty = (sides: Relation[]) => Object.fromEntries(sides.flatMap(({ alias, columns }) => columns.map((name) => [`${alias}.${name}`, null])));
+  const [emptyLeft, emptyRight] = [empty(relations.slice(0, -1)), empty(relations.slice(-1))];
   const leftByKey = new Map(left.map((row) => [row.key, row]));
   const rightByKey = new Map(right.map((row) => [row.key, row]));
-  const emptyRight = Object.fromEntries(added.columns.map((name) => [`${added.alias}.${name}`, null]));
   const matched = new Set<string>();
 
   const joined: TraceRow[] = result.rows.map((rids) => {
     const refs = relations.map((relation, i) => ({ alias: relation.alias, rid: rids[i]! }));
-    const leftRow = leftByKey.get(rowKey(refs.slice(0, -1)))!;
+    const leftRow = leftByKey.get(rowKey(refs.slice(0, -1)));
     const rightRow = rightByKey.get(rowKey(refs.slice(-1)));
-    matched.add(leftRow.key);
-    if (rightRow) matched.add(rightRow.key);
+    for (const row of [leftRow, rightRow]) if (row) matched.add(row.key);
     return {
       key: rowKey(refs),
-      sources: [...leftRow.sources, ...(rightRow?.sources ?? [])],
-      cells: { ...leftRow.cells, ...(rightRow?.cells ?? emptyRight) },
+      sources: [...(leftRow?.sources ?? []), ...(rightRow?.sources ?? [])],
+      cells: { ...(leftRow?.cells ?? emptyLeft), ...(rightRow?.cells ?? emptyRight) },
     };
   });
 
@@ -52,5 +51,5 @@ export async function joinStep(
     .filter((row) => !matched.has(row.key))
     .map((row) => ({ key: row.key, reason: "no_match" as const }));
 
-  return step("join", sqlRange, { in: inputs, out: joined }, { dropped });
+  return step("join", sqlRange, { in: inputs, out: joined }, { dropped, join: { kind: join.kind, keys: join.keys } });
 }
