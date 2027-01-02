@@ -116,9 +116,10 @@
   .where { margin: 0; }
   .key { min-width: 42px; font-size: 17px; }
   .hint { position: absolute; left: 2px; top: calc(100% + 18px); width: 170px; margin: 0; color: var(--brand-ink); }
-  .wideOnly { display: block; margin-top: -12px; }
+  /* Lebih kecil dari kotak query-nya, supaya judul di sebelah kiri tetap yang pertama dilihat. */
+  .wideOnly { display: block; zoom: 0.84; margin: 34px auto 0; }
   .narrowOnly { display: none; }
-  .pill { padding: 6px 13px; font-size: 16px; }
+  .pill { padding: 6px 13px; font-size: 17px; }
 }
 /* Layar besar: seluruh pemandangan ikut membesar. */
 @media (min-width: 1500px) and (min-height: 712px) { .hero { --scale: 1.1; } }
@@ -129,7 +130,7 @@
   .hero { --inner: 528px; }
   .words { top: 14px; gap: 16px; }
   .title { font-size: 56px; }
-  .wideOnly { zoom: 0.92; margin-left: 50px; }
+  .wideOnly { margin-top: 12px; }
   .sky { bottom: -40px; }
   .companion { bottom: 8px; width: 270px; }
 }
