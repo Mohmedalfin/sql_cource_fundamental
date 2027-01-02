@@ -69,8 +69,8 @@ it("baris yang disebut di Materi ada di tabelnya", () => {
     const columns = table.columns.map((column) => column.name);
     const cellsOf = (name: string) => table.rows.map((row) => row[columns.indexOf(name)]);
     const used = play.kind === "columns" ? play.start : play.kind === "groups" ? [...play.columns, play.sum] : play.kind === "combine" ? play.conditions.map(({ column }) => column)
-      : play.kind === "limit" || play.kind === "places" ? [play.by, play.column] : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : play.kind === "order" ? [play.by, play.sum] : play.kind === "keys" ? play.columns.map(({ name }) => name) : [play.column];
-    expect(columns).toEqual(expect.arrayContaining(["groups", "functions", "limit", "places", "order", "keys"].includes(play.kind) ? used : ["nama", ...used]));
+      : play.kind === "limit" || play.kind === "places" ? [play.by, play.column] : play.kind === "functions" ? play.choices.map(({ column }) => column).filter((column) => column !== "*") : play.kind === "order" ? [play.by, play.sum] : play.kind === "keys" ? play.columns.map(({ name }) => name) : play.kind === "tables" ? play.parts[0]!.columns : [play.column];
+    expect(columns).toEqual(expect.arrayContaining(["groups", "functions", "limit", "places", "order", "keys", "tables"].includes(play.kind) ? used : ["nama", ...used]));
     if (play.kind === "limit" || play.kind === "places" || play.kind === "order") for (const name of used) expect(cellsOf(name)).not.toContain(null);
     if (play.kind === "groups") expect(cellsOf(play.sum)).not.toContain(null);
     if (play.kind === "signs") expect(cellsOf("nama")).toEqual(expect.arrayContaining(play.rows));

@@ -21,7 +21,7 @@ async function layoutsDuring(page: Page, act: () => Promise<unknown>) {
 
 const step = (page: Page, name: string) => page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name, exact: true });
 
-for (const [lesson, to] of [["menyaring-baris/where", "SELECT"], ["meringkas-penjualan/group-by", "SELECT"], ["menggabungkan-tabel/inner-join", "JOIN"]] as const) {
+for (const [lesson, to] of [["menyaring-baris/where", "SELECT"], ["meringkas-penjualan/group-by", "SELECT"], ["menggabungkan-tabel/inner-join", "JOIN"], ["menggabungkan-tabel/alias", "JOIN i"]] as const) {
   test(`baris meluncur tanpa menghitung ulang seluruh halaman: ${lesson}`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 650 });
     await page.goto(`/belajar/${lesson}`);

@@ -190,6 +190,26 @@ const keys = z.strictObject({
   start: text,
 }).refine(({ columns, start }) => columns.some(({ name }) => name === start), "Kolom pertamanya harus salah satu pilihannya");
 
+/** Coba sendiri: tabel dinyalakan satu per satu, tiap tabel satu baris query. Alias ditulis satu huruf. */
+const tables = z.strictObject({
+  kind: z.literal("tables"),
+  heading: text,
+  intro: text,
+  /** Tabel pertama, selalu menyala. */
+  table: text,
+  /** Menurut urutan di query. Kolom pertama tetap tampil di ponsel. `on`: disambungkan ke tabel `to` yang sudah disebut di atasnya. */
+  parts: z.array(z.strictObject({
+    table: text, alias: z.string().length(1), columns: z.array(text).min(1).max(2),
+    on: z.strictObject({ column: text, to: z.string().length(1), key: text }).optional(),
+  })).min(2).max(4),
+  /** Tempat tiap tabel dari kiri. Yang menyala harus selalu bersebelahan. */
+  slots: z.array(z.string()),
+  /** Kalimat untuk tiap susunan, misalnya "oi" untuk o dan i. */
+  says: z.record(z.string(), text),
+  start: z.array(z.string()),
+}).refine(({ table, parts }) => parts.every(({ table: name, on }, index) => (index === 0 ? name === table && !on : on && parts.slice(0, index).some(({ alias }) => alias === on.to))), "Tiap tabel setelah yang pertama harus disambungkan ke tabel di atasnya")
+  .refine(({ parts, slots }) => parts.map(({ alias }) => alias).sort().join() === [...slots].sort().join(), "Tiap tabel harus punya satu tempat");
+
 /** Query yang jalan dan kelihatannya benar, tetapi hasilnya bukan yang diminta. */
 const trap = z.strictObject({ intro: text, wrong: text, why: text, right: text });
 
@@ -231,7 +251,7 @@ const lesson = z.strictObject({
   /** Diucapkan satu baris di contoh. Kalau contohnya menyaring, baris yang terbuang. */
   aside: z.strictObject({ row: text, says: text }),
   rules: z.array(rule).min(1).max(6),
-  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places, order, keys]),
+  play: z.discriminatedUnion("kind", [signs, columns, combine, range, pattern, nulls, groups, functions, limit, places, order, keys, tables]),
   trap,
   /** Ajakan sebelum tombol ke Soal 1. */
   closing: text,
@@ -263,6 +283,7 @@ export type LimitPlay = z.infer<typeof limit>;
 export type PlacesPlay = z.infer<typeof places>;
 export type OrderPlay = z.infer<typeof order>;
 export type KeyPlay = z.infer<typeof keys>;
+export type TablePlay = z.infer<typeof tables>;
 export type Trap = z.infer<typeof trap>;
 export type Exercise = z.infer<typeof exercise>;
 

@@ -66,6 +66,8 @@
   /* Tulisan di atas biru dan merah, lalu tulisan di atas kuning dan tokoh baris. Latarnya selalu cerah. */
   --brand-on-blue: #fff;
   --brand-on-bright: #1d2033;
+  /* Kata SQL di atas warna tabel. */
+  --brand-keyword-on-bright: #173aa8;
 
   /* Menu yang tidak ikut terpilih di "coba sendiri" */
   --brand-idle: #dde5f8;

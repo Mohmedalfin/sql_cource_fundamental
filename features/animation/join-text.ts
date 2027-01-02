@@ -1,8 +1,9 @@
 /** Kalimat di atas panggung JOIN: siapa bertemu siapa, siapa yang tidak punya pasangan, dan kenapa pasangannya keliru. */
 import type { AnswerCheck } from "@/engine/grade";
-import { nameInside, nounOfTable, type JoinTable, type JoinView } from "@/stage/join";
+import { nameInside, nounOf, type JoinSide, type JoinView } from "@/stage/join";
 import type { Moment } from "@/stage/process";
 import type { SqlValue } from "@/engine/database";
+import type { Cause } from "@/engine/trace/types";
 import { sentenceStart } from "./condition-text";
 import { describeResult, inWords, plain, type Caption } from "./process-text";
 import { formatCell } from "./table-rows";
@@ -13,33 +14,32 @@ export const NYA = "-\u2060nya";
 const list = new Intl.ListFormat("id");
 
 /** Nama orang atau menu ditebalkan, sebutan bernomor tidak. */
-const told = (name: string, table: JoinTable) => {
-  const inside = nameInside(name, table);
+const told = (name: string, side: JoinSide) => {
+  const inside = nameInside(name, side);
   return inside === name ? `**${name}**` : inside;
 };
 
-/** "pesanan 3 dan 7", atau "**Dimas** dan **Eka**". Null kalau terlalu banyak untuk disebut. */
-function named(rows: number[], table: JoinTable): string | null {
-  if (rows.length > MOST_NAMED) return null;
-  const noun = `${nounOfTable(table.name)} `;
-  const names = rows.map((row) => told(table.rows[row]!.name, table));
-  return names.every((name) => name.startsWith(noun)) ? noun + list.format(names.map((name) => name.slice(noun.length))) : list.format(names);
+/** "pesanan 3 dan 7", atau "**Dimas** dan **Eka**". Null kalau terlalu banyak untuk disebut. Nama yang sama disebut sekali. */
+function named(rows: number[], side: JoinSide): string | null {
+  const names = [...new Set(rows.map((row) => told(side.rows[row]!.name, side)))];
+  if (names.length > MOST_NAMED) return null;
+  const [noun] = names[0]?.split(" ") ?? [];
+  return /^[a-z]/.test(noun ?? "") && names.every((name) => name.startsWith(`${noun} `)) ? `${noun} ${list.format(names.map((name) => name.slice(noun!.length + 1)))}` : list.format(names);
 }
 
 const figure = (value: unknown) => formatCell(value as SqlValue, /^-?\d+(\.\d+)?$/.test(String(value)));
 
 /** Nilai kunci satu baris. Hanya untuk ON dengan satu pasang kolom. */
-function keyOf(table: JoinTable, row: number): { column: string; value: unknown } | null {
-  const [at, ...others] = table.keys;
-  return at === undefined || others.length > 0 ? null : { column: table.columns[at]!, value: table.rows[row]!.cells[at] };
+function keyOf({ tables, holder, rows }: JoinSide, row: number): { column: string; value: unknown } | null {
+  const { columns, keys: [at, ...others] } = tables[holder]!;
+  return at === undefined || others.length > 0 ? null : { column: columns[at]!, value: rows[row]!.cells[holder]?.[at] ?? null };
 }
 
 /** Kalimat di Hasilmu. Trace di dalam `check` harus lolos canJoin. */
 export function joinCaption(check: AnswerCheck, view: JoinView, moment: Moment): Caption {
   const trace = check.trace!;
   const step = trace.steps[moment.step]!;
-  const [left] = view.tables;
-  if (view.phase === "from") return plain(`Semua baris di tabel ${left.name} diambil.`);
+  if (view.phase === "from") return plain(`Semua baris di tabel ${view.sides[0].tables[0]!.name} diambil.`);
   if (view.asked && view.asked.side === 0 && check.cause?.pairs) {
     const wrong = wrongPairText(view, check.cause.pairs.keys);
     if (wrong) return wrong;
@@ -67,25 +67,27 @@ export function matchingText(view: JoinView): string | null {
 }
 
 /** Baris ini mencari apa di tabel seberang. */
-function searchText(from: JoinTable, row: number, to: JoinTable): string {
+function searchText(from: JoinSide, row: number, to: JoinSide): string {
   const [mine, other] = [keyOf(from, row), keyOf(to, 0)];
-  const noun = nounOfTable(to.name);
+  const noun = nounOf(to);
   if (!mine || !other) return `mencari ${noun} yang cocok dengan syarat di \`ON\``;
   return other.column === "id" ? `mencari ${noun} nomor ${figure(mine.value)}` : `mencari ${noun} yang \`${other.column}\`${NYA} ${figure(mine.value)}`;
 }
 
-function firstText({ tables: [left, right], lines: [line] }: JoinView): string {
+function firstText({ sides: [left, right], lines: [line] }: JoinView): string {
   const { left: from, right: to } = line!;
-  return `Tabel ${right.name} datang di sebelahnya. ${left.rows[from]!.name} ${searchText(left, from, right)}, lalu bertemu ${told(right.rows[to]!.name, right)}.`;
+  return `Tabel ${right.tables[0]!.name} datang di sebelahnya. ${left.rows[from]!.name} ${searchText(left, from, right)}, lalu bertemu ${told(right.rows[to]!.name, right)}.`;
 }
 
-function linesText({ tables: [left, right], lines }: JoinView): string {
-  const [nounLeft, nounRight] = [left, right].map((table) => nounOfTable(table.name)) as [string, string];
+function linesText({ sides, lines }: JoinView): string {
+  const [left, right] = sides;
+  const [nounLeft, nounRight] = [nounOf(left), nounOf(right)];
+  if (left.rows.length === 0) return "Belum ada baris yang bisa disambungkan, karena JOIN sebelumnya kosong.";
   if (lines.length === 0) return `Tidak ada garis, karena tidak ada ${nounRight} yang cocok dengan ${nounLeft} mana pun.`;
   const matched = new Set(lines.map((line) => line.left));
-  const alone = [left, right].map((table, side) => table.rows.flatMap((_, row) => (lines.some((line) => (side === 0 ? line.left : line.right) === row) ? [] : [row]))) as [number[], number[]];
+  const alone = sides.map((side, at) => side.rows.flatMap((_, row) => (lines.some((line) => (at === 0 ? line.left : line.right) === row) ? [] : [row]))) as [number[], number[]];
   const found = `${sentenceStart(inWords(matched.size))} ${nounLeft} menemukan ${nounRight}nya.`;
-  const [first, second] = alone.map((rows, side) => rows.length > 0 && (named(rows, side === 0 ? left : right) ?? `${inWords(rows.length)} ${side === 0 ? nounLeft : nounRight}`));
+  const [first, second] = alone.map((rows, at) => rows.length > 0 && (named(rows, sides[at]!) ?? `${inWords(rows.length)} ${[nounLeft, nounRight][at]}`));
   const copies = lines.length - matched.size;
   const many = copies > 0 && ` Garisnya ${lines.length}, karena ada ${nounLeft} yang ${nounRight}nya lebih dari satu.`;
   const without = first && second ? ` ${sentenceStart(first)} tidak punya garis, begitu juga ${second}.` : first || second ? ` ${sentenceStart((first || second) as string)} tidak punya garis.` : "";
@@ -93,12 +95,12 @@ function linesText({ tables: [left, right], lines }: JoinView): string {
 }
 
 /** Garis milik satu baris yang ditekan user. */
-function askedText({ tables, lines }: JoinView, { side, row }: NonNullable<JoinView["asked"]>): string {
-  const [own, other] = side === 0 ? tables : [tables[1], tables[0]];
+function askedText({ sides, lines }: JoinView, { side, row }: NonNullable<JoinView["asked"]>): string {
+  const [own, other] = side === 0 ? sides : [sides[1], sides[0]];
   const { name } = own.rows[row]!;
   const partners = lines.filter((line) => !line.faded && line.kind !== "wanted").map((line) => (side === 0 ? line.right : line.left));
   const key = keyOf(own, row);
-  const noun = nounOfTable(other.name);
+  const noun = nounOf(other);
   if (partners.length === 0) {
     if (key?.value === null) return `${name} tidak punya garis, karena \`${key.column}\`${NYA} NULL.`;
     return `${name} tidak punya garis. Ia ${searchText(own, row, other)}, dan tidak ada yang cocok.`;
@@ -108,14 +110,24 @@ function askedText({ tables, lines }: JoinView, { side, row }: NonNullable<JoinV
   return `${name} ${searchText(own, row, other)}, lalu bertemu ${met}.${many}`;
 }
 
-export function mergedText({ merged, pool, halves }: JoinView): string {
+export function mergedText({ sides: [left, right], merged, pool, halves }: JoinView): string {
   if (merged === 0) return "Tidak ada yang tersambung, jadi tidak ada baris yang menyatu.";
   const guarded = halves.some((half) => half.row === null) ? " Yang dijaga tetap ikut, dan separuh barisnya diisi NULL." : "";
-  return `Dua baris yang tersambung menyatu menjadi satu baris panjang.${guarded}${pool ? " Yang tidak punya pasangan masuk kolam." : ""}`;
+  const alone = pool ? " Yang tidak punya pasangan masuk kolam." : "";
+  if (left.tables.length === 1) return `Dua baris yang tersambung menyatu menjadi satu baris panjang.${guarded}${alone}`;
+  return `${countText(left, right, merged)}${guarded}${alone}`;
+}
+
+/** JOIN kedua dan seterusnya: jumlah barisnya bertambah, tetap, atau berkurang. */
+function countText(left: JoinSide, right: JoinSide, merged: number): string {
+  const before = left.rows.length;
+  if (merged > before) return `${sentenceStart(inWords(before))} baris menjadi ${inWords(merged)}, karena ${nounOf(left)} yang ${nounOf(right)}nya lebih dari satu tersalin.`;
+  if (merged < before) return `${sentenceStart(inWords(before))} baris menjadi ${inWords(merged)}, karena ada yang tidak menemukan ${nounOf(right)}nya.`;
+  return `Satu baris sekarang berisi ${inWords(left.tables.length + 1)} tabel. Jumlahnya tetap ${inWords(merged)}.`;
 }
 
 /** Null kalau pasangan baris yang ditanyakan sudah benar. */
-function wrongPairText({ tables: [left, right], lines, asked }: JoinView, keys: { left: string; right: string }[]): Caption | null {
+function wrongPairText({ sides: [left, right], lines, asked }: JoinView, keys: NonNullable<Cause["pairs"]>["keys"]): Caption | null {
   const own = lines.filter((line) => line.left === asked!.row && !line.faded);
   const made = own.filter((line) => line.kind !== "wanted");
   const [wrong, wanted] = [own.filter((line) => line.kind === "wrong"), own.filter((line) => line.kind === "wanted")];
@@ -123,7 +135,7 @@ function wrongPairText({ tables: [left, right], lines, asked }: JoinView, keys: 
   const row = left.rows[asked!.row]!;
   const partner = (line: { right: number }) => told(right.rows[line.right]!.name, right);
   const [mine, key] = [keyOf(left, asked!.row), keys.length === 1 ? keys[0]! : null];
-  const noun = nounOfTable(right.name);
+  const noun = nounOf(right);
 
   const happened = wrong.length > 0
     ? `tersambung ke ${wrong.length > MOST_NAMED ? `${inWords(wrong.length)} ${noun}` : list.format(wrong.map(partner))}${mine ? ` karena nomornya sama-sama ${figure(mine.value)}` : ""}.`
@@ -131,7 +143,8 @@ function wrongPairText({ tables: [left, right], lines, asked }: JoinView, keys: 
   return { text: `${row.name} ${happened} ${shouldText()}`, names: [row.name] };
 
   function shouldText(): string {
-    const value = key && row.cells[left.columns.indexOf(key.left)];
+    const part = left.tables.findIndex((table) => table.name === key?.table);
+    const value = key && (row.cells[part]?.[left.tables[part]!.columns.indexOf(key.left)] ?? null);
     const expected = wanted.length > MOST_NAMED ? `${inWords(wanted.length)} ${noun}` : list.format(wanted.map(partner));
     if (!key) return wanted.length > 0 ? `Seharusnya ${expected}.` : "Seharusnya pasangan ini tidak ada.";
     if (value === null) return `Padahal \`${key.left}\`${NYA} NULL, jadi seharusnya tidak ikut.`;

@@ -278,6 +278,33 @@ test.describe("dengan gerak dikurangi", () => {
     await expect(page.getByText(/^Pesanan 3 tidak punya garis/)).toContainText("NULL");
   });
 
+  test("6.2, nyalakan tabelnya: kolomnya bertambah dan jumlah barisnya ikut berubah", async ({ page }) => {
+    await page.goto("/belajar/menggabungkan-tabel/alias");
+    const play = page.getByRole("region", { name: "Nyalakan tabelnya satu per satu" });
+    const rows = play.getByRole("table", { name: "Hasil" }).getByRole("row");
+    const toggle = (name: string) => play.getByRole("button", { name: new RegExp(`JOIN ${name}`) });
+    const height = (await play.boundingBox())!.height;
+    await expect(rows).toHaveCount(9);
+    // Menu menunggu item_pesanan, karena kuncinya ada di sana.
+    await expect(toggle("menu")).toHaveAttribute("aria-disabled", "true");
+    await toggle("menu").click({ force: true });
+    await expect(toggle("menu")).toHaveAttribute("aria-pressed", "false");
+    await toggle("item_pesanan").click();
+    await expect(rows).toHaveCount(12);
+    await toggle("menu").click();
+    await expect(rows).toHaveCount(12);
+    await expect(play.getByRole("status")).toContainText("Tetap sebelas.");
+    await toggle("pelanggan").click();
+    await expect(rows).toHaveCount(10);
+    await expect(rows.nth(1)).toHaveText("Bima1222Matcha");
+    await expect(play.getByRole("status")).toContainText("Pesanan 3 dan 7 tidak punya nama pelanggan.");
+    // Mematikan item_pesanan ikut mematikan menu.
+    await toggle("item_pesanan").click();
+    await expect(toggle("menu")).toHaveAttribute("aria-pressed", "false");
+    await expect(rows).toHaveCount(7);
+    expect((await play.boundingBox())!.height).toBe(height);
+  });
+
   test("3.3, gabungkan syaratnya: baris berpindah antara yang ikut dan yang terbuang", async ({ page }) => {
     await page.goto("/belajar/menyaring-baris/and-or-not");
     const play = page.getByRole("region", { name: "Gabungkan syaratnya, lihat siapa yang ikut" });
@@ -412,13 +439,13 @@ test.describe("dengan gerak dikurangi", () => {
     });
   }
 
-  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4", "5.5", "6.1"]) {
+  for (const lesson of ["3.1", "3.2", "3.3", "3.4", "3.5", "3.6", "5.1", "5.2", "5.3", "5.4", "5.5", "6.1", "6.2"]) {
     for (const [width, height] of [[1280, 600], [1366, 650], [1536, 730], [1920, 950], [1920, 1080]] as const) {
       test(`${lesson}, tiap bagian muat satu layar di ${width} × ${height}`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await page.goto(lessonPath(addressOf(lesson)));
         const sectionHeights = () => page.evaluate(() => [...document.querySelectorAll("section")].map((section) => section.getBoundingClientRect().height));
-        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|JOIN|WHERE|GROUP BY|HAVING|Hitung|SELECT|ORDER BY)$/ }).all()) {
+        for (const button of await page.getByRole("group", { name: "Langkah query" }).getByRole("button", { name: /^(FROM|JOIN( \w)?|WHERE|GROUP BY|HAVING|Hitung|SELECT|ORDER BY)$/ }).all()) {
           await button.click();
           const { sky, hidden } = await page.evaluate(() => {
             const stage = document.querySelector<HTMLElement>("[role=table]")!;

@@ -2,7 +2,7 @@
 .arrow { flex: none; display: grid; place-items: center; width: 46px; height: 46px; margin-top: 2px; background: var(--brand-surface); border: 2px solid var(--brand-line); border-radius: 50%; }
 .arrow:hover { background: var(--brand-picked); }
 .arrow[aria-disabled="true"] { opacity: 0.45; background: var(--brand-surface); cursor: default; }
-.steps { position: relative; flex: 1; margin: 0 auto; display: flex; max-width: 520px; min-width: 0; }
+.steps { position: relative; flex: 1; margin: 0 auto; display: flex; max-width: max(520px, var(--count) * 104px); min-width: 0; }
 .steps::before, .steps::after { content: ""; position: absolute; top: 23px; left: calc(50% / var(--count)); right: calc(50% / var(--count)); height: 4px; border-radius: 2px; background: var(--brand-surface); }
 .steps::after { background: var(--brand-solid); transform: scaleX(var(--done)); transform-origin: 0 50%; transition: transform 0.5s; }
 .steps li { position: relative; z-index: 1; flex: 1 1 0; display: flex; justify-content: center; }
@@ -12,6 +12,14 @@
 .steps button[aria-current]::before { border-color: var(--brand-blue); background: var(--brand-blue); }
 .steps button[aria-current] { font-weight: 700; }
 @media (hover: hover) { .steps button:hover { color: var(--brand-blue-ink); } }
+
+/* Lima langkah atau lebih dengan nama tabelnya. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .steps[data-crowded] button { min-width: 0; font-size: 0; }
+  .steps[data-crowded] button::before { margin-bottom: 21px; }
+  .steps[data-crowded] button[aria-current] { font-size: 14px; }
+  .steps[data-crowded] button[aria-current]::before { margin-bottom: 0; }
+}
 
 /* Nama empat langkah atau lebih tidak muat di ponsel, jadi hanya nama langkah yang sedang dibuka yang ditulis. */
 @media (max-width: 900px) {

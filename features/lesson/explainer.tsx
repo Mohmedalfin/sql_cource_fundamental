@@ -82,7 +82,7 @@ export function Explainer({ heading, request, trace, steps }: Props) {
               <li key={place}>
                 <button type="button" aria-pressed={stops[place] === moment.step} onClick={() => goTo(stops[place]!, true)}>
                   <i aria-hidden="true">{place + 1}</i>
-                  <span><b><em>{labelOf(trace.steps[stops[place]!]!)}</em> {title}</b><small>{detail}</small></span>
+                  <span><b><em>{labelOf(trace, stops[place]!)}</em> {title}</b><small>{detail}</small></span>
                 </button>
               </li>
             ))}

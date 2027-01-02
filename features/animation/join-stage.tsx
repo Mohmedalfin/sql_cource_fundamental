@@ -1,15 +1,16 @@
 "use client";
 
 /**
- * Panggung JOIN: dua tabel berdampingan, garis antar kunci yang sama, lalu barisnya menyatu. Yang tidak punya
- * pasangan masuk kolam. Letaknya dari stage/join.ts, kolomnya dari join-columns.ts, ukurannya dihitung CSS.
+ * Panggung JOIN: baris yang sudah ada di kiri, tabel yang baru datang di kanan, garis antar kunci yang sama, lalu
+ * barisnya menyatu. Yang tidak punya pasangan masuk kolam. Baris yang sudah menyatu terdiri dari satu bagian per tabel.
+ * Letaknya dari stage/join.ts, kolomnya dari join-columns.ts, ukurannya dihitung CSS.
  */
-import type { CSSProperties, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { RowHead } from "@/components/characters/row-head";
 import type { SqlValue } from "@/engine/database";
-import { nounOfTable, type Half, type JoinView } from "@/stage/join";
+import { nounOf, type Half, type JoinView } from "@/stage/join";
 import { CutLine, CutRow } from "./cut-line";
-import { joinColumns, type SideColumns } from "./join-columns";
+import { joinColumns, type TableColumns } from "./join-columns";
 import { JoinLines } from "./join-lines";
 import parts from "./join-parts.module.css";
 import styles from "./join-stage.module.css";
@@ -44,15 +45,17 @@ const MOST_SPREAD = 1.38;
 const isRelated = (line: JoinView["lines"][number], side: 0 | 1, row: number) => (side === 0 ? line.left : line.right) === row;
 
 export function JoinStage({ label, step, view, ghosts = [], celebrates = false, finish, onAsk }: Props) {
-  const { phase, tables, halves, lines, merged, asked, results, sorted, limit, pool } = view;
+  const { phase, sides, halves, lines, merged, asked, results, sorted, limit, pool, most } = view;
+  const [hovered, setHovered] = useState<string | null>(null);
   const apart = phase === "first" || phase === "lines";
-  const counts = tables.map((item) => item.rows.length) as [number, number];
+  const together = phase === "merged" || phase === "result";
+  const counts = sides.map((side) => side.rows.length) as [number, number];
   const longest = Math.max(...counts);
   const filled = phase === "from" ? counts[0] : apart ? longest : phase === "merged" ? merged : view.filled;
 
   const troubled = [...results.filter((row) => row.problem), ...ghosts].map((row) => row.slot);
   const focus = asked && counts[asked.side] === longest ? asked.row : phase === "result" && troubled.length > 0 ? Math.min(...troubled) : null;
-  const askedKey = asked ? tables[asked.side].rows[asked.row]!.key : null;
+  const askedKey = asked ? sides[asked.side].rows[asked.row]!.key : null;
   const { port, ruler, from, until, onScroll, hold, page } = useRowWindow({ step: apart ? step + 0.5 : step, focus, asked: askedKey, filled });
   const visible = Math.min(until - from, Math.max(1, filled));
 
@@ -66,24 +69,40 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
   const placeOfHalf = (half: Half) => (half.row === null ? half.joined! - from : apart ? placeOf(half.side, half.row) : phase === "from" ? half.row - from : (half.joined ?? 0) - from);
 
   const askable = onAsk !== undefined && (phase === "lines" || phase === "merged");
-  const pooled = (half: Half) => half.joined === null && (phase === "merged" || phase === "result");
+  const pooled = (half: Half) => half.joined === null && together;
   const tucked = (half: Half) => pooled(half) && (pool!.wide.places[half.key]!.tucked || pool!.narrow.places[half.key]!.tucked);
   // Selama bertumpuk, hanya satu yang bisa ditekan.
   const asking = halves.filter((half) => half.row !== null && (half.lead || phase === "merged"));
-  const nameOf = ({ side, row }: Half) => tables[side].rows[row!]!.name;
+  const nameOf = ({ side, row }: Half) => sides[side].rows[row!]!.name;
   const { floor, button, rest } = useAsking(
     asking.map((half) => ({ key: half.key, name: nameOf(half), tucked: tucked(half), reachable: pooled(half) ? !pool!.wide.places[half.key]!.tucked : isSeen(placeOfHalf(half)) })),
     asked ? halves.find((half) => half.lead && half.side === asked.side && half.row === asked.row)?.key : undefined,
     askable ? (key) => {
       const half = halves.find((item) => item.key === key)!;
-      onAsk(tables[half.side].rows[half.row!]!.key);
+      onAsk(sides[half.side].rows[half.row!]!.key);
     } : undefined,
   );
 
-  const blanks = ([0, 1] as const).map((side) => halves.some((half) => half.side === side && half.row === null));
-  const [alone, divided, joined] = [joinColumns(tables, "alone"), joinColumns(tables, "apart"), joinColumns(tables, "merged", blanks)];
-  const columns = phase === "from" ? [alone[0], divided[1]] as const : apart ? divided : joined;
-  const widths = phase === "from" || apart ? divided : joined;
+  const blanks = ([0, 1] as const).map((side) => halves.some((half) => half.side === side && half.row === null)) as [boolean, boolean];
+  const divided = joinColumns(sides, "apart");
+  const fitted = together ? joinColumns(sides, "merged", blanks) : divided;
+  const columns = phase === "from" ? [joinColumns(sides, "alone")[0]!, ...divided.slice(1)] : fitted;
+  const tables = sides.flatMap((side) => side.tables);
+  const arriving = tables.length - 1;
+  /** Letak tabel nomor `from` sampai sebelum `to` di dalam kelompoknya. Yang sudah menyatu satu kelompok, yang baru datang punya tempat sendiri. */
+  const spanOf = (from: number, to = from + 1): CSSProperties => {
+    const [start, end] = together ? [0, tables.length] : from === arriving ? [arriving, tables.length] : [0, arriving];
+    const sum = (size: "wide" | "narrow", first: number, last: number) => fitted.slice(first, last).reduce((total, item) => total + item[size].width, 0);
+    return {
+      "--nth": from - start, "--cover": to - from, "--many": end - start,
+      "--wide-span": sum("wide", from, to), "--wide-before": sum("wide", start, from), "--wide-base": sum("wide", start, end),
+      "--slim-span": sum("narrow", from, to), "--slim-before": sum("narrow", start, from), "--slim-base": sum("narrow", start, end),
+    } as CSSProperties;
+  };
+  const spans = tables.map((_, at) => spanOf(at));
+  /** Ujung kiri dan kanan barisnya membulat, batas antar tabelnya dijahit. */
+  const edgesOf = (at: number) => ({ "data-side": at === arriving ? 1 : 0, "data-first": at === 0 || (!together && at === arriving) || undefined, "data-last": at === arriving || (!together && at === arriving - 1) || undefined });
+  const strips = (at: number) => (["wide", "narrow"] as const).filter((size) => columns[at]![size].shown.length === 0).join(" ") || undefined;
   const summary = tracksOf(view.resultColumns, results.map((row) => row.cells as SqlValue[]));
 
   const taken = phase === "result" ? [...results, ...ghosts].map((row) => row.slot) : Array.from({ length: filled }, (_, slot) => slot);
@@ -91,14 +110,13 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
 
   const size = {
     "--slots": Math.max(1, phase === "from" ? counts[0] : apart ? longest : phase === "merged" ? merged : view.filled),
-    "--rows": longest,
-    "--merged": merged,
+    "--rows": most.rows,
+    "--merged": most.merged,
     "--results": view.filled,
     "--filled": filled,
     "--from": from,
-    "--wide-l": widths[0].wide.width, "--wide-r": widths[1].wide.width,
-    "--slim-l": widths[0].narrow.width, "--slim-r": widths[1].narrow.width,
-    "--wide-pool": `${pool?.wide.height ?? 0}px`, "--slim-pool": `${pool?.narrow.height ?? 0}px`,
+    ...sizeOf("l", divided.slice(0, -1)), ...sizeOf("r", divided.slice(-1)),
+    "--wide-pool": `${pool?.wide.height ?? 0}px`, "--slim-pool": `${pool?.narrow.height ?? 0}px`, "--slim-pool-most": `${most.pool}px`,
     "--rip": limit ? "22px" : "0px",
     "--lower": limit && limit.at !== null ? "var(--rip)" : "0px",
   } as CSSProperties;
@@ -111,6 +129,9 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
     if (side === asked.side && row === asked.row) return own.some((line) => line.kind === "wanted") ? "wrong" : "asked";
     return own.some((line) => line.kind === "wanted") ? "wanted" : own.length > 0 ? "asked" : undefined;
   };
+
+  // Urutannya tidak berubah antarlangkah. Elemen yang dipindah di DOM kehilangan gerakannya.
+  const pieces = halves.flatMap((half) => half.pieces.map((id, part) => ({ id, half, part, at: half.side === 0 ? part : arriving }))).sort((a, b) => (a.id < b.id ? -1 : 1));
 
   return (
     <div className={`${stage.frame} ${styles.frame}`}>
@@ -127,10 +148,10 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
           <JoinTranscript label={label} view={view} ghosts={ghosts} />
           <div className={`${table.table} ${stage.stage} ${styles.stage}`}>
             <div className={styles.headers} aria-hidden="true">
-              {([0, 1] as const).map((side) => (
-                <div key={side} data-side={side} className={styles.title} style={rowColor(tables[side].name)}>
-                  <b className={parts.label}>{tables[side].name}</b>
-                  <HalfCells side={columns[side]} keys={apart ? tables[side].keys : []} values={tables[side].columns} />
+              {tables.map(({ name, alias, columns: names, keys }, at) => (
+                <div key={at} {...edgesOf(at)} data-strip={strips(at)} className={styles.title} style={{ ...rowColor(name), ...spans[at] }}>
+                  <b className={parts.label} data-short={shortened(fitted[at]!)}><span>{name}{alias && " "}</span>{alias}</b>
+                  <PartCells columns={columns[at]!} keys={apart ? keys : []} values={names} />
                 </div>
               ))}
               <div className={styles.summaryTitle}><ResultHeader shown={phase === "result"} tracks={summary} names={view.resultColumns} sorted={sorted} /></div>
@@ -138,31 +159,55 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
             <div ref={floor} className={`${stage.floor} ${styles.floor}`}>
               <div ref={ruler} className={stage.ruler} aria-hidden="true"><div /></div>
               {pool && (
-                <div className={`${stage.pool} ${phase === "merged" || phase === "result" ? "" : styles.closed} ${finish ? stage.gone : ""}`} aria-hidden="true">
+                <div className={`${stage.pool} ${together ? "" : styles.closed} ${finish ? stage.gone : ""}`} aria-hidden="true">
                   <span>tanpa pasangan: {pool.count}</span>
                   {askable && <span className={stage.hint}>tekan baris<i className={styles.longer}> untuk garisnya</i></span>}
                 </div>
               )}
-              {halves.map((half) => {
-                const { side, row, key } = half;
+              {pieces.map(({ id, half, part, at }) => {
+                const { side, row } = half;
+                const own = tables[at]!;
                 const swims = pooled(half);
-                const mark = markOf(half);
-                const cells = row === null ? tables[side].columns.map(() => null) : tables[side].rows[row]!.cells as SqlValue[];
-                const place = { ...(swims && spotStyle(pool, key, finish !== undefined)), "--at": placeOfHalf(half) } as CSSProperties;
-                const state = { "data-side": side, "data-pooled": swims || undefined, "data-blank": row === null || undefined };
+                const cells = row === null ? null : sides[side].rows[row]!.cells[part] ?? null;
+                // Di kolam, barisnya diwakili tabel yang memegang kuncinya.
+                const folded = swims && part !== sides[side].holder;
                 return (
-                  <div key={key} className={styles.seat} {...state} data-mark={mark} style={place}>
-                    <div className={`${table.row} ${styles.half}`} aria-hidden="true" style={rowColor(tables[side].name)}>
+                  <div
+                    key={id}
+                    {...edgesOf(at)}
+                    className={styles.seat}
+                    data-strip={strips(at)}
+                    data-pooled={swims || undefined}
+                    data-folded={folded || undefined}
+                    data-blank={cells === null || undefined}
+                    data-unborn={row === null && phase !== "merged" || undefined}
+                    data-lifted={half.key === hovered || undefined}
+                    style={{ ...spans[at], ...(swims && spotStyle(pool, half.key, finish !== undefined)), "--at": placeOfHalf(half) } as CSSProperties}
+                  >
+                    <div className={`${table.row} ${styles.half}`} aria-hidden="true" style={rowColor(own.name)}>
                       <div className={table.block}>
-                        <RowHead mood={swims ? "pool" : mark === "wrong" && side === asked?.side ? "sad" : "awake"} />
-                        <HalfCells side={columns[side]} keys={apart ? tables[side].keys : []} values={cells} formatted />
-                        {half.joined === null && <span className={styles.swimmer}>{nameOf(half)}</span>}
+                        <RowHead mood={swims ? "pool" : side === asked?.side && markOf(half) === "wrong" ? "sad" : "awake"} />
+                        <PartCells columns={columns[at]!} keys={apart ? own.keys : []} values={(cells as SqlValue[] | null) ?? own.columns.map(() => null)} formatted />
+                        {half.joined === null && !folded && <span className={styles.swimmer}>{nameOf(half)}</span>}
                       </div>
                     </div>
-                    {row !== null && button(key, "presentation")}
                   </div>
                 );
               })}
+              {askable && asking.map((half) => (
+                <div
+                  key={half.key}
+                  className={styles.press}
+                  data-side={half.side}
+                  data-pooled={pooled(half) || undefined}
+                  data-mark={markOf(half)}
+                  onPointerEnter={() => setHovered(half.key)}
+                  onPointerLeave={() => setHovered(null)}
+                  style={{ ...(half.side === 0 ? spanOf(0, arriving) : spanOf(arriving)), ...(pooled(half) && spotStyle(pool, half.key, finish !== undefined)), "--at": placeOfHalf(half) } as CSSProperties}
+                >
+                  {button(half.key, "presentation")}
+                </div>
+              ))}
               {lines.length > 0 && <JoinLines lines={lines} visible={visible} placeOf={placeOf} />}
               {results.map((row) => (
                 <div
@@ -170,13 +215,13 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
                   aria-hidden="true"
                   data-cut={row.cut || undefined}
                   className={[table.row, styles.summary, row.problem === "extra" && styles.problem, finish && !row.cut && table.cheering].filter(Boolean).join(" ")}
-                  style={{ ...rowColor(tables[0].name), "--at": (phase === "result" ? row.slot : row.joined) - from } as CSSProperties}
+                  style={{ ...rowColor(tables[0]!.name), "--at": (phase === "result" ? row.slot : row.joined) - from } as CSSProperties}
                 >
                   <div className={table.block}>
                     <RowHead tail mood={row.problem ? "sad" : "awake"} />
                     <ResultCells tracks={summary} cells={row.cells as SqlValue[]} sorted={sorted} />
                   </div>
-                  {row.problem === "extra" && <span className={styles.tag}>tidak diminta</span>}
+                  {row.problem === "extra" && <span className={styles.tag} data-beside-number={summary.numeric.at(-1) || undefined}>tidak diminta</span>}
                 </div>
               ))}
               {results.filter((row) => row.cut).map((row) => (
@@ -189,7 +234,7 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
                   <b>tidak ada di hasilmu</b>
                 </div>
               ))}
-              {pool && (["wide", "narrow"] as const).map((size) => pool[size].more && (phase === "merged" || phase === "result") && !finish && (
+              {pool && (["wide", "narrow"] as const).map((size) => pool[size].more && together && !finish && (
                 <div
                   key={size}
                   className={`${stage.more} ${styles.more}`}
@@ -200,7 +245,7 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
                   {rest("baris", "presentation")}
                 </div>
               ))}
-              {askable && asked && <span className={styles.hint} aria-hidden="true">tekan {nounOfTable(tables[asked.side].name)} lain</span>}
+              {askable && asked && <span className={styles.hint} aria-hidden="true">tekan {nounOf(sides[asked.side])} lain</span>}
               {((phase === "merged" && merged === 0) || (phase === "result" && results.length + ghosts.length === 0)) && (
                 <p className={stage.empty} aria-hidden="true">Tidak ada baris yang menyatu.</p>
               )}
@@ -216,10 +261,16 @@ export function JoinStage({ label, step, view, ghosts = [], celebrates = false, 
   );
 }
 
-type HalfCellsProps = { side: SideColumns; keys: number[]; values: SqlValue[]; /** Isi baris, bukan judul kolomnya. */ formatted?: boolean };
+const sizeOf = (name: "l" | "r", columns: TableColumns[]) => ({
+  [`--wide-${name}`]: columns.reduce((sum, { wide }) => sum + wide.width, 0), [`--slim-${name}`]: columns.reduce((sum, { narrow }) => sum + narrow.width, 0),
+});
 
-/** Isi setengah baris, atau judul kolomnya. Kolom yang tidak muat disembunyikan CSS, karena lebarnya baru diketahui di browser. */
-const HalfCells = ({ side: { numeric, wide, narrow }, keys, values, formatted = false }: HalfCellsProps) => (
+const shortened = ({ wide, narrow }: TableColumns) => [wide.short && "wide", narrow.short && "narrow"].filter(Boolean).join(" ") || undefined;
+
+type PartCellsProps = { columns: TableColumns; keys: number[]; values: SqlValue[]; /** Isi baris, bukan judul kolomnya. */ formatted?: boolean };
+
+/** Isi bagian satu tabel, atau judul kolomnya. Kolom yang tidak muat disembunyikan CSS, karena lebarnya baru diketahui di browser. */
+const PartCells = ({ columns: { numeric, wide, narrow }, keys, values, formatted = false }: PartCellsProps) => (
   <div className={`${table.cells} ${styles.cells}`} style={{ "--wide-tracks": wide.tracks, "--slim-tracks": narrow.tracks } as CSSProperties}>
     {values.map((value, at) => (
       <span

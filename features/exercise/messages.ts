@@ -171,7 +171,7 @@ export function explainError({ code, message }: QueryError, sql = ""): Message {
       ? `Kolom ${bareName} belum dikelompokkan. ${/\bGROUP\s+BY\b/i.test(sql) ? "Tambahkan di GROUP BY" : `Tulis GROUP BY ${bareName}`}, atau masukkan ke fungsi seperti COUNT dan SUM.`
       : "Hitungan seperti COUNT dan SUM tidak bisa ditulis di tempat itu.",
     "42P01": /invalid reference/.test(message) ? outOfReach(name!, sql)
-      : /missing FROM-clause/.test(message) ? `${name} dipakai, tetapi belum ada di FROM atau JOIN. Sambungkan tabelnya dulu dengan JOIN.`
+      : /missing FROM-clause/.test(message) ? notJoined(name!, sql)
       : `Tabel ${name} tidak ada. Lihat daftar tabelnya di Data kedai.`,
     "42702": `Kolom ${name} ada di lebih dari satu tabel. Sebut nama tabelnya, misalnya ${/\bFROM\s+(\w+)/i.exec(sql)?.[1] ?? "pesanan"}.${name}.`,
     "42601": name?.toUpperCase() === "ON" && /\bCROSS\s+JOIN\b/i.test(sql) ? "CROSS JOIN memasangkan semua baris, jadi tidak memakai ON. Hapus ON-nya, atau tulis JOIN saja."
@@ -186,9 +186,19 @@ export function explainError({ code, message }: QueryError, sql = ""): Message {
   };
 }
 
+const ALIAS = "(?:AS\\s+)?(?!(?:ON|USING|JOIN|INNER|LEFT|RIGHT|FULL|CROSS|WHERE|GROUP|ORDER|LIMIT)\\b)(\\w+)";
+
+/** Tabelnya belum disebut, atau nama pendeknya yang belum ditulis di belakang nama tabelnya. */
+function notJoined(name: string, sql: string): string {
+  const unnamed = [...sql.matchAll(new RegExp(`\\b(FROM|JOIN)\\s+(\\w+)(?!\\w)(?!\\s+${ALIAS})`, "gi"))].find(([, , table]) => name.length === 1 && table!.toLowerCase().startsWith(name.toLowerCase()));
+  return unnamed
+    ? `${name} belum dikenal. Kalau maksudnya ${unnamed[2]}, tulis ${unnamed[1]!.toUpperCase()} ${unnamed[2]} ${name}.`
+    : `${name} dipakai, tetapi belum ada di FROM atau JOIN. Sambungkan tabelnya dulu dengan JOIN.`;
+}
+
 /** Nama tabel yang sudah diganti nama pendek, atau tabel yang baru datang di JOIN berikutnya. */
 function outOfReach(table: string, sql: string): string {
-  const alias = new RegExp(`\\b(?:FROM|JOIN)\\s+${table}\\s+(?:AS\\s+)?(?!(?:ON|USING|JOIN|INNER|LEFT|RIGHT|FULL|CROSS|WHERE|GROUP|ORDER|LIMIT)\\b)(\\w+)`, "i").exec(sql)?.[1];
+  const alias = new RegExp(`\\b(?:FROM|JOIN)\\s+${table}\\s+${ALIAS}`, "i").exec(sql)?.[1];
   return alias
     ? `Tabel ${table} sudah diberi nama pendek ${alias}. Setelah itu, tulis ${alias}, bukan ${table}.`
     : `Tabel ${table} baru datang setelah ON ini. Sambungkan ${table} lebih dulu.`;
