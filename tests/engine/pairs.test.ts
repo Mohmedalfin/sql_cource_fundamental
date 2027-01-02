@@ -25,7 +25,7 @@ describe("pasangan yang salah di JOIN", () => {
   it("tiap baris kiri tahu pasangan yang dibuat dan yang seharusnya", async () => {
     expect(await pairsOf(byId)).toEqual({
       step: "join",
-      keys: [{ left: "pelanggan_id", right: "id" }],
+      keys: [{ table: "pesanan", left: "pelanggan_id", right: "id" }],
       rows: [["1", "1", "2"], ["2", "2", "1"], ["3", "3", ""], ["4", "4", "3"], ["5", "5", "1"], ["6", "", "6"], ["7", "", ""], ["8", "6", "2"]],
     });
   });
@@ -57,6 +57,51 @@ describe("pasangan yang salah di JOIN", () => {
       ["Nama menunya", "join"], ["Siapa memesan berapa", "join"], ["Isi tiap pesanan", "join"],
       ["Dua nomor", "tidak ada"], ["Dapur protes", "join"],
       ["Tiga belanja terbesar", "limit"], ["Tiga belanja terbesar", "join"], ["Tiga belanja terbesar", "limit"],
+    ]);
+  });
+
+  const sold = "SELECT o.tanggal, m.nama FROM pesanan o JOIN item_pesanan i ON i.pesanan_id = o.id JOIN menu m ON m.id = i.menu_id";
+
+  it("tiga tabel: JOIN yang benar dilewati, yang salah ditunjuk", async () => {
+    const wrong = sold.replace("i.menu_id", "i.id");
+    const { cause, trace } = await check(wrong, sold);
+    expect(trace!.sql.slice(...trace!.steps[cause!.step]!.sqlRange)).toMatch(/^JOIN menu/);
+    const found = await pairsOf(wrong, sold);
+    expect(found!.keys).toEqual([{ table: "item_pesanan", left: "menu_id", right: "id" }]);
+    expect(found!.rows.find(([item]) => item === "5")).toEqual(["5", "5", "1"]);
+    expect(found!.rows.filter(([, made]) => made === "").length).toBe(5);
+  });
+
+  it("urutan tabelnya boleh berbeda dari jawaban", async () => {
+    const other = "SELECT o.tanggal, m.nama FROM menu m JOIN item_pesanan i ON i.menu_id = m.id JOIN pesanan o ON o.id = i.pesanan_id";
+    expect((await check(other, sold)).verdict.status).toBe("correct");
+    expect((await check(other.replace("i.pesanan_id", "i.id"), sold)).cause?.pairs?.keys).toEqual([{ table: "item_pesanan", left: "pesanan_id", right: "id" }]);
+  });
+
+  it.each([
+    ["tabelnya disambungkan dengan urutan yang tidak punya kunci", "SELECT o.tanggal, m.nama FROM pesanan o JOIN menu m ON m.id = o.id JOIN item_pesanan i ON i.pesanan_id = o.id", sold],
+    ["satu tabel dipakai dua kali", "SELECT a.nama FROM menu a JOIN menu b ON b.id = a.harga", "SELECT a.nama FROM menu a JOIN menu b ON b.id = a.id"],
+    ["jawabannya punya syarat lain di ON", "SELECT o.id, p.nama FROM pesanan o JOIN pelanggan p ON p.id = o.pelanggan_id", "SELECT o.id, p.nama FROM pesanan o JOIN pelanggan p ON p.id = o.pelanggan_id AND o.total > 30000"],
+  ])("tidak ada kalau %s", async (_, sql, solution) => {
+    const { verdict, cause } = await check(sql, solution);
+    expect(verdict.status).toBe("wrong");
+    expect(cause?.pairs).toBeUndefined();
+  });
+
+  it("jawaban salah di pelajaran 6.2", async () => {
+    const blamed: string[][] = [];
+    for (const { title, solution, ordered, wrong } of joinAnswers["6.2"]!) {
+      for (const sql of wrong) {
+        const { cause, trace } = await check(sql, solution, ordered);
+        blamed.push([title, cause ? trace!.sql.slice(...trace!.steps[cause.step]!.sqlRange).split(" ").slice(0, 2).join(" ") : "tidak ada"]);
+      }
+    }
+    expect(blamed).toEqual([
+      ["Isi tiap nota", "JOIN menu"],
+      // Tabel pesanan dilewati, jadi tidak ada satu JOIN yang bisa disalahkan.
+      ["Siapa memesan berapa porsi", "tidak ada"], ["Siapa memesan berapa porsi", "JOIN item_pesanan"],
+      ["Siapa memesan apa", "tidak ada"], ["Menu yang salah", "JOIN menu"],
+      ["Buku penjualan", "tidak ada"], ["Buku penjualan", "JOIN pelanggan"], ["Buku penjualan", "tidak ada"],
     ]);
   });
 });

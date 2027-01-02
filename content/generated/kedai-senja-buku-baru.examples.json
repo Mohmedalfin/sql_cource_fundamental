@@ -263,5 +263,290 @@
     "order": "same"
    }
   }
+ },
+ "6.2": {
+  "rules": [
+   {
+    "columns": [
+     "nama",
+     "total"
+    ],
+    "rows": [
+     [
+      "Bima",
+      "85000"
+     ],
+     [
+      "Ayu",
+      "40000"
+     ],
+     [
+      "Citra",
+      "45000"
+     ],
+     [
+      "Ayu",
+      "30000"
+     ],
+     [
+      "Fitri",
+      "20000"
+     ],
+     [
+      "Bima",
+      "35000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "id",
+     "total"
+    ],
+    "rows": [
+     [
+      "1",
+      "85000"
+     ],
+     [
+      "2",
+      "40000"
+     ],
+     [
+      "3",
+      "15000"
+     ],
+     [
+      "4",
+      "45000"
+     ],
+     [
+      "5",
+      "30000"
+     ],
+     [
+      "6",
+      "20000"
+     ],
+     [
+      "7",
+      "50000"
+     ],
+     [
+      "8",
+      "35000"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "nama",
+     "menu_id",
+     "jumlah"
+    ],
+    "rows": [
+     [
+      "Bima",
+      "2",
+      "2"
+     ],
+     [
+      "Bima",
+      "3",
+      "1"
+     ],
+     [
+      "Ayu",
+      "1",
+      "2"
+     ],
+     [
+      "Citra",
+      "1",
+      "1"
+     ],
+     [
+      "Citra",
+      "3",
+      "1"
+     ],
+     [
+      "Ayu",
+      "2",
+      "1"
+     ],
+     [
+      "Fitri",
+      "1",
+      "1"
+     ],
+     [
+      "Bima",
+      "4",
+      "1"
+     ],
+     [
+      "Bima",
+      "1",
+      "1"
+     ]
+    ]
+   },
+   {
+    "columns": [
+     "pelanggan",
+     "menu"
+    ],
+    "rows": [
+     [
+      "Bima",
+      "Matcha"
+     ],
+     [
+      "Bima",
+      "Croissant"
+     ],
+     [
+      "Ayu",
+      "Kopi Susu"
+     ],
+     [
+      "Citra",
+      "Kopi Susu"
+     ],
+     [
+      "Citra",
+      "Croissant"
+     ],
+     [
+      "Ayu",
+      "Matcha"
+     ],
+     [
+      "Fitri",
+      "Kopi Susu"
+     ],
+     [
+      "Bima",
+      "Americano"
+     ],
+     [
+      "Bima",
+      "Kopi Susu"
+     ]
+    ]
+   }
+  ],
+  "trap": {
+   "wrong": {
+    "columns": [
+     "id",
+     "nama"
+    ],
+    "rows": [
+     [
+      "1",
+      "Kopi Susu"
+     ],
+     [
+      "2",
+      "Matcha"
+     ],
+     [
+      "3",
+      "Croissant"
+     ],
+     [
+      "4",
+      "Americano"
+     ],
+     [
+      "5",
+      "Kopi Susu Gula Aren"
+     ],
+     [
+      "6",
+      "Teh Melati"
+     ]
+    ]
+   },
+   "right": {
+    "columns": [
+     "id",
+     "nama"
+    ],
+    "rows": [
+     [
+      "1",
+      "Matcha"
+     ],
+     [
+      "1",
+      "Croissant"
+     ],
+     [
+      "2",
+      "Kopi Susu"
+     ],
+     [
+      "3",
+      "Americano"
+     ],
+     [
+      "4",
+      "Kopi Susu"
+     ],
+     [
+      "4",
+      "Croissant"
+     ],
+     [
+      "5",
+      "Matcha"
+     ],
+     [
+      "6",
+      "Kopi Susu"
+     ],
+     [
+      "7",
+      "Croissant"
+     ],
+     [
+      "8",
+      "Americano"
+     ],
+     [
+      "8",
+      "Kopi Susu"
+     ]
+    ]
+   },
+   "difference": {
+    "columns": "same",
+    "missing": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10
+    ],
+    "extra": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "order": "same"
+   }
+  }
  }
 }

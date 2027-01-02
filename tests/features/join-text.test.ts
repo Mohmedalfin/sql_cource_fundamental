@@ -61,4 +61,30 @@ describe("kalimat di panggung JOIN", () => {
     expect(settled(3)).toBe("Dari baris yang sudah menyatu, hanya kolom id dan nama yang ditampilkan.");
     expect(settled(5)).toBe("Tiga baris terpotong LIMIT, padahal diminta soal.");
   });
+
+  it("JOIN kedua dan ketiga menyebut jumlah barisnya", async () => {
+    const path = "SELECT p.nama AS pelanggan, m.nama AS menu FROM pelanggan p JOIN pesanan o ON o.pelanggan_id = p.id JOIN item_pesanan i ON i.pesanan_id = o.id JOIN menu m ON m.id = i.menu_id";
+    const { at, settled } = await reading(path, path);
+    expect(at({ step: 4, tested: JOINING.first })).toBe(`Tabel item_pesanan datang di sebelahnya. Pesanan 1 mencari item yang \`pesanan_id\`${NYA} 1, lalu bertemu item 1.`);
+    expect(at({ step: 4, tested: JOINING.lines })).toBe("Enam pesanan menemukan itemnya. Garisnya 9, karena ada pesanan yang itemnya lebih dari satu. Item 4 dan 9 tidak punya garis.");
+    expect(settled(4)).toBe("Enam baris menjadi sembilan, karena pesanan yang itemnya lebih dari satu tersalin. Yang tidak punya pasangan masuk kolam.");
+    expect(at({ step: 6, tested: JOINING.lines })).toBe("Sembilan item menemukan menunya. **Kopi Susu Gula Aren** dan **Teh Melati** tidak punya garis.");
+    expect(settled(6)).toBe("Satu baris sekarang berisi empat tabel. Jumlahnya tetap sembilan. Yang tidak punya pasangan masuk kolam.");
+  });
+
+  it("pasangan yang salah di JOIN kedua", async () => {
+    const sold = "SELECT o.tanggal, m.nama FROM pesanan o JOIN item_pesanan i ON i.pesanan_id = o.id JOIN menu m ON m.id = i.menu_id";
+    const item = await reading(sold.replace("i.menu_id", "i.id"), sold);
+    expect(item.blamed().text).toBe(`Item 1 tersambung ke **Kopi Susu** karena nomornya sama-sama 1. Padahal \`menu_id\`${NYA} 2, yaitu **Matcha**.`);
+    expect(item.settled(4)).toBe("Sebelas baris menjadi enam, karena ada yang tidak menemukan menunya. Yang tidak punya pasangan masuk kolam.");
+    // Kuncinya seharusnya milik tabel lain di baris yang sama.
+    const order = await reading(sold.replace("i.menu_id", "o.id"), sold);
+    expect(order.blamed().text).toBe(`Pesanan 1 tersambung ke **Kopi Susu** karena nomornya sama-sama 1. Padahal \`menu_id\`${NYA} 2, yaitu **Matcha**.`);
+  });
+
+  it("JOIN sebelumnya kosong", async () => {
+    const { at, settled } = await reading("SELECT p.nama FROM pelanggan p JOIN pesanan o ON o.total = p.id JOIN item_pesanan i ON i.pesanan_id = o.id");
+    expect(at({ step: 4, tested: JOINING.lines })).toBe("Belum ada baris yang bisa disambungkan, karena JOIN sebelumnya kosong.");
+    expect(settled(4)).toBe("Tidak ada yang tersambung, jadi tidak ada baris yang menyatu.");
+  });
 });

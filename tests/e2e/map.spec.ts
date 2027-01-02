@@ -44,8 +44,8 @@ test("dari kartu JOIN ke petanya: yang belum ada bertanda Segera", async ({ page
   await page.getByRole("region", { name: /Enam bab/ }).getByRole("link", { name: /Menggabungkan tabel/ }).click();
   await expect(page).toHaveURL("/belajar/menggabungkan-tabel");
   await expect(page.getByRole("listitem")).toHaveCount(6);
-  await expect(page.getByText("Segera")).toHaveCount(5);
-  await expect(links(page)).toHaveCount(1);
+  await expect(page.getByText("Segera")).toHaveCount(4);
+  await expect(links(page)).toHaveCount(2);
   await lesson(page, "1. INNER JOIN dan ON").click();
   await expect(page).toHaveURL("/belajar/menggabungkan-tabel/inner-join");
 });

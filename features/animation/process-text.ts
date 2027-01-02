@@ -127,7 +127,7 @@ function trayCaption(check: AnswerCheck, moment: Moment): Caption {
 }
 
 const list = new Intl.ListFormat("id");
-const words = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh"];
+const words = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas", "dua belas"];
 export const inWords = (count: number) => words[count] ?? String(count);
 /** "penjualan terbesar dulu, lalu kategori dari A". Kosong kalau kolomnya tidak ditampilkan. */
 function orderText({ sorted, resultColumns, results }: TrayView): string {

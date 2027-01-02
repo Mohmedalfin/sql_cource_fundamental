@@ -36,6 +36,10 @@ div.card h1 { font-size: clamp(28px, 4.7svh, 45px); line-height: 1.2; }
 .card[data-many] { --extra: calc(clamp(0px, 100svh - 650px, 400px) * 0.6); }
 .card[data-many] .query { padding-inline: 11px; font-size: clamp(16px, 2.1svh, 20px); }
 .card[data-many] .query > div { gap: 7px; }
+/* Beberapa JOIN dengan nama pendek. Yang terpanjang 42 huruf, dan tetap satu baris di laptop. */
+.card[data-many] .query[data-joins] { padding-inline: 8px; font-size: clamp(15px, min(2.1svh, 1.18vw), 20px); }
+.card[data-many] .query[data-joins] > div { gap: 6px; }
+.card[data-many] .query[data-joins] .clause > span { padding-inline: 4px; }
 
 .steps { display: flex; flex-direction: column; gap: calc(2px + var(--extra) * 0.03); margin: 0 -8px; list-style: none; }
 .steps button {

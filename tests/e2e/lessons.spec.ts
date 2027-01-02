@@ -95,6 +95,15 @@ const mistakes: Record<string, [sql: string, says: string][]> = {
   "Dua nomor": [["SELECT id AS nomor_pelanggan, nama, pesanan.id AS nomor_pesanan FROM pelanggan JOIN pesanan ON pesanan.pelanggan_id = pelanggan.id", "Kolom id ada di lebih dari satu tabel. Sebut nama tabelnya, misalnya pelanggan.id."]],
   "Dapur protes": [["SELECT item_pesanan.pesanan_id, menu.nama FROM item_pesanan JOIN menu ON menu.id = item_pesanan.pesanan_id", "Yang muncul 8 baris, padahal seharusnya 11, karena pasangannya salah."]],
   "Tiga belanja terbesar": [["SELECT pelanggan.nama, pesanan.total FROM pesanan JOIN pelanggan ON pelanggan.id = pesanan.pelanggan_id ORDER BY pesanan.total LIMIT 3", "3 baris hilang: Bima, Citra, Ayu."]],
+  "Nama yang lebih pendek": [
+    ["SELECT m.nama, m.harga FROM item_pesanan i JOIN menu ON menu.id = i.menu_id", "m belum dikenal. Kalau maksudnya menu, tulis JOIN menu m."],
+    ["SELECT menu.nama, menu.harga FROM item_pesanan i JOIN menu m ON m.id = i.menu_id", "menu"],
+  ],
+  "Isi tiap nota": [["SELECT o.id, m.nama, i.jumlah FROM pesanan o JOIN item_pesanan i ON i.pesanan_id = o.id JOIN menu m ON m.id = o.id", "pasangannya salah"]],
+  "Siapa memesan berapa porsi": [["SELECT p.nama, i.menu_id, i.jumlah FROM pelanggan p JOIN pesanan o ON o.pelanggan_id = p.id JOIN item_pesanan i ON i.id = o.id", "pasangannya salah"]],
+  "Siapa memesan apa": [["SELECT p.nama AS pelanggan, m.nama AS menu FROM pelanggan p JOIN item_pesanan i ON i.id = p.id JOIN menu m ON m.id = i.menu_id", "5 baris hilang: Bima, Ayu, Citra, dan 2 lainnya. 2 baris tidak diminta: Dimas, Eka."]],
+  "Menu yang salah": [["SELECT o.tanggal, m.nama FROM pesanan o JOIN item_pesanan i ON i.pesanan_id = o.id JOIN menu m ON m.id = i.id", "Yang muncul 6 baris, padahal seharusnya 11, karena pasangannya salah."]],
+  "Buku penjualan": [["SELECT o.tanggal, p.nama AS pelanggan, m.nama AS menu, i.jumlah FROM pesanan o JOIN pelanggan p ON p.id = o.id JOIN item_pesanan i ON i.pesanan_id = o.id JOIN menu m ON m.id = i.menu_id ORDER BY o.tanggal, m.nama", "pasangannya salah"]],
 };
 
 for (const { id, exercises, achievement } of lessons.filter((lesson) => lesson.id !== "3.2")) {
@@ -187,6 +196,30 @@ for (const [width, height] of [[1280, 600], [390, 844]] as const) {
     await expect(page.getByText("seharusnya", { exact: true }).filter({ visible: true })).toBeInViewport();
     await page.getByRole("button", { name: "Alasan pesanan 4" }).click();
     await expect(page.getByText(/^Pesanan 4 tersambung ke Dimas/)).toContainText("nya 3, yaitu Citra.");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}
+
+for (const [width, height] of [[1280, 600], [390, 844]] as const) {
+  test(`tiga tabel: yang ditunjuk JOIN kedua, dan tiap langkahnya muat: ${width} × ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/belajar/menggabungkan-tabel/alias/soal-5");
+    await page.getByRole("button", { name: "Jalankan" }).click();
+    await expect(verdict(page)).toContainText("pasangannya salah");
+    await page.getByRole("button", { name: "Lihat penyebabnya" }).filter({ visible: true }).click();
+    const steps = page.getByRole("group", { name: "Langkah query" });
+    await expect(steps.getByRole("button", { name: "JOIN m", exact: true })).toHaveAttribute("aria-current", "step");
+    await expect(page.getByText("seharusnya", { exact: true }).filter({ visible: true })).toBeInViewport();
+    for (const name of ["FROM", "JOIN i", "JOIN m"]) {
+      await steps.getByRole("button", { name, exact: true }).click();
+      // Isi baris yang terpotong berarti kolomnya tidak muat. Nama menu yang panjang boleh dipotong.
+      const cut = await page.locator("[data-side] [data-key], [data-side] [class*=cells] > span").evaluateAll((cells) =>
+        cells.filter((cell) => (cell as HTMLElement).offsetParent && cell.scrollWidth > cell.clientWidth + 1).map((cell) => cell.textContent));
+      expect.soft(cut.filter((text) => text !== "Kopi Susu Gula Aren")).toEqual([]);
+    }
+    // Baris yang sudah menyatu bisa ditekan di semua bagiannya.
+    await page.getByRole("button", { name: "Alasan Item 2", exact: true }).click({ position: { x: 20, y: 10 } });
+    await expect(page.getByText(/^Item 2 tersambung ke Matcha/)).toContainText("nya 3, yaitu Croissant.");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
   });
 }

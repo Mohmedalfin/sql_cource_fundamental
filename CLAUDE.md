@@ -4,11 +4,10 @@ Belajar SQL lewat animasi: user menulis query, lalu melihat baris datanya berger
 langkah demi langkah. Spesifikasi lengkap ada di `docs/PRD.md`.
 
 Proyek portofolio, gratis, enam bab di beranda. Bab "Menyaring baris" (tujuh pelajaran)
-dan "Meringkas penjualan" (enam pelajaran) sudah utuh. "Menggabungkan tabel" baru pelajaran 6.1. Tiga bab lain bertanda Segera.
+dan "Meringkas penjualan" (enam pelajaran) sudah utuh. "Menggabungkan tabel" baru pelajaran 6.1 dan 6.2. Tiga bab lain bertanda Segera.
 
 Tahap sekarang: **5, coding** (lihat Tahap kerja di PRD). Tiap bagian dijelaskan dulu, dan dimulai
-setelah pemilik proyek setuju. Berikutnya: bagian 3 bab "Menggabungkan tabel" (pelajaran 6.2), dimulai dari gambarnya,
-setelah tampilan 6.1 disetujui.
+setelah pemilik proyek setuju. Berikutnya: bagian 4 bab "Menggabungkan tabel" (pelajaran 6.3), dimulai dari gambarnya.
 Pemeriksaan akhir bab "Menyaring baris" ditunda sampai akhir proyek.
 
 - Desain yang disetujui: https://claude.ai/artifact/1HtrrFv9NE2SvsXxPBTPj6, aturannya di bagian Layar PRD.
@@ -44,14 +43,14 @@ features/         satu folder per bagian situs, tampilan dan hitungannya bersebe
   chapter-map/    peta bab: pulau tiap pelajaran (island-art.tsx) dan jalurnya
   lesson/         kerangka layar pelajaran (lesson-frame.module.css, lesson-header.tsx), Materi (material.tsx), pembuka tantangan akhir (opening.tsx, `defineChallenge`), ringkasan (summary.tsx), satu database untuk semua soal (engine-provider.tsx)
   playground/     "coba sendiri": play.tsx memilih menurut `play` di schema.ts, satu *-playground.tsx per jenis, kerangkanya playground.tsx
-                  hitungannya signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, key-choice.ts, grouping-choice.ts, function-choice.ts, limit-choice.ts, order-choice.ts; tesnya mencocokkan dengan PostgreSQL
+                  hitungannya signs.ts, column-choice.ts, combined-conditions.ts, price-range.ts, pattern-choice.ts, null-comparison.ts, key-choice.ts, table-choice.ts, grouping-choice.ts, function-choice.ts, limit-choice.ts, order-choice.ts; tesnya mencocokkan dengan PostgreSQL
   exercise/       layar soal: workbench.tsx mengatur semuanya, data-panel.tsx, task-card.tsx, verdict.tsx. messages.ts: kalimat penilaian
   animation/      panggung baris dan nampan, dipakai landing, lesson, playground, dan exercise
     living-table.tsx  tabel baris hidup
     living-stage.tsx  panggung Hasilmu: gerbang WHERE dan kolam; kalimatnya di process-text.ts
     tray-stage.tsx    panggung GROUP BY: baris naik ke nampan, notanya terisi, lalu nampannya menjadi baris hasil. WHERE dan HAVING membuang ke kolam yang sama. ORDER BY menukar tempat baris hasilnya, LIMIT memotongnya di garis gunting
     sorted-name.tsx   judul kolom dengan panah ORDER BY, dipakai panggung itu dan coba sendiri 5.5
-    join-stage.tsx    panggung JOIN: dua tabel, garis antar kunci, lalu barisnya menyatu. Kolom yang ditampilkan di join-columns.ts, kalimatnya di join-text.ts, garisnya di join-lines.tsx, bacaan pembaca layar di join-transcript.tsx
+    join-stage.tsx    panggung JOIN: dua sisi, garis antar kunci, lalu barisnya menyatu. Di JOIN berikutnya sisi kirinya baris yang sudah menyatu, satu bagian per tabel. Kolom yang ditampilkan di join-columns.ts, kalimatnya di join-text.ts, garisnya di join-lines.tsx, bacaan pembaca layar di join-transcript.tsx
     result-row.tsx, cut-line.tsx, pool-spot.ts  baris hasil, garis gunting LIMIT, dan tempat di kolam, dipakai panggung nampan dan panggung JOIN
     use-asking.tsx    tombol "alasan" di tiap baris atau nampan yang diuji, dipakai kedua panggung
     summary-tray.tsx  satu nampan besar untuk hitungan tanpa GROUP BY, dipakai living-stage.tsx
@@ -75,13 +74,13 @@ engine/
   database.ts     PGlite dengan nilai berupa teks
   parser.ts       antarmuka parser
   trace/          satu berkas per perintah: join.ts, group.ts, ...
-  diagnose/       cause.ts: langkah tempat jawaban mulai salah. pairs.ts: pasangan JOIN yang salah dan yang seharusnya. Nanti satu berkas per kode kesalahan
+  diagnose/       cause.ts: langkah tempat jawaban mulai salah. pairs.ts: JOIN pertama yang pasangannya salah, dan pasangan yang seharusnya. Nanti satu berkas per kode kesalahan
   grade.ts        penilaian jawaban
 stage/
   layout.ts       posisi tiap benda untuk satu langkah, fungsi murni
   scenes/         satu berkas per jenis langkah, dipakai layout.ts
   stages.ts       panggung mana untuk sebuah Trace: baris, nampan, atau JOIN. Hanya di sini dipilihnya
-  join.ts         pasangan, tempat, dan kolam untuk query JOIN, fungsi murni
+  join.ts         pasangan, tempat, dan kolam untuk query JOIN dengan berapa pun tabelnya, fungsi murni
   process.ts      letak baris di panggung Hasilmu untuk query satu tabel, fungsi murni
   summary.ts      satu nampan dan notanya untuk hitungan tanpa GROUP BY, dipakai process.ts
   trays.ts        nampan dan isinya untuk query GROUP BY satu tabel, fungsi murni

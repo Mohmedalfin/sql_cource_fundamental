@@ -1,43 +1,90 @@
-/** Membandingkan pasangan yang dibuat JOIN dengan yang diminta: baris ini disambungkan ke siapa, dan seharusnya ke siapa. */
-import type { Cause, JoinInfo, Trace, TraceRow } from "../trace/types";
-import { bare, originOf } from "./origin";
+/** Membandingkan pasangan yang dibuat tiap JOIN dengan yang diminta: baris ini disambungkan ke siapa, dan seharusnya ke siapa. */
+import type { Cause, Trace, TraceRow } from "../trace/types";
+import { bare } from "./origin";
 
-type Joined = { index: number; left: TraceRow[]; right: TraceRow[]; keys: JoinInfo["keys"]; /** Asal baris kiri dan kanan yang tersambung. */ pairs: [string, string][] };
+/** Dua tabel yang disambungkan, dan kolom yang disamakan di antaranya. */
+type Bond = { tables: [string, string]; keys: [string, string][] };
 
-/** Null kalau tabelnya berbeda, atau pasangannya sudah sama. Yang tidak berpasangan tidak dibandingkan. Baru untuk dua tabel. */
+/**
+ * JOIN pertama yang pasangannya berbeda. Null kalau pasangannya sudah sama, atau tidak bisa dipastikan: tabelnya lain
+ * atau kosong, satu tabel dipakai dua kali, atau soal tidak menyambungkan tabel ini dengan yang sudah ada.
+ * Yang tidak berpasangan tidak dibandingkan.
+ */
 export function comparePairs(trace: Trace, wanted: Trace): Cause | null {
-  const [mine, theirs] = [joinedOf(trace), joinedOf(wanted)];
-  if (!mine || !theirs) return null;
-  const aligned = [theirs, swapped(theirs)].find((item) => tableOf(item.left) === tableOf(mine.left) && tableOf(item.right) === tableOf(mine.right));
-  if (!aligned) return null;
+  if ([trace, wanted].some(({ steps }) => steps.some(({ kind, rowsOut }) => kind === "scan" && rowsOut.length === 0))) return null;
+  const [mine, theirs] = [namesIn(trace), namesIn(wanted)];
+  if (mine.size < 2 || [...mine.values()].sort().join() !== [...theirs.values()].sort().join() || new Set(mine.values()).size < mine.size) return null;
+  const bonds = bondsIn(wanted, theirs);
+  if (!bonds) return null;
 
-  const partners = (pairs: Joined["pairs"], row: TraceRow) => {
-    const origins = new Set(pairs.flatMap(([left, right]) => (left === originOf(row) ? [right] : [])));
-    return mine.right.filter((item) => origins.has(originOf(item))).map((item) => item.key);
-  };
-  const rows = mine.left.map((row) => ({ left: row.key, made: partners(mine.pairs, row), wanted: partners(aligned.pairs, row) }));
-  if (rows.every((row) => row.made.join() === row.wanted.join())) return null;
-  return { step: mine.index, missing: [], extra: [], pairs: { rows, keys: aligned.keys.map(({ left, right }) => ({ left: bare(left), right: bare(right) })) } };
+  const present = [[...mine.values()][0]!];
+  for (const [index, { kind, rowsOut }] of trace.steps.entries()) {
+    if (kind !== "join") continue;
+    const right = trace.steps[index - 1]!.rowsOut;
+    const arriving = mine.get(aliasOf(right[0]!))!;
+    const known = bonds.filter(({ tables: [a, b] }) => (a === arriving && present.includes(b)) || (b === arriving && present.includes(a)));
+    if (known.length !== 1) return null;
+    const pairs = pairsAt(leftOf(trace, index), right, rowsOut, known[0]!, arriving, mine);
+    if (pairs.rows.some((row) => row.made.join() !== row.wanted.join())) return { step: index, missing: [], extra: [], pairs };
+    present.push(arriving);
+  }
+  return null;
 }
 
-function joinedOf({ steps }: Trace): Joined | null {
-  const [first, second, ...others] = steps.filter((step) => step.kind === "scan");
-  const index = steps.findIndex((step) => step.kind === "join");
-  if (!first || !second || others.length > 0 || index < 0) return null;
-  const [left, right] = [first.rowsOut, second.rowsOut];
-  const [lefts, rights] = [left, right].map((rows) => new Map(rows.map((row) => [row.key, originOf(row)]))) as [Map<string, string>, Map<string, string>];
-  const pairs = steps[index]!.rowsOut.flatMap(({ key }): [string, string][] => {
-    const parts = key.split("|");
-    const [from, to] = [lefts, rights].map((known) => parts.map((part) => known.get(part)).find((origin) => origin !== undefined));
-    return from && to ? [[from, to]] : [];
+/** Nama pendek dan nama asli tiap tabel, sesuai urutan dibaca. */
+const namesIn = ({ steps }: Trace) =>
+  new Map(steps.filter((step) => step.kind === "scan").map(({ rowsOut: [row] }) => [aliasOf(row!), row!.sources[0]!.table]));
+
+const aliasOf = ({ key }: TraceRow) => key.slice(0, key.lastIndexOf(":"));
+
+/** Baris yang menunggu sebelum JOIN ini: tabel pertama, atau hasil JOIN sebelumnya. */
+const leftOf = ({ steps }: Trace, index: number) => steps[index === 2 ? 0 : index - 2]!.rowsOut;
+
+/** Null kalau ada ON yang bukan sekadar dua kunci yang sama, karena pasangannya tidak bisa dihitung untuk baris lain. */
+function bondsIn(trace: Trace, names: Map<string, string>): Bond[] | null {
+  const tableOf = (column: string) => names.get(column.slice(0, column.indexOf(".")))!;
+  const bonds = trace.steps.flatMap(({ kind, join }): (Bond | null)[] => {
+    if (kind !== "join") return [];
+    const [first, ...others] = join!.keys;
+    if (!first || others.some((key) => tableOf(key.left) !== tableOf(first.left))) return [null];
+    return [{ tables: [tableOf(first.left), tableOf(first.right)], keys: join!.keys.map((key) => [bare(key.left), bare(key.right)]) }];
   });
-  return { index, left, right, keys: steps[index]!.join!.keys, pairs };
+  return bonds.includes(null) || !agrees(trace, bonds as Bond[], names) ? null : (bonds as Bond[]);
 }
 
-const swapped = ({ left, right, keys, pairs, ...rest }: Joined): Joined => ({
-  ...rest, left: right, right: left,
-  keys: keys.map((key) => ({ left: key.right, right: key.left })),
-  pairs: pairs.map(([from, to]) => [to, from]),
-});
+/** ON bisa memuat syarat lain yang tidak tercatat di kuncinya. Kalau ada, pasangannya lebih sedikit dari yang dihitung. */
+function agrees(trace: Trace, bonds: Bond[], names: Map<string, string>): boolean {
+  const joins = trace.steps.flatMap(({ kind }, index) => (kind === "join" ? [index] : []));
+  return joins.every((index, at) => {
+    const right = trace.steps[index - 1]!.rowsOut;
+    return pairsAt(leftOf(trace, index), right, trace.steps[index]!.rowsOut, bonds[at]!, bonds[at]!.tables[1], names).rows.every((row) => row.made.join() === row.wanted.join());
+  });
+}
 
-const tableOf = (rows: TraceRow[]) => rows[0]?.sources[0]?.table;
+function pairsAt(left: TraceRow[], right: TraceRow[], joined: TraceRow[], { tables, keys }: Bond, arriving: string, names: Map<string, string>): NonNullable<Cause["pairs"]> {
+  const swapped = tables[0] === arriving;
+  const host = swapped ? tables[1] : tables[0];
+  const columns = keys.map(([a, b]) => (swapped ? { left: b, right: a } : { left: a, right: b }));
+  const [leftAlias, rightAlias] = [host, arriving].map((table) => [...names].find(([, name]) => name === table)![0]) as [string, string];
+  const rightKeys = new Map(right.map((row, at) => [row.key, at]));
+
+  const partners = new Map<string, number[]>();
+  for (const { key } of joined) {
+    const parts = key.split("|");
+    const at = rightKeys.get(parts.at(-1)!);
+    const before = parts.slice(0, -1).join("|");
+    if (at !== undefined && before) partners.set(before, [...(partners.get(before) ?? []), at]);
+  }
+  const fits = (row: TraceRow, other: TraceRow) => columns.every((column) => {
+    const value = row.cells[`${leftAlias}.${column.left}`];
+    return value !== null && value === other.cells[`${rightAlias}.${column.right}`];
+  });
+  return {
+    rows: left.map((row) => ({
+      left: row.key,
+      made: (partners.get(row.key) ?? []).sort((a, b) => a - b).map((at) => right[at]!.key),
+      wanted: right.filter((other) => fits(row, other)).map((other) => other.key),
+    })),
+    keys: columns.map((column) => ({ table: host, ...column })),
+  };
+}

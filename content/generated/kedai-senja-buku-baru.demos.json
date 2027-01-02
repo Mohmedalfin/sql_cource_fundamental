@@ -1142,5 +1142,2765 @@
    ]
   },
   "coverage": "full"
+ },
+ "6.2": {
+  "sql": "SELECT o.tanggal, m.nama, i.jumlah\nFROM pesanan o\nJOIN item_pesanan i ON i.pesanan_id = o.id\nJOIN menu m ON m.id = i.menu_id",
+  "steps": [
+   {
+    "id": "1-scan",
+    "kind": "scan",
+    "sqlRange": [
+     35,
+     49
+    ],
+    "rowsIn": [
+     {
+      "key": "o:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000"
+      }
+     },
+     {
+      "key": "o:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000"
+      }
+     },
+     {
+      "key": "o:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000"
+      }
+     },
+     {
+      "key": "o:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000"
+      }
+     },
+     {
+      "key": "o:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000"
+      }
+     },
+     {
+      "key": "o:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000"
+      }
+     },
+     {
+      "key": "o:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000"
+      }
+     },
+     {
+      "key": "o:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "o:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000"
+      }
+     },
+     {
+      "key": "o:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000"
+      }
+     },
+     {
+      "key": "o:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000"
+      }
+     },
+     {
+      "key": "o:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000"
+      }
+     },
+     {
+      "key": "o:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000"
+      }
+     },
+     {
+      "key": "o:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000"
+      }
+     },
+     {
+      "key": "o:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000"
+      }
+     },
+     {
+      "key": "o:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 8,
+     "rowsOut": 8
+    },
+    "issues": []
+   },
+   {
+    "id": "2-scan",
+    "kind": "scan",
+    "sqlRange": [
+     55,
+     69
+    ],
+    "rowsIn": [
+     {
+      "key": "i:(0,1)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,2)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,3)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,4)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,5)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,6)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,7)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,8)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,9)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,10)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,11)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       }
+      ],
+      "cells": {
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "i:(0,1)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,2)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,3)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,4)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,5)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,6)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,7)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,8)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,9)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,10)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,11)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       }
+      ],
+      "cells": {
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 11,
+     "rowsOut": 11
+    },
+    "issues": []
+   },
+   {
+    "id": "3-join",
+    "kind": "join",
+    "sqlRange": [
+     50,
+     92
+    ],
+    "rowsIn": [
+     {
+      "key": "o:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000"
+      }
+     },
+     {
+      "key": "o:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000"
+      }
+     },
+     {
+      "key": "o:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000"
+      }
+     },
+     {
+      "key": "o:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000"
+      }
+     },
+     {
+      "key": "o:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000"
+      }
+     },
+     {
+      "key": "o:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000"
+      }
+     },
+     {
+      "key": "o:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000"
+      }
+     },
+     {
+      "key": "o:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000"
+      }
+     },
+     {
+      "key": "i:(0,1)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,2)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,3)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,4)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,5)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,6)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,7)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,8)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,9)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "i:(0,10)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "i:(0,11)",
+      "sources": [
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       }
+      ],
+      "cells": {
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "o:(0,1)|i:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,1)|i:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,2)|i:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000",
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,3)|i:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000",
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,5)|i:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000",
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,6)|i:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000",
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,7)|i:(0,9)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000",
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,10)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,11)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     }
+    ],
+    "dropped": [],
+    "join": {
+     "kind": "inner",
+     "keys": [
+      {
+       "left": "o.id",
+       "right": "i.pesanan_id"
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 19,
+     "rowsOut": 11
+    },
+    "issues": []
+   },
+   {
+    "id": "4-scan",
+    "kind": "scan",
+    "sqlRange": [
+     98,
+     104
+    ],
+    "rowsIn": [
+     {
+      "key": "m:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "m:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "m:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "m:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "m:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "m.id": "5",
+       "m.nama": "Kopi Susu Gula Aren",
+       "m.kategori": "kopi",
+       "m.harga": "23000"
+      }
+     },
+     {
+      "key": "m:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "m.id": "6",
+       "m.nama": "Teh Melati",
+       "m.kategori": "non-kopi",
+       "m.harga": "12000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "m:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "m:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "m:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "m:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "m:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "m.id": "5",
+       "m.nama": "Kopi Susu Gula Aren",
+       "m.kategori": "kopi",
+       "m.harga": "23000"
+      }
+     },
+     {
+      "key": "m:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "m.id": "6",
+       "m.nama": "Teh Melati",
+       "m.kategori": "non-kopi",
+       "m.harga": "12000"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 6,
+     "rowsOut": 6
+    },
+    "issues": []
+   },
+   {
+    "id": "5-join",
+    "kind": "join",
+    "sqlRange": [
+     93,
+     124
+    ],
+    "rowsIn": [
+     {
+      "key": "o:(0,1)|i:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,1)|i:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,2)|i:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000",
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,3)|i:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000",
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,5)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,6)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,5)|i:(0,7)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000",
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,6)|i:(0,8)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000",
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,7)|i:(0,9)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000",
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,10)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,11)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1"
+      }
+     },
+     {
+      "key": "m:(0,1)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "m:(0,2)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "m:(0,3)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "m:(0,4)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "m:(0,5)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,5)"
+       }
+      ],
+      "cells": {
+       "m.id": "5",
+       "m.nama": "Kopi Susu Gula Aren",
+       "m.kategori": "kopi",
+       "m.harga": "23000"
+      }
+     },
+     {
+      "key": "m:(0,6)",
+      "sources": [
+       {
+        "table": "menu",
+        "rid": "(0,6)"
+       }
+      ],
+      "cells": {
+       "m.id": "6",
+       "m.nama": "Teh Melati",
+       "m.kategori": "non-kopi",
+       "m.harga": "12000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "o:(0,1)|i:(0,1)|m:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2",
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "o:(0,1)|i:(0,2)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1",
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "o:(0,2)|i:(0,3)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000",
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "o:(0,3)|i:(0,4)|m:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000",
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1",
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,5)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,6)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1",
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "o:(0,5)|i:(0,7)|m:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000",
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1",
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "o:(0,6)|i:(0,8)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000",
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "o:(0,7)|i:(0,9)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000",
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2",
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,10)|m:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1",
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,11)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     }
+    ],
+    "dropped": [
+     {
+      "key": "m:(0,5)",
+      "reason": "no_match"
+     },
+     {
+      "key": "m:(0,6)",
+      "reason": "no_match"
+     }
+    ],
+    "join": {
+     "kind": "inner",
+     "keys": [
+      {
+       "left": "i.menu_id",
+       "right": "m.id"
+      }
+     ]
+    },
+    "stats": {
+     "rowsIn": 17,
+     "rowsOut": 11
+    },
+    "issues": []
+   },
+   {
+    "id": "6-project",
+    "kind": "project",
+    "sqlRange": [
+     0,
+     34
+    ],
+    "rowsIn": [
+     {
+      "key": "o:(0,1)|i:(0,1)|m:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "1",
+       "i.pesanan_id": "1",
+       "i.menu_id": "2",
+       "i.jumlah": "2",
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "o:(0,1)|i:(0,2)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "1",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-11",
+       "o.total": "85000",
+       "i.id": "2",
+       "i.pesanan_id": "1",
+       "i.menu_id": "3",
+       "i.jumlah": "1",
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "o:(0,2)|i:(0,3)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "2",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-11",
+       "o.total": "40000",
+       "i.id": "3",
+       "i.pesanan_id": "2",
+       "i.menu_id": "1",
+       "i.jumlah": "2",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "o:(0,3)|i:(0,4)|m:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "3",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-11",
+       "o.total": "15000",
+       "i.id": "4",
+       "i.pesanan_id": "3",
+       "i.menu_id": "4",
+       "i.jumlah": "1",
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,5)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "5",
+       "i.pesanan_id": "4",
+       "i.menu_id": "1",
+       "i.jumlah": "1",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,6)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "4",
+       "o.pelanggan_id": "3",
+       "o.tanggal": "2027-01-12",
+       "o.total": "45000",
+       "i.id": "6",
+       "i.pesanan_id": "4",
+       "i.menu_id": "3",
+       "i.jumlah": "1",
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "o:(0,5)|i:(0,7)|m:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "o.id": "5",
+       "o.pelanggan_id": "1",
+       "o.tanggal": "2027-01-12",
+       "o.total": "30000",
+       "i.id": "7",
+       "i.pesanan_id": "5",
+       "i.menu_id": "2",
+       "i.jumlah": "1",
+       "m.id": "2",
+       "m.nama": "Matcha",
+       "m.kategori": "non-kopi",
+       "m.harga": "30000"
+      }
+     },
+     {
+      "key": "o:(0,6)|i:(0,8)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "6",
+       "o.pelanggan_id": "8",
+       "o.tanggal": "2027-01-13",
+       "o.total": "20000",
+       "i.id": "8",
+       "i.pesanan_id": "6",
+       "i.menu_id": "1",
+       "i.jumlah": "1",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     },
+     {
+      "key": "o:(0,7)|i:(0,9)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "o.id": "7",
+       "o.pelanggan_id": null,
+       "o.tanggal": "2027-01-13",
+       "o.total": "50000",
+       "i.id": "9",
+       "i.pesanan_id": "7",
+       "i.menu_id": "3",
+       "i.jumlah": "2",
+       "m.id": "3",
+       "m.nama": "Croissant",
+       "m.kategori": "makanan",
+       "m.harga": "25000"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,10)|m:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "10",
+       "i.pesanan_id": "8",
+       "i.menu_id": "4",
+       "i.jumlah": "1",
+       "m.id": "4",
+       "m.nama": "Americano",
+       "m.kategori": "kopi",
+       "m.harga": "15000"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,11)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "o.id": "8",
+       "o.pelanggan_id": "2",
+       "o.tanggal": "2027-01-14",
+       "o.total": "35000",
+       "i.id": "11",
+       "i.pesanan_id": "8",
+       "i.menu_id": "1",
+       "i.jumlah": "1",
+       "m.id": "1",
+       "m.nama": "Kopi Susu",
+       "m.kategori": "kopi",
+       "m.harga": "20000"
+      }
+     }
+    ],
+    "rowsOut": [
+     {
+      "key": "o:(0,1)|i:(0,1)|m:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-11",
+       "nama": "Matcha",
+       "jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,1)|i:(0,2)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,1)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-11",
+       "nama": "Croissant",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,2)|i:(0,3)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,2)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-11",
+       "nama": "Kopi Susu",
+       "jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,3)|i:(0,4)|m:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,3)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-11",
+       "nama": "Americano",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,5)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-12",
+       "nama": "Kopi Susu",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,4)|i:(0,6)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,4)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-12",
+       "nama": "Croissant",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,5)|i:(0,7)|m:(0,2)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,5)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,2)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-12",
+       "nama": "Matcha",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,6)|i:(0,8)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,6)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-13",
+       "nama": "Kopi Susu",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,7)|i:(0,9)|m:(0,3)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,7)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,9)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,3)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-13",
+       "nama": "Croissant",
+       "jumlah": "2"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,10)|m:(0,4)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,10)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,4)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-14",
+       "nama": "Americano",
+       "jumlah": "1"
+      }
+     },
+     {
+      "key": "o:(0,8)|i:(0,11)|m:(0,1)",
+      "sources": [
+       {
+        "table": "pesanan",
+        "rid": "(0,8)"
+       },
+       {
+        "table": "item_pesanan",
+        "rid": "(0,11)"
+       },
+       {
+        "table": "menu",
+        "rid": "(0,1)"
+       }
+      ],
+      "cells": {
+       "tanggal": "2027-01-14",
+       "nama": "Kopi Susu",
+       "jumlah": "1"
+      }
+     }
+    ],
+    "dropped": [],
+    "stats": {
+     "rowsIn": 11,
+     "rowsOut": 11
+    },
+    "issues": []
+   }
+  ],
+  "result": {
+   "columns": [
+    "tanggal",
+    "nama",
+    "jumlah"
+   ],
+   "rows": [
+    [
+     "2027-01-11",
+     "Matcha",
+     "2"
+    ],
+    [
+     "2027-01-11",
+     "Croissant",
+     "1"
+    ],
+    [
+     "2027-01-11",
+     "Kopi Susu",
+     "2"
+    ],
+    [
+     "2027-01-11",
+     "Americano",
+     "1"
+    ],
+    [
+     "2027-01-12",
+     "Kopi Susu",
+     "1"
+    ],
+    [
+     "2027-01-12",
+     "Croissant",
+     "1"
+    ],
+    [
+     "2027-01-12",
+     "Matcha",
+     "1"
+    ],
+    [
+     "2027-01-13",
+     "Kopi Susu",
+     "1"
+    ],
+    [
+     "2027-01-13",
+     "Croissant",
+     "2"
+    ],
+    [
+     "2027-01-14",
+     "Americano",
+     "1"
+    ],
+    [
+     "2027-01-14",
+     "Kopi Susu",
+     "1"
+    ]
+   ]
+  },
+  "coverage": "full"
  }
 }

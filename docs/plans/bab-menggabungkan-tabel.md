@@ -16,7 +16,9 @@ dulu sebagai gambar, sebelum pelajarannya dibuat.
   menyatu, dan kolam "tanpa pasangan". Kartu JOIN di beranda bisa dibuka, dan peta enam pulaunya jadi.
   Pulau yang pelajarannya belum ada bertanda Segera. Pelajaran ini menjadi contoh, jadi tampilannya
   disetujui dulu sebelum lanjut. Selesai dibuat 1 Januari 2027, menunggu tampilannya disetujui.
-- [ ] **3. Pelajaran 6.2.** Tiga dan empat tabel, dan nama pendek (alias).
+- [x] **3. Pelajaran 6.2.** Tiga dan empat tabel, dan nama pendek (alias). Selesai dibuat 2 Januari 2027.
+  Gambarnya disetujui dulu. Kunci yang sudah selesai tugasnya tidak ditulis lagi di barisnya, dan labelnya tinggal
+  nama pendek kalau tempatnya kurang. "Lihat penyebabnya" menunjuk JOIN yang salah walau JOIN-nya lebih dari satu.
 - [ ] **4. Pelajaran 6.3.** LEFT dan RIGHT JOIN, separuh baris yang kosong, dan WHERE setelah JOIN.
 - [ ] **5. Pelajaran 6.4.** Baris yang sudah menyatu naik ke nampan GROUP BY.
 - [ ] **6. Pelajaran 6.5 dan 6.6.** FULL, CROSS, dan SELF JOIN, lalu tantangan akhir.

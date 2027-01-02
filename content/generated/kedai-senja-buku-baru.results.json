@@ -266,5 +266,337 @@
     ]
    ]
   }
+ ],
+ "6.2": [
+  {
+   "columns": [
+    "nama",
+    "harga"
+   ],
+   "rows": [
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Matcha",
+     "30000"
+    ],
+    [
+     "Kopi Susu",
+     "20000"
+    ],
+    [
+     "Croissant",
+     "25000"
+    ],
+    [
+     "Americano",
+     "15000"
+    ],
+    [
+     "Kopi Susu",
+     "20000"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "id",
+    "nama",
+    "jumlah"
+   ],
+   "rows": [
+    [
+     "1",
+     "Matcha",
+     "2"
+    ],
+    [
+     "1",
+     "Croissant",
+     "1"
+    ],
+    [
+     "2",
+     "Kopi Susu",
+     "2"
+    ],
+    [
+     "3",
+     "Americano",
+     "1"
+    ],
+    [
+     "4",
+     "Kopi Susu",
+     "1"
+    ],
+    [
+     "4",
+     "Croissant",
+     "1"
+    ],
+    [
+     "5",
+     "Matcha",
+     "1"
+    ],
+    [
+     "6",
+     "Kopi Susu",
+     "1"
+    ],
+    [
+     "7",
+     "Croissant",
+     "2"
+    ],
+    [
+     "8",
+     "Americano",
+     "1"
+    ],
+    [
+     "8",
+     "Kopi Susu",
+     "1"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "nama",
+    "menu_id",
+    "jumlah"
+   ],
+   "rows": [
+    [
+     "Bima",
+     "2",
+     "2"
+    ],
+    [
+     "Bima",
+     "3",
+     "1"
+    ],
+    [
+     "Ayu",
+     "1",
+     "2"
+    ],
+    [
+     "Citra",
+     "1",
+     "1"
+    ],
+    [
+     "Citra",
+     "3",
+     "1"
+    ],
+    [
+     "Ayu",
+     "2",
+     "1"
+    ],
+    [
+     "Fitri",
+     "1",
+     "1"
+    ],
+    [
+     "Bima",
+     "4",
+     "1"
+    ],
+    [
+     "Bima",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "pelanggan",
+    "menu"
+   ],
+   "rows": [
+    [
+     "Bima",
+     "Matcha"
+    ],
+    [
+     "Bima",
+     "Croissant"
+    ],
+    [
+     "Ayu",
+     "Kopi Susu"
+    ],
+    [
+     "Citra",
+     "Kopi Susu"
+    ],
+    [
+     "Citra",
+     "Croissant"
+    ],
+    [
+     "Ayu",
+     "Matcha"
+    ],
+    [
+     "Fitri",
+     "Kopi Susu"
+    ],
+    [
+     "Bima",
+     "Americano"
+    ],
+    [
+     "Bima",
+     "Kopi Susu"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "tanggal",
+    "nama"
+   ],
+   "rows": [
+    [
+     "2027-01-11",
+     "Matcha"
+    ],
+    [
+     "2027-01-11",
+     "Croissant"
+    ],
+    [
+     "2027-01-11",
+     "Kopi Susu"
+    ],
+    [
+     "2027-01-11",
+     "Americano"
+    ],
+    [
+     "2027-01-12",
+     "Kopi Susu"
+    ],
+    [
+     "2027-01-12",
+     "Croissant"
+    ],
+    [
+     "2027-01-12",
+     "Matcha"
+    ],
+    [
+     "2027-01-13",
+     "Kopi Susu"
+    ],
+    [
+     "2027-01-13",
+     "Croissant"
+    ],
+    [
+     "2027-01-14",
+     "Americano"
+    ],
+    [
+     "2027-01-14",
+     "Kopi Susu"
+    ]
+   ]
+  },
+  {
+   "columns": [
+    "tanggal",
+    "pelanggan",
+    "menu",
+    "jumlah"
+   ],
+   "rows": [
+    [
+     "2027-01-11",
+     "Bima",
+     "Croissant",
+     "1"
+    ],
+    [
+     "2027-01-11",
+     "Ayu",
+     "Kopi Susu",
+     "2"
+    ],
+    [
+     "2027-01-11",
+     "Bima",
+     "Matcha",
+     "2"
+    ],
+    [
+     "2027-01-12",
+     "Citra",
+     "Croissant",
+     "1"
+    ],
+    [
+     "2027-01-12",
+     "Citra",
+     "Kopi Susu",
+     "1"
+    ],
+    [
+     "2027-01-12",
+     "Ayu",
+     "Matcha",
+     "1"
+    ],
+    [
+     "2027-01-13",
+     "Fitri",
+     "Kopi Susu",
+     "1"
+    ],
+    [
+     "2027-01-14",
+     "Bima",
+     "Americano",
+     "1"
+    ],
+    [
+     "2027-01-14",
+     "Bima",
+     "Kopi Susu",
+     "1"
+    ]
+   ]
+  }
  ]
 }

@@ -14,6 +14,7 @@ import { PatternPlayground, type Named } from "./pattern-playground";
 import { PlacePlayground } from "./place-playground";
 import { RangePlayground, type Priced } from "./range-playground";
 import { SignPlayground } from "./sign-playground";
+import { TablePlayground } from "./table-playground";
 
 const cellsOf = ({ columns, rows }: SavedTable): Cells => ({ columns: columns.map((column) => column.name), rows });
 
@@ -39,6 +40,7 @@ export function Play({ lesson: { seed, play } }: { lesson: TaughtLesson }) {
     case "places": return <PlacePlayground play={play} source={source} />;
     case "order": return <OrderPlayground play={play} source={source} />;
     case "keys": return <KeyPlayground play={play} left={source} right={cellsOf(savedTables(seed).find((item) => item.name === play.other.table)!)} />;
+    case "tables": return <TablePlayground play={play} sources={play.parts.map((part) => cellsOf(savedTables(seed).find((item) => item.name === part.table)!))} />;
     case "combine": {
       const [first, second] = play.conditions;
       const players = table.rows.map((_, row): Tested => ({ name: cell(row, "nama"), cells: [cell(row, first.column), cell(row, second.column)], color: row }));

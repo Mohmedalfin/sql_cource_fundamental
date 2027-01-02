@@ -1,9 +1,19 @@
 /* Tanda yang sama di panggung JOIN dan di coba sendiri: nama tabel, kolom kunci, dan jahitan di baris yang menyatu. */
 .label { padding: 0 12px; background: var(--row, var(--brand-surface)); border-radius: 9px; color: var(--brand-on-bright); font: 600 16px/26px var(--brand-code); white-space: nowrap; }
 
+/* Kalau tempatnya kurang, tinggal nama pendeknya. */
+.label > span { white-space: pre; }
+.label[data-short~="wide"] > span { display: none; }
+@container (max-width: 640px) {
+  .label[data-short~="wide"]:not([data-short~="narrow"]) > span { display: inline; }
+  .label[data-short~="narrow"] > span { display: none; }
+}
+
 /* Kolom yang dibandingkan di ON: garis bawah di judulnya, alas terang di isinya. */
 .name[data-key], .value[data-key] { position: relative; z-index: 0; justify-self: start; overflow: visible; }
 .name[data-key]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; border-radius: 2px; background: var(--brand-blue); }
+/* Tulisannya setinggi kolom lain, yang tingginya boleh mengecil. */
+.value[data-key] { min-height: 0; }
 .value[data-key]::before { content: ""; position: absolute; z-index: -1; inset: 0 -7px; border-radius: 7px; background: var(--world-key); }
 
 .seam { border-left: 3px solid var(--world-seam); }

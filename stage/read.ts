@@ -47,11 +47,17 @@ export function mentions(sql: string, alias: string, column: string): boolean {
   return new RegExp(`(^|[^\\w.])(${escape(alias)}\\.)?"?${escape(name)}"?(?![\\w.])`, "i").test(sql);
 }
 
-/** Kolom yang masih dibutuhkan mulai langkah ini, supaya baris gabungan tetap muat. */
-export function visibleColumns(trace: Trace, index: number, table: Table, keep: string[]): string[] {
+/** Kolom yang disebut mulai langkah ini. */
+export function mentionedColumns(trace: Trace, index: number, table: Table): string[] {
   const rest = trace.steps.slice(index).map((step) => slice(trace, step)).join("\n");
   if (/(^|[\s,.])\*(?=[\s,]|$)/.test(rest)) return table.columns;
-  const visible = table.columns.filter((column) => keep.includes(column) || mentions(rest, table.alias, column));
+  return table.columns.filter((column) => mentions(rest, table.alias, column));
+}
+
+/** Kolom yang masih dibutuhkan mulai langkah ini, supaya baris gabungan tetap muat. */
+export function visibleColumns(trace: Trace, index: number, table: Table, keep: string[]): string[] {
+  const mentioned = mentionedColumns(trace, index, table);
+  const visible = table.columns.filter((column) => keep.includes(column) || mentioned.includes(column));
   return visible.length ? visible : table.columns.slice(0, 1);
 }
 

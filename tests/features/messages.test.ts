@@ -92,6 +92,13 @@ describe("explainError", () => {
     expect(explainError(missing, "SELECT menu.nama FROM item_pesanan").detail).toBe("menu dipakai, tetapi belum ada di FROM atau JOIN. Sambungkan tabelnya dulu dengan JOIN.");
   });
 
+  it("nama pendek yang dipakai tetapi belum ditulis di belakang tabelnya", () => {
+    const short = { code: "42P01", message: 'missing FROM-clause entry for table "m"' };
+    expect(explainError(short, "SELECT m.nama FROM item_pesanan i\nJOIN menu ON menu.id = i.menu_id").detail).toBe("m belum dikenal. Kalau maksudnya menu, tulis JOIN menu m.");
+    expect(explainError(short, "SELECT m.nama FROM pesanan o JOIN item_pesanan i ON i.pesanan_id = o.id").detail).toBe("m dipakai, tetapi belum ada di FROM atau JOIN. Sambungkan tabelnya dulu dengan JOIN.");
+    expect(explainError(short, "SELECT m.nama FROM menu").detail).toBe("m belum dikenal. Kalau maksudnya menu, tulis FROM menu m.");
+  });
+
   it("nama asli yang dipakai setelah diberi nama pendek, dan tabel yang baru datang belakangan", () => {
     expect(explainError(hidden, "SELECT pesanan.id FROM pesanan o JOIN pelanggan p ON p.id = o.pelanggan_id").detail).toBe("Tabel pesanan sudah diberi nama pendek o. Setelah itu, tulis o, bukan pesanan.");
     expect(explainError(hidden, "SELECT 1 FROM menu JOIN item_pesanan ON pesanan.id = 1 JOIN pesanan ON true").detail).toBe("Tabel pesanan baru datang setelah ON ini. Sambungkan pesanan lebih dulu.");

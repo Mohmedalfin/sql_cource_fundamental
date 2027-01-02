@@ -1,16 +1,26 @@
 /** Titik langkah sesuai urutan database mengerjakan query, dengan tombol maju dan mundur. */
 import { useEffect, type CSSProperties } from "react";
-import type { Step, StepKind, Trace } from "@/engine/trace/types";
+import type { StepKind, Trace, TraceRow } from "@/engine/trace/types";
+import { nounOfTable } from "@/stage/join";
 import { isSole, stopsOf } from "@/stage/process";
 import styles from "./step-bar.module.css";
 
 const stepLabels: Partial<Record<StepKind, string>> = { scan: "FROM", filter: "WHERE", group: "GROUP BY", having: "HAVING", project: "SELECT", sort: "ORDER BY", limit: "LIMIT" };
 
-/** Nama perintahnya. Tanpa GROUP BY, menghitung tidak punya perintah sendiri. */
-export function labelOf(step: Step): string {
+/** Nama perintahnya. Tanpa GROUP BY, menghitung tidak punya perintah sendiri. Kalau JOIN-nya beberapa, disebut juga tabelnya. */
+export function labelOf({ steps }: Trace, index: number): string {
+  const step = steps[index]!;
   if (isSole(step)) return "Hitung";
-  if (step.kind === "join") return step.join!.kind === "inner" ? "JOIN" : `${step.join!.kind.toUpperCase()} JOIN`;
-  return stepLabels[step.kind] ?? step.kind;
+  if (step.kind !== "join") return stepLabels[step.kind] ?? step.kind;
+  const name = step.join!.kind === "inner" ? "JOIN" : `${step.join!.kind.toUpperCase()} JOIN`;
+  const arriving = steps.filter(({ kind }) => kind === "join").length > 1 ? steps[index - 1]!.rowsOut[0] : undefined;
+  return arriving ? `${name} ${shortNameOf(arriving)}` : name;
+}
+
+/** Nama pendek tabelnya di query, atau sebutan barisnya kalau tidak diberi nama pendek. */
+function shortNameOf({ key, sources }: TraceRow): string {
+  const [alias, table] = [key.slice(0, key.lastIndexOf(":")), sources[0]!.table];
+  return alias === table ? nounOfTable(table) : alias;
 }
 
 type Props = {
@@ -44,7 +54,7 @@ export function StepBar({ trace, current, onStep, onReplay }: Props) {
   return (
     <div role="group" aria-label="Langkah query" className={styles.bar} style={{ "--count": stops.length } as CSSProperties}>
       <Arrow label="Langkah sebelumnya" path="M11 3 5 9l6 6" off={before === undefined} onClick={() => onStep(before!, false)} />
-      <ol className={styles.steps} data-many={stops.length > 3 || undefined} style={{ "--done": last ? at / last : 1 } as CSSProperties}>
+      <ol className={styles.steps} data-many={stops.length > 3 || undefined} data-crowded={stops.length > 4 || undefined} style={{ "--done": last ? at / last : 1 } as CSSProperties}>
         {stops.map((index) => (
           <li key={index}>
             <button
@@ -53,7 +63,7 @@ export function StepBar({ trace, current, onStep, onReplay }: Props) {
               data-done={index < current || undefined}
               onClick={() => onStep(index, true)}
             >
-              {labelOf(trace.steps[index]!)}
+              {labelOf(trace, index)}
             </button>
           </li>
         ))}
